@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bueno | Assistência Técnica - Vitrine de eletrônicos, smartphones, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
+  <title>Bueno | Assistência Técnica - Vitrine de Eletrônicos</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fonte Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Dados Estruturados (Schema.org) para SEO Local -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobilePhoneStore",
+    "name": "Bueno | Assistência Técnica",
+    "telephone": "+55-62-98470-2051",
+    "email": "bueno.assistencia2@gmail.com",
+    "url": "https://www.instagram.com/bueno.assistenciatecnica",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua FN21, Quadra 15, Lote 26, Jardim Fonte Nova",
+      "addressLocality": "Goiânia",
+      "addressRegion": "GO",
+      "addressCountry": "BR"
+    },
+    "sameAs": [
+      "https://www.instagram.com/bueno.assistenciatecnica"
+    ]
+  }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0055a5;
+    }
+    /* Ocultar barra de rolagem horizontal mantendo funcionalidade */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-white antialiased">
+
+  <!-- Cabeçalho Fixo com Logo e Categorias no Topo -->
+  <header style="background-color: #ffaa5a;" class="w-full shadow-lg border-b border-black/10 sticky top-0 z-40">
+    <div class="container mx-auto px-4 pt-3 pb-3 flex flex-col items-center gap-3">
+      
+      <!-- Linha Superior: Logo + Botão Rápido de Adicionar Produto -->
+      <div class="w-full flex items-center justify-between max-w-6xl">
+        <div class="w-24 hidden sm:block"></div>
+
+        <!-- Logo Oficial BUENO | ASSISTÊNCIA TÉCNICA -->
+        <a href="#inicio" onclick="selecionarCategoria('todas', event)" class="inline-flex flex-col items-center justify-center mx-auto focus:outline-none">
+          <img 
+            src="BUENO (9).png" 
+            alt="Logo Bueno Assistência Técnica" 
+            class="h-12 sm:h-14 w-auto object-contain"
+            onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden');"
+          >
+          <div id="logoFallback" class="hidden flex flex-col items-center leading-none select-none py-0.5">
+            <span style="color: #0055a5; text-shadow: 1px 2px 0px rgba(0,0,0,0.18);" class="text-2xl sm:text-3xl font-black tracking-tight">BUENO</span>
+            <span style="color: #0055a5; border-bottom: 2px solid #0055a5;" class="text-[10px] sm:text-xs font-extrabold tracking-[0.22em] pb-0.5 mt-0.5">ASSISTÊNCIA TÉCNICA</span>
+          </div>
+        </a>
+
+        <!-- Botão para abrir modal de adicionar produto com foto -->
+        <button 
+          onclick="abrirModalCadastro()" 
+          title="Adicionar novo eletrônico na vitrine"
+          class="bg-[#0055a5] hover:bg-[#004080] text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer shrink-0"
+        >
+          <span>+ Produto</span>
+        </button>
+      </div>
+
+      <!-- Barra de Categorias no Topo para Fácil Filtragem -->
+      <nav aria-label="Categorias de Eletrônicos" class="w-full max-w-6xl border-t border-black/10 pt-2.5">
+        <div id="barraCategorias" class="flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Botões de categoria gerados via JS -->
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal: Vitrine de Eletrônicos -->
+  <main id="viewCatalogo" class="container mx-auto px-4 py-6 flex-grow flex flex-col items-center gap-6 max-w-6xl">
+
+    <!-- Banner de Aviso sobre Variação do Dólar -->
+    <div class="w-full bg-[#ffaa5a] text-slate-900 px-5 py-3.5 rounded-2xl shadow-lg flex items-center justify-between gap-3 border border-white/30">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl shrink-0" aria-hidden="true">💱</span>
+        <p class="text-xs sm:text-sm font-medium leading-snug">
+          <strong class="font-extrabold uppercase text-[#0055a5]">Atenção:</strong> Os valores dos produtos <strong>variam de acordo com a cotação do dólar</strong>. Clique na foto ou no botão do produto para confirmar o valor atualizado e negociar pelo WhatsApp!
+        </p>
+      </div>
+    </div>
+
+    <!-- Barra de Pesquisa + Contador de Resultados -->
+    <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-3 bg-white/10 backdrop-blur-sm border border-white/20 p-3.5 rounded-2xl shadow-md">
+      <div class="relative w-full sm:flex-1">
+        <input
+          type="text"
+          id="buscaProduto"
+          placeholder="Buscar por modelo, memória, cor ou marca (ex: Poco X8, S26 Ultra, Garmin...)"
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white text-slate-900 placeholder-slate-500 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]"
+        >
+        <svg class="w-5 h-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"></path>
+        </svg>
+      </div>
+      <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-3 text-xs sm:text-sm font-semibold text-blue-100 px-1">
+        <span id="contadorProdutos">0 produtos encontrados</span>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+          <input type="checkbox" id="apenasEstoque" class="rounded accent-[#ffaa5a] w-4 h-4 cursor-pointer">
+          <span>Só em estoque</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Grade de Cards dos Produtos (Foto + Informações + Valor + WhatsApp) -->
+    <div id="vitrineGrid" class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+  </main>
+
+  <!-- Página: Política de Privacidade -->
+  <section id="viewPrivacidade" class="hidden container mx-auto px-4 py-8 flex-grow flex flex-col items-center">
+    <div class="w-full max-w-3xl bg-white/10 backdrop-blur-sm border border-white/20 p-6 sm:p-8 rounded-2xl shadow-xl space-y-5 text-sm leading-relaxed">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/20 pb-4">
+        <h2 class="text-2xl font-bold tracking-tight">Política de Privacidade</h2>
+        <button onclick="navegarPara('catalogo')" class="w-fit px-4 py-2 rounded-xl bg-[#ffaa5a] text-[#0055a5] font-bold text-sm hover:opacity-90 transition cursor-pointer">
+          ← Voltar à Vitrine
+        </button>
+      </div>
+
+      <p class="text-blue-100 text-xs">Última atualização: 2026 — Em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).</p>
+
+      <div class="space-y-2">
+        <h3 class="text-lg font-bold text-[#ffaa5a]">1. Quem Somos</h3>
+        <p>Este site é operado por <strong>Bueno | Assistência Técnica</strong>, localizada na Rua FN21, Quadra 15, Lote 26, Jardim Fonte Nova — Goiânia/GO.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-lg font-bold text-[#ffaa5a]">2. Coleta e Uso de Dados</h3>
+        <p>Atualmente, nosso site funciona como uma <strong>vitrine online</strong>: não solicitamos cadastro nem coletamos dados pessoais diretamente nesta página. Ao clicar em qualquer produto ou foto, você é direcionado ao nosso atendimento oficial via WhatsApp.</p>
+        <p><strong>Recursos Futuros:</strong> Futuramente, poderemos implementar formulários de contato/orçamento e utilizar ferramentas de análise e publicidade, como o <strong>Google Analytics</strong> e o <strong>Pixel da Meta (Facebook/Instagram)</strong>.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-lg font-bold text-[#ffaa5a]">3. Contato (LGPD)</h3>
+        <p>Para dúvidas ou solicitações, entre em contato pelo e-mail <strong>bueno.assistencia2@gmail.com</strong> ou pelo WhatsApp <strong>(62) 98470-2051</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Página: Termos de Uso -->
+  <section id="viewTermos" class="hidden container mx-auto px-4 py-8 flex-grow flex flex-col items-center">
+    <div class="w-full max-w-3xl bg-white/10 backdrop-blur-sm border border-white/20 p-6 sm:p-8 rounded-2xl shadow-xl space-y-5 text-sm leading-relaxed">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/20 pb-4">
+        <h2 class="text-2xl font-bold tracking-tight">Termos de Uso</h2>
+        <button onclick="navegarPara('catalogo')" class="w-fit px-4 py-2 rounded-xl bg-[#ffaa5a] text-[#0055a5] font-bold text-sm hover:opacity-90 transition cursor-pointer">
+          ← Voltar à Vitrine
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-lg font-bold text-[#ffaa5a]">1. Preços e Variação do Dólar</h3>
+        <p>Os valores exibidos são referenciais e <strong>variam de acordo com a cotação do dólar</strong> e disponibilidade de estoque. Toda negociação é concluída exclusivamente pelo WhatsApp <strong>(62) 98470-2051</strong>.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-lg font-bold text-[#ffaa5a]">2. Pagamento e Entrega</h3>
+        <p>Pagamento à vista via <strong>PIX possui desconto especial</strong>; no cartão de crédito há acréscimo da taxa da maquineta. Após o pagamento, enviamos o aparelho ao local combinado (não trabalhamos com retirada presencial).</p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-lg font-bold text-[#ffaa5a]">3. Garantia e Trocas</h3>
+        <p>Garantia de <strong>90 dias</strong> exclusivamente para defeitos próprios do aparelho. Qualquer indício de mau uso invalida a garantia. Não realizamos trocas após o pagamento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal para Cadastrar Novo Eletrônico com Foto na Vitrine -->
+  <div id="modalCadastro" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 w-full max-w-md rounded-2xl shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-lg font-extrabold text-[#0055a5]">Adicionar Produto na Vitrine</h3>
+        <button onclick="fecharModalCadastro()" class="text-slate-400 hover:text-slate-700 font-bold text-xl cursor-pointer">&times;</button>
+      </div>
+
+      <form id="formNovoProduto" class="space-y-3 text-sm">
+        <div>
+          <label class="block font-semibold mb-1">Nome do Aparelho *</label>
+          <input type="text" id="novoNome" required placeholder="Ex: Redmi Note 15 Pro 5G" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0055a5]">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">Categoria *</label>
+            <select id="novaCategoria" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0055a5]">
+              <option value="xiaomi">Xiaomi / Redmi</option>
+              <option value="poco">POCO</option>
+              <option value="realme">Realme</option>
+              <option value="samsung">Samsung</option>
+              <option value="motorola-tablets">Motorola & Tablets</option>
+              <option value="smartwatch">Smartwatches</option>
+              <option value="audio">Caixas de Som</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Valor Final (R$)</label>
+            <input type="number" step="0.01" id="novoPreco" placeholder="Ex: 1890.00" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0055a5]">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1">Informações / Especificações *</label>
+          <input type="text" id="novaInfo" required placeholder="Ex: 256GB • 8GB RAM • Lacrado • Garantia 90 dias" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0055a5]">
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1">Foto do Produto (Arquivo do celular/PC ou Link)</label>
+          <input type="file" id="novaFotoArquivo" accept="image/*" class="w-full text-xs file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#ffaa5a] file:text-[#0055a5] file:font-bold cursor-pointer">
+          <input type="url" id="novaFotoUrl" placeholder="Ou cole o link da imagem (https://...)" class="w-full mt-2 px-3 py-2 border rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#0055a5]">
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="fecharModalCadastro()" class="px-4 py-2 rounded-xl bg-slate-200 font-semibold hover:bg-slate-300 cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#0055a5] text-white font-bold hover:bg-[#004080] cursor-pointer">Publicar na Vitrine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer style="background-color: #ffaa5a;" class="text-slate-900 mt-12 border-t border-black/10">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+        <div>
+          <h3 class="text-lg font-bold tracking-tight mb-2">Bueno | Assistência Técnica</h3>
+          <p class="text-sm text-slate-800 leading-relaxed">
+            Especialistas em smartphones, smartwatches e eletrônicos em Goiânia. Atendimento personalizado via WhatsApp.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider mb-3">Contato & Redes</h4>
+          <ul class="space-y-2 text-sm font-medium">
+            <li><a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" class="hover:underline">📱 WhatsApp: (62) 98470-2051</a></li>
+            <li><a href="mailto:bueno.assistencia2@gmail.com" class="hover:underline">✉️ bueno.assistencia2@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/bueno.assistenciatecnica" target="_blank" rel="noopener noreferrer" class="hover:underline">📸 Instagram: @bueno.assistenciatecnica</a></li>
+            <li class="text-slate-800">📍 Rua FN21, Quadra 15, Lote 26 — Jardim Fonte Nova, Goiânia - GO</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider mb-3">Informações</h4>
+          <ul class="space-y-2 text-sm text-slate-800">
+            <li>Segunda a Sexta: 13h às 18h</li>
+            <li>Sábado: 08h às 18h</li>
+            <li class="pt-1">
+              <a href="#privacidade" onclick="navegarPara('privacidade', event)" class="underline hover:text-black font-medium">Política de Privacidade</a> | 
+              <a href="#termos" onclick="navegarPara('termos', event)" class="underline hover:text-black font-medium">Termos de Uso</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-900/15 mt-8 pt-6 text-center text-xs text-slate-800">
+        <p>&copy; 2026 <strong>Bueno | Assistência Técnica</strong>. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante do WhatsApp -->
+  <a 
+    href="https://wa.me/5562984702051?text=Ol%C3%A1!%20Vim%20pela%20vitrine%20online%20da%20Bueno%20Assist%C3%AAncia%20T%C3%A9cnica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    aria-label="Falar conosco no WhatsApp"
+    class="fixed bottom-5 right-5 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 rounded-full shadow-2xl transition-transform duration-200 hover:scale-110 flex items-center justify-center"
+  >
+    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+    </svg>
+  </a>
+
+  <script>
+    const WHATSAPP_NUMERO = "5562984702051";
+    let categoriaAtiva = "todas";
+
+    // Lista de Categorias no Topo
+    const categorias = [
+      { id: "todas", nome: "Todos" },
+      { id: "xiaomi", nome: "📱 Xiaomi / Redmi" },
+      { id: "poco", nome: "📱 POCO" },
+      { id: "realme", nome: "📱 Realme" },
+      { id: "samsung", nome: "📱 Samsung" },
+      { id: "motorola-tablets", nome: "📱 Motorola & Tablets" },
+      { id: "smartwatch", nome: "⌚ Smartwatches" },
+      { id: "audio", nome: "🔊 Caixas de Som" }
+    ];
+
+    // Gera ilustração SVG limpa caso uma foto específica não seja informada
+    function gerarImagemProduto(titulo, corFundo = "0055a5") {
+      return `https://placehold.co/600x480/${corFundo}/ffffff?text=${encodeURIComponent(titulo)}`;
+    }
+
+    // Cálculo automático: Celular (+12% + R$20), Relógio (+30% + R$20), Áudio (+25% + R$20)
+    function calcularPreco(base, tipo) {
+      if (!base || base <= 0) return null;
+      let pct = 0.12;
+      if (tipo === "relogio") pct = 0.30;
+      if (tipo === "boombox") pct = 0.25;
+      return (base * (1 + pct)) + 20;
+    }
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    // Catálogo completo com Fotos, Valores e Informações Técnicas
+    const produtos = [
+      // XIAOMI / REDMI
+      { categoria: "xiaomi", nome: "Xiaomi 17T Pro 5G", info: "512GB • 12GB RAM • Global • Novo Lacrado", preco: calcularPreco(4990, "celular"), foto: gerarImagemProduto("Xiaomi 17T Pro 5G", "0f172a") },
+      { categoria: "xiaomi", nome: "Xiaomi 17T 5G Global", info: "512GB • 12GB RAM • Tela AMOLED • Lacrado", preco: calcularPreco(3390, "celular"), foto: gerarImagemProduto("Xiaomi 17T 5G", "1e293b") },
+      { categoria: "xiaomi", nome: "Redmi Note 17 Pro Max 5G", info: "512GB • 8GB RAM • Versão Global", preco: calcularPreco(2850, "celular"), foto: gerarImagemProduto("Note 17 Pro Max 5G", "0055a5") },
+      { categoria: "xiaomi", nome: "Redmi Note 17 Pro 5G", info: "512GB • 8GB RAM • Versão Global", preco: calcularPreco(2450, "celular"), foto: gerarImagemProduto("Note 17 Pro 5G", "0284c7") },
+      { categoria: "xiaomi", nome: "Redmi Note 17 4G (256/8)", info: "256GB • 8GB RAM • Versão Global", preco: calcularPreco(1510, "celular"), foto: gerarImagemProduto("Note 17 256/8", "0369a1") },
+      { categoria: "xiaomi", nome: "Redmi Note 17 4G (256/6)", info: "256GB • 6GB RAM • Versão Global", preco: calcularPreco(1430, "celular"), foto: gerarImagemProduto("Note 17 256/6", "0369a1") },
+      { categoria: "xiaomi", nome: "Redmi Note 17 128GB", info: "128GB Armazenamento • Lacrado", preco: calcularPreco(1285, "celular"), foto: gerarImagemProduto("Note 17 128GB", "1d4ed8") },
+      { categoria: "xiaomi", nome: "Xiaomi 15 Leica Edition", info: "512GB • 12GB RAM • Câmeras Leica", preco: calcularPreco(4990, "celular"), foto: gerarImagemProduto("Xiaomi 15 Leica", "111827") },
+      { categoria: "xiaomi", nome: "Xiaomi 15T Pro", info: "512GB • 12GB RAM • Alto Desempenho", preco: calcularPreco(4580, "celular"), foto: gerarImagemProduto("Xiaomi 15T Pro", "1f2937") },
+      { categoria: "xiaomi", nome: "Xiaomi 15T", info: "512GB • 12GB RAM • Lacrado", preco: calcularPreco(3090, "celular"), foto: gerarImagemProduto("Xiaomi 15T", "334155") },
+      { categoria: "xiaomi", nome: "Redmi Note 15 Pro Plus", info: "512GB Armazenamento • Carregamento Turbo", preco: calcularPreco(2450, "celular"), foto: gerarImagemProduto("Note 15 Pro Plus", "0055a5") },
+      { categoria: "xiaomi", nome: "Redmi Note 15 Pro 5G (512GB)", info: "512GB • Conectividade 5G", preco: calcularPreco(2100, "celular"), foto: gerarImagemProduto("Note 15 Pro 512GB", "0284c7") },
+      { categoria: "xiaomi", nome: "Redmi Note 15 Pro 5G (256GB)", info: "256GB • Conectividade 5G", preco: calcularPreco(1970, "celular"), foto: gerarImagemProduto("Note 15 Pro 256GB", "0284c7") },
+      { categoria: "xiaomi", nome: "Redmi Note 15 256GB", info: "256GB • Tela Grande AMOLED", preco: calcularPreco(1420, "celular"), foto: gerarImagemProduto("Note 15 256GB", "2563eb") },
+      { categoria: "xiaomi", nome: "Redmi Note 15 128/6", info: "128GB • 6GB RAM • Ótimo Custo-Benefício", preco: calcularPreco(1150, "celular"), foto: gerarImagemProduto("Note 15 128/6", "2563eb") },
+      { categoria: "xiaomi", nome: "Redmi 15C (256/8)", info: "256GB • 8GB RAM • Bateria de Longa Duração", preco: calcularPreco(1070, "celular"), foto: gerarImagemProduto("Redmi 15C 256/8", "0ea5e9") },
+      { categoria: "xiaomi", nome: "Redmi 15C (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(900, "celular"), foto: gerarImagemProduto("Redmi 15C 128/4", "0ea5e9") },
+      { categoria: "xiaomi", nome: "Redmi A7 Pro 128GB", info: "128GB • Ideal para o Dia a Dia", preco: calcularPreco(850, "celular"), foto: gerarImagemProduto("Redmi A7 Pro", "3b82f6") },
+
+      // POCO
+      { categoria: "poco", nome: "POCO F8 Ultra (512/16)", info: "512GB • 16GB RAM • Linha Gamer Top de Linha", preco: calcularPreco(5090, "celular"), foto: gerarImagemProduto("POCO F8 Ultra 512GB", "eab308") },
+      { categoria: "poco", nome: "POCO F8 Ultra (256/12)", info: "256GB • 12GB RAM • Processador Flagship", preco: calcularPreco(4450, "celular"), foto: gerarImagemProduto("POCO F8 Ultra 256GB", "ca8a04") },
+      { categoria: "poco", nome: "POCO F8 Pro 5G", info: "12GB RAM • 5G • Alta Performance", preco: calcularPreco(3890, "celular"), foto: gerarImagemProduto("POCO F8 Pro 5G", "1e293b") },
+      { categoria: "poco", nome: "POCO X8 Pro Max 512GB", info: "512GB • Tela 120Hz • Super Bateria", preco: calcularPreco(3350, "celular"), foto: gerarImagemProduto("POCO X8 Pro Max", "0f172a") },
+      { categoria: "poco", nome: "POCO X8 Pro (512/12)", info: "512GB • 12GB RAM • Lacrado", preco: calcularPreco(2750, "celular"), foto: gerarImagemProduto("POCO X8 Pro 512/12", "1e293b") },
+      { categoria: "poco", nome: "POCO X8 Pro (256GB)", info: "256GB • Excelente para Jogos", preco: calcularPreco(2340, "celular"), foto: gerarImagemProduto("POCO X8 Pro 256GB", "334155") },
+      { categoria: "poco", nome: "POCO M8 Pro 512GB", info: "512GB • Carregamento Rápido", preco: calcularPreco(1980, "celular"), foto: gerarImagemProduto("POCO M8 Pro 512GB", "0055a5") },
+      { categoria: "poco", nome: "POCO M8 5G 256GB NFC", info: "256GB • 5G • Pagamento por Aproximação NFC", preco: calcularPreco(1490, "celular"), foto: gerarImagemProduto("POCO M8 5G NFC", "0284c7") },
+      { categoria: "poco", nome: "POCO C85 (256/8)", info: "256GB • 8GB RAM • Tela Ampla", preco: calcularPreco(1150, "celular"), foto: gerarImagemProduto("POCO C85 256/8", "2563eb") },
+      { categoria: "poco", nome: "POCO C71 (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(840, "celular"), foto: gerarImagemProduto("POCO C71 128GB", "3b82f6") },
+
+      // REALME
+      { categoria: "realme", nome: "Realme 14 Pro Plus (512/12)", info: "512GB • 12GB RAM • Câmera Periscópica", preco: calcularPreco(2550, "celular"), foto: gerarImagemProduto("Realme 14 Pro+ 512GB", "0d9488") },
+      { categoria: "realme", nome: "Realme 14 Pro Plus (256/12)", info: "256GB • 12GB RAM • Design Premium", preco: calcularPreco(2070, "celular"), foto: gerarImagemProduto("Realme 14 Pro+ 256GB", "0f766e") },
+      { categoria: "realme", nome: "Realme P4 Power (512/12)", info: "512GB • 12GB RAM • Bateria Gigante", preco: calcularPreco(2850, "celular"), foto: gerarImagemProduto("Realme P4 Power 512", "115e59") },
+      { categoria: "realme", nome: "Realme C85 Pro (256/8)", info: "256GB • 8GB RAM • Resistente e Rápido", preco: calcularPreco(1530, "celular"), foto: gerarImagemProduto("Realme C85 Pro", "0284c7") },
+      { categoria: "realme", nome: "Realme C75 5G (256/8)", info: "256GB • 8GB RAM • Proteção Reforçada", preco: calcularPreco(1330, "celular"), foto: gerarImagemProduto("Realme C75 5G", "0369a1") },
+      { categoria: "realme", nome: "Realme Note 70 (256/8)", info: "256GB • 8GB RAM • Lacrado", preco: calcularPreco(1080, "celular"), foto: gerarImagemProduto("Realme Note 70", "2563eb") },
+
+      // SAMSUNG
+      { categoria: "samsung", nome: "Samsung Galaxy S26 Ultra 1TB", info: "1TB • S-Pen Integrada • Cor Prata", preco: calcularPreco(8720, "celular"), foto: gerarImagemProduto("Galaxy S26 Ultra 1TB", "0f172a") },
+      { categoria: "samsung", nome: "Samsung Galaxy S26 Ultra 512GB", info: "512GB • 12GB RAM • Preto, Branco, Violeta, Azul", preco: calcularPreco(6770, "celular"), foto: gerarImagemProduto("Galaxy S26 Ultra 512", "1e293b") },
+      { categoria: "samsung", nome: "Samsung Galaxy S26 Ultra 256GB", info: "256GB • 12GB RAM • Câmera 200MP", preco: calcularPreco(5720, "celular"), foto: gerarImagemProduto("Galaxy S26 Ultra 256", "334155") },
+      { categoria: "samsung", nome: "Samsung Galaxy Z Fold 7", info: "512GB • 12GB RAM • Tela Dobrável • Preto", preco: calcularPreco(7020, "celular"), foto: gerarImagemProduto("Galaxy Z Fold 7", "111827") },
+      { categoria: "samsung", nome: "Samsung Galaxy S26 Plus", info: "256GB • 12GB RAM • Preto, Prata e Branco", preco: calcularPreco(4170, "celular"), foto: gerarImagemProduto("Galaxy S26 Plus", "0055a5") },
+      { categoria: "samsung", nome: "Samsung Galaxy S25 Ultra", info: "256GB • 12GB RAM • Titânio Preto", preco: calcularPreco(4670, "celular"), foto: gerarImagemProduto("Galaxy S25 Ultra", "1e293b") },
+      { categoria: "samsung", nome: "Samsung Galaxy A57 (256/8)", info: "256GB • 8GB RAM • Cinza, Lilás e Azul", preco: calcularPreco(2110, "celular"), foto: gerarImagemProduto("Galaxy A57 256/8", "0284c7") },
+      { categoria: "samsung", nome: "Samsung Galaxy A37 (256/8)", info: "256GB • 8GB RAM • Preto e Branco", preco: calcularPreco(1770, "celular"), foto: gerarImagemProduto("Galaxy A37 256/8", "0369a1") },
+      { categoria: "samsung", nome: "Samsung Galaxy A17 5G (256/8)", info: "256GB • 8GB RAM • Preto e Cinza", preco: calcularPreco(1320, "celular"), foto: gerarImagemProduto("Galaxy A17 5G", "2563eb") },
+      { categoria: "samsung", nome: "Samsung Galaxy A07 128GB", info: "128GB • Verde, Violeta e Preto", preco: calcularPreco(740, "celular"), foto: gerarImagemProduto("Galaxy A07 128GB", "3b82f6") },
+
+      // MOTOROLA & TABLETS
+      { categoria: "motorola-tablets", nome: "Motorola Moto G35 5G", info: "128GB • Conectividade 5G • Lacrado", preco: calcularPreco(900, "celular"), foto: gerarImagemProduto("Motorola G35 5G", "0055a5") },
+      { categoria: "motorola-tablets", nome: "Tablet Samsung S10 Lite", info: "128GB • 6GB RAM • Cor Cinza • Ideal p/ Estudos", preco: calcularPreco(2150, "celular"), foto: gerarImagemProduto("Tab S10 Lite 128GB", "1e293b") },
+      { categoria: "motorola-tablets", nome: "Tablet Samsung A11+", info: "128GB • 6GB RAM • Tela Grande", preco: calcularPreco(1250, "celular"), foto: gerarImagemProduto("Tab A11+ 128GB", "0284c7") },
+
+      // SMARTWATCHES
+      { categoria: "smartwatch", nome: "Xiaomi Mi Band 10 Pro", info: "GPS Integrado • Tela AMOLED • Preto, Prata, Rosa", preco: calcularPreco(470, "relogio"), foto: gerarImagemProduto("Mi Band 10 Pro", "0f172a") },
+      { categoria: "smartwatch", nome: "Redmi Watch 6", info: "Chamadas Bluetooth • Azul, Prata e Preto", preco: calcularPreco(549, "relogio"), foto: gerarImagemProduto("Redmi Watch 6", "0055a5") },
+      { categoria: "smartwatch", nome: "Amazfit T-Rex 3 Pro (48mm)", info: "Resistência Militar • GPS Duplo • Preto / Gold", preco: calcularPreco(1838, "relogio"), foto: gerarImagemProduto("Amazfit T-Rex 3 Pro", "1e293b") },
+      { categoria: "smartwatch", nome: "Amazfit Balance 3", info: "Bioimpedância • Acabamento Prata", preco: calcularPreco(1764, "relogio"), foto: gerarImagemProduto("Amazfit Balance 3", "334155") },
+      { categoria: "smartwatch", nome: "Huawei Watch GT5", info: "Bateria até 14 dias • Acabamento Preto", preco: calcularPreco(1338, "relogio"), foto: gerarImagemProduto("Huawei Watch GT5", "111827") },
+      { categoria: "smartwatch", nome: "Garmin Forerunner 165 Music", info: "43mm • Músicas Offline • Azul, Branco, Preto", preco: calcularPreco(1938, "relogio"), foto: gerarImagemProduto("Garmin Forerunner 165", "0284c7") },
+      { categoria: "smartwatch", nome: "Garmin Venu 4 (45mm)", info: "Tela AMOLED Brilhante • Monitoramento Avançado", preco: calcularPreco(3238, "relogio"), foto: gerarImagemProduto("Garmin Venu 4", "0f172a") },
+      { categoria: "smartwatch", nome: "Haylou Solar Ultra", info: "Tela AMOLED • Prata e Preto", preco: calcularPreco(359, "relogio"), foto: gerarImagemProduto("Haylou Solar Ultra", "0369a1") },
+
+      // CAIXAS DE SOM
+      { categoria: "audio", nome: "JBL Boombox 3 Preta", info: "Som Estéreo Potente • À Prova d'Água IP67", preco: calcularPreco(1790, "boombox"), foto: gerarImagemProduto("Boombox 3 Preta", "111827") },
+      { categoria: "audio", nome: "JBL Boombox 4 Azul", info: "Graves Profundos • Bateria 24h", preco: calcularPreco(2140, "boombox"), foto: gerarImagemProduto("Boombox 4 Azul", "0055a5") },
+      { categoria: "audio", nome: "JBL PartyBox 120", info: "Show de Luzes • Entrada Mic/Guitarra", preco: calcularPreco(1550, "boombox"), foto: gerarImagemProduto("PartyBox 120", "1e293b") },
+      { categoria: "audio", nome: "JBL PartyBox 320", info: "Alta Potência • Rodinhas e Alça Telescópica", preco: calcularPreco(2300, "boombox"), foto: gerarImagemProduto("PartyBox 320", "0f172a") }
+    ];
+
+    const barraCategorias = document.getElementById("barraCategorias");
+    const vitrineGrid = document.getElementById("vitrineGrid");
+    const inputBusca = document.getElementById("buscaProduto");
+    const checkEstoque = document.getElementById("apenasEstoque");
+    const contadorProdutos = document.getElementById("contadorProdutos");
+
+    // Renderiza botões das categorias no topo
+    function renderizarBotoesCategorias() {
+      barraCategorias.innerHTML = categorias.map(cat => {
+        const ativo = cat.id === categoriaAtiva;
+        return `
+          <button
+            onclick="selecionarCategoria('${cat.id}')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
+              ativo
+                ? "bg-[#0055a5] text-white shadow-md scale-[1.02]"
+                : "bg-white/60 hover:bg-white text-slate-900"
+            }"
+          >
+            ${cat.nome}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selecionarCategoria(id, e) {
+      if (e) e.preventDefault();
+      navegarPara("catalogo");
+      categoriaAtiva = id;
+      renderizarBotoesCategorias();
+      renderizarProdutos();
+    }
+
+    // Renderiza os cards visuais com foto, informações e link direto para o WhatsApp
+    function renderizarProdutos() {
+      const termo = inputBusca.value.toLowerCase().trim();
+      const filtrarEstoque = checkEstoque.checked;
+
+      const filtrados = produtos.filter(p => {
+        const bateCategoria = categoriaAtiva === "todas" || p.categoria === categoriaAtiva;
+        const bateTexto = p.nome.toLowerCase().includes(termo) || p.info.toLowerCase().includes(termo);
+        const bateEstoque = !filtrarEstoque || (p.preco !== null && p.preco > 0);
+        return bateCategoria && bateTexto && bateEstoque;
+      });
+
+      contadorProdutos.textContent = `${filtrados.length} ${filtrados.length === 1 ? "produto encontrado" : "produtos encontrados"}`;
+
+      if (filtrados.length === 0) {
+        vitrineGrid.innerHTML = `
+          <div class="col-span-full text-center py-14 bg-white/10 rounded-2xl border border-white/20 px-4">
+            <p class="text-lg font-bold mb-1">Nenhum eletrônico encontrado</p>
+            <p class="text-sm text-blue-100">Tente buscar por outro modelo ou clique em "Todos" nas categorias acima.</p>
+          </div>
+        `;
+        return;
+      }
+
+      vitrineGrid.innerHTML = filtrados.map(item => {
+        const emEstoque = item.preco !== null && item.preco > 0;
+        const precoTexto = emEstoque ? formatarMoeda(item.preco) : "Sob consulta";
+
+        // Mensagem personalizada enviada ao clicar na foto, título ou botão
+        const mensagemZap = emEstoque
+          ? `Olá, Bueno Assistência Técnica! Tenho interesse neste produto da vitrine:\n\n📱 *Produto:* ${item.nome}\n📋 *Detalhes:* ${item.info}\n💰 *Valor no catálogo:* ${precoTexto}\n\nPoderia confirmar a disponibilidade e o valor atualizado conforme o dólar?`
+          : `Olá, Bueno Assistência Técnica! Gostaria de consultar disponibilidade e valor para encomenda do:\n\n📱 *Produto:* ${item.nome}\n📋 *Detalhes:* ${item.info}`;
+
+        const linkZap = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagemZap)}`;
+
+        return `
+          <article class="bg-white text-slate-900 rounded-2xl overflow-hidden shadow-xl flex flex-col justify-between border border-white/20 hover:-translate-y-1 transition-transform duration-200">
+            
+            <!-- Foto Clicável que já direciona para o WhatsApp com os dados do produto -->
+            <a href="${linkZap}" target="_blank" rel="noopener noreferrer" title="Clique para pedir ${item.nome} no WhatsApp" class="relative block aspect-[5/4] bg-slate-100 overflow-hidden group">
+              <img 
+                src="${item.foto}" 
+                alt="${item.nome}" 
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase shadow ${
+                emEstoque ? "bg-[#25D366] text-white" : "bg-red-600 text-white"
+              }">
+                ${emEstoque ? "Disponível" : "Sob Encomenda"}
+              </span>
+              <span class="absolute bottom-2.5 right-2.5 bg-black/75 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg backdrop-blur-sm">
+                📲 Chamar no Zap
+              </span>
+            </a>
+
+            <!-- Informações e Valor -->
+            <div class="p-4 flex-grow flex flex-col justify-between gap-3">
+              <div>
+                <a href="${linkZap}" target="_blank" rel="noopener noreferrer" class="hover:text-[#0055a5] transition">
+                  <h3 class="font-extrabold text-base leading-snug text-slate-900">${item.nome}</h3>
+                </a>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.info}</p>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                <div>
+                  <span class="block text-[11px] font-medium text-slate-500">Valor referencial (varia c/ dólar):</span>
+                  <span class="text-xl font-black text-[#0055a5]">${precoTexto}</span>
+                </div>
+
+                <a 
+                  href="${linkZap}" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition"
+                >
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                  <span>Pedir no WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Modal de Cadastro Rápido com Upload de Foto
+    function abrirModalCadastro() {
+      document.getElementById("modalCadastro").classList.remove("hidden");
+    }
+
+    function fecharModalCadastro() {
+      document.getElementById("modalCadastro").classList.add("hidden");
+      document.getElementById("formNovoProduto").reset();
+    }
+
+    document.getElementById("formNovoProduto").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nome = document.getElementById("novoNome").value.trim();
+      const categoria = document.getElementById("novaCategoria").value;
+      const precoInput = parseFloat(document.getElementById("novoPreco").value);
+      const info = document.getElementById("novaInfo").value.trim();
+      const arquivo = document.getElementById("novaFotoArquivo").files[0];
+      const urlTexto = document.getElementById("novaFotoUrl").value.trim();
+
+      const adicionarItem = (fotoFinal) => {
+        produtos.unshift({
+          categoria,
+          nome,
+          info,
+          preco: isNaN(precoInput) ? 0 : precoInput,
+          foto: fotoFinal || gerarImagemProduto(nome, "0055a5")
+        });
+        fecharModalCadastro();
+        selecionarCategoria(categoria);
+      };
+
+      if (arquivo) {
+        const leitor = new FileReader();
+        leitor.onload = (ev) => adicionarItem(ev.target.result);
+        leitor.readAsDataURL(arquivo);
+      } else {
+        adicionarItem(urlTexto);
+      }
+    });
+
+    // Navegação entre Vitrine, Política de Privacidade e Termos
+    function navegarPara(pagina, e) {
+      if (e) e.preventDefault();
+      const viewCatalogo = document.getElementById("viewCatalogo");
+      const viewPrivacidade = document.getElementById("viewPrivacidade");
+      const viewTermos = document.getElementById("viewTermos");
+
+      viewCatalogo.classList.add("hidden");
+      viewPrivacidade.classList.add("hidden");
+      viewTermos.classList.add("hidden");
+
+      if (pagina === "privacidade") {
+        viewPrivacidade.classList.remove("hidden");
+      } else if (pagina === "termos") {
+        viewTermos.classList.remove("hidden");
+      } else {
+        viewCatalogo.classList.remove("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    inputBusca.addEventListener("input", renderizarProdutos);
+    checkEstoque.addEventListener("change", renderizarProdutos);
+
+    // Inicializa a vitrine
+    renderizarBotoesCategorias();
+    renderizarProdutos();
+  </script>
+
+</body>
+</html>
