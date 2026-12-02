@@ -297,9 +297,130 @@
     ];
 
     // Gera ilustração SVG limpa caso uma foto específica não seja informada
-    function gerarImagemProduto(titulo, corFundo = "0055a5") {
-      return `https://placehold.co/600x480/${corFundo}/ffffff?text=${encodeURIComponent(titulo)}`;
+    // Ilustrações próprias dos produtos (SVG gerado no navegador, sem fundo e sem imagens de terceiros)
+    const CORES_ILUSTRACAO = [
+      [/tit[aâ]nio/i, "#4b5563"], [/prata/i, "#cbd5e1"], [/branco/i, "#f1f5f9"], [/violeta|lil[aá]s/i, "#8b5cf6"],
+      [/verde/i, "#16a34a"], [/rosa/i, "#f472b6"], [/azul/i, "#2563eb"], [/cinza/i, "#6b7280"], [/preto|preta/i, "#1f2937"], [/gold|dourad/i, "#d4a64a"]
+    ];
+
+    function ajustarCor(hex, fator) {
+      const n = parseInt(hex.replace("#", ""), 16);
+      const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(fator > 0 ? v + (255 - v) * fator : v * (1 + fator)))));
+      return "#" + c.map(v => v.toString(16).padStart(2, "0")).join("");
     }
+
+    function corDoProduto(item, corPadrao) {
+      const texto = item.nome + " " + item.info;
+      for (const [re, cor] of CORES_ILUSTRACAO) if (re.test(texto)) return cor;
+      return "#" + corPadrao;
+    }
+
+    function lente(x, y, r, aro) {
+      return `<circle cx="${x}" cy="${y}" r="${r}" fill="${aro}"/><circle cx="${x}" cy="${y}" r="${r * 0.72}" fill="#0b1220"/><circle cx="${x}" cy="${y}" r="${r * 0.42}" fill="#1e3a5f"/><circle cx="${x - r * 0.25}" cy="${y - r * 0.25}" r="${r * 0.16}" fill="#ffffff" opacity=".7"/>`;
+    }
+
+    function cameras(estilo, x, y, cor) {
+      const mod = ajustarCor(cor, -0.25), aro = ajustarCor(cor, -0.45);
+      if (estilo === "samsung") return [0, 1, 2].map(i => lente(x + 22, y + 24 + i * 40, 15, aro)).join("") + `<circle cx="${x + 56}" cy="${y + 30}" r="5" fill="#fde68a"/>`;
+      if (estilo === "poco") return `<rect x="${x}" y="${y}" width="128" height="58" rx="18" fill="${mod}"/>` + lente(x + 30, y + 29, 18, aro) + lente(x + 72, y + 29, 14, aro) + `<circle cx="${x + 106}" cy="${y + 29}" r="6" fill="#fde68a"/>`;
+      if (estilo === "realme") return `<circle cx="${x + 64}" cy="${y + 52}" r="50" fill="${mod}"/>` + lente(x + 44, y + 36, 17, aro) + lente(x + 84, y + 36, 14, aro) + lente(x + 64, y + 72, 14, aro);
+      if (estilo === "moto") return `<rect x="${x}" y="${y}" width="70" height="96" rx="18" fill="${mod}"/>` + lente(x + 35, y + 26, 18, aro) + lente(x + 35, y + 68, 14, aro);
+      return `<rect x="${x}" y="${y}" width="92" height="92" rx="24" fill="${mod}"/>` + lente(x + 28, y + 28, 17, aro) + lente(x + 64, y + 28, 13, aro) + lente(x + 28, y + 64, 13, aro) + `<circle cx="${x + 64}" cy="${y + 64}" r="6" fill="#fde68a"/>`;
+    }
+
+    function telaFrontal(x, y, w, h, rx, borda) {
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${borda}"/>` +
+        `<rect x="${x + 7}" y="${y + 7}" width="${w - 14}" height="${h - 14}" rx="${rx - 6}" fill="url(#tela)"/>` +
+        `<circle cx="${x + w / 2}" cy="${y + 20}" r="5" fill="#0b1220"/>`;
+    }
+
+    function svgCelular(item, cor) {
+      const n = item.nome.toLowerCase();
+      const estilo = /galaxy|samsung/.test(n) ? "samsung" : /poco/.test(n) ? "poco" : /realme/.test(n) ? "realme" : /moto/.test(n) ? "moto" : "xiaomi";
+      const borda = ajustarCor(cor, -0.55);
+      return telaFrontal(120, 40, 160, 320, 30, borda) +
+        `<rect x="215" y="52" width="165" height="320" rx="30" fill="url(#corpo)" stroke="${ajustarCor(cor, -0.3)}" stroke-width="2"/>` +
+        `<rect x="378" y="120" width="5" height="44" rx="2" fill="${ajustarCor(cor, -0.35)}"/>` +
+        cameras(estilo, 232, 70, cor);
+    }
+
+    function svgDobravel(cor) {
+      const borda = ajustarCor(cor, -0.55);
+      return `<rect x="70" y="60" width="270" height="280" rx="24" fill="${borda}"/><rect x="78" y="68" width="254" height="264" rx="18" fill="url(#tela)"/><line x1="205" y1="68" x2="205" y2="332" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>` +
+        `<rect x="300" y="50" width="135" height="300" rx="24" fill="url(#corpo)" stroke="${ajustarCor(cor, -0.3)}" stroke-width="2"/>` +
+        [0, 1, 2].map(i => lente(330, 82 + i * 40, 15, ajustarCor(cor, -0.45))).join("");
+    }
+
+    function svgTablet(cor) {
+      const borda = ajustarCor(cor, -0.5);
+      return `<rect x="60" y="70" width="380" height="260" rx="26" fill="${borda}"/><rect x="72" y="82" width="356" height="236" rx="16" fill="url(#tela)"/><circle cx="250" cy="76" r="3" fill="#0b1220"/>` +
+        `<rect x="140" y="340" width="220" height="10" rx="5" fill="#000" opacity=".08"/>`;
+    }
+
+    function pulseira(cx, topo, base, larg, cor) {
+      const c = ajustarCor(cor, -0.2);
+      return `<rect x="${cx - larg / 2}" y="20" width="${larg}" height="${topo - 10}" rx="${larg / 3}" fill="${c}"/>` +
+        `<rect x="${cx - larg / 2}" y="${base - 10}" width="${larg}" height="${390 - base}" rx="${larg / 3}" fill="${c}"/>` +
+        [0, 1, 2].map(i => `<circle cx="${cx}" cy="${base + 40 + i * 30}" r="4" fill="${ajustarCor(cor, -0.5)}"/>`).join("");
+    }
+
+    function svgRelogio(item, cor) {
+      const n = item.nome.toLowerCase();
+      const tela = `<circle cx="250" cy="200" r="78" fill="url(#tela)"/><text x="250" y="198" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="38" fill="#fff">10:08</text><text x="250" y="228" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" fill="#93c5fd">♥ 72 bpm</text>`;
+      if (/band/.test(n)) {
+        return pulseira(250, 120, 280, 64, cor) +
+          `<rect x="200" y="110" width="100" height="180" rx="40" fill="${ajustarCor(cor, -0.5)}"/><rect x="210" y="122" width="80" height="156" rx="32" fill="url(#tela)"/>` +
+          `<text x="250" y="200" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="26" fill="#fff">10:08</text>`;
+      }
+      if (/redmi watch/.test(n)) {
+        return pulseira(250, 110, 290, 100, cor) +
+          `<rect x="170" y="100" width="160" height="200" rx="42" fill="${ajustarCor(cor, -0.45)}"/><rect x="182" y="112" width="136" height="176" rx="32" fill="url(#tela)"/>` +
+          `<rect x="330" y="170" width="8" height="34" rx="3" fill="${ajustarCor(cor, -0.55)}"/>` +
+          `<text x="250" y="205" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="36" fill="#fff">10:08</text>`;
+      }
+      const robusto = /t-rex|ultra/.test(n);
+      const aro = ajustarCor(cor, -0.45);
+      return pulseira(250, 120, 280, robusto ? 110 : 96, cor) +
+        `<circle cx="250" cy="200" r="${robusto ? 104 : 96}" fill="${aro}"/><circle cx="250" cy="200" r="88" fill="${ajustarCor(cor, -0.7)}"/>` +
+        (robusto ? [0, 1, 2, 3].map(i => { const a = (i * 90 + 45) * Math.PI / 180; return `<circle cx="${250 + Math.cos(a) * 98}" cy="${200 + Math.sin(a) * 98}" r="5" fill="${ajustarCor(cor, 0.4)}"/>`; }).join("") : "") +
+        `<rect x="${robusto ? 350 : 342}" y="170" width="12" height="22" rx="4" fill="${aro}"/><rect x="${robusto ? 350 : 342}" y="210" width="12" height="22" rx="4" fill="${aro}"/>` + tela;
+    }
+
+    function svgCaixaSom(item, cor) {
+      const n = item.nome.toLowerCase(), esc = ajustarCor(cor, -0.45);
+      if (/partybox/.test(n)) {
+        const alta = /320/.test(n);
+        const y0 = alta ? 30 : 70, h = alta ? 340 : 280;
+        return `<rect x="140" y="${y0}" width="220" height="${h}" rx="22" fill="url(#corpo)" stroke="${esc}" stroke-width="3"/>` +
+          `<rect x="160" y="${y0 + 14}" width="180" height="24" rx="8" fill="${esc}"/>` +
+          [0.38, 0.75].map(f => { const cy = y0 + h * f; return `<circle cx="250" cy="${cy}" r="62" fill="url(#luz)"/><circle cx="250" cy="${cy}" r="48" fill="#0b1220"/><circle cx="250" cy="${cy}" r="16" fill="${ajustarCor(cor, -0.2)}"/>`; }).join("") +
+          (alta ? `<rect x="150" y="${y0 + h - 4}" width="34" height="16" rx="8" fill="#111"/><rect x="316" y="${y0 + h - 4}" width="34" height="16" rx="8" fill="#111"/>` : "");
+      }
+      return `<rect x="70" y="110" width="360" height="200" rx="100" fill="url(#corpo)" stroke="${esc}" stroke-width="3"/>` +
+        `<path d="M150 112 Q250 40 350 112" fill="none" stroke="${esc}" stroke-width="26" stroke-linecap="round"/>` +
+        `<circle cx="125" cy="210" r="58" fill="${esc}"/><circle cx="125" cy="210" r="40" fill="#0b1220"/><circle cx="375" cy="210" r="58" fill="${esc}"/><circle cx="375" cy="210" r="40" fill="#0b1220"/>` +
+        `<rect x="205" y="185" width="90" height="50" rx="12" fill="${ajustarCor(cor, -0.25)}"/>` +
+        `<rect x="90" y="312" width="320" height="10" rx="5" fill="#000" opacity=".1"/>`;
+    }
+
+    function gerarIlustracao(item, corPadrao) {
+      const cor = corDoProduto(item, corPadrao);
+      const n = item.nome.toLowerCase();
+      let desenho;
+      if (item.categoria === "smartwatch") desenho = svgRelogio(item, cor);
+      else if (item.categoria === "audio") desenho = svgCaixaSom(item, cor);
+      else if (/tablet/.test(n)) desenho = svgTablet(cor);
+      else if (/fold/.test(n)) desenho = svgDobravel(cor);
+      else desenho = svgCelular(item, cor);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400">
+        <defs>
+          <linearGradient id="corpo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ajustarCor(cor, 0.25)}"/><stop offset=".55" stop-color="${cor}"/><stop offset="1" stop-color="${ajustarCor(cor, -0.25)}"/></linearGradient>
+          <linearGradient id="tela" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset=".5" stop-color="#0055a5"/><stop offset="1" stop-color="#ffaa5a"/></linearGradient>
+          <radialGradient id="luz"><stop offset=".6" stop-color="#ffaa5a"/><stop offset="1" stop-color="#ec4899"/></radialGradient>
+        </defs>${desenho}</svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
 
     // Cálculo automático: Celular (+12% + R$20), Relógio (+30% + R$20), Áudio (+25% + R$20)
     function calcularPreco(base, tipo) {
@@ -317,78 +438,80 @@
     // Catálogo completo com Fotos, Valores e Informações Técnicas
     const produtos = [
       // XIAOMI / REDMI
-      { categoria: "xiaomi", nome: "Xiaomi 17T Pro 5G", info: "512GB • 12GB RAM • Global • Novo Lacrado", preco: calcularPreco(4990, "celular"), foto: gerarImagemProduto("Xiaomi 17T Pro 5G", "0f172a") },
-      { categoria: "xiaomi", nome: "Xiaomi 17T 5G Global", info: "512GB • 12GB RAM • Tela AMOLED • Lacrado", preco: calcularPreco(3390, "celular"), foto: gerarImagemProduto("Xiaomi 17T 5G", "1e293b") },
-      { categoria: "xiaomi", nome: "Redmi Note 17 Pro Max 5G", info: "512GB • 8GB RAM • Versão Global", preco: calcularPreco(2850, "celular"), foto: gerarImagemProduto("Note 17 Pro Max 5G", "0055a5") },
-      { categoria: "xiaomi", nome: "Redmi Note 17 Pro 5G", info: "512GB • 8GB RAM • Versão Global", preco: calcularPreco(2450, "celular"), foto: gerarImagemProduto("Note 17 Pro 5G", "0284c7") },
-      { categoria: "xiaomi", nome: "Redmi Note 17 4G (256/8)", info: "256GB • 8GB RAM • Versão Global", preco: calcularPreco(1510, "celular"), foto: gerarImagemProduto("Note 17 256/8", "0369a1") },
-      { categoria: "xiaomi", nome: "Redmi Note 17 4G (256/6)", info: "256GB • 6GB RAM • Versão Global", preco: calcularPreco(1430, "celular"), foto: gerarImagemProduto("Note 17 256/6", "0369a1") },
-      { categoria: "xiaomi", nome: "Redmi Note 17 128GB", info: "128GB Armazenamento • Lacrado", preco: calcularPreco(1285, "celular"), foto: gerarImagemProduto("Note 17 128GB", "1d4ed8") },
-      { categoria: "xiaomi", nome: "Xiaomi 15 Leica Edition", info: "512GB • 12GB RAM • Câmeras Leica", preco: calcularPreco(4990, "celular"), foto: gerarImagemProduto("Xiaomi 15 Leica", "111827") },
-      { categoria: "xiaomi", nome: "Xiaomi 15T Pro", info: "512GB • 12GB RAM • Alto Desempenho", preco: calcularPreco(4580, "celular"), foto: gerarImagemProduto("Xiaomi 15T Pro", "1f2937") },
-      { categoria: "xiaomi", nome: "Xiaomi 15T", info: "512GB • 12GB RAM • Lacrado", preco: calcularPreco(3090, "celular"), foto: gerarImagemProduto("Xiaomi 15T", "334155") },
-      { categoria: "xiaomi", nome: "Redmi Note 15 Pro Plus", info: "512GB Armazenamento • Carregamento Turbo", preco: calcularPreco(2450, "celular"), foto: gerarImagemProduto("Note 15 Pro Plus", "0055a5") },
-      { categoria: "xiaomi", nome: "Redmi Note 15 Pro 5G (512GB)", info: "512GB • Conectividade 5G", preco: calcularPreco(2100, "celular"), foto: gerarImagemProduto("Note 15 Pro 512GB", "0284c7") },
-      { categoria: "xiaomi", nome: "Redmi Note 15 Pro 5G (256GB)", info: "256GB • Conectividade 5G", preco: calcularPreco(1970, "celular"), foto: gerarImagemProduto("Note 15 Pro 256GB", "0284c7") },
-      { categoria: "xiaomi", nome: "Redmi Note 15 256GB", info: "256GB • Tela Grande AMOLED", preco: calcularPreco(1420, "celular"), foto: gerarImagemProduto("Note 15 256GB", "2563eb") },
-      { categoria: "xiaomi", nome: "Redmi Note 15 128/6", info: "128GB • 6GB RAM • Ótimo Custo-Benefício", preco: calcularPreco(1150, "celular"), foto: gerarImagemProduto("Note 15 128/6", "2563eb") },
-      { categoria: "xiaomi", nome: "Redmi 15C (256/8)", info: "256GB • 8GB RAM • Bateria de Longa Duração", preco: calcularPreco(1070, "celular"), foto: gerarImagemProduto("Redmi 15C 256/8", "0ea5e9") },
-      { categoria: "xiaomi", nome: "Redmi 15C (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(900, "celular"), foto: gerarImagemProduto("Redmi 15C 128/4", "0ea5e9") },
-      { categoria: "xiaomi", nome: "Redmi A7 Pro 128GB", info: "128GB • Ideal para o Dia a Dia", preco: calcularPreco(850, "celular"), foto: gerarImagemProduto("Redmi A7 Pro", "3b82f6") },
+      { categoria: "xiaomi", nome: "Xiaomi 17T Pro 5G", info: "512GB • 12GB RAM • Global • Novo Lacrado", preco: calcularPreco(4990, "celular"), cor: "0f172a" },
+      { categoria: "xiaomi", nome: "Xiaomi 17T 5G Global", info: "512GB • 12GB RAM • Tela AMOLED • Lacrado", preco: calcularPreco(3390, "celular"), cor: "1e293b" },
+      { categoria: "xiaomi", nome: "Redmi Note 17 Pro Max 5G", info: "512GB • 8GB RAM • Versão Global", preco: calcularPreco(2850, "celular"), cor: "0055a5" },
+      { categoria: "xiaomi", nome: "Redmi Note 17 Pro 5G", info: "512GB • 8GB RAM • Versão Global", preco: calcularPreco(2450, "celular"), cor: "0284c7" },
+      { categoria: "xiaomi", nome: "Redmi Note 17 4G (256/8)", info: "256GB • 8GB RAM • Versão Global", preco: calcularPreco(1510, "celular"), cor: "0369a1" },
+      { categoria: "xiaomi", nome: "Redmi Note 17 4G (256/6)", info: "256GB • 6GB RAM • Versão Global", preco: calcularPreco(1430, "celular"), cor: "0369a1" },
+      { categoria: "xiaomi", nome: "Redmi Note 17 128GB", info: "128GB Armazenamento • Lacrado", preco: calcularPreco(1285, "celular"), cor: "1d4ed8" },
+      { categoria: "xiaomi", nome: "Xiaomi 15 Leica Edition", info: "512GB • 12GB RAM • Câmeras Leica", preco: calcularPreco(4990, "celular"), cor: "111827" },
+      { categoria: "xiaomi", nome: "Xiaomi 15T Pro", info: "512GB • 12GB RAM • Alto Desempenho", preco: calcularPreco(4580, "celular"), cor: "1f2937" },
+      { categoria: "xiaomi", nome: "Xiaomi 15T", info: "512GB • 12GB RAM • Lacrado", preco: calcularPreco(3090, "celular"), cor: "334155" },
+      { categoria: "xiaomi", nome: "Redmi Note 15 Pro Plus", info: "512GB Armazenamento • Carregamento Turbo", preco: calcularPreco(2450, "celular"), cor: "0055a5" },
+      { categoria: "xiaomi", nome: "Redmi Note 15 Pro 5G (512GB)", info: "512GB • Conectividade 5G", preco: calcularPreco(2100, "celular"), cor: "0284c7" },
+      { categoria: "xiaomi", nome: "Redmi Note 15 Pro 5G (256GB)", info: "256GB • Conectividade 5G", preco: calcularPreco(1970, "celular"), cor: "0284c7" },
+      { categoria: "xiaomi", nome: "Redmi Note 15 256GB", info: "256GB • Tela Grande AMOLED", preco: calcularPreco(1420, "celular"), cor: "2563eb" },
+      { categoria: "xiaomi", nome: "Redmi Note 15 128/6", info: "128GB • 6GB RAM • Ótimo Custo-Benefício", preco: calcularPreco(1150, "celular"), cor: "2563eb" },
+      { categoria: "xiaomi", nome: "Redmi 15C (256/8)", info: "256GB • 8GB RAM • Bateria de Longa Duração", preco: calcularPreco(1070, "celular"), cor: "0ea5e9" },
+      { categoria: "xiaomi", nome: "Redmi 15C (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(900, "celular"), cor: "0ea5e9" },
+      { categoria: "xiaomi", nome: "Redmi A7 Pro 128GB", info: "128GB • Ideal para o Dia a Dia", preco: calcularPreco(850, "celular"), cor: "3b82f6" },
 
       // POCO
-      { categoria: "poco", nome: "POCO F8 Ultra (512/16)", info: "512GB • 16GB RAM • Linha Gamer Top de Linha", preco: calcularPreco(5090, "celular"), foto: gerarImagemProduto("POCO F8 Ultra 512GB", "eab308") },
-      { categoria: "poco", nome: "POCO F8 Ultra (256/12)", info: "256GB • 12GB RAM • Processador Flagship", preco: calcularPreco(4450, "celular"), foto: gerarImagemProduto("POCO F8 Ultra 256GB", "ca8a04") },
-      { categoria: "poco", nome: "POCO F8 Pro 5G", info: "12GB RAM • 5G • Alta Performance", preco: calcularPreco(3890, "celular"), foto: gerarImagemProduto("POCO F8 Pro 5G", "1e293b") },
-      { categoria: "poco", nome: "POCO X8 Pro Max 512GB", info: "512GB • Tela 120Hz • Super Bateria", preco: calcularPreco(3350, "celular"), foto: gerarImagemProduto("POCO X8 Pro Max", "0f172a") },
-      { categoria: "poco", nome: "POCO X8 Pro (512/12)", info: "512GB • 12GB RAM • Lacrado", preco: calcularPreco(2750, "celular"), foto: gerarImagemProduto("POCO X8 Pro 512/12", "1e293b") },
-      { categoria: "poco", nome: "POCO X8 Pro (256GB)", info: "256GB • Excelente para Jogos", preco: calcularPreco(2340, "celular"), foto: gerarImagemProduto("POCO X8 Pro 256GB", "334155") },
-      { categoria: "poco", nome: "POCO M8 Pro 512GB", info: "512GB • Carregamento Rápido", preco: calcularPreco(1980, "celular"), foto: gerarImagemProduto("POCO M8 Pro 512GB", "0055a5") },
-      { categoria: "poco", nome: "POCO M8 5G 256GB NFC", info: "256GB • 5G • Pagamento por Aproximação NFC", preco: calcularPreco(1490, "celular"), foto: gerarImagemProduto("POCO M8 5G NFC", "0284c7") },
-      { categoria: "poco", nome: "POCO C85 (256/8)", info: "256GB • 8GB RAM • Tela Ampla", preco: calcularPreco(1150, "celular"), foto: gerarImagemProduto("POCO C85 256/8", "2563eb") },
-      { categoria: "poco", nome: "POCO C71 (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(840, "celular"), foto: gerarImagemProduto("POCO C71 128GB", "3b82f6") },
+      { categoria: "poco", nome: "POCO F8 Ultra (512/16)", info: "512GB • 16GB RAM • Linha Gamer Top de Linha", preco: calcularPreco(5090, "celular"), cor: "eab308" },
+      { categoria: "poco", nome: "POCO F8 Ultra (256/12)", info: "256GB • 12GB RAM • Processador Flagship", preco: calcularPreco(4450, "celular"), cor: "ca8a04" },
+      { categoria: "poco", nome: "POCO F8 Pro 5G", info: "12GB RAM • 5G • Alta Performance", preco: calcularPreco(3890, "celular"), cor: "1e293b" },
+      { categoria: "poco", nome: "POCO X8 Pro Max 512GB", info: "512GB • Tela 120Hz • Super Bateria", preco: calcularPreco(3350, "celular"), cor: "0f172a" },
+      { categoria: "poco", nome: "POCO X8 Pro (512/12)", info: "512GB • 12GB RAM • Lacrado", preco: calcularPreco(2750, "celular"), cor: "1e293b" },
+      { categoria: "poco", nome: "POCO X8 Pro (256GB)", info: "256GB • Excelente para Jogos", preco: calcularPreco(2340, "celular"), cor: "334155" },
+      { categoria: "poco", nome: "POCO M8 Pro 512GB", info: "512GB • Carregamento Rápido", preco: calcularPreco(1980, "celular"), cor: "0055a5" },
+      { categoria: "poco", nome: "POCO M8 5G 256GB NFC", info: "256GB • 5G • Pagamento por Aproximação NFC", preco: calcularPreco(1490, "celular"), cor: "0284c7" },
+      { categoria: "poco", nome: "POCO C85 (256/8)", info: "256GB • 8GB RAM • Tela Ampla", preco: calcularPreco(1150, "celular"), cor: "2563eb" },
+      { categoria: "poco", nome: "POCO C71 (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(840, "celular"), cor: "3b82f6" },
 
       // REALME
-      { categoria: "realme", nome: "Realme 14 Pro Plus (512/12)", info: "512GB • 12GB RAM • Câmera Periscópica", preco: calcularPreco(2550, "celular"), foto: gerarImagemProduto("Realme 14 Pro+ 512GB", "0d9488") },
-      { categoria: "realme", nome: "Realme 14 Pro Plus (256/12)", info: "256GB • 12GB RAM • Design Premium", preco: calcularPreco(2070, "celular"), foto: gerarImagemProduto("Realme 14 Pro+ 256GB", "0f766e") },
-      { categoria: "realme", nome: "Realme P4 Power (512/12)", info: "512GB • 12GB RAM • Bateria Gigante", preco: calcularPreco(2850, "celular"), foto: gerarImagemProduto("Realme P4 Power 512", "115e59") },
-      { categoria: "realme", nome: "Realme C85 Pro (256/8)", info: "256GB • 8GB RAM • Resistente e Rápido", preco: calcularPreco(1530, "celular"), foto: gerarImagemProduto("Realme C85 Pro", "0284c7") },
-      { categoria: "realme", nome: "Realme C75 5G (256/8)", info: "256GB • 8GB RAM • Proteção Reforçada", preco: calcularPreco(1330, "celular"), foto: gerarImagemProduto("Realme C75 5G", "0369a1") },
-      { categoria: "realme", nome: "Realme Note 70 (256/8)", info: "256GB • 8GB RAM • Lacrado", preco: calcularPreco(1080, "celular"), foto: gerarImagemProduto("Realme Note 70", "2563eb") },
+      { categoria: "realme", nome: "Realme 14 Pro Plus (512/12)", info: "512GB • 12GB RAM • Câmera Periscópica", preco: calcularPreco(2550, "celular"), cor: "0d9488" },
+      { categoria: "realme", nome: "Realme 14 Pro Plus (256/12)", info: "256GB • 12GB RAM • Design Premium", preco: calcularPreco(2070, "celular"), cor: "0f766e" },
+      { categoria: "realme", nome: "Realme P4 Power (512/12)", info: "512GB • 12GB RAM • Bateria Gigante", preco: calcularPreco(2850, "celular"), cor: "115e59" },
+      { categoria: "realme", nome: "Realme C85 Pro (256/8)", info: "256GB • 8GB RAM • Resistente e Rápido", preco: calcularPreco(1530, "celular"), cor: "0284c7" },
+      { categoria: "realme", nome: "Realme C75 5G (256/8)", info: "256GB • 8GB RAM • Proteção Reforçada", preco: calcularPreco(1330, "celular"), cor: "0369a1" },
+      { categoria: "realme", nome: "Realme Note 70 (256/8)", info: "256GB • 8GB RAM • Lacrado", preco: calcularPreco(1080, "celular"), cor: "2563eb" },
 
       // SAMSUNG
-      { categoria: "samsung", nome: "Samsung Galaxy S26 Ultra 1TB", info: "1TB • S-Pen Integrada • Cor Prata", preco: calcularPreco(8720, "celular"), foto: gerarImagemProduto("Galaxy S26 Ultra 1TB", "0f172a") },
-      { categoria: "samsung", nome: "Samsung Galaxy S26 Ultra 512GB", info: "512GB • 12GB RAM • Preto, Branco, Violeta, Azul", preco: calcularPreco(6770, "celular"), foto: gerarImagemProduto("Galaxy S26 Ultra 512", "1e293b") },
-      { categoria: "samsung", nome: "Samsung Galaxy S26 Ultra 256GB", info: "256GB • 12GB RAM • Câmera 200MP", preco: calcularPreco(5720, "celular"), foto: gerarImagemProduto("Galaxy S26 Ultra 256", "334155") },
-      { categoria: "samsung", nome: "Samsung Galaxy Z Fold 7", info: "512GB • 12GB RAM • Tela Dobrável • Preto", preco: calcularPreco(7020, "celular"), foto: gerarImagemProduto("Galaxy Z Fold 7", "111827") },
-      { categoria: "samsung", nome: "Samsung Galaxy S26 Plus", info: "256GB • 12GB RAM • Preto, Prata e Branco", preco: calcularPreco(4170, "celular"), foto: gerarImagemProduto("Galaxy S26 Plus", "0055a5") },
-      { categoria: "samsung", nome: "Samsung Galaxy S25 Ultra", info: "256GB • 12GB RAM • Titânio Preto", preco: calcularPreco(4670, "celular"), foto: gerarImagemProduto("Galaxy S25 Ultra", "1e293b") },
-      { categoria: "samsung", nome: "Samsung Galaxy A57 (256/8)", info: "256GB • 8GB RAM • Cinza, Lilás e Azul", preco: calcularPreco(2110, "celular"), foto: gerarImagemProduto("Galaxy A57 256/8", "0284c7") },
-      { categoria: "samsung", nome: "Samsung Galaxy A37 (256/8)", info: "256GB • 8GB RAM • Preto e Branco", preco: calcularPreco(1770, "celular"), foto: gerarImagemProduto("Galaxy A37 256/8", "0369a1") },
-      { categoria: "samsung", nome: "Samsung Galaxy A17 5G (256/8)", info: "256GB • 8GB RAM • Preto e Cinza", preco: calcularPreco(1320, "celular"), foto: gerarImagemProduto("Galaxy A17 5G", "2563eb") },
-      { categoria: "samsung", nome: "Samsung Galaxy A07 128GB", info: "128GB • Verde, Violeta e Preto", preco: calcularPreco(740, "celular"), foto: gerarImagemProduto("Galaxy A07 128GB", "3b82f6") },
+      { categoria: "samsung", nome: "Samsung Galaxy S26 Ultra 1TB", info: "1TB • S-Pen Integrada • Cor Prata", preco: calcularPreco(8720, "celular"), cor: "0f172a" },
+      { categoria: "samsung", nome: "Samsung Galaxy S26 Ultra 512GB", info: "512GB • 12GB RAM • Preto, Branco, Violeta, Azul", preco: calcularPreco(6770, "celular"), cor: "1e293b" },
+      { categoria: "samsung", nome: "Samsung Galaxy S26 Ultra 256GB", info: "256GB • 12GB RAM • Câmera 200MP", preco: calcularPreco(5720, "celular"), cor: "334155" },
+      { categoria: "samsung", nome: "Samsung Galaxy Z Fold 7", info: "512GB • 12GB RAM • Tela Dobrável • Preto", preco: calcularPreco(7020, "celular"), cor: "111827" },
+      { categoria: "samsung", nome: "Samsung Galaxy S26 Plus", info: "256GB • 12GB RAM • Preto, Prata e Branco", preco: calcularPreco(4170, "celular"), cor: "0055a5" },
+      { categoria: "samsung", nome: "Samsung Galaxy S25 Ultra", info: "256GB • 12GB RAM • Titânio Preto", preco: calcularPreco(4670, "celular"), cor: "1e293b" },
+      { categoria: "samsung", nome: "Samsung Galaxy A57 (256/8)", info: "256GB • 8GB RAM • Cinza, Lilás e Azul", preco: calcularPreco(2110, "celular"), cor: "0284c7" },
+      { categoria: "samsung", nome: "Samsung Galaxy A37 (256/8)", info: "256GB • 8GB RAM • Preto e Branco", preco: calcularPreco(1770, "celular"), cor: "0369a1" },
+      { categoria: "samsung", nome: "Samsung Galaxy A17 5G (256/8)", info: "256GB • 8GB RAM • Preto e Cinza", preco: calcularPreco(1320, "celular"), cor: "2563eb" },
+      { categoria: "samsung", nome: "Samsung Galaxy A07 128GB", info: "128GB • Verde, Violeta e Preto", preco: calcularPreco(740, "celular"), cor: "3b82f6" },
 
       // MOTOROLA & TABLETS
-      { categoria: "motorola-tablets", nome: "Motorola Moto G35 5G", info: "128GB • Conectividade 5G • Lacrado", preco: calcularPreco(900, "celular"), foto: gerarImagemProduto("Motorola G35 5G", "0055a5") },
-      { categoria: "motorola-tablets", nome: "Tablet Samsung S10 Lite", info: "128GB • 6GB RAM • Cor Cinza • Ideal p/ Estudos", preco: calcularPreco(2150, "celular"), foto: gerarImagemProduto("Tab S10 Lite 128GB", "1e293b") },
-      { categoria: "motorola-tablets", nome: "Tablet Samsung A11+", info: "128GB • 6GB RAM • Tela Grande", preco: calcularPreco(1250, "celular"), foto: gerarImagemProduto("Tab A11+ 128GB", "0284c7") },
+      { categoria: "motorola-tablets", nome: "Motorola Moto G35 5G", info: "128GB • Conectividade 5G • Lacrado", preco: calcularPreco(900, "celular"), cor: "0055a5" },
+      { categoria: "motorola-tablets", nome: "Tablet Samsung S10 Lite", info: "128GB • 6GB RAM • Cor Cinza • Ideal p/ Estudos", preco: calcularPreco(2150, "celular"), cor: "1e293b" },
+      { categoria: "motorola-tablets", nome: "Tablet Samsung A11+", info: "128GB • 6GB RAM • Tela Grande", preco: calcularPreco(1250, "celular"), cor: "0284c7" },
 
       // SMARTWATCHES
-      { categoria: "smartwatch", nome: "Xiaomi Mi Band 10 Pro", info: "GPS Integrado • Tela AMOLED • Preto, Prata, Rosa", preco: calcularPreco(470, "relogio"), foto: gerarImagemProduto("Mi Band 10 Pro", "0f172a") },
-      { categoria: "smartwatch", nome: "Redmi Watch 6", info: "Chamadas Bluetooth • Azul, Prata e Preto", preco: calcularPreco(549, "relogio"), foto: gerarImagemProduto("Redmi Watch 6", "0055a5") },
-      { categoria: "smartwatch", nome: "Amazfit T-Rex 3 Pro (48mm)", info: "Resistência Militar • GPS Duplo • Preto / Gold", preco: calcularPreco(1838, "relogio"), foto: gerarImagemProduto("Amazfit T-Rex 3 Pro", "1e293b") },
-      { categoria: "smartwatch", nome: "Amazfit Balance 3", info: "Bioimpedância • Acabamento Prata", preco: calcularPreco(1764, "relogio"), foto: gerarImagemProduto("Amazfit Balance 3", "334155") },
-      { categoria: "smartwatch", nome: "Huawei Watch GT5", info: "Bateria até 14 dias • Acabamento Preto", preco: calcularPreco(1338, "relogio"), foto: gerarImagemProduto("Huawei Watch GT5", "111827") },
-      { categoria: "smartwatch", nome: "Garmin Forerunner 165 Music", info: "43mm • Músicas Offline • Azul, Branco, Preto", preco: calcularPreco(1938, "relogio"), foto: gerarImagemProduto("Garmin Forerunner 165", "0284c7") },
-      { categoria: "smartwatch", nome: "Garmin Venu 4 (45mm)", info: "Tela AMOLED Brilhante • Monitoramento Avançado", preco: calcularPreco(3238, "relogio"), foto: gerarImagemProduto("Garmin Venu 4", "0f172a") },
-      { categoria: "smartwatch", nome: "Haylou Solar Ultra", info: "Tela AMOLED • Prata e Preto", preco: calcularPreco(359, "relogio"), foto: gerarImagemProduto("Haylou Solar Ultra", "0369a1") },
+      { categoria: "smartwatch", nome: "Xiaomi Mi Band 10 Pro", info: "GPS Integrado • Tela AMOLED • Preto, Prata, Rosa", preco: calcularPreco(470, "relogio"), cor: "0f172a" },
+      { categoria: "smartwatch", nome: "Redmi Watch 6", info: "Chamadas Bluetooth • Azul, Prata e Preto", preco: calcularPreco(549, "relogio"), cor: "0055a5" },
+      { categoria: "smartwatch", nome: "Amazfit T-Rex 3 Pro (48mm)", info: "Resistência Militar • GPS Duplo • Preto / Gold", preco: calcularPreco(1838, "relogio"), cor: "1e293b" },
+      { categoria: "smartwatch", nome: "Amazfit Balance 3", info: "Bioimpedância • Acabamento Prata", preco: calcularPreco(1764, "relogio"), cor: "334155" },
+      { categoria: "smartwatch", nome: "Huawei Watch GT5", info: "Bateria até 14 dias • Acabamento Preto", preco: calcularPreco(1338, "relogio"), cor: "111827" },
+      { categoria: "smartwatch", nome: "Garmin Forerunner 165 Music", info: "43mm • Músicas Offline • Azul, Branco, Preto", preco: calcularPreco(1938, "relogio"), cor: "0284c7" },
+      { categoria: "smartwatch", nome: "Garmin Venu 4 (45mm)", info: "Tela AMOLED Brilhante • Monitoramento Avançado", preco: calcularPreco(3238, "relogio"), cor: "0f172a" },
+      { categoria: "smartwatch", nome: "Haylou Solar Ultra", info: "Tela AMOLED • Prata e Preto", preco: calcularPreco(359, "relogio"), cor: "0369a1" },
 
       // CAIXAS DE SOM
-      { categoria: "audio", nome: "JBL Boombox 3 Preta", info: "Som Estéreo Potente • À Prova d'Água IP67", preco: calcularPreco(1790, "boombox"), foto: gerarImagemProduto("Boombox 3 Preta", "111827") },
-      { categoria: "audio", nome: "JBL Boombox 4 Azul", info: "Graves Profundos • Bateria 24h", preco: calcularPreco(2140, "boombox"), foto: gerarImagemProduto("Boombox 4 Azul", "0055a5") },
-      { categoria: "audio", nome: "JBL PartyBox 120", info: "Show de Luzes • Entrada Mic/Guitarra", preco: calcularPreco(1550, "boombox"), foto: gerarImagemProduto("PartyBox 120", "1e293b") },
-      { categoria: "audio", nome: "JBL PartyBox 320", info: "Alta Potência • Rodinhas e Alça Telescópica", preco: calcularPreco(2300, "boombox"), foto: gerarImagemProduto("PartyBox 320", "0f172a") }
+      { categoria: "audio", nome: "JBL Boombox 3 Preta", info: "Som Estéreo Potente • À Prova d'Água IP67", preco: calcularPreco(1790, "boombox"), cor: "111827" },
+      { categoria: "audio", nome: "JBL Boombox 4 Azul", info: "Graves Profundos • Bateria 24h", preco: calcularPreco(2140, "boombox"), cor: "0055a5" },
+      { categoria: "audio", nome: "JBL PartyBox 120", info: "Show de Luzes • Entrada Mic/Guitarra", preco: calcularPreco(1550, "boombox"), cor: "1e293b" },
+      { categoria: "audio", nome: "JBL PartyBox 320", info: "Alta Potência • Rodinhas e Alça Telescópica", preco: calcularPreco(2300, "boombox"), cor: "0f172a" }
     ];
+
+    produtos.forEach(p => { if (!p.foto) p.foto = gerarIlustracao(p, p.cor || "0055a5"); });
 
     const barraCategorias = document.getElementById("barraCategorias");
     const vitrineGrid = document.getElementById("vitrineGrid");
@@ -467,7 +590,7 @@
                 src="${item.foto}" 
                 alt="${item.nome}" 
                 loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"
               >
               <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase shadow ${
                 emEstoque ? "bg-[#25D366] text-white" : "bg-red-600 text-white"
@@ -536,7 +659,7 @@
           nome,
           info,
           preco: isNaN(precoInput) ? 0 : precoInput,
-          foto: fotoFinal || gerarImagemProduto(nome, "0055a5")
+          foto: fotoFinal || gerarIlustracao({ categoria, nome, info }, "0055a5")
         });
         fecharModalCadastro();
         selecionarCategoria(categoria);
