@@ -12,6 +12,8 @@
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase (banco de produtos e interesses) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
   <!-- Fonte Inter -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -154,6 +156,33 @@
         </div>
         <div id="vitrineGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4"></div>
       </section>
+
+      <!-- Deixe seu contato -->
+      <section id="secaoContato" class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
+        <div class="grid md:grid-cols-2 gap-6 items-start">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold">Não achou o que procura?</h2>
+            <p class="text-sm text-slate-600 mt-1">Deixe seu nome e WhatsApp com o modelo que você quer. A gente procura e te chama com o valor.</p>
+            <ul class="text-xs text-slate-500 mt-3 space-y-1">
+              <li>✔ Usamos seus dados só para responder ao seu pedido</li>
+              <li>✔ Você pode pedir para apagar a qualquer momento</li>
+            </ul>
+          </div>
+          <form id="formContato" class="space-y-3 text-sm">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="contatoNome" required maxlength="80" placeholder="Seu nome" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]">
+              <input id="contatoTelefone" required maxlength="30" inputmode="tel" placeholder="WhatsApp com DDD" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]">
+            </div>
+            <textarea id="contatoMensagem" maxlength="500" rows="2" placeholder="Qual aparelho você procura? (modelo, memória, cor...)" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]"></textarea>
+            <label class="flex items-start gap-2 text-xs text-slate-600 cursor-pointer">
+              <input id="contatoConsentimento" type="checkbox" required class="mt-0.5 accent-[#0055a5]">
+              <span>Autorizo a Bueno a guardar meu nome e WhatsApp para entrar em contato sobre este pedido, conforme a <a href="#privacidade" onclick="navegarPara('privacidade', event)" class="underline">Política de Privacidade</a>.</span>
+            </label>
+            <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#0055a5] hover:bg-[#004284] text-white font-bold cursor-pointer">Quero ser chamado</button>
+            <p id="contatoStatus" class="text-sm font-semibold hidden"></p>
+          </form>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -173,8 +202,10 @@
 
       <div class="space-y-2">
         <h3 class="text-lg font-bold text-[#0055a5]">2. Coleta e Uso de Dados</h3>
-        <p>Atualmente, nosso site funciona como uma <strong>vitrine online</strong>: não solicitamos cadastro nem coletamos dados pessoais diretamente nesta página. Ao clicar em qualquer produto ou foto, você é direcionado ao nosso atendimento oficial via WhatsApp.</p>
-        <p><strong>Recursos Futuros:</strong> Futuramente, poderemos implementar formulários de contato/orçamento e utilizar ferramentas de análise e publicidade, como o <strong>Google Analytics</strong> e o <strong>Pixel da Meta (Facebook/Instagram)</strong>.</p>
+        <p>Nosso site funciona como uma <strong>vitrine online</strong>: não pedimos cadastro para ver os produtos. Ao clicar em um produto, você é direcionado ao nosso atendimento oficial via WhatsApp.</p>
+        <p><strong>Cliques nos produtos:</strong> registramos de forma anônima qual produto foi clicado e quando, sem nome, telefone ou qualquer dado que identifique você. Usamos isso só para saber quais aparelhos são mais procurados.</p>
+        <p><strong>Formulário "Não achou o que procura?":</strong> se você preencher, guardamos o nome, o WhatsApp e a mensagem que você enviar, com o seu consentimento, apenas para entrar em contato sobre o seu pedido. Esses dados ficam armazenados com segurança no serviço Supabase, só a equipe da Bueno tem acesso e não são vendidos nem compartilhados com terceiros.</p>
+        <p><strong>Seus direitos:</strong> você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados pelos contatos abaixo.</p>
       </div>
 
       <div class="space-y-2">
@@ -207,60 +238,6 @@
       </div>
     </div>
   </section>
-
-  <!-- Modal para Cadastrar Novo Eletrônico com Foto na Vitrine -->
-  <div id="modalCadastro" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white text-slate-900 w-full max-w-md rounded-2xl shadow-2xl p-6 space-y-4">
-      <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="text-lg font-extrabold text-[#0055a5]">Adicionar Produto na Vitrine</h3>
-        <button onclick="fecharModalCadastro()" class="text-slate-400 hover:text-slate-700 font-bold text-xl cursor-pointer">&times;</button>
-      </div>
-
-      <form id="formNovoProduto" class="space-y-3 text-sm">
-        <div>
-          <label class="block font-semibold mb-1">Nome do Aparelho *</label>
-          <input type="text" id="novoNome" required placeholder="Ex: Redmi Note 15 Pro 5G" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0055a5]">
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold mb-1">Categoria *</label>
-            <select id="novaCategoria" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0055a5]">
-              <option value="xiaomi">Xiaomi / Redmi</option>
-              <option value="poco">POCO</option>
-              <option value="realme">Realme</option>
-              <option value="samsung">Samsung</option>
-              <option value="motorola-tablets">Motorola & Tablets</option>
-              <option value="outras">Honor, Infinix & Outras</option>
-              <option value="teclado">Celular de Teclado</option>
-              <option value="smartwatch">Smartwatches</option>
-              <option value="audio">Caixas de Som</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Valor Final (R$)</label>
-            <input type="number" step="0.01" id="novoPreco" placeholder="Ex: 1890.00" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0055a5]">
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-semibold mb-1">Informações / Especificações *</label>
-          <input type="text" id="novaInfo" required placeholder="Ex: 256GB • 8GB RAM • Lacrado • Garantia 90 dias" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0055a5]">
-        </div>
-
-        <div>
-          <label class="block font-semibold mb-1">Foto do Produto (Arquivo do celular/PC ou Link)</label>
-          <input type="file" id="novaFotoArquivo" accept="image/*" class="w-full text-xs file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#ffaa5a] file:text-[#0055a5] file:font-bold cursor-pointer">
-          <input type="url" id="novaFotoUrl" placeholder="Ou cole o link da imagem (https://...)" class="w-full mt-2 px-3 py-2 border rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#0055a5]">
-        </div>
-
-        <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="fecharModalCadastro()" class="px-4 py-2 rounded-xl bg-slate-200 font-semibold hover:bg-slate-300 cursor-pointer">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-[#0055a5] text-white font-bold hover:bg-[#004080] cursor-pointer">Publicar na Vitrine</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- Rodapé -->
   <footer class="mt-10 text-white">
@@ -352,7 +329,7 @@
       return `<span class="inline-flex items-start leading-none text-slate-900"><span class="text-xs font-semibold mt-1 mr-0.5">R$</span><span class="text-2xl font-bold">${inteiroFmt}</span><span class="text-xs font-semibold mt-1">,${centavos}</span></span>`;
     }
 
-    const produtos = [
+    let produtos = [
       // XIAOMI / REDMI
       { categoria: "xiaomi", nome: "Xiaomi 17T Pro 5G", info: "512GB • 12GB RAM • Global • Novo Lacrado", preco: calcularPreco(4990, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-17t-pro-mini@2x.jpeg" },
       { categoria: "xiaomi", nome: "Xiaomi 17T 5G Global", info: "512GB • 12GB RAM • Tela AMOLED • Lacrado", preco: calcularPreco(3390, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-17t-mini@2x.jpeg" },
@@ -518,7 +495,8 @@
     const selectOrdenacao = document.getElementById("ordenacao");
     const contadorProdutos = document.getElementById("contadorProdutos");
     const ordemCategoria = id => categorias.findIndex(c => c.id === id);
-    const temPreco = p => p.preco !== null && p.preco > 0;
+    const temPreco = p => p.preco !== null && p.preco !== undefined && p.preco > 0;
+    const estaDisponivel = p => temPreco(p) && p.emEstoque !== false;
 
     function renderizarBotoesCategorias() {
       barraCategorias.innerHTML = categorias.map(cat => {
@@ -535,6 +513,55 @@
       renderizarBotoesCategorias();
       renderizarProdutos();
     }
+
+    // Supabase: produtos vêm do banco; a lista acima fica como reserva se o banco não responder
+    const SUPABASE_URL = "https://qfsrexipmzuyoszusruf.supabase.co";
+    const SUPABASE_CHAVE_PUBLICA = "sb_publishable_pb7oGB8aXvR40E8Oe6-O3A_N96Rn92c";
+    const banco = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_CHAVE_PUBLICA) : null;
+
+    async function carregarProdutosDoBanco() {
+      if (!banco) return;
+      try {
+        const { data, error } = await banco.from("produtos")
+          .select("id,categoria,nome,info,preco_venda,em_estoque,mais_vendido,foto,ordem")
+          .eq("ativo", true).order("ordem", { ascending: true });
+        if (error || !data || data.length === 0) return;
+        produtos = data.map(p => ({
+          id: p.id, categoria: p.categoria, nome: p.nome, info: p.info || "",
+          preco: p.preco_venda === null ? null : Number(p.preco_venda),
+          emEstoque: p.em_estoque, maisVendido: p.mais_vendido || undefined,
+          foto: p.foto || gerarImagemProduto(p.nome)
+        }));
+        renderizarProdutos();
+      } catch (e) { /* mantém a lista de reserva */ }
+    }
+
+    function registrarClique(id) {
+      const item = produtos.find(p => String(p.id ?? p.nome) === String(id));
+      if (!banco || !item) return;
+      banco.from("interesses").insert({ tipo: "clique", produto_id: item.id ?? null, produto_nome: item.nome.slice(0, 120) }).then(() => {}, () => {});
+    }
+    document.addEventListener("click", e => {
+      const a = e.target.closest("a[data-pid]");
+      if (a) registrarClique(a.dataset.pid);
+    });
+
+    document.getElementById("formContato").addEventListener("submit", async e => {
+      e.preventDefault();
+      const status = document.getElementById("contatoStatus");
+      const botao = e.target.querySelector("button[type=submit]");
+      const nome = document.getElementById("contatoNome").value.trim();
+      const telefone = document.getElementById("contatoTelefone").value.trim();
+      const mensagem = document.getElementById("contatoMensagem").value.trim();
+      const mostrar = (txt, ok) => { status.textContent = txt; status.className = "text-sm font-semibold " + (ok ? "text-[#007600]" : "text-red-600"); };
+      if (!banco) { mostrar("Não foi possível enviar agora. Chame no WhatsApp (62) 98470-2051.", false); return; }
+      botao.disabled = true;
+      const { error } = await banco.from("interesses").insert({ tipo: "contato", nome, telefone, mensagem: mensagem || null });
+      botao.disabled = false;
+      if (error) { mostrar("Não foi possível enviar agora. Chame no WhatsApp (62) 98470-2051.", false); return; }
+      e.target.reset();
+      mostrar("Recebemos seu contato! Vamos te chamar no WhatsApp em breve.", true);
+    });
 
     function linkWhatsApp(item) {
       const disponivel = temPreco(item);
@@ -553,19 +580,20 @@
 
     // Card no estilo marketplace
     function cardProduto(item) {
-      const disponivel = temPreco(item);
+      const disponivel = estaDisponivel(item);
+      const comPreco = temPreco(item);
       const link = linkWhatsApp(item);
       return `
         <article class="group flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
-          <a href="${link}" target="_blank" rel="noopener noreferrer" title="Pedir ${item.nome} pelo WhatsApp" class="relative block aspect-square bg-[#f7f8fa] isolate">
+          <a href="${link}" data-pid="${item.id ?? item.nome}" target="_blank" rel="noopener noreferrer" title="Pedir ${item.nome} pelo WhatsApp" class="relative block aspect-square bg-[#f7f8fa] isolate">
             ${fotoHTML(item, "w-full h-full p-4")}
             ${item.maisVendido ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#0055a5] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais vendido</span>` : ""}
           </a>
           <div class="flex flex-col flex-grow p-3 gap-1.5">
-            <a href="${link}" target="_blank" rel="noopener noreferrer" class="linha-2 text-sm font-semibold leading-snug hover:text-[#0055a5] hover:underline">${item.nome}</a>
+            <a href="${link}" data-pid="${item.id ?? item.nome}" target="_blank" rel="noopener noreferrer" class="linha-2 text-sm font-semibold leading-snug hover:text-[#0055a5] hover:underline">${item.nome}</a>
             <p class="linha-2 text-[11px] text-slate-500 leading-snug">${item.info}</p>
             <div class="mt-1">
-              ${disponivel
+              ${comPreco
                 ? `${precoHTML(item.preco)}<span class="block text-[10px] text-slate-500 mt-0.5">Valor referencial • varia com o dólar</span>`
                 : `<span class="text-base font-bold text-slate-700">Valor a confirmar</span><span class="block text-[10px] text-slate-500 mt-0.5">Consulte pelo WhatsApp</span>`}
             </div>
@@ -574,7 +602,7 @@
               <li class="text-slate-600">✔ Novo e lacrado</li>
               <li class="text-slate-600">✔ Pix ou cartão parcelado</li>
             </ul>
-            <a href="${link}" target="_blank" rel="noopener noreferrer" class="mt-auto pt-2">
+            <a href="${link}" data-pid="${item.id ?? item.nome}" target="_blank" rel="noopener noreferrer" class="mt-auto pt-2">
               <span class="w-full flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-xs sm:text-sm font-bold py-2 shadow-sm transition">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span>
             </a>
           </div>
@@ -584,7 +612,7 @@
     function cardMaisVendido(item) {
       const link = linkWhatsApp(item);
       return `
-        <a href="${link}" target="_blank" rel="noopener noreferrer" class="group snap-start shrink-0 w-36 sm:w-44 flex flex-col gap-1.5">
+        <a href="${link}" data-pid="${item.id ?? item.nome}" target="_blank" rel="noopener noreferrer" class="group snap-start shrink-0 w-36 sm:w-44 flex flex-col gap-1.5">
           <span class="relative block aspect-square bg-[#f7f8fa] rounded-md isolate overflow-hidden">${fotoHTML(item, "w-full h-full p-3")}</span>
           <span class="linha-2 text-xs font-semibold leading-snug group-hover:text-[#0055a5] group-hover:underline">${item.nome}</span>
           ${temPreco(item) ? precoHTML(item.preco) : `<span class="text-sm font-bold text-slate-700">Valor a confirmar</span>`}
@@ -608,7 +636,7 @@
       const filtrados = produtos.filter(p => {
         const bateCategoria = categoriaAtiva === "todas" || p.categoria === categoriaAtiva;
         const bateTexto = !termo || p.nome.toLowerCase().includes(termo) || p.info.toLowerCase().includes(termo);
-        return bateCategoria && bateTexto && (!filtrarEstoque || temPreco(p));
+        return bateCategoria && bateTexto && (!filtrarEstoque || estaDisponivel(p));
       });
 
       if (ordem === "menor" || ordem === "maior") {
@@ -644,45 +672,6 @@
 
     const WA_SVG = `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>`;
 
-    // Modal de Cadastro Rápido com Upload de Foto
-    function abrirModalCadastro() {
-      document.getElementById("modalCadastro").classList.remove("hidden");
-    }
-    function fecharModalCadastro() {
-      document.getElementById("modalCadastro").classList.add("hidden");
-      document.getElementById("formNovoProduto").reset();
-    }
-
-    document.getElementById("formNovoProduto").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const nome = document.getElementById("novoNome").value.trim();
-      const categoria = document.getElementById("novaCategoria").value;
-      const precoInput = parseFloat(document.getElementById("novoPreco").value);
-      const info = document.getElementById("novaInfo").value.trim();
-      const arquivo = document.getElementById("novaFotoArquivo").files[0];
-      const urlTexto = document.getElementById("novaFotoUrl").value.trim();
-
-      const adicionarItem = (fotoFinal) => {
-        produtos.unshift({
-          categoria,
-          nome,
-          info,
-          preco: isNaN(precoInput) ? 0 : precoInput,
-          foto: fotoFinal || gerarImagemProduto(nome, "0055a5")
-        });
-        fecharModalCadastro();
-        selecionarCategoria(categoria);
-      };
-
-      if (arquivo) {
-        const leitor = new FileReader();
-        leitor.onload = (ev) => adicionarItem(ev.target.result);
-        leitor.readAsDataURL(arquivo);
-      } else {
-        adicionarItem(urlTexto);
-      }
-    });
-
     // Navegação entre Vitrine, Política de Privacidade e Termos
     function navegarPara(pagina, e) {
       if (e) e.preventDefault();
@@ -712,6 +701,7 @@
     // Inicializa a vitrine
     renderizarBotoesCategorias();
     renderizarProdutos();
+    carregarProdutosDoBanco();
   </script>
 
 </body>

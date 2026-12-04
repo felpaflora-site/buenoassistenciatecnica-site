@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel | Bueno Assistência Técnica</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #eef1f5; }
+    .campo { width: 100%; padding: .35rem .5rem; border: 1px solid #cbd5e1; border-radius: .375rem; font-size: .8rem; background: #fff; }
+    .campo:focus { outline: none; box-shadow: 0 0 0 2px #ffaa5a; }
+    .alterado { background: #fff8ec; }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900 antialiased">
+
+  <header class="bg-[#0055a5] text-white">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="flex flex-col leading-none">
+          <span class="text-xl font-black tracking-tight">BUENO</span>
+          <span class="text-[9px] font-extrabold tracking-[0.2em] text-[#ffaa5a] mt-0.5">PAINEL</span>
+        </div>
+        <a href="/" target="_blank" class="text-xs text-blue-100 hover:underline hidden sm:inline">Ver site ↗</a>
+      </div>
+      <div id="areaUsuario" class="hidden items-center gap-3 text-sm">
+        <span id="emailUsuario" class="text-blue-100 hidden sm:inline"></span>
+        <button id="botaoSair" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 font-semibold cursor-pointer">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login -->
+  <main id="telaLogin" class="max-w-sm mx-auto px-4 py-16">
+    <form id="formLogin" class="bg-white rounded-lg shadow-sm p-6 space-y-4">
+      <h1 class="text-xl font-extrabold">Entrar no painel</h1>
+      <input id="loginEmail" type="email" required autocomplete="username" placeholder="E-mail" class="campo !text-sm !py-2.5">
+      <input id="loginSenha" type="password" required autocomplete="current-password" placeholder="Senha" class="campo !text-sm !py-2.5">
+      <button type="submit" class="w-full py-2.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] font-bold cursor-pointer">Entrar</button>
+      <p id="loginErro" class="text-sm text-red-600 hidden"></p>
+    </form>
+  </main>
+
+  <!-- Painel -->
+  <main id="telaPainel" class="hidden max-w-7xl mx-auto px-3 sm:px-4 py-5 space-y-4">
+    <nav class="flex gap-2">
+      <button data-aba="produtos" class="aba px-4 py-2 rounded-full text-sm font-bold cursor-pointer">Produtos</button>
+      <button data-aba="interesses" class="aba px-4 py-2 rounded-full text-sm font-bold cursor-pointer">Interesses e contatos</button>
+    </nav>
+
+    <!-- Aba Produtos -->
+    <section id="abaProdutos" class="bg-white rounded-lg shadow-sm p-4 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="filtroBusca" type="search" placeholder="Buscar produto..." class="campo !w-56 !text-sm !py-2">
+        <select id="filtroCategoria" class="campo !w-48 !text-sm !py-2"></select>
+        <button id="botaoNovo" class="px-4 py-2 rounded-full bg-[#0055a5] hover:bg-[#004284] text-white text-sm font-bold cursor-pointer">+ Novo produto</button>
+        <button id="botaoSalvarTudo" class="px-4 py-2 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold cursor-pointer">Salvar alterações (<span id="qtdAlterados">0</span>)</button>
+        <span id="statusProdutos" class="text-sm font-semibold"></span>
+      </div>
+      <p class="text-xs text-slate-500">Digite o <strong>valor de atacado</strong>; o site soma sozinho: celular e tablet +R$200, caixa de som +R$150, smartwatch +R$100, celular de teclado +R$80. Produto sem valor aparece como "Valor a confirmar".</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="text-slate-500 border-b">
+            <tr>
+              <th class="py-2 pr-2">Foto</th>
+              <th class="py-2 pr-2 min-w-[180px]">Nome</th>
+              <th class="py-2 pr-2 min-w-[180px]">Informações</th>
+              <th class="py-2 pr-2">Categoria</th>
+              <th class="py-2 pr-2">Tipo</th>
+              <th class="py-2 pr-2">Atacado (R$)</th>
+              <th class="py-2 pr-2">Venda</th>
+              <th class="py-2 pr-2">Estoque</th>
+              <th class="py-2 pr-2">Mais vendido</th>
+              <th class="py-2 pr-2">No site</th>
+              <th class="py-2 pr-2">Ordem</th>
+              <th class="py-2"></th>
+            </tr>
+          </thead>
+          <tbody id="tabelaProdutos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Aba Interesses -->
+    <section id="abaInteresses" class="hidden space-y-4">
+      <div class="bg-white rounded-lg shadow-sm p-4">
+        <div class="flex items-baseline justify-between gap-3 mb-3">
+          <h2 class="text-lg font-extrabold">Produtos mais clicados</h2>
+          <select id="periodoCliques" class="campo !w-40 !text-sm">
+            <option value="7">Últimos 7 dias</option>
+            <option value="30" selected>Últimos 30 dias</option>
+            <option value="3650">Desde o início</option>
+          </select>
+        </div>
+        <div id="rankingCliques" class="text-sm"></div>
+      </div>
+      <div class="bg-white rounded-lg shadow-sm p-4">
+        <h2 class="text-lg font-extrabold mb-3">Contatos deixados no site</h2>
+        <div id="listaContatos" class="text-sm"></div>
+      </div>
+    </section>
+  </main>
+
+  <input id="inputFoto" type="file" accept="image/jpeg,image/png,image/webp" class="hidden">
+
+  <script>
+    const SUPABASE_URL = "https://qfsrexipmzuyoszusruf.supabase.co";
+    const SUPABASE_CHAVE_PUBLICA = "sb_publishable_pb7oGB8aXvR40E8Oe6-O3A_N96Rn92c";
+    const banco = window.supabase.createClient(SUPABASE_URL, SUPABASE_CHAVE_PUBLICA);
+
+    const CATEGORIAS = [
+      ["xiaomi", "Xiaomi / Redmi"], ["poco", "POCO"], ["realme", "Realme"], ["samsung", "Samsung"],
+      ["motorola-tablets", "Motorola & Tablets"], ["outras", "Honor, Infinix & Outras"], ["teclado", "Celular de Teclado"],
+      ["smartwatch", "Smartwatches"], ["audio", "Caixas de Som"]
+    ];
+    const TIPOS = [["celular", "Celular/Tablet (+200)"], ["boombox", "Caixa de som (+150)"], ["relogio", "Smartwatch (+100)"], ["teclado", "Teclado (+80)"]];
+    const ACRESCIMO = { celular: 200, boombox: 150, relogio: 100, teclado: 80 };
+    const TIPO_PADRAO = { smartwatch: "relogio", audio: "boombox", teclado: "teclado" };
+
+    let produtos = [];
+    const alterados = new Map(); // id -> campos alterados
+    let fotoAlvo = null;
+
+    const $ = id => document.getElementById(id);
+    const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const moeda = v => v == null ? "—" : Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const vendaDe = (atacado, tipo) => (atacado && atacado > 0) ? Number(atacado) + (ACRESCIMO[tipo] ?? 200) : null;
+
+    // ---------- Login ----------
+    async function verificarSessao() {
+      const { data: { session } } = await banco.auth.getSession();
+      if (!session) return mostrarLogin();
+      const { data: admin } = await banco.from("admins").select("email").maybeSingle();
+      if (!admin) {
+        await banco.auth.signOut();
+        return mostrarLogin("Este e-mail não tem acesso ao painel.");
+      }
+      $("emailUsuario").textContent = session.user.email;
+      $("telaLogin").classList.add("hidden");
+      $("telaPainel").classList.remove("hidden");
+      $("areaUsuario").classList.replace("hidden", "flex");
+      abrirAba("produtos");
+      carregarProdutos();
+    }
+    function mostrarLogin(msg) {
+      $("telaPainel").classList.add("hidden");
+      $("areaUsuario").classList.replace("flex", "hidden");
+      $("telaLogin").classList.remove("hidden");
+      if (msg) { $("loginErro").textContent = msg; $("loginErro").classList.remove("hidden"); }
+    }
+    $("formLogin").addEventListener("submit", async e => {
+      e.preventDefault();
+      $("loginErro").classList.add("hidden");
+      const { error } = await banco.auth.signInWithPassword({ email: $("loginEmail").value.trim(), password: $("loginSenha").value });
+      if (error) return mostrarLogin("E-mail ou senha incorretos.");
+      $("loginSenha").value = "";
+      verificarSessao();
+    });
+    $("botaoSair").addEventListener("click", async () => {
+      if (alterados.size && !confirm("Há alterações não salvas. Sair mesmo assim?")) return;
+      await banco.auth.signOut(); alterados.clear(); mostrarLogin();
+    });
+
+    // ---------- Abas ----------
+    function abrirAba(nome) {
+      document.querySelectorAll(".aba").forEach(b => {
+        const ativa = b.dataset.aba === nome;
+        b.className = "aba px-4 py-2 rounded-full text-sm font-bold cursor-pointer " + (ativa ? "bg-[#0055a5] text-white" : "bg-white text-slate-700 hover:bg-slate-100");
+      });
+      $("abaProdutos").classList.toggle("hidden", nome !== "produtos");
+      $("abaInteresses").classList.toggle("hidden", nome !== "interesses");
+      if (nome === "interesses") carregarInteresses();
+    }
+    document.querySelectorAll(".aba").forEach(b => b.addEventListener("click", () => abrirAba(b.dataset.aba)));
+
+    // ---------- Produtos ----------
+    $("filtroCategoria").innerHTML = `<option value="">Todas as categorias</option>` + CATEGORIAS.map(([v, n]) => `<option value="${v}">${n}</option>`).join("");
+
+    async function carregarProdutos() {
+      $("statusProdutos").textContent = "Carregando...";
+      const { data, error } = await banco.from("produtos").select("*").order("ordem");
+      if (error) { $("statusProdutos").textContent = "Erro ao carregar: " + error.message; return; }
+      produtos = data; alterados.clear(); atualizarContador();
+      $("statusProdutos").textContent = "";
+      desenharTabela();
+    }
+
+    function opcoes(lista, atual) { return lista.map(([v, n]) => `<option value="${v}" ${v === atual ? "selected" : ""}>${n}</option>`).join(""); }
+
+    function linhaProduto(p) {
+      const venda = vendaDe(p.preco_atacado, p.tipo);
+      return `
+        <tr data-id="${p.id}" class="border-b align-middle ${alterados.has(p.id) ? "alterado" : ""}">
+          <td class="py-1.5 pr-2">
+            <button data-acao="foto" title="Trocar foto" class="block w-12 h-12 rounded bg-slate-100 overflow-hidden cursor-pointer">
+              ${p.foto ? `<img src="${esc(p.foto)}" referrerpolicy="no-referrer" class="w-full h-full object-contain mix-blend-multiply" onerror="this.style.display='none'">` : `<span class="text-[10px] text-slate-400">+ foto</span>`}
+            </button>
+          </td>
+          <td class="py-1.5 pr-2"><input data-campo="nome" value="${esc(p.nome)}" maxlength="120" class="campo"></td>
+          <td class="py-1.5 pr-2"><input data-campo="info" value="${esc(p.info)}" maxlength="200" class="campo"></td>
+          <td class="py-1.5 pr-2"><select data-campo="categoria" class="campo">${opcoes(CATEGORIAS, p.categoria)}</select></td>
+          <td class="py-1.5 pr-2"><select data-campo="tipo" class="campo">${opcoes(TIPOS, p.tipo)}</select></td>
+          <td class="py-1.5 pr-2"><input data-campo="preco_atacado" type="number" min="0" step="0.01" value="${p.preco_atacado ?? ""}" placeholder="sem valor" class="campo !w-24"></td>
+          <td class="py-1.5 pr-2 font-semibold whitespace-nowrap" data-venda>${moeda(venda)}</td>
+          <td class="py-1.5 pr-2 text-center"><input data-campo="em_estoque" type="checkbox" ${p.em_estoque ? "checked" : ""} class="w-4 h-4 accent-[#0055a5]"></td>
+          <td class="py-1.5 pr-2"><select data-campo="mais_vendido" class="campo !w-16"><option value="">—</option>${[1,2,3,4,5].map(n => `<option value="${n}" ${p.mais_vendido === n ? "selected" : ""}>${n}º</option>`).join("")}</select></td>
+          <td class="py-1.5 pr-2 text-center"><input data-campo="ativo" type="checkbox" ${p.ativo ? "checked" : ""} class="w-4 h-4 accent-[#0055a5]"></td>
+          <td class="py-1.5 pr-2"><input data-campo="ordem" type="number" step="1" value="${p.ordem}" class="campo !w-16"></td>
+          <td class="py-1.5"><button data-acao="apagar" title="Apagar produto" class="text-red-600 hover:text-red-800 font-bold px-2 cursor-pointer">✕</button></td>
+        </tr>`;
+    }
+
+    function desenharTabela() {
+      const termo = $("filtroBusca").value.toLowerCase().trim();
+      const cat = $("filtroCategoria").value;
+      const lista = produtos.filter(p => (!cat || p.categoria === cat) && (!termo || (p.nome + " " + p.info).toLowerCase().includes(termo)));
+      $("tabelaProdutos").innerHTML = lista.map(linhaProduto).join("") ||
+        `<tr><td colspan="12" class="py-8 text-center text-slate-500">Nenhum produto encontrado.</td></tr>`;
+    }
+    $("filtroBusca").addEventListener("input", desenharTabela);
+    $("filtroCategoria").addEventListener("change", desenharTabela);
+
+    function atualizarContador() { $("qtdAlterados").textContent = alterados.size; }
+
+    function lerCampo(el) {
+      const c = el.dataset.campo;
+      if (el.type === "checkbox") return el.checked;
+      if (c === "preco_atacado") return el.value === "" ? null : Number(el.value);
+      if (c === "mais_vendido") return el.value === "" ? null : Number(el.value);
+      if (c === "ordem") return Number(el.value || 0);
+      return el.value.trim();
+    }
+
+    $("tabelaProdutos").addEventListener("input", e => marcarAlteracao(e.target));
+    $("tabelaProdutos").addEventListener("change", e => marcarAlteracao(e.target));
+    function marcarAlteracao(el) {
+      if (!el.dataset.campo) return;
+      const tr = el.closest("tr"); const id = Number(tr.dataset.id);
+      const p = produtos.find(x => x.id === id);
+      const valor = lerCampo(el);
+      p[el.dataset.campo] = valor;
+      if (el.dataset.campo === "categoria" && TIPO_PADRAO[valor]) {
+        p.tipo = TIPO_PADRAO[valor]; tr.querySelector('[data-campo="tipo"]').value = p.tipo;
+        alterados.set(id, { ...(alterados.get(id) || {}), tipo: p.tipo });
+      }
+      alterados.set(id, { ...(alterados.get(id) || {}), [el.dataset.campo]: valor });
+      tr.classList.add("alterado");
+      tr.querySelector("[data-venda]").textContent = moeda(vendaDe(p.preco_atacado, p.tipo));
+      atualizarContador();
+    }
+
+    $("botaoSalvarTudo").addEventListener("click", async () => {
+      if (!alterados.size) return;
+      $("statusProdutos").textContent = "Salvando...";
+      let erros = 0;
+      for (const [id, campos] of alterados) {
+        if (campos.nome !== undefined && !campos.nome) { erros++; continue; }
+        const { error } = await banco.from("produtos").update(campos).eq("id", id);
+        if (error) erros++; else alterados.delete(id);
+      }
+      atualizarContador();
+      if (!erros) await carregarProdutos();
+      $("statusProdutos").textContent = erros ? `${erros} produto(s) não salvos. Confira os campos.` : "Tudo salvo ✔";
+      $("statusProdutos").className = "text-sm font-semibold " + (erros ? "text-red-600" : "text-[#007600]");
+    });
+
+    $("botaoNovo").addEventListener("click", async () => {
+      const cat = $("filtroCategoria").value || "xiaomi";
+      const menorOrdem = Math.min(0, ...produtos.map(p => p.ordem)) - 10;
+      const { data, error } = await banco.from("produtos")
+        .insert({ categoria: cat, tipo: TIPO_PADRAO[cat] || "celular", nome: "Novo produto", info: "", ordem: menorOrdem, ativo: false })
+        .select().single();
+      if (error) { alert("Não foi possível criar: " + error.message); return; }
+      produtos.unshift(data);
+      $("filtroBusca").value = "";
+      desenharTabela();
+      $("statusProdutos").textContent = "Produto criado como oculto. Preencha os dados, marque \"No site\" e salve.";
+      $("statusProdutos").className = "text-sm font-semibold text-[#0055a5]";
+      document.querySelector(`tr[data-id="${data.id}"] [data-campo="nome"]`)?.select();
+    });
+
+    $("tabelaProdutos").addEventListener("click", async e => {
+      const botao = e.target.closest("button[data-acao]");
+      if (!botao) return;
+      const id = Number(botao.closest("tr").dataset.id);
+      const p = produtos.find(x => x.id === id);
+      if (botao.dataset.acao === "apagar") {
+        if (!confirm(`Apagar "${p.nome}" do site? Isso não pode ser desfeito.\n(Para só esconder, desmarque "No site".)`)) return;
+        const { error } = await banco.from("produtos").delete().eq("id", id);
+        if (error) { alert("Não foi possível apagar: " + error.message); return; }
+        produtos = produtos.filter(x => x.id !== id); alterados.delete(id); atualizarContador(); desenharTabela();
+      }
+      if (botao.dataset.acao === "foto") {
+        const escolha = prompt("Cole o link de uma imagem, ou deixe em branco e clique OK para enviar uma foto do seu aparelho:", "");
+        if (escolha === null) return;
+        if (escolha.trim()) { salvarFoto(id, escolha.trim()); return; }
+        fotoAlvo = id; $("inputFoto").value = ""; $("inputFoto").click();
+      }
+    });
+
+    $("inputFoto").addEventListener("change", async () => {
+      const arquivo = $("inputFoto").files[0];
+      if (!arquivo || fotoAlvo == null) return;
+      if (arquivo.size > 5 * 1024 * 1024) { alert("A foto precisa ter no máximo 5 MB."); return; }
+      const ext = (arquivo.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const caminho = `produtos/${fotoAlvo}-${Date.now()}.${ext}`;
+      $("statusProdutos").textContent = "Enviando foto...";
+      const { error } = await banco.storage.from("fotos").upload(caminho, arquivo, { contentType: arquivo.type, upsert: false });
+      if (error) { $("statusProdutos").textContent = "Erro ao enviar foto: " + error.message; return; }
+      const { data } = banco.storage.from("fotos").getPublicUrl(caminho);
+      salvarFoto(fotoAlvo, data.publicUrl);
+    });
+
+    async function salvarFoto(id, url) {
+      const { error } = await banco.from("produtos").update({ foto: url }).eq("id", id);
+      if (error) { $("statusProdutos").textContent = "Erro ao salvar foto: " + error.message; return; }
+      produtos.find(x => x.id === id).foto = url;
+      desenharTabela();
+      $("statusProdutos").textContent = "Foto atualizada ✔";
+      $("statusProdutos").className = "text-sm font-semibold text-[#007600]";
+    }
+
+    window.addEventListener("beforeunload", e => { if (alterados.size) { e.preventDefault(); e.returnValue = ""; } });
+
+    // ---------- Interesses ----------
+    async function carregarInteresses() {
+      const dias = Number($("periodoCliques").value);
+      const desde = new Date(Date.now() - dias * 86400000).toISOString();
+      $("rankingCliques").textContent = "Carregando..."; $("listaContatos").textContent = "Carregando...";
+
+      const { data: cliques, error: e1 } = await banco.from("interesses")
+        .select("produto_nome").eq("tipo", "clique").gte("criado_em", desde).limit(10000);
+      if (e1) { $("rankingCliques").textContent = "Erro: " + e1.message; }
+      else {
+        const contagem = {};
+        cliques.forEach(c => { const n = c.produto_nome || "(produto removido)"; contagem[n] = (contagem[n] || 0) + 1; });
+        const ranking = Object.entries(contagem).sort((a, b) => b[1] - a[1]).slice(0, 20);
+        const max = ranking[0]?.[1] || 1;
+        $("rankingCliques").innerHTML = ranking.length ? `
+          <p class="text-xs text-slate-500 mb-2">${cliques.length} clique(s) no período</p>
+          <ol class="space-y-1.5">${ranking.map(([n, q], i) => `
+            <li class="flex items-center gap-2">
+              <span class="w-6 text-right text-slate-500">${i + 1}.</span>
+              <span class="w-56 truncate">${esc(n)}</span>
+              <span class="flex-1 bg-slate-100 rounded h-3"><span class="block h-3 rounded bg-[#ffaa5a]" style="width:${(q / max) * 100}%"></span></span>
+              <span class="w-10 text-right font-semibold">${q}</span>
+            </li>`).join("")}</ol>` : `<p class="text-slate-500">Nenhum clique registrado no período.</p>`;
+      }
+
+      const { data: contatos, error: e2 } = await banco.from("interesses")
+        .select("id,criado_em,nome,telefone,mensagem").eq("tipo", "contato").order("criado_em", { ascending: false }).limit(500);
+      if (e2) { $("listaContatos").textContent = "Erro: " + e2.message; return; }
+      $("listaContatos").innerHTML = contatos.length ? `
+        <div class="overflow-x-auto"><table class="w-full text-left text-xs">
+          <thead class="text-slate-500 border-b"><tr><th class="py-2 pr-2">Data</th><th class="py-2 pr-2">Nome</th><th class="py-2 pr-2">WhatsApp</th><th class="py-2 pr-2">Procura</th><th></th></tr></thead>
+          <tbody>${contatos.map(c => {
+            const fone = (c.telefone || "").replace(/\D/g, "");
+            const wa = fone ? `https://wa.me/${fone.length <= 11 ? "55" + fone : fone}` : null;
+            return `<tr class="border-b" data-contato="${c.id}">
+              <td class="py-2 pr-2 whitespace-nowrap">${new Date(c.criado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</td>
+              <td class="py-2 pr-2">${esc(c.nome)}</td>
+              <td class="py-2 pr-2 whitespace-nowrap">${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="text-[#0055a5] font-semibold hover:underline">${esc(c.telefone)}</a>` : esc(c.telefone)}</td>
+              <td class="py-2 pr-2">${esc(c.mensagem || "—")}</td>
+              <td class="py-2"><button data-apagar-contato="${c.id}" title="Apagar contato" class="text-red-600 hover:text-red-800 font-bold px-2 cursor-pointer">✕</button></td>
+            </tr>`; }).join("")}</tbody></table></div>` : `<p class="text-slate-500">Nenhum contato ainda.</p>`;
+    }
+    $("periodoCliques").addEventListener("change", carregarInteresses);
+    $("listaContatos").addEventListener("click", async e => {
+      const b = e.target.closest("button[data-apagar-contato]");
+      if (!b || !confirm("Apagar este contato? Isso não pode ser desfeito.")) return;
+      const { error } = await banco.from("interesses").delete().eq("id", Number(b.dataset.apagarContato));
+      if (error) { alert("Não foi possível apagar: " + error.message); return; }
+      b.closest("tr").remove();
+    });
+
+    verificarSessao();
+  </script>
+</body>
+</html>
