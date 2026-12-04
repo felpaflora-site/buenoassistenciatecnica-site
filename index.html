@@ -229,6 +229,8 @@
               <option value="realme">Realme</option>
               <option value="samsung">Samsung</option>
               <option value="motorola-tablets">Motorola & Tablets</option>
+              <option value="outras">Honor, Infinix & Outras</option>
+              <option value="teclado">Celular de Teclado</option>
               <option value="smartwatch">Smartwatches</option>
               <option value="audio">Caixas de Som</option>
             </select>
@@ -319,6 +321,8 @@
       { id: "realme", nome: "Realme" },
       { id: "samsung", nome: "Samsung" },
       { id: "motorola-tablets", nome: "Motorola & Tablets" },
+      { id: "outras", nome: "Honor, Infinix & Outras" },
+      { id: "teclado", nome: "Celular de Teclado" },
       { id: "smartwatch", nome: "Smartwatches" },
       { id: "audio", nome: "Caixas de Som" }
     ];
@@ -327,13 +331,12 @@
       return `https://placehold.co/600x480/${corFundo}/ffffff?text=${encodeURIComponent(titulo)}`;
     }
 
-    // Cálculo automático: Celular (+12% + R$20), Relógio (+30% + R$20), Áudio (+25% + R$20)
+    // Valor de venda = valor de atacado + acréscimo fixo por tipo
+    // Celular +R$200 • Caixa de som +R$150 • Smartwatch +R$100 • Celular de teclado +R$80
+    const ACRESCIMO = { celular: 200, boombox: 150, relogio: 100, teclado: 80 };
     function calcularPreco(base, tipo) {
       if (!base || base <= 0) return null;
-      let pct = 0.12;
-      if (tipo === "relogio") pct = 0.30;
-      if (tipo === "boombox") pct = 0.25;
-      return (base * (1 + pct)) + 20;
+      return base + (ACRESCIMO[tipo] ?? ACRESCIMO.celular);
     }
 
     function formatarMoeda(valor) {
@@ -349,44 +352,91 @@
 
     const produtos = [
       // XIAOMI / REDMI
-      { categoria: "xiaomi", nome: "Xiaomi 17T Pro 5G", info: "512GB • 12GB RAM • Global • Novo Lacrado", preco: calcularPreco(5190, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-17t-pro-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Xiaomi 17T 5G Global", info: "512GB • 12GB RAM • Tela AMOLED • Lacrado", preco: calcularPreco(3590, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-17t-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi Note 17 Pro Max 5G", info: "512GB • 8GB RAM • Versão Global", preco: calcularPreco(3150, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-17-pro-max-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi Note 17 Pro 5G", info: "512GB • 8GB RAM • Versão Global", preco: calcularPreco(2650, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-17-pro-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi Note 17 4G (256/8)", info: "256GB • 8GB RAM • Versão Global", preco: calcularPreco(1790, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-17-4g-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi Note 17 4G (256/6)", info: "256GB • 6GB RAM • Versão Global", preco: calcularPreco(1690, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-17-4g-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi Note 17 128GB", info: "128GB Armazenamento • Lacrado", preco: calcularPreco(1485, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-17-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Xiaomi 15 Leica Edition", info: "512GB • 12GB RAM • Câmeras Leica", preco: calcularPreco(5190, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-15-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Xiaomi 15T Pro", info: "512GB • 12GB RAM • Alto Desempenho", preco: calcularPreco(4780, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-15t-pro-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Xiaomi 15T", info: "512GB • 12GB RAM • Lacrado", preco: calcularPreco(3290, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-15t-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi Note 15 Pro Plus", info: "512GB Armazenamento • Carregamento Turbo", preco: calcularPreco(2810, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-15-pro-plus-5g-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi Note 15 Pro 5G (512GB)", info: "512GB • Conectividade 5G", preco: calcularPreco(2250, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-15-pro-5g-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi Note 15 Pro 5G (256GB)", info: "256GB • Conectividade 5G", preco: calcularPreco(2170, "celular"), maisVendido: 2, foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-15-pro-5g-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi Note 15 256GB", info: "256GB • Tela Grande AMOLED", preco: calcularPreco(1680, "celular"), maisVendido: 1, foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-15-4g-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi Note 15 128/6", info: "128GB • 6GB RAM • Ótimo Custo-Benefício", preco: calcularPreco(1350, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-15-4g-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi 15C (256/8)", info: "256GB • 8GB RAM • Bateria de Longa Duração", preco: calcularPreco(1300, "celular"), maisVendido: 3, foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-15c-4g-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi 15C (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(1100, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-15c-4g-mini@2x.jpeg" },
-      { categoria: "xiaomi", nome: "Redmi A7 Pro 128GB", info: "128GB • Ideal para o Dia a Dia", preco: calcularPreco(1050, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-a7-pro-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Xiaomi 17T Pro 5G", info: "512GB • 12GB RAM • Global • Novo Lacrado", preco: calcularPreco(4990, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-17t-pro-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Xiaomi 17T 5G Global", info: "512GB • 12GB RAM • Tela AMOLED • Lacrado", preco: calcularPreco(3390, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-17t-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 17 Pro Max 5G", info: "512GB • 8GB RAM • Versão Global", preco: calcularPreco(2950, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-17-pro-max-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 17 Pro 5G", info: "512GB • 8GB RAM • Versão Global", preco: calcularPreco(2450, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-17-pro-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 17 4G (256/8)", info: "256GB • 8GB RAM • Versão Global", preco: calcularPreco(1590, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-17-4g-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 17 4G (256/6)", info: "256GB • 6GB RAM • Versão Global", preco: calcularPreco(1490, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-17-4g-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 17 128GB", info: "128GB • Lacrado", preco: calcularPreco(1285, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-17-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Xiaomi 15 Ultra 1TB", info: "1TB • Câmeras Leica", preco: null, foto: "https://nanoreview.net/common/images/phone/xiaomi-15-ultra-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Xiaomi 15 Ultra (512/16)", info: "512GB • 16GB RAM • Câmeras Leica", preco: null, foto: "https://nanoreview.net/common/images/phone/xiaomi-15-ultra-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Xiaomi 15 Pro", info: "512GB • 12GB RAM", preco: null, foto: "https://nanoreview.net/common/images/phone/xiaomi-15-pro-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Xiaomi 15 Leica Edition", info: "512GB • 12GB RAM • Câmeras Leica", preco: calcularPreco(4990, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-15-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Xiaomi 15T Pro", info: "512GB • 12GB RAM • Alto Desempenho", preco: calcularPreco(4580, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-15t-pro-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Xiaomi 15T", info: "512GB • 12GB RAM • Lacrado", preco: calcularPreco(3090, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-15t-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 15 Pro Plus", info: "512GB • Carregamento Turbo", preco: calcularPreco(2610, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-15-pro-plus-5g-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 15 Pro 5G (512GB)", info: "512GB • Conectividade 5G", preco: calcularPreco(2050, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-15-pro-5g-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 15 Pro 5G (256GB)", info: "256GB • Conectividade 5G", preco: calcularPreco(1970, "celular"), maisVendido: 2, foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-15-pro-5g-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 15 Pro 4G (256GB)", info: "256GB • Tela AMOLED", preco: calcularPreco(1830, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-15-pro-4g-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 14 Pro 4G (512/12)", info: "512GB • 12GB RAM", preco: null, foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-14-pro-4g-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 15 256GB", info: "256GB • Tela Grande AMOLED", preco: calcularPreco(1480, "celular"), maisVendido: 1, foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-15-4g-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 15 128/6", info: "128GB • 6GB RAM • Ótimo Custo-Benefício", preco: calcularPreco(1150, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-15-4g-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi Note 14S (256/8)", info: "256GB • 8GB RAM • Lacrado", preco: calcularPreco(1490, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-note-14s-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi 17 (256/6)", info: "256GB • 6GB RAM • Lacrado", preco: calcularPreco(1350, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-17-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi 17 (256/4)", info: "256GB • 4GB RAM • Lacrado", preco: calcularPreco(1220, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-17-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi 17 128GB", info: "128GB • Lacrado", preco: calcularPreco(1020, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-17-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi 15 (256/8)", info: "256GB • 8GB RAM", preco: null, foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-15-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi 15 (128/6)", info: "128GB • 6GB RAM", preco: null, foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-15-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi 15C (256/8)", info: "256GB • 8GB RAM • Bateria de Longa Duração", preco: calcularPreco(1130, "celular"), maisVendido: 3, foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-15c-4g-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi 15C (256/4)", info: "256GB • 4GB RAM • Lacrado", preco: calcularPreco(1100, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-15c-4g-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi 15C (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(930, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-15c-4g-mini@2x.jpeg" },
+      { categoria: "xiaomi", nome: "Redmi A7 Pro 128GB", info: "128GB • Ideal para o Dia a Dia", preco: calcularPreco(850, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-redmi-a7-pro-mini@2x.jpeg" },
 
       // POCO
-      { categoria: "poco", nome: "POCO F8 Ultra (512/16)", info: "512GB • 16GB RAM • Linha Gamer Top de Linha", preco: calcularPreco(5290, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-f8-ultra-mini@2x.jpeg" },
-      { categoria: "poco", nome: "POCO F8 Ultra (256/12)", info: "256GB • 12GB RAM • Processador Flagship", preco: calcularPreco(4650, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-f8-ultra-mini@2x.jpeg" },
-      { categoria: "poco", nome: "POCO F8 Pro 5G", info: "12GB RAM • 5G • Alta Performance", preco: calcularPreco(4090, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-f8-pro-mini@2x.jpeg" },
-      { categoria: "poco", nome: "POCO X8 Pro Max 512GB", info: "512GB • Tela 120Hz • Super Bateria", preco: calcularPreco(3850, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-x8-pro-max-mini@2x.jpeg" },
-      { categoria: "poco", nome: "POCO X8 Pro (512/12)", info: "512GB • 12GB RAM • Lacrado", preco: calcularPreco(3100, "celular"), maisVendido: 1, foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-x8-pro-mini@2x.jpeg" },
-      { categoria: "poco", nome: "POCO X8 Pro (256GB)", info: "256GB • Excelente para Jogos", preco: calcularPreco(2740, "celular"), maisVendido: 2, foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-x8-pro-mini@2x.jpeg" },
-      { categoria: "poco", nome: "POCO M8 Pro 512GB", info: "512GB • Carregamento Rápido", preco: calcularPreco(2530, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-m8-pro-5g-mini@2x.jpeg" },
-      { categoria: "poco", nome: "POCO M8 5G 256GB NFC", info: "256GB • 5G • Pagamento por Aproximação NFC", preco: calcularPreco(1890, "celular"), maisVendido: 3, foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-m8-5g-mini@2x.jpeg" },
-      { categoria: "poco", nome: "POCO C85 (256/8)", info: "256GB • 8GB RAM • Tela Ampla", preco: calcularPreco(1400, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-c85-mini@2x.jpeg" },
-      { categoria: "poco", nome: "POCO C71 (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(1060, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-c71-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO F8 Ultra (512/16)", info: "512GB • 16GB RAM • Linha Gamer Top de Linha", preco: calcularPreco(5090, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-f8-ultra-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO F8 Ultra (256/12)", info: "256GB • 12GB RAM • Processador Flagship", preco: calcularPreco(4450, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-f8-ultra-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO F8 Pro 5G (512/12)", info: "512GB • 12GB RAM • 5G • Alta Performance", preco: calcularPreco(3890, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-f8-pro-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO F8 512GB", info: "512GB • 5G", preco: null, foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-f8-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO X8 Pro Max 512GB", info: "512GB • Tela 120Hz • Super Bateria", preco: calcularPreco(3650, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-x8-pro-max-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO X8 Pro (512/12)", info: "512GB • 12GB RAM • Lacrado", preco: calcularPreco(2900, "celular"), maisVendido: 1, foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-x8-pro-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO X8 Pro (512/8)", info: "512GB • 8GB RAM • Lacrado", preco: calcularPreco(2800, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-x8-pro-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO X8 Pro (256GB)", info: "256GB • Excelente para Jogos", preco: calcularPreco(2540, "celular"), maisVendido: 2, foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-x8-pro-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO X8 256GB", info: "256GB • Lacrado", preco: calcularPreco(2050, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-x8-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO X7 Pro 5G (512/12)", info: "512GB • 12GB RAM • 5G", preco: calcularPreco(2480, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-x7-pro-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO X7 Pro (256/8)", info: "256GB • 8GB RAM", preco: null, foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-x7-pro-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO M8 Pro 512GB", info: "512GB • 5G • Carregamento Rápido", preco: calcularPreco(2330, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-m8-pro-5g-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO M8 Pro (256/8)", info: "256GB • 8GB RAM • 5G", preco: calcularPreco(1840, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-m8-pro-5g-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO M8 5G 512GB NFC", info: "512GB • 5G • NFC", preco: calcularPreco(1895, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-m8-5g-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO M8 5G 256GB NFC", info: "256GB • 5G • Pagamento por Aproximação NFC", preco: calcularPreco(1690, "celular"), maisVendido: 3, foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-m8-5g-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO C95 Pro 256GB", info: "256GB • Lacrado", preco: calcularPreco(1385, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-c95-pro-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO C95 Pro 128GB", info: "128GB • Lacrado", preco: calcularPreco(1120, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-c95-pro-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO C85 (256/8)", info: "256GB • 8GB RAM • Tela Ampla", preco: calcularPreco(1200, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-c85-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO C85 (128/6)", info: "128GB • 6GB RAM • Tela Ampla", preco: calcularPreco(990, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-c85-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO C81 Pro 256GB", info: "256GB • Lacrado", preco: calcularPreco(1030, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-c81-pro-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO C81 Pro 128GB", info: "128GB • Lacrado", preco: calcularPreco(850, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-c81-pro-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO C81 Pro 64GB", info: "64GB", preco: null, foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-c81-pro-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO C71 (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(860, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-c71-mini@2x.jpeg" },
+      { categoria: "poco", nome: "POCO C71 (64/3)", info: "64GB • 3GB RAM • Lacrado", preco: calcularPreco(770, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-poco-c71-mini@2x.jpeg" },
 
       // REALME
-      { categoria: "realme", nome: "Realme 14 Pro Plus (512/12)", info: "512GB • 12GB RAM • Câmera Periscópica", preco: calcularPreco(2750, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-14-pro-plus-mini@2x.jpeg" },
-      { categoria: "realme", nome: "Realme 14 Pro Plus (256/12)", info: "256GB • 12GB RAM • Design Premium", preco: calcularPreco(2270, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-14-pro-plus-mini@2x.jpeg" },
-      { categoria: "realme", nome: "Realme P4 Power (512/12)", info: "512GB • 12GB RAM • Bateria Gigante", preco: calcularPreco(3050, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-p4-power-mini@2x.jpeg" },
-      { categoria: "realme", nome: "Realme C85 Pro (256/8)", info: "256GB • 8GB RAM • Resistente e Rápido", preco: calcularPreco(1730, "celular"), maisVendido: 3, foto: "https://nanoreview.net/common/images/phone/realme-c85-pro-mini@2x.jpeg" },
-      { categoria: "realme", nome: "Realme C75 5G (256/8)", info: "256GB • 8GB RAM • Proteção Reforçada", preco: calcularPreco(1590, "celular"), maisVendido: 2, foto: "https://static2.realme.net/images/realme-c75-5g-global/1749634946939b699f3e5240c4cdca00375d3c10a4d05.webp" },
-      { categoria: "realme", nome: "Realme Note 70 (256/8)", info: "256GB • 8GB RAM • Lacrado", preco: calcularPreco(1380, "celular"), maisVendido: 1, foto: "https://nanoreview.net/common/images/phone/realme-note-70-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme 14 Pro Plus (512/12)", info: "512GB • 12GB RAM • Câmera Periscópica", preco: calcularPreco(2550, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-14-pro-plus-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme 14 Pro Plus (256/12)", info: "256GB • 12GB RAM • Design Premium", preco: calcularPreco(2070, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-14-pro-plus-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme P4 Power (512/12)", info: "512GB • 12GB RAM • Bateria Gigante", preco: calcularPreco(2850, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-p4-power-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme P4 Power (256/8)", info: "256GB • 8GB RAM • Bateria Gigante", preco: calcularPreco(2230, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-p4-power-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme P4 Lite (256/4)", info: "256GB • 4GB RAM • Lacrado", preco: calcularPreco(1120, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-p4-lite-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C100x (256/8)", info: "256GB • 8GB RAM • Lacrado", preco: calcularPreco(1450, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-c100x-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C100x (256/4)", info: "256GB • 4GB RAM • Lacrado", preco: calcularPreco(1300, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-c100x-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C100i (256/8)", info: "256GB • 8GB RAM • Lacrado", preco: calcularPreco(1150, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-c100i-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C85 (256/8)", info: "256GB • 8GB RAM • Bateria 7000mAh", preco: calcularPreco(1590, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-c85-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C85 Pro (256/8)", info: "256GB • 8GB RAM • Resistente e Rápido", preco: calcularPreco(1530, "celular"), maisVendido: 3, foto: "https://nanoreview.net/common/images/phone/realme-c85-pro-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C75 5G (256/8)", info: "256GB • 8GB RAM • Proteção Reforçada", preco: calcularPreco(1390, "celular"), maisVendido: 2, foto: "https://static2.realme.net/images/realme-c75-5g-global/1749634946939b699f3e5240c4cdca00375d3c10a4d05.webp" },
+      { categoria: "realme", nome: "Realme C75 (256/8)", info: "256GB • 8GB RAM • Lacrado", preco: calcularPreco(1350, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-c75-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C75x", info: "Lacrado", preco: calcularPreco(1350, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-c75x-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C71 256GB", info: "256GB • Lacrado", preco: calcularPreco(1290, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-c71-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C71 (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(990, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-c71-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C67 (256/8)", info: "256GB • 8GB RAM", preco: null, foto: "https://nanoreview.net/common/images/phone/realme-c67-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C67 (128/8)", info: "128GB • 8GB RAM", preco: null, foto: "https://nanoreview.net/common/images/phone/realme-c67-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C63 256GB", info: "256GB", preco: null, foto: "https://nanoreview.net/common/images/phone/realme-c63-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C63 (128/6)", info: "128GB • 6GB RAM", preco: null, foto: "https://nanoreview.net/common/images/phone/realme-c63-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C61 (256/8)", info: "256GB • 8GB RAM", preco: null, foto: "https://nanoreview.net/common/images/phone/realme-c61-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme C61 (128/4)", info: "128GB • 4GB RAM", preco: null, foto: "https://nanoreview.net/common/images/phone/realme-c61-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme Note 80 128GB", info: "128GB • Lacrado", preco: calcularPreco(930, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-note-80-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme Note 70 (256/8)", info: "256GB • 8GB RAM • Lacrado", preco: calcularPreco(1180, "celular"), maisVendido: 1, foto: "https://nanoreview.net/common/images/phone/realme-note-70-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme Note 70 (256/4)", info: "256GB • 4GB RAM • Lacrado", preco: calcularPreco(1120, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-note-70-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme Note 70 (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(925, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-note-70-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme Note 60X 128GB", info: "128GB • Lacrado", preco: calcularPreco(860, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-note-60x-mini@2x.jpeg" },
+      { categoria: "realme", nome: "Realme Note 60X (64/3)", info: "64GB • 3GB RAM • Lacrado", preco: calcularPreco(760, "celular"), foto: "https://nanoreview.net/common/images/phone/realme-note-60x-mini@2x.jpeg" },
 
       // SAMSUNG
       { categoria: "samsung", nome: "Samsung Galaxy S26 Ultra 1TB", info: "1TB • S-Pen Integrada • Cor Prata", preco: null, foto: "https://nanoreview.net/common/images/phone/samsung-galaxy-s26-ultra-mini@2x.jpeg" },
@@ -404,6 +454,39 @@
       { categoria: "motorola-tablets", nome: "Motorola Moto G35 5G", info: "128GB • Conectividade 5G • Lacrado", preco: null, maisVendido: 1, foto: "https://nanoreview.net/common/images/phone/motorola-moto-g35-mini@2x.jpeg" },
       { categoria: "motorola-tablets", nome: "Tablet Samsung S10 Lite", info: "128GB • 6GB RAM • Cor Cinza • Ideal p/ Estudos", preco: null, foto: "https://nanoreview.net/common/images/tablet/samsung-galaxy-tab-s10-lite-mini@2x.jpeg" },
       { categoria: "motorola-tablets", nome: "Tablet Samsung A11+", info: "128GB • 6GB RAM • Tela Grande", preco: null, foto: "https://nanoreview.net/common/images/tablet/samsung-galaxy-tab-a11-plus-mini@2x.jpeg" },
+      { categoria: "motorola-tablets", nome: "Tablet Xiaomi Pad 2 256GB", info: "256GB • Tela Grande", preco: calcularPreco(1450, "celular"), foto: "https://nanoreview.net/common/images/tablet/xiaomi-redmi-pad-2-mini@2x.jpeg" },
+      { categoria: "motorola-tablets", nome: "Tablet Xiaomi Pad 2 128GB", info: "128GB • Tela Grande", preco: calcularPreco(1300, "celular"), foto: "https://nanoreview.net/common/images/tablet/xiaomi-redmi-pad-2-mini@2x.jpeg" },
+
+      // HONOR, INFINIX, TECNO E OUTRAS
+      { categoria: "outras", nome: "Honor Magic 7 Lite 5G (512/12)", info: "512GB • 12GB RAM • 5G", preco: calcularPreco(2090, "celular"), foto: "https://nanoreview.net/common/images/phone/honor-magic-7-lite-mini@2x.jpeg" },
+      { categoria: "outras", nome: "Honor X7d (256/6)", info: "256GB • 6GB RAM • Lacrado", preco: calcularPreco(1160, "celular"), foto: "https://nanoreview.net/common/images/phone/honor-x7d-mini@2x.jpeg" },
+      { categoria: "outras", nome: "Honor X5c Plus NFC (256/4)", info: "256GB • 4GB RAM • NFC", preco: calcularPreco(840, "celular"), foto: "https://nanoreview.net/common/images/phone/honor-x5c-plus-mini@2x.jpeg" },
+      { categoria: "outras", nome: "Infinix Hot 70 NFC (256/4)", info: "256GB • 4GB RAM • NFC", preco: calcularPreco(1150, "celular"), foto: "https://nanoreview.net/common/images/phone/infinix-hot-70-mini@2x.jpeg" },
+      { categoria: "outras", nome: "Infinix Hot 60i NFC (256/8)", info: "256GB • 8GB RAM • NFC", preco: calcularPreco(960, "celular"), foto: "https://nanoreview.net/common/images/phone/infinix-hot-60i-mini@2x.jpeg" },
+      { categoria: "outras", nome: "Infinix Hot 60i NFC (256/4)", info: "256GB • 4GB RAM • NFC", preco: calcularPreco(930, "celular"), foto: "https://nanoreview.net/common/images/phone/infinix-hot-60i-mini@2x.jpeg" },
+      { categoria: "outras", nome: "Infinix Smart 20 128GB", info: "128GB • Lacrado", preco: calcularPreco(820, "celular"), foto: "https://nanoreview.net/common/images/phone/infinix-smart-20-mini@2x.jpeg" },
+      { categoria: "outras", nome: "Infinix Smart 10 (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(680, "celular"), foto: "https://nanoreview.net/common/images/phone/infinix-smart-10-mini@2x.jpeg" },
+      { categoria: "outras", nome: "Tecno Spark 50 NFC (256/4)", info: "256GB • 4GB RAM • NFC", preco: calcularPreco(1180, "celular"), foto: "https://nanoreview.net/common/images/phone/tecno-spark-50-mini@2x.jpeg" },
+      { categoria: "outras", nome: "Tecno Spark 30C (256/8)", info: "256GB • 8GB RAM • Lacrado", preco: calcularPreco(825, "celular"), foto: "https://nanoreview.net/common/images/phone/tecno-spark-30c-mini@2x.jpeg" },
+      { categoria: "outras", nome: "Tecno Spark Go 1s (64/3)", info: "64GB • 3GB RAM • Lacrado", preco: calcularPreco(515, "celular"), foto: "https://nanoreview.net/common/images/phone/tecno-spark-go-1s-mini@2x.jpeg" },
+      { categoria: "outras", nome: "Oukitel P1 Pro (256/4)", info: "256GB • 4GB RAM • Lacrado", preco: calcularPreco(1240, "celular") },
+      { categoria: "outras", nome: "Oukitel P1 (256/8)", info: "256GB • 8GB RAM • Lacrado", preco: calcularPreco(1195, "celular") },
+      { categoria: "outras", nome: "Hotwav A18 Pro Max 256GB", info: "256GB", preco: null },
+      { categoria: "outras", nome: "Hotwav A18 Pro Max (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(1050, "celular") },
+      { categoria: "outras", nome: "Hotwav A17 Pro Max 256GB", info: "256GB • Lacrado", preco: calcularPreco(989, "celular") },
+      { categoria: "outras", nome: "Hotwav A17 Pro Max (128/4)", info: "128GB • 4GB RAM • Lacrado", preco: calcularPreco(750, "celular") },
+
+      // CELULARES DE TECLADO
+      { categoria: "teclado", nome: "iPro Flip V20S 4G", info: "Flip • 4G • Com Rádio", preco: calcularPreco(230, "teclado") },
+      { categoria: "teclado", nome: "Positivo P41 4G", info: "4G • Teclado", preco: calcularPreco(220, "teclado") },
+      { categoria: "teclado", nome: "Positivo P51 4G", info: "4G • Teclado", preco: calcularPreco(220, "teclado") },
+      { categoria: "teclado", nome: "CAT B40", info: "Resistente • Teclado", preco: calcularPreco(200, "teclado") },
+      { categoria: "teclado", nome: "LG Flip G360", info: "Flip • Teclado", preco: calcularPreco(200, "teclado") },
+      { categoria: "teclado", nome: "iPro F188S 4G", info: "4G • Teclado", preco: calcularPreco(180, "teclado") },
+      { categoria: "teclado", nome: "iPro F183S 4G", info: "4G • Teclado", preco: calcularPreco(180, "teclado") },
+      { categoria: "teclado", nome: "Positivo P26 4G", info: "4G • Teclado", preco: calcularPreco(170, "teclado") },
+      { categoria: "teclado", nome: "Multi UP 4G Preto", info: "4G • Teclado • Preto", preco: calcularPreco(160, "teclado") },
+      { categoria: "teclado", nome: "LG B220 3G", info: "3G • Teclado", preco: calcularPreco(160, "teclado") },
 
       // SMARTWATCHES
       { categoria: "smartwatch", nome: "Xiaomi Mi Band 10 Pro", info: "GPS Integrado • Tela AMOLED • Preto, Prata, Rosa", preco: null, maisVendido: 2, foto: "https://i02.appmifile.com/730_operatorx_operatorx_opx/25/05/2026/10abf2cf71d6f8c31940950527813d85.png" },
