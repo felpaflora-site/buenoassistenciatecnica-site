@@ -38,8 +38,8 @@
   <main id="telaLogin" class="max-w-sm mx-auto px-4 py-16">
     <form id="formLogin" class="bg-white rounded-lg shadow-sm p-6 space-y-4">
       <h1 class="text-xl font-extrabold">Entrar no painel</h1>
-      <input id="loginEmail" type="email" required autocomplete="username" placeholder="E-mail" class="campo !text-sm !py-2.5">
-      <input id="loginSenha" type="password" required autocomplete="current-password" placeholder="Senha" class="campo !text-sm !py-2.5">
+      <input id="loginEmail" type="email" required autocomplete="username" aria-label="E-mail" placeholder="E-mail" class="campo !text-sm !py-2.5">
+      <input id="loginSenha" type="password" required autocomplete="current-password" aria-label="Senha" placeholder="Senha" class="campo !text-sm !py-2.5">
       <button type="submit" class="w-full py-2.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] font-bold cursor-pointer">Entrar</button>
       <p id="loginErro" class="text-sm text-red-600 hidden"></p>
     </form>
@@ -55,8 +55,8 @@
     <!-- Aba Produtos -->
     <section id="abaProdutos" class="bg-white rounded-lg shadow-sm p-4 space-y-3">
       <div class="flex flex-wrap items-center gap-2">
-        <input id="filtroBusca" type="search" placeholder="Buscar produto..." class="campo !w-56 !text-sm !py-2">
-        <select id="filtroCategoria" class="campo !w-48 !text-sm !py-2"></select>
+        <input id="filtroBusca" type="search" aria-label="Buscar produto" placeholder="Buscar produto..." class="campo !w-56 !text-sm !py-2">
+        <select id="filtroCategoria" aria-label="Filtrar por categoria" class="campo !w-48 !text-sm !py-2"></select>
         <button id="botaoNovo" class="px-4 py-2 rounded-full bg-[#0055a5] hover:bg-[#004284] text-white text-sm font-bold cursor-pointer">+ Novo produto</button>
         <button id="botaoSalvarTudo" class="px-4 py-2 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold cursor-pointer">Salvar alterações (<span id="qtdAlterados">0</span>)</button>
         <span id="statusProdutos" class="text-sm font-semibold"></span>
@@ -90,7 +90,7 @@
       <div class="bg-white rounded-lg shadow-sm p-4">
         <div class="flex items-baseline justify-between gap-3 mb-3">
           <h2 class="text-lg font-extrabold">Produtos mais clicados</h2>
-          <select id="periodoCliques" class="campo !w-40 !text-sm">
+          <select id="periodoCliques" aria-label="Período" class="campo !w-40 !text-sm">
             <option value="7">Últimos 7 dias</option>
             <option value="30" selected>Últimos 30 dias</option>
             <option value="3650">Desde o início</option>
@@ -134,7 +134,8 @@
     async function verificarSessao() {
       const { data: { session } } = await banco.auth.getSession();
       if (!session) return mostrarLogin();
-      const { data: admin } = await banco.from("admins").select("email").maybeSingle();
+      const { data: admin, error } = await banco.from("admins").select("email").maybeSingle();
+      if (error) return mostrarLogin("Não foi possível verificar o acesso: " + error.message);
       if (!admin) {
         await banco.auth.signOut();
         return mostrarLogin("Este e-mail não tem acesso ao painel.");
@@ -162,7 +163,14 @@
     });
     $("botaoSair").addEventListener("click", async () => {
       if (alterados.size && !confirm("Há alterações não salvas. Sair mesmo assim?")) return;
-      await banco.auth.signOut(); alterados.clear(); mostrarLogin();
+      await banco.auth.signOut(); alterados.clear(); atualizarContador(); mostrarLogin();
+    });
+    // Sessão encerrada (expirou ou saiu em outra aba): volta para o login e limpa dados da tela
+    banco.auth.onAuthStateChange(evento => {
+      if (evento !== "SIGNED_OUT") return;
+      produtos = []; alterados.clear();
+      $("tabelaProdutos").innerHTML = ""; $("listaContatos").innerHTML = ""; $("rankingCliques").innerHTML = "";
+      mostrarLogin();
     });
 
     // ---------- Abas ----------
@@ -297,7 +305,10 @@
       if (botao.dataset.acao === "foto") {
         const escolha = prompt("Cole o link de uma imagem, ou deixe em branco e clique OK para enviar uma foto do seu aparelho:", "");
         if (escolha === null) return;
-        if (escolha.trim()) { salvarFoto(id, escolha.trim()); return; }
+        if (escolha.trim()) {
+          if (!/^https?:\/\//i.test(escolha.trim())) { alert("O link precisa começar com http:// ou https://"); return; }
+          salvarFoto(id, escolha.trim()); return;
+        }
         fotoAlvo = id; $("inputFoto").value = ""; $("inputFoto").click();
       }
     });

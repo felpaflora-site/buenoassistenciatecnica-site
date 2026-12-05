@@ -12,6 +12,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Bueno | Assistência Técnica - Vitrine de eletrônicos, smartphones, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
   <meta name="google-site-verification" content="fNAVzwwEb54KgLtXEGjyAe1NsbSb7ryt3ZjdYsg45u8" />
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Bueno | Assistência Técnica - Vitrine de Eletrônicos">
+  <meta property="og:description" content="Vitrine de eletrônicos, smartphones, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
+  <meta property="og:url" content="https://buenoassistenciatecnica.com.br/">
+  <meta property="og:image" content="https://buenoassistenciatecnica.com.br/logo.png">
   <link rel="canonical" href="https://buenoassistenciatecnica.com.br/">
   <title>Bueno | Assistência Técnica - Vitrine de Eletrônicos</title>
   <link rel="icon" type="image/png" href="logo.png">
@@ -33,7 +39,7 @@
     "name": "Bueno | Assistência Técnica",
     "telephone": "+55-62-98470-2051",
     "email": "bueno.assistencia2@gmail.com",
-    "url": "https://www.instagram.com/bueno.assistenciatecnica",
+    "url": "https://buenoassistenciatecnica.com.br/",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Rua FN21, Quadra 15, Lote 26, Jardim Fonte Nova",
@@ -61,7 +67,7 @@
   <!-- End Google Tag Manager (noscript) -->
 
   <!-- Cabeçalho estilo marketplace: logo + busca grande + atalhos -->
-  <header class="w-full sticky top-0 z-40 shadow-md">
+  <header id="inicio" class="w-full sticky top-0 z-40 shadow-md">
     <div class="bg-[#0055a5]">
       <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-2">
         <a href="#inicio" onclick="selecionarCategoria('todas', event)" class="flex flex-col leading-none select-none shrink-0 px-1 py-1 rounded border border-transparent hover:border-white/60">
@@ -76,7 +82,7 @@
 
         <form onsubmit="event.preventDefault()" class="order-last sm:order-none w-full sm:flex-1 flex rounded-lg overflow-hidden ring-2 ring-transparent focus-within:ring-[#ffaa5a]">
           <select id="buscaCategoria" aria-label="Categoria da busca" class="hidden sm:block bg-slate-100 text-slate-700 text-xs font-medium px-2 border-r border-slate-300 focus:outline-none cursor-pointer"></select>
-          <input type="search" id="buscaProduto" placeholder="Buscar na Bueno: modelo, memória, cor ou marca" class="flex-1 min-w-0 px-3 py-2.5 text-sm text-slate-900 placeholder-slate-500 bg-white focus:outline-none">
+          <input type="search" id="buscaProduto" aria-label="Buscar produtos" placeholder="Buscar na Bueno: modelo, memória, cor ou marca" class="flex-1 min-w-0 px-3 py-2.5 text-sm text-slate-900 placeholder-slate-500 bg-white focus:outline-none">
           <button type="submit" aria-label="Buscar" class="bg-[#ffaa5a] hover:bg-[#ff9a3c] px-4 text-[#0055a5]">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
           </button>
@@ -181,16 +187,16 @@
           </div>
           <form id="formContato" class="space-y-3 text-sm">
             <div class="grid sm:grid-cols-2 gap-3">
-              <input id="contatoNome" required maxlength="80" placeholder="Seu nome" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]">
-              <input id="contatoTelefone" required maxlength="30" inputmode="tel" placeholder="WhatsApp com DDD" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]">
+              <input id="contatoNome" aria-label="Seu nome" autocomplete="name" required maxlength="80" placeholder="Seu nome" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]">
+              <input id="contatoTelefone" aria-label="WhatsApp com DDD" autocomplete="tel" required maxlength="30" inputmode="tel" placeholder="WhatsApp com DDD" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]">
             </div>
-            <textarea id="contatoMensagem" maxlength="500" rows="2" placeholder="Qual aparelho você procura? (modelo, memória, cor...)" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]"></textarea>
+            <textarea id="contatoMensagem" aria-label="Qual aparelho você procura?" maxlength="500" rows="2" placeholder="Qual aparelho você procura? (modelo, memória, cor...)" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]"></textarea>
             <label class="flex items-start gap-2 text-xs text-slate-600 cursor-pointer">
               <input id="contatoConsentimento" type="checkbox" required class="mt-0.5 accent-[#0055a5]">
               <span>Autorizo a Bueno a guardar meu nome e WhatsApp para entrar em contato sobre este pedido, conforme a <a href="#privacidade" onclick="navegarPara('privacidade', event)" class="underline">Política de Privacidade</a>.</span>
             </label>
             <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#0055a5] hover:bg-[#004284] text-white font-bold cursor-pointer">Quero ser chamado</button>
-            <p id="contatoStatus" class="text-sm font-semibold hidden"></p>
+            <p id="contatoStatus" role="status" class="text-sm font-semibold hidden"></p>
           </form>
         </div>
       </section>
@@ -328,6 +334,11 @@
     function calcularPreco(base, tipo) {
       if (!base || base <= 0) return null;
       return base + (ACRESCIMO[tipo] ?? ACRESCIMO.celular);
+    }
+
+    // Escapa texto vindo do banco antes de colocar em innerHTML
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
     function formatarMoeda(valor) {
@@ -568,7 +579,10 @@
       const mostrar = (txt, ok) => { status.textContent = txt; status.className = "text-sm font-semibold " + (ok ? "text-[#007600]" : "text-red-600"); };
       if (!banco) { mostrar("Não foi possível enviar agora. Chame no WhatsApp (62) 98470-2051.", false); return; }
       botao.disabled = true;
-      const { error } = await banco.from("interesses").insert({ tipo: "contato", nome, telefone, mensagem: mensagem || null });
+      let error = null;
+      try {
+        ({ error } = await banco.from("interesses").insert({ tipo: "contato", nome, telefone, mensagem: mensagem || null }));
+      } catch (err) { error = err; }
       botao.disabled = false;
       if (error) { mostrar("Não foi possível enviar agora. Chame no WhatsApp (62) 98470-2051.", false); return; }
       e.target.reset();
@@ -585,7 +599,7 @@
     }
 
     function fotoHTML(item, classes) {
-      return `<img src="${item.foto}" alt="${item.nome}" loading="lazy" referrerpolicy="no-referrer"
+      return `<img src="${esc(item.foto || gerarImagemProduto(item.nome))}" alt="${esc(item.nome)}" loading="lazy" referrerpolicy="no-referrer"
         onerror="this.onerror=null; this.src='https://placehold.co/600x480/0055a5/ffffff?text=' + encodeURIComponent(this.alt);"
         class="${classes} object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300">`;
     }
@@ -597,13 +611,13 @@
       const link = linkWhatsApp(item);
       return `
         <article class="group flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
-          <a href="${link}" data-pid="${item.id ?? item.nome}" target="_blank" rel="noopener noreferrer" title="Pedir ${item.nome} pelo WhatsApp" class="relative block aspect-square bg-[#f7f8fa] isolate">
+          <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" title="Pedir ${esc(item.nome)} pelo WhatsApp" class="relative block aspect-square bg-[#f7f8fa] isolate">
             ${fotoHTML(item, "w-full h-full p-4")}
             ${item.maisVendido ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#0055a5] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais vendido</span>` : ""}
           </a>
           <div class="flex flex-col flex-grow p-3 gap-1.5">
-            <a href="${link}" data-pid="${item.id ?? item.nome}" target="_blank" rel="noopener noreferrer" class="linha-2 text-sm font-semibold leading-snug hover:text-[#0055a5] hover:underline">${item.nome}</a>
-            <p class="linha-2 text-[11px] text-slate-500 leading-snug">${item.info}</p>
+            <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" class="linha-2 text-sm font-semibold leading-snug hover:text-[#0055a5] hover:underline">${esc(item.nome)}</a>
+            <p class="linha-2 text-[11px] text-slate-500 leading-snug">${esc(item.info)}</p>
             <div class="mt-1">
               ${comPreco
                 ? `${precoHTML(item.preco)}<span class="block text-[10px] text-slate-500 mt-0.5">Valor referencial • varia com o dólar</span>`
@@ -614,7 +628,7 @@
               <li class="text-slate-600">✔ Novo e lacrado</li>
               <li class="text-slate-600">✔ Pix ou cartão parcelado</li>
             </ul>
-            <a href="${link}" data-pid="${item.id ?? item.nome}" target="_blank" rel="noopener noreferrer" class="mt-auto pt-2">
+            <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" class="mt-auto pt-2">
               <span class="w-full flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-xs sm:text-sm font-bold py-2 shadow-sm transition">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span>
             </a>
           </div>
@@ -624,9 +638,9 @@
     function cardMaisVendido(item) {
       const link = linkWhatsApp(item);
       return `
-        <a href="${link}" data-pid="${item.id ?? item.nome}" target="_blank" rel="noopener noreferrer" class="group snap-start shrink-0 w-36 sm:w-44 flex flex-col gap-1.5">
+        <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" class="group snap-start shrink-0 w-36 sm:w-44 flex flex-col gap-1.5">
           <span class="relative block aspect-square bg-[#f7f8fa] rounded-md isolate overflow-hidden">${fotoHTML(item, "w-full h-full p-3")}</span>
-          <span class="linha-2 text-xs font-semibold leading-snug group-hover:text-[#0055a5] group-hover:underline">${item.nome}</span>
+          <span class="linha-2 text-xs font-semibold leading-snug group-hover:text-[#0055a5] group-hover:underline">${esc(item.nome)}</span>
           ${temPreco(item) ? precoHTML(item.preco) : `<span class="text-sm font-bold text-slate-700">Valor a confirmar</span>`}
         </a>`;
     }
