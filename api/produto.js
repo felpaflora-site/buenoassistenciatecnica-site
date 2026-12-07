@@ -162,6 +162,8 @@ module.exports = async (req, res) => {
   let todos;
   try { todos = await produtosAtivos(); }
   catch (e) {
+    console.error("produto: falha ao ler o banco", e);
+    res.setHeader("X-Erro-Banco", String(e && e.message || e).slice(0, 200).replace(/[^\x20-\x7e]/g, "?"));
     res.statusCode = 503;
     res.setHeader("Retry-After", "60");
     res.setHeader("Content-Type", "text/plain; charset=utf-8");

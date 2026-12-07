@@ -11,7 +11,7 @@ async function produtosAtivos() {
   if (cache.dados && Date.now() - cache.em < 60000) return cache.dados;
   const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,em_estoque,mais_vendido,foto,ordem&ativo=eq.true&order=ordem.asc`,
     { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
-  if (!r.ok) throw new Error(`Supabase respondeu ${r.status}`);
+  if (!r.ok) throw new Error(`Supabase respondeu ${r.status}: ${(await r.text()).slice(0, 150)}`);
   const dados = (await r.json()).map(p => ({
     ...p,
     preco: C.precoVenda(p),
