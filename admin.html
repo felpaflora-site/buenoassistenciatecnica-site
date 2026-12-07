@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>Painel | Bueno Assistência Técnica</title>
-  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icone-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icone-192.png">
+  <link rel="apple-touch-icon" href="/icone-180.png">
   <link rel="stylesheet" href="/estilos.css">
   <script src="/vendor/supabase-js-2.120.0.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -13,24 +16,22 @@
     body { font-family: 'Inter', sans-serif; background: #eef1f5; }
     .campo { width: 100%; padding: .35rem .5rem; border: 1px solid #cbd5e1; border-radius: .375rem; font-size: .8rem; background: #fff; }
     @media (max-width: 767px) { .campo { font-size: 16px; min-height: 40px; } }
-    .campo:focus { outline: none; box-shadow: 0 0 0 2px #ffaa5a; }
+    .campo:focus { outline: none; box-shadow: 0 0 0 2px #0055a5; }
     .alterado { background: #fff8ec; }
   </style>
 </head>
 <body class="min-h-screen text-slate-900 antialiased">
 
-  <header class="bg-[#0055a5] text-white">
+  <header class="bg-[#ffaa5a] text-[#003a73]">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="flex flex-col leading-none">
-          <span class="text-xl font-black tracking-tight">BUENO</span>
-          <span class="text-[9px] font-extrabold tracking-[0.2em] text-[#ffaa5a] mt-0.5">PAINEL</span>
-        </div>
-        <a href="/" target="_blank" class="text-xs text-blue-100 hover:underline hidden sm:inline">Ver site ↗</a>
+        <img src="/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" class="h-10 w-auto">
+        <span class="text-xs font-extrabold tracking-[0.2em] bg-[#0055a5] text-white rounded px-2 py-1">PAINEL</span>
+        <a href="/" target="_blank" class="text-xs font-semibold hover:underline hidden sm:inline">Ver site ↗</a>
       </div>
       <div id="areaUsuario" class="hidden items-center gap-3 text-sm">
-        <span id="emailUsuario" class="text-blue-100 hidden sm:inline"></span>
-        <button id="botaoSair" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 font-semibold cursor-pointer">Sair</button>
+        <span id="emailUsuario" class="hidden sm:inline"></span>
+        <button id="botaoSair" class="px-4 min-h-[40px] rounded-full bg-[#0055a5] hover:bg-[#004284] text-white font-semibold cursor-pointer">Sair</button>
       </div>
     </div>
   </header>
