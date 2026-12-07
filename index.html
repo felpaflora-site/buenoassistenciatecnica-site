@@ -26,7 +26,8 @@
   /></noscript>
   <!-- End Meta Pixel Code -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0055a5">
   <meta name="description" content="Bueno | Assistência Técnica - Vitrine de eletrônicos, smartphones, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
   <meta name="google-site-verification" content="fNAVzwwEb54KgLtXEGjyAe1NsbSb7ryt3ZjdYsg45u8" />
   <meta property="og:type" content="website">
@@ -40,12 +41,12 @@
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Supabase (banco de produtos e interesses) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  
+  <!-- Estilos compilados (Tailwind) — gerados por "npm run css" -->
+  <link rel="stylesheet" href="/estilos.css">
+
   <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   
   <!-- Dados Estruturados (Schema.org) para SEO Local -->
@@ -71,7 +72,20 @@
   </script>
 
   <style>
+    html { scroll-padding-top: var(--altura-topo, 120px); -webkit-text-size-adjust: 100%; }
     body { font-family: 'Inter', sans-serif; background-color: #eef1f5; }
+    /* Campos com 16px: evita o zoom automático do iPhone ao tocar */
+    input, select, textarea { font-size: 16px; }
+    /* Áreas seguras (entalhe da câmera e barra de gestos) */
+    .topo-seguro { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+    .flutuante-seguro { bottom: calc(1.25rem + env(safe-area-inset-bottom)); right: calc(1.25rem + env(safe-area-inset-right)); }
+    .rodape-seguro { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+    @media (min-width: 640px) { .rodape-seguro { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); } }
+    /* Menos movimento para quem pede isso no sistema */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+    :focus-visible { outline: 3px solid #ffaa5a; outline-offset: 2px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .linha-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -84,72 +98,72 @@
   <!-- End Google Tag Manager (noscript) -->
 
   <!-- Cabeçalho estilo marketplace: logo + busca grande + atalhos -->
-  <header id="inicio" class="w-full sticky top-0 z-40 shadow-md">
-    <div class="bg-[#0055a5]">
-      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-2">
-        <a href="#inicio" onclick="selecionarCategoria('todas', event)" class="flex flex-col leading-none select-none shrink-0 px-1 py-1 rounded border border-transparent hover:border-white/60">
+  <header id="inicio" class="w-full sticky top-0 z-40 shadow-md bg-[#0055a5] topo-seguro">
+    <div>
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap md:flex-nowrap items-center gap-x-3 lg:gap-x-4 gap-y-2">
+        <a href="#inicio" onclick="selecionarCategoria('todas', event)" class="flex flex-col justify-center leading-none select-none shrink-0 px-1 min-h-[44px] rounded border border-transparent hover:border-white/60">
           <span class="text-2xl font-black tracking-tight text-white">BUENO</span>
           <span class="text-[9px] font-extrabold tracking-[0.2em] text-[#ffaa5a] mt-0.5">ASSISTÊNCIA TÉCNICA</span>
         </a>
 
-        <div class="hidden md:flex flex-col leading-tight text-white shrink-0 px-1">
+        <div class="hidden xl:flex flex-col leading-tight text-white shrink-0 px-1">
           <span class="text-[11px] text-blue-100">Atendimento em</span>
           <span class="text-sm font-bold">📍 Goiânia e região</span>
         </div>
 
-        <form onsubmit="event.preventDefault()" class="order-last sm:order-none w-full sm:flex-1 flex rounded-lg overflow-hidden ring-2 ring-transparent focus-within:ring-[#ffaa5a]">
-          <select id="buscaCategoria" aria-label="Categoria da busca" class="hidden sm:block bg-slate-100 text-slate-700 text-xs font-medium px-2 border-r border-slate-300 focus:outline-none cursor-pointer"></select>
-          <input type="search" id="buscaProduto" aria-label="Buscar produtos" placeholder="Buscar na Bueno: modelo, memória, cor ou marca" class="flex-1 min-w-0 px-3 py-2.5 text-sm text-slate-900 placeholder-slate-500 bg-white focus:outline-none">
-          <button type="submit" aria-label="Buscar" class="bg-[#ffaa5a] hover:bg-[#ff9a3c] px-4 text-[#0055a5]">
+        <form role="search" onsubmit="event.preventDefault(); document.getElementById('buscaProduto').blur(); document.getElementById('tituloResultados').scrollIntoView();" class="order-last md:order-none w-full md:flex-1 min-w-0 flex rounded-lg overflow-hidden ring-2 ring-transparent focus-within:ring-[#ffaa5a]">
+          <select id="buscaCategoria" aria-label="Categoria da busca" class="hidden lg:block max-w-[11rem] bg-slate-100 text-slate-700 text-base font-medium px-2 border-r border-slate-300 focus:outline-none cursor-pointer"></select>
+          <input type="search" id="buscaProduto" aria-label="Buscar produtos" placeholder="Buscar modelo, memória, cor ou marca" enterkeyhint="search" autocomplete="off" class="flex-1 min-w-0 px-3 min-h-[44px] text-base text-slate-900 placeholder-slate-500 bg-white focus:outline-none">
+          <button type="submit" aria-label="Buscar" class="bg-[#ffaa5a] hover:bg-[#ff9a3c] min-w-[48px] min-h-[44px] px-3 flex items-center justify-center text-[#0055a5]">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
           </button>
         </form>
 
-        <a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" class="ml-auto sm:ml-0 flex items-center gap-2 text-white shrink-0 px-2 py-1 rounded border border-transparent hover:border-white/60">
-          <span class="flex flex-col leading-tight text-right">
+        <a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" aria-label="Fale com a gente pelo WhatsApp" class="ml-auto md:ml-0 flex items-center gap-2 text-white shrink-0 px-1 min-h-[44px] min-w-[44px] justify-center rounded border border-transparent hover:border-white/60">
+          <span class="hidden lg:flex flex-col leading-tight text-right">
             <span class="text-[11px] text-blue-100">Fale com a gente</span>
             <span class="text-sm font-bold">WhatsApp</span>
           </span>
-          <span class="bg-[#25D366] rounded-full p-1.5"><svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg></span>
+          <span class="bg-[#25D366] rounded-full p-2"><svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg></span>
         </a>
       </div>
     </div>
-
-    <!-- Faixa de categorias -->
-    <nav aria-label="Categorias" class="bg-[#004284] text-white">
-      <div id="barraCategorias" class="max-w-7xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar text-sm"></div>
-    </nav>
-
-    <!-- Aviso do dólar -->
-    <div class="bg-[#fff4e8] text-slate-800 text-[11px] sm:text-xs text-center px-3 py-1.5 border-b border-[#ffd9b3]">
-      💱 Os valores <strong>variam de acordo com a cotação do dólar</strong>. Confirme o valor atualizado pelo WhatsApp antes de fechar.
-    </div>
   </header>
+
+  <!-- Faixa de categorias (rola junto com a página para liberar espaço no celular) -->
+  <nav aria-label="Categorias" class="bg-[#004284] text-white">
+    <div id="barraCategorias" class="max-w-7xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar text-sm"></div>
+  </nav>
+
+  <!-- Aviso do dólar -->
+  <div class="bg-[#fff4e8] text-slate-800 text-xs text-center px-3 py-2 border-b border-[#ffd9b3]">
+    💱 Os valores <strong>variam de acordo com a cotação do dólar</strong>. Confirme o valor pelo WhatsApp antes de fechar.
+  </div>
 
   <!-- Conteúdo Principal: Vitrine -->
   <main id="viewCatalogo" class="w-full flex-grow">
 
     <!-- Faixa de selos de confiança -->
     <section aria-label="Por que comprar na Bueno" class="bg-white border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 grid grid-cols-2 md:grid-cols-5 gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-full bg-[#e8f0fa] text-[#0055a5] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg></span>
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 md:py-3 flex lg:grid lg:grid-cols-5 gap-5 lg:gap-3 overflow-x-auto no-scrollbar snap-x">
+        <div class="flex items-center gap-2.5 shrink-0 snap-start">
+          <span class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#e8f0fa] text-[#0055a5] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg></span>
           <span class="leading-tight"><strong class="block text-xs sm:text-sm">Produtos novos</strong><span class="text-[11px] text-slate-500">Lacrados de fábrica</span></span>
         </div>
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-full bg-[#e8f0fa] text-[#0055a5] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg></span>
+        <div class="flex items-center gap-2.5 shrink-0 snap-start">
+          <span class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#e8f0fa] text-[#0055a5] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg></span>
           <span class="leading-tight"><strong class="block text-xs sm:text-sm">Pix ou cartão</strong><span class="text-[11px] text-slate-500">Cartão parcelado</span></span>
         </div>
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-full bg-[#e8f0fa] text-[#0055a5] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg></span>
+        <div class="flex items-center gap-2.5 shrink-0 snap-start">
+          <span class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#e8f0fa] text-[#0055a5] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg></span>
           <span class="leading-tight"><strong class="block text-xs sm:text-sm">Atendimento humano</strong><span class="text-[11px] text-slate-500">Direto pelo WhatsApp</span></span>
         </div>
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-full bg-[#e8f0fa] text-[#0055a5] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg></span>
+        <div class="flex items-center gap-2.5 shrink-0 snap-start">
+          <span class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#e8f0fa] text-[#0055a5] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg></span>
           <span class="leading-tight"><strong class="block text-xs sm:text-sm">Assistência técnica</strong><span class="text-[11px] text-slate-500">Somos especialistas</span></span>
         </div>
-        <div class="flex items-center gap-2.5 col-span-2 md:col-span-1">
-          <span class="w-9 h-9 rounded-full bg-[#e8f0fa] text-[#0055a5] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg></span>
+        <div class="flex items-center gap-2.5 shrink-0 snap-start">
+          <span class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#e8f0fa] text-[#0055a5] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg></span>
           <span class="leading-tight"><strong class="block text-xs sm:text-sm">Entrega combinada</strong><span class="text-[11px] text-slate-500">Goiânia e região</span></span>
         </div>
       </div>
@@ -159,11 +173,17 @@
 
       <!-- Vitrine de mais vendidos (só na página inicial, sem busca) -->
       <section id="secaoMaisVendidos" class="bg-white rounded-lg shadow-sm p-4">
-        <div class="flex items-baseline justify-between gap-3 mb-3">
-          <h2 class="text-lg sm:text-xl font-extrabold">🔥 Mais vendidos</h2>
-          <span class="text-xs text-slate-500">Os modelos mais procurados de cada categoria</span>
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-extrabold">🔥 Mais vendidos</h2>
+            <span class="hidden sm:block text-xs text-slate-500">Os modelos mais procurados de cada categoria</span>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" data-carrossel="-1" aria-label="Ver mais vendidos anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">‹</button>
+            <button type="button" data-carrossel="1" aria-label="Ver próximos mais vendidos" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">›</button>
+          </div>
         </div>
-        <div id="carrosselMaisVendidos" class="flex gap-3 overflow-x-auto no-scrollbar snap-x pb-1"></div>
+        <div id="carrosselMaisVendidos" class="flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-smooth pb-1"></div>
       </section>
 
       <!-- Resultados -->
@@ -173,14 +193,14 @@
             <h2 id="tituloResultados" class="text-lg sm:text-xl font-extrabold">Todos os produtos</h2>
             <span id="contadorProdutos" class="text-xs text-slate-500">0 produtos</span>
           </div>
-          <div class="flex items-center gap-3 text-xs sm:text-sm">
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium">
-              <input type="checkbox" id="apenasEstoque" class="rounded accent-[#0055a5] w-4 h-4 cursor-pointer">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+            <label class="inline-flex items-center gap-2 min-h-[44px] cursor-pointer select-none font-medium">
+              <input type="checkbox" id="apenasEstoque" class="rounded accent-[#0055a5] w-5 h-5 cursor-pointer">
               <span>Só disponíveis</span>
             </label>
-            <label class="inline-flex items-center gap-1.5">
+            <label class="inline-flex items-center gap-2 min-h-[44px]">
               <span class="text-slate-500">Ordenar:</span>
-              <select id="ordenacao" class="bg-slate-100 border border-slate-300 rounded-md px-2 py-1 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#ffaa5a] cursor-pointer">
+              <select id="ordenacao" class="bg-slate-100 border border-slate-300 rounded-md px-2 min-h-[44px] text-base focus:outline-none focus:ring-2 focus:ring-[#ffaa5a] cursor-pointer">
                 <option value="destaques">Destaques</option>
                 <option value="menor">Menor preço</option>
                 <option value="maior">Maior preço</option>
@@ -204,15 +224,24 @@
           </div>
           <form id="formContato" class="space-y-3 text-sm">
             <div class="grid sm:grid-cols-2 gap-3">
-              <input id="contatoNome" aria-label="Seu nome" autocomplete="name" required maxlength="80" placeholder="Seu nome" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]">
-              <input id="contatoTelefone" aria-label="WhatsApp com DDD" autocomplete="tel" required maxlength="30" inputmode="tel" placeholder="WhatsApp com DDD" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]">
+              <div>
+                <label for="contatoNome" class="block font-semibold text-slate-700 mb-1">Seu nome</label>
+                <input id="contatoNome" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required maxlength="80" placeholder="Ex.: Maria Souza" class="w-full px-3 min-h-[48px] text-base border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]">
+              </div>
+              <div>
+                <label for="contatoTelefone" class="block font-semibold text-slate-700 mb-1">WhatsApp com DDD</label>
+                <input id="contatoTelefone" name="tel" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" required maxlength="30" placeholder="(62) 90000-0000" class="w-full px-3 min-h-[48px] text-base border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]">
+              </div>
             </div>
-            <textarea id="contatoMensagem" aria-label="Qual aparelho você procura?" maxlength="500" rows="2" placeholder="Qual aparelho você procura? (modelo, memória, cor...)" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]"></textarea>
-            <label class="flex items-start gap-2 text-xs text-slate-600 cursor-pointer">
-              <input id="contatoConsentimento" type="checkbox" required class="mt-0.5 accent-[#0055a5]">
+            <div>
+              <label for="contatoMensagem" class="block font-semibold text-slate-700 mb-1">Qual aparelho você procura? <span class="font-normal text-slate-500">(opcional)</span></label>
+              <textarea id="contatoMensagem" name="mensagem" maxlength="500" rows="2" enterkeyhint="done" placeholder="Modelo, memória, cor..." class="w-full px-3 py-3 text-base border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]"></textarea>
+            </div>
+            <label class="flex items-start gap-3 text-xs text-slate-600 cursor-pointer py-1">
+              <input id="contatoConsentimento" type="checkbox" required class="mt-0.5 w-5 h-5 shrink-0 accent-[#0055a5]">
               <span>Autorizo a Bueno a guardar meu nome e WhatsApp para entrar em contato sobre este pedido, conforme a <a href="#privacidade" onclick="navegarPara('privacidade', event)" class="underline">Política de Privacidade</a>.</span>
             </label>
-            <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#0055a5] hover:bg-[#004284] text-white font-bold cursor-pointer">Quero ser chamado</button>
+            <button type="submit" class="w-full sm:w-auto px-6 min-h-[48px] rounded-full bg-[#0055a5] hover:bg-[#004284] text-white text-base font-bold cursor-pointer">Quero ser chamado</button>
             <p id="contatoStatus" role="status" class="text-sm font-semibold hidden"></p>
           </form>
         </div>
@@ -225,7 +254,7 @@
     <div class="max-w-3xl mx-auto bg-white rounded-lg shadow-sm p-6 sm:p-8 space-y-5 text-sm leading-relaxed">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <h2 class="text-2xl font-bold tracking-tight">Política de Privacidade</h2>
-        <button onclick="navegarPara('catalogo')" class="w-fit px-4 py-2 rounded-full bg-[#ffaa5a] text-[#0055a5] font-bold text-sm hover:bg-[#ff9a3c] transition cursor-pointer">← Voltar à vitrine</button>
+        <button onclick="navegarPara('catalogo')" class="w-fit px-5 min-h-[44px] rounded-full bg-[#ffaa5a] text-[#0055a5] font-bold text-sm hover:bg-[#ff9a3c] transition cursor-pointer">← Voltar à vitrine</button>
       </div>
       <p class="text-slate-500 text-xs">Última atualização: 2026 — Em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).</p>
 
@@ -256,7 +285,7 @@
     <div class="max-w-3xl mx-auto bg-white rounded-lg shadow-sm p-6 sm:p-8 space-y-5 text-sm leading-relaxed">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <h2 class="text-2xl font-bold tracking-tight">Termos de Uso</h2>
-        <button onclick="navegarPara('catalogo')" class="w-fit px-4 py-2 rounded-full bg-[#ffaa5a] text-[#0055a5] font-bold text-sm hover:bg-[#ff9a3c] transition cursor-pointer">← Voltar à vitrine</button>
+        <button onclick="navegarPara('catalogo')" class="w-fit px-5 min-h-[44px] rounded-full bg-[#ffaa5a] text-[#0055a5] font-bold text-sm hover:bg-[#ff9a3c] transition cursor-pointer">← Voltar à vitrine</button>
       </div>
       <div class="space-y-2">
         <h3 class="text-lg font-bold text-[#0055a5]">1. Preços e Variação do Dólar</h3>
@@ -277,7 +306,7 @@
 
   <!-- Rodapé -->
   <footer class="mt-10 text-white">
-    <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="w-full bg-[#1a6bb8] hover:bg-[#2476c4] text-sm font-medium py-3.5 transition cursor-pointer">Voltar ao início</button>
+    <button onclick="rolarParaTopo()" class="w-full bg-[#1a6bb8] hover:bg-[#2476c4] text-sm font-medium py-3.5 transition cursor-pointer">Voltar ao início</button>
     <div class="bg-[#0055a5]">
       <div class="max-w-6xl mx-auto px-4 py-9 grid grid-cols-1 sm:grid-cols-3 gap-8 text-sm">
         <div>
@@ -290,9 +319,9 @@
         <div>
           <h4 class="font-bold mb-3">Contato</h4>
           <ul class="space-y-2 text-blue-100">
-            <li><a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" class="hover:underline hover:text-white">📱 WhatsApp: (62) 98470-2051</a></li>
-            <li><a href="mailto:bueno.assistencia2@gmail.com" class="hover:underline hover:text-white">✉️ bueno.assistencia2@gmail.com</a></li>
-            <li><a href="https://www.instagram.com/bueno.assistenciatecnica" target="_blank" rel="noopener noreferrer" class="hover:underline hover:text-white">📸 @bueno.assistenciatecnica</a></li>
+            <li><a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">📱 WhatsApp: (62) 98470-2051</a></li>
+            <li><a href="mailto:bueno.assistencia2@gmail.com" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">✉️ bueno.assistencia2@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/bueno.assistenciatecnica" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">📸 @bueno.assistenciatecnica</a></li>
             <li>📍 Rua FN21, Quadra 15, Lote 26 — Jardim Fonte Nova, Goiânia - GO</li>
           </ul>
         </div>
@@ -301,13 +330,13 @@
           <ul class="space-y-2 text-blue-100">
             <li>Segunda a sexta: 13h às 18h</li>
             <li>Sábado: 08h às 18h</li>
-            <li class="pt-1"><a href="#privacidade" onclick="navegarPara('privacidade', event)" class="hover:underline hover:text-white">Política de Privacidade</a></li>
-            <li><a href="#termos" onclick="navegarPara('termos', event)" class="hover:underline hover:text-white">Termos de Uso</a></li>
+            <li class="pt-1"><a href="#privacidade" onclick="navegarPara('privacidade', event)" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">Política de Privacidade</a></li>
+            <li><a href="#termos" onclick="navegarPara('termos', event)" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">Termos de Uso</a></li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="bg-[#003a73] text-center text-xs text-blue-100 py-4 px-4">
+    <div class="bg-[#003a73] text-center text-xs text-blue-100 pt-4 px-4 rodape-seguro">
       &copy; 2026 <strong class="text-white">Bueno | Assistência Técnica</strong>. Todos os direitos reservados.
     </div>
   </footer>
@@ -318,13 +347,15 @@
     target="_blank" 
     rel="noopener noreferrer" 
     aria-label="Falar conosco no WhatsApp"
-    class="fixed bottom-5 right-5 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 rounded-full shadow-2xl transition-transform duration-200 hover:scale-110 flex items-center justify-center"
+    class="fixed flutuante-seguro z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 rounded-full shadow-2xl transition-transform duration-200 hover:scale-110 flex items-center justify-center"
   >
     <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
     </svg>
   </a>
 
+  <!-- Supabase (banco de produtos e interesses) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const WHATSAPP_NUMERO = "5562984702051";
     let categoriaAtiva = "todas";
@@ -542,7 +573,7 @@
     function renderizarBotoesCategorias() {
       barraCategorias.innerHTML = categorias.map(cat => {
         const ativo = cat.id === categoriaAtiva;
-        return `<button onclick="selecionarCategoria('${cat.id}')" class="px-3 py-2 whitespace-nowrap font-medium border border-transparent rounded-sm cursor-pointer transition ${ativo ? "text-[#ffaa5a] font-bold border-b-2 border-b-[#ffaa5a]" : "hover:border-white/60"}">${cat.nome}</button>`;
+        return `<button onclick="selecionarCategoria('${cat.id}')" ${ativo ? 'aria-current="true"' : ""} class="px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm cursor-pointer transition ${ativo ? "text-[#ffaa5a] font-bold border-b-2 border-b-[#ffaa5a]" : "hover:border-white/60"}">${cat.nome}</button>`;
       }).join("");
       selectBuscaCategoria.innerHTML = categorias.map(cat => `<option value="${cat.id}" ${cat.id === categoriaAtiva ? "selected" : ""}>${cat.id === "todas" ? "Todos" : cat.nome}</option>`).join("");
     }
@@ -616,25 +647,27 @@
       return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
     }
 
-    function fotoHTML(item, classes) {
-      return `<img src="${esc(item.foto || gerarImagemProduto(item.nome))}" alt="${esc(item.nome)}" loading="lazy" referrerpolicy="no-referrer"
+    // prioridade: "alta" só para as primeiras fotos visíveis (melhora o LCP); o resto carrega sob demanda
+    function fotoHTML(item, classes, prioridade) {
+      const carga = prioridade === "alta" ? 'loading="eager" fetchpriority="high"' : prioridade === "normal" ? 'loading="eager"' : 'loading="lazy"';
+      return `<img src="${esc(item.foto || gerarImagemProduto(item.nome))}" alt="${esc(item.nome)}" width="400" height="400" decoding="async" ${carga} referrerpolicy="no-referrer"
         onerror="this.onerror=null; this.src='https://placehold.co/600x480/0055a5/ffffff?text=' + encodeURIComponent(this.alt);"
         class="${classes} object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300">`;
     }
 
     // Card no estilo marketplace
-    function cardProduto(item) {
+    function cardProduto(item, indice) {
       const disponivel = estaDisponivel(item);
       const comPreco = temPreco(item);
       const link = linkWhatsApp(item);
       return `
         <article class="group flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
           <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" title="Pedir ${esc(item.nome)} pelo WhatsApp" class="relative block aspect-square bg-[#f7f8fa] isolate">
-            ${fotoHTML(item, "w-full h-full p-4")}
+            ${fotoHTML(item, "w-full h-full p-4", indice < 2 ? "normal" : "")}
             ${item.maisVendido ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#0055a5] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais vendido</span>` : ""}
           </a>
           <div class="flex flex-col flex-grow p-3 gap-1.5">
-            <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" class="linha-2 text-sm font-semibold leading-snug hover:text-[#0055a5] hover:underline">${esc(item.nome)}</a>
+            <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" class="linha-2 min-h-[44px] text-sm font-semibold leading-snug hover:text-[#0055a5] hover:underline">${esc(item.nome)}</a>
             <p class="linha-2 text-[11px] text-slate-500 leading-snug">${esc(item.info)}</p>
             <div class="mt-1">
               ${comPreco
@@ -647,17 +680,17 @@
               <li class="text-slate-600">✔ Pix ou cartão parcelado</li>
             </ul>
             <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" class="mt-auto pt-2">
-              <span class="w-full flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-xs sm:text-sm font-bold py-2 shadow-sm transition">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span>
+              <span class="w-full min-h-[44px] flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold py-2 shadow-sm transition">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span>
             </a>
           </div>
         </article>`;
     }
 
-    function cardMaisVendido(item) {
+    function cardMaisVendido(item, indice) {
       const link = linkWhatsApp(item);
       return `
         <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" class="group snap-start shrink-0 w-36 sm:w-44 flex flex-col gap-1.5">
-          <span class="relative block aspect-square bg-[#f7f8fa] rounded-md isolate overflow-hidden">${fotoHTML(item, "w-full h-full p-3")}</span>
+          <span class="relative block aspect-square bg-[#f7f8fa] rounded-md isolate overflow-hidden">${fotoHTML(item, "w-full h-full p-3", indice === 0 ? "alta" : indice < 3 ? "normal" : "")}</span>
           <span class="linha-2 text-xs font-semibold leading-snug group-hover:text-[#0055a5] group-hover:underline">${esc(item.nome)}</span>
           ${temPreco(item) ? precoHTML(item.preco) : `<span class="text-sm font-bold text-slate-700">Valor a confirmar</span>`}
         </a>`;
@@ -674,7 +707,7 @@
       if (mostrarDestaques) {
         const destaques = produtos.filter(p => p.maisVendido)
           .sort((a, b) => (ordemCategoria(a.categoria) - ordemCategoria(b.categoria)) || (a.maisVendido - b.maisVendido));
-        carrossel.innerHTML = destaques.map(cardMaisVendido).join("");
+        carrossel.innerHTML = destaques.map((p, i) => cardMaisVendido(p, i)).join("");
       }
 
       const filtrados = produtos.filter(p => {
@@ -711,12 +744,22 @@
           </div>`;
         return;
       }
-      vitrineGrid.innerHTML = filtrados.map(cardProduto).join("");
+      vitrineGrid.innerHTML = filtrados.map((p, i) => cardProduto(p, i)).join("");
     }
 
     const WA_SVG = `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>`;
 
     // Navegação entre Vitrine, Política de Privacidade e Termos
+    const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function rolarParaTopo() { window.scrollTo({ top: 0, behavior: reduzirMovimento.matches ? "auto" : "smooth" }); }
+    document.querySelectorAll("[data-carrossel]").forEach(b => b.addEventListener("click", () => {
+      carrossel.scrollBy({ left: Number(b.dataset.carrossel) * carrossel.clientWidth * 0.85, behavior: reduzirMovimento.matches ? "auto" : "smooth" });
+    }));
+    // Guarda a altura do cabeçalho fixo para o foco e as âncoras não ficarem escondidos atrás dele
+    const topoFixo = document.getElementById("inicio");
+    const medirTopo = () => document.documentElement.style.setProperty("--altura-topo", (topoFixo.offsetHeight + 8) + "px");
+    medirTopo(); window.addEventListener("resize", medirTopo);
+
     function navegarPara(pagina, e) {
       if (e) e.preventDefault();
       const viewCatalogo = document.getElementById("viewCatalogo");
@@ -734,7 +777,7 @@
       } else {
         viewCatalogo.classList.remove("hidden");
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      rolarParaTopo();
     }
 
     inputBusca.addEventListener("input", renderizarProdutos);
