@@ -298,40 +298,40 @@
   </section>
 
   <!-- Rodapé -->
-  <footer class="mt-10 text-white">
-    <button onclick="rolarParaTopo()" class="w-full bg-[#1a6bb8] hover:bg-[#2476c4] text-sm font-medium py-3.5 transition cursor-pointer">Voltar ao início</button>
-    <div class="bg-[#0055a5]">
+  <footer class="mt-10 text-[#003a73]">
+    <button onclick="rolarParaTopo()" class="w-full bg-[#0055a5] hover:bg-[#004284] text-white text-sm font-semibold min-h-[48px] py-3.5 transition cursor-pointer">Voltar ao início</button>
+    <div class="bg-[#ffaa5a]">
       <div class="max-w-6xl mx-auto px-4 py-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
         <div>
-          <img src="/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" loading="lazy" decoding="async" class="h-12 w-auto rounded-md mb-3">
-          <p class="text-blue-100 leading-relaxed">Smartphones, notebooks, smartwatches e eletrônicos em Goiânia, com atendimento de quem entende de assistência técnica.</p>
+          <img src="/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" loading="lazy" decoding="async" class="h-12 w-auto -ml-2 mb-3">
+          <p class="text-[#003a73] leading-relaxed">Smartphones, notebooks, smartwatches e eletrônicos em Goiânia, com atendimento de quem entende de assistência técnica.</p>
         </div>
         <nav aria-label="Departamentos no rodapé">
-          <h4 class="font-bold mb-3">Departamentos</h4>
-          <ul id="rodapeDepartamentos" class="text-blue-100"></ul>
+          <h4 class="font-extrabold text-[#0055a5] mb-3">Departamentos</h4>
+          <ul id="rodapeDepartamentos" class="text-[#003a73]"></ul>
         </nav>
         <div>
-          <h4 class="font-bold mb-3">Contato</h4>
-          <ul class="space-y-2 text-blue-100">
-            <li><a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">📱 WhatsApp: (62) 98470-2051</a></li>
-            <li><a href="mailto:bueno.assistencia2@gmail.com" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">✉️ bueno.assistencia2@gmail.com</a></li>
-            <li><a href="https://www.instagram.com/bueno.assistenciatecnica" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">📸 @bueno.assistenciatecnica</a></li>
+          <h4 class="font-extrabold text-[#0055a5] mb-3">Contato</h4>
+          <ul class="space-y-2 text-[#003a73]">
+            <li><a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">📱 WhatsApp: (62) 98470-2051</a></li>
+            <li><a href="mailto:bueno.assistencia2@gmail.com" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">✉️ bueno.assistencia2@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/bueno.assistenciatecnica" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">📸 @bueno.assistenciatecnica</a></li>
             <li>📍 Rua FN21, Quadra 15, Lote 26 — Jardim Fonte Nova, Goiânia - GO</li>
           </ul>
         </div>
         <div>
-          <h4 class="font-bold mb-3">Atendimento</h4>
-          <ul class="space-y-2 text-blue-100">
+          <h4 class="font-extrabold text-[#0055a5] mb-3">Atendimento</h4>
+          <ul class="space-y-2 text-[#003a73]">
             <li>Segunda a sexta: 13h às 18h</li>
             <li>Sábado: 08h às 18h</li>
-            <li class="pt-1"><a href="#privacidade" onclick="navegarPara('privacidade', event)" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">Política de Privacidade</a></li>
-            <li><a href="#termos" onclick="navegarPara('termos', event)" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">Termos de Uso</a></li>
-            <li><a href="#" data-preferencias-cookies class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">Preferências de cookies</a></li>
+            <li class="pt-1"><a href="#privacidade" onclick="navegarPara('privacidade', event)" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Política de Privacidade</a></li>
+            <li><a href="#termos" onclick="navegarPara('termos', event)" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Termos de Uso</a></li>
+            <li><a href="#" data-preferencias-cookies class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Preferências de cookies</a></li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="bg-[#003a73] text-center text-xs text-blue-100 pt-4 px-4 rodape-seguro">
+    <div class="bg-[#0055a5] text-center text-xs text-white/90 pt-4 px-4 rodape-seguro">
       &copy; 2026 <strong class="text-white">Bueno | Assistência Técnica</strong>. Todos os direitos reservados.
     </div>
   </footer>
@@ -617,7 +617,7 @@
       barraCategorias.innerHTML = itensMenu().map(i =>
         `<a href="${i.url}" data-rota ${i.ativo ? 'aria-current="page"' : ""} class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition ${i.ativo ? "text-[#ffaa5a] font-bold border-b-2 border-b-[#ffaa5a]" : "hover:border-white/60"}">${esc(i.nome)}</a>`).join("");
       selectBuscaCategoria.innerHTML = `<option value="">Todas as categorias</option>` + C.DEPARTAMENTOS.map(d => `<option value="${d.id}" ${d.id === estado.dep ? "selected" : ""}>${esc(d.nome)}</option>`).join("");
-      $("rodapeDepartamentos").innerHTML = C.DEPARTAMENTOS.map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">${esc(d.nome)}</a></li>`).join("");
+      $("rodapeDepartamentos").innerHTML = C.DEPARTAMENTOS.map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">${esc(d.nome)}</a></li>`).join("");
     }
 
     // ---------- Busca ----------
