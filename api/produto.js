@@ -12,25 +12,24 @@ function precoGrande(v) {
 function cabecalho() {
   const menu = C.DEPARTAMENTOS.map(d => ({ nome: d.nome, url: C.urlDepartamento(d.id) }));
   return `
-  <header id="inicio" class="w-full sticky top-0 z-40 shadow-md bg-[#0055a5] topo-seguro">
+  <header id="inicio" class="w-full sticky top-0 z-40 shadow-md bg-[#ffaa5a] topo-seguro">
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap md:flex-nowrap items-center gap-x-3 lg:gap-x-4 gap-y-2">
-      <a href="/" aria-label="Bueno Assistência Técnica — página inicial" class="flex flex-col justify-center leading-none select-none shrink-0 px-1 min-h-[44px] rounded border border-transparent hover:border-white/60">
-        <span class="text-2xl font-black tracking-tight text-white">BUENO</span>
-        <span class="text-[9px] font-extrabold tracking-[0.2em] text-[#ffaa5a] mt-0.5">ASSISTÊNCIA TÉCNICA</span>
+      <a href="/" aria-label="Bueno Assistência Técnica — página inicial" class="flex items-center shrink-0 min-h-[44px] rounded border border-transparent hover:border-[#0055a5]/40">
+        <img src="/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" decoding="async" class="h-10 sm:h-11 w-auto">
       </a>
-      <form role="search" action="/" method="get" class="order-last md:order-none w-full md:flex-1 min-w-0 flex rounded-lg ring-2 ring-transparent focus-within:ring-[#ffaa5a]">
+      <form role="search" action="/" method="get" class="order-last md:order-none w-full md:flex-1 min-w-0 flex rounded-lg ring-2 ring-transparent focus-within:ring-[#0055a5] shadow-sm">
         <input type="search" name="q" aria-label="Buscar produtos" placeholder="Buscar modelo, memória, cor ou marca" enterkeyhint="search" autocomplete="off" class="flex-1 min-w-0 rounded-l-lg px-3 min-h-[44px] text-base text-slate-900 placeholder-slate-500 bg-white focus:outline-none">
-        <button type="submit" aria-label="Buscar" class="rounded-r-lg bg-[#ffaa5a] hover:bg-[#ff9a3c] min-w-[48px] min-h-[44px] px-3 flex items-center justify-center text-[#0055a5]">
+        <button type="submit" aria-label="Buscar" class="rounded-r-lg bg-[#0055a5] hover:bg-[#004284] min-w-[48px] min-h-[44px] px-3 flex items-center justify-center text-white">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
         </button>
       </form>
-      <a href="https://wa.me/${C.WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-label="Fale com a gente pelo WhatsApp" class="ml-auto md:ml-0 flex items-center gap-2 text-white shrink-0 px-1 min-h-[44px] min-w-[44px] justify-center rounded border border-transparent hover:border-white/60">
-        <span class="hidden lg:flex flex-col leading-tight text-right"><span class="text-[11px] text-blue-100">Fale com a gente</span><span class="text-sm font-bold">WhatsApp</span></span>
-        <span class="bg-[#25D366] rounded-full p-2">${WA_SVG}</span>
+      <a href="https://wa.me/${C.WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-label="Fale com a gente pelo WhatsApp" class="ml-auto md:ml-0 flex items-center gap-2 text-[#003a73] shrink-0 px-1 min-h-[44px] min-w-[44px] justify-center rounded border border-transparent hover:border-[#0055a5]/40">
+        <span class="hidden lg:flex flex-col leading-tight text-right"><span class="text-[11px]">Fale com a gente</span><span class="text-sm font-bold">WhatsApp</span></span>
+        <span class="bg-[#25D366] text-white rounded-full p-2">${WA_SVG}</span>
       </a>
     </div>
   </header>
-  <nav aria-label="Departamentos" class="bg-[#004284] text-white">
+  <nav aria-label="Departamentos" class="bg-[#0055a5] text-white">
     <div class="max-w-7xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar text-sm">
       ${menu.map(i => `<a href="${i.url}" class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm hover:border-white/60">${esc(i.nome)}</a>`).join("")}
     </div>
@@ -43,7 +42,7 @@ function rodape() {
     <div class="bg-[#0055a5]">
       <div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
         <div>
-          <div class="flex flex-col leading-none mb-3"><span class="text-2xl font-black tracking-tight">BUENO</span><span class="text-[9px] font-extrabold tracking-[0.2em] text-[#ffaa5a] mt-0.5">ASSISTÊNCIA TÉCNICA</span></div>
+          <img src="/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" loading="lazy" decoding="async" class="h-12 w-auto rounded-md mb-3">
           <p class="text-blue-100">Rua FN21, Quadra 15, Lote 26 — Jardim Fonte Nova, Goiânia - GO</p>
         </div>
         <nav aria-label="Departamentos no rodapé"><h2 class="font-bold mb-2">Departamentos</h2><ul class="text-blue-100">
@@ -68,7 +67,7 @@ function pagina({ titulo, descricao, canonica, imagem, ldJson, corpo, status }) 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0055a5">
+  <meta name="theme-color" content="#ffaa5a">
   ${status === 404 ? '<meta name="robots" content="noindex">' : ""}
   <title>${esc(titulo)}</title>
   <meta name="description" content="${esc(descricao)}">
@@ -79,8 +78,10 @@ function pagina({ titulo, descricao, canonica, imagem, ldJson, corpo, status }) 
   <meta property="og:description" content="${esc(descricao)}">
   ${canonica ? `<meta property="og:url" content="${esc(canonica)}">` : ""}
   <meta property="og:image" content="${esc(imagem || C.SITE + "/logo.png")}">
-  <link rel="icon" type="image/png" href="/logo.png">
-  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icone-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icone-192.png">
+  <link rel="apple-touch-icon" href="/icone-180.png">
   <script src="/rastreamento.js"></script>
   <link rel="stylesheet" href="/estilos.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,7 +99,7 @@ function pagina({ titulo, descricao, canonica, imagem, ldJson, corpo, status }) 
     @media (min-width: 640px) { .rodape-seguro { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); } }
     .aviso-seguro { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
-    :focus-visible { outline: 3px solid #ffaa5a; outline-offset: 2px; }
+    :focus-visible { outline: 3px solid #003a73; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .linha-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

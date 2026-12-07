@@ -5,7 +5,7 @@
   <script src="/rastreamento.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0055a5">
+  <meta name="theme-color" content="#ffaa5a">
   <meta name="description" content="Bueno | Assistência Técnica - Vitrine de eletrônicos, smartphones, notebooks, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
   <meta name="google-site-verification" content="fNAVzwwEb54KgLtXEGjyAe1NsbSb7ryt3ZjdYsg45u8" />
   <meta property="og:type" content="website">
@@ -16,8 +16,10 @@
   <meta property="og:image" content="https://buenoassistenciatecnica.com.br/logo.png">
   <link rel="canonical" href="https://buenoassistenciatecnica.com.br/">
   <title>Bueno | Assistência Técnica - Vitrine de Eletrônicos</title>
-  <link rel="icon" type="image/png" href="/logo.png">
-  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icone-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icone-192.png">
+  <link rel="apple-touch-icon" href="/icone-180.png">
   
   <!-- Estilos compilados (Tailwind) — gerados por "npm run css" -->
   <link rel="stylesheet" href="/estilos.css">
@@ -63,7 +65,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
     }
-    :focus-visible { outline: 3px solid #ffaa5a; outline-offset: 2px; }
+    :focus-visible { outline: 3px solid #003a73; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .aviso-seguro { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
@@ -73,41 +75,40 @@
 <body class="min-h-screen flex flex-col text-slate-900 antialiased">
 
   <!-- Cabeçalho estilo marketplace: logo + busca grande + atalhos -->
-  <header id="inicio" class="w-full sticky top-0 z-40 shadow-md bg-[#0055a5] topo-seguro">
+  <header id="inicio" class="w-full sticky top-0 z-40 shadow-md bg-[#ffaa5a] topo-seguro">
     <div>
       <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap md:flex-nowrap items-center gap-x-3 lg:gap-x-4 gap-y-2">
-        <a href="/" data-rota aria-label="Bueno Assistência Técnica — página inicial" class="flex flex-col justify-center leading-none select-none shrink-0 px-1 min-h-[44px] rounded border border-transparent hover:border-white/60">
-          <span class="text-2xl font-black tracking-tight text-white">BUENO</span>
-          <span class="text-[9px] font-extrabold tracking-[0.2em] text-[#ffaa5a] mt-0.5">ASSISTÊNCIA TÉCNICA</span>
+        <a href="/" data-rota aria-label="Bueno Assistência Técnica — página inicial" class="flex items-center shrink-0 min-h-[44px] rounded border border-transparent hover:border-[#0055a5]/40">
+          <img src="/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" decoding="async" class="h-10 sm:h-11 w-auto">
         </a>
 
-        <div class="hidden xl:flex flex-col leading-tight text-white shrink-0 px-1">
-          <span class="text-[11px] text-blue-100">Atendimento em</span>
+        <div class="hidden xl:flex flex-col leading-tight text-[#003a73] shrink-0 px-1">
+          <span class="text-[11px]">Atendimento em</span>
           <span class="text-sm font-bold">📍 Goiânia e região</span>
         </div>
 
-        <form id="formBusca" role="search" action="/" method="get" class="relative order-last md:order-none w-full md:flex-1 min-w-0 flex rounded-lg ring-2 ring-transparent focus-within:ring-[#ffaa5a]">
+        <form id="formBusca" role="search" action="/" method="get" class="relative order-last md:order-none w-full md:flex-1 min-w-0 flex rounded-lg ring-2 ring-transparent focus-within:ring-[#0055a5] shadow-sm">
           <select id="buscaCategoria" aria-label="Categoria da busca" class="hidden lg:block max-w-[11rem] rounded-l-lg bg-slate-100 text-slate-700 text-base font-medium px-2 border-r border-slate-300 focus:outline-none cursor-pointer"></select>
           <input type="search" id="buscaProduto" name="q" aria-label="Buscar produtos" aria-controls="sugestoesBusca" aria-autocomplete="list" placeholder="Buscar modelo, memória, cor ou marca" enterkeyhint="search" autocomplete="off" class="flex-1 min-w-0 rounded-l-lg lg:rounded-none px-3 min-h-[44px] text-base text-slate-900 placeholder-slate-500 bg-white focus:outline-none">
-          <button type="submit" aria-label="Buscar" class="rounded-r-lg bg-[#ffaa5a] hover:bg-[#ff9a3c] min-w-[48px] min-h-[44px] px-3 flex items-center justify-center text-[#0055a5]">
+          <button type="submit" aria-label="Buscar" class="rounded-r-lg bg-[#0055a5] hover:bg-[#004284] min-w-[48px] min-h-[44px] px-3 flex items-center justify-center text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
           </button>
           <div id="sugestoesBusca" aria-label="Sugestões de busca" class="hidden absolute left-0 right-0 top-full mt-1 z-50 bg-white text-slate-900 rounded-lg shadow-xl border border-slate-200 overflow-hidden"></div>
         </form>
 
-        <a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" aria-label="Fale com a gente pelo WhatsApp" class="ml-auto md:ml-0 flex items-center gap-2 text-white shrink-0 px-1 min-h-[44px] min-w-[44px] justify-center rounded border border-transparent hover:border-white/60">
+        <a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" aria-label="Fale com a gente pelo WhatsApp" class="ml-auto md:ml-0 flex items-center gap-2 text-[#003a73] shrink-0 px-1 min-h-[44px] min-w-[44px] justify-center rounded border border-transparent hover:border-[#0055a5]/40">
           <span class="hidden lg:flex flex-col leading-tight text-right">
-            <span class="text-[11px] text-blue-100">Fale com a gente</span>
+            <span class="text-[11px]">Fale com a gente</span>
             <span class="text-sm font-bold">WhatsApp</span>
           </span>
-          <span class="bg-[#25D366] rounded-full p-2"><svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg></span>
+          <span class="bg-[#25D366] text-white rounded-full p-2"><svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg></span>
         </a>
       </div>
     </div>
   </header>
 
   <!-- Faixa de categorias (rola junto com a página para liberar espaço no celular) -->
-  <nav aria-label="Departamentos" class="bg-[#004284] text-white">
+  <nav aria-label="Departamentos" class="bg-[#0055a5] text-white">
     <div id="barraCategorias" class="max-w-7xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar text-sm"></div>
   </nav>
 
@@ -302,10 +303,7 @@
     <div class="bg-[#0055a5]">
       <div class="max-w-6xl mx-auto px-4 py-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
         <div>
-          <div class="flex flex-col leading-none mb-3">
-            <span class="text-2xl font-black tracking-tight">BUENO</span>
-            <span class="text-[9px] font-extrabold tracking-[0.2em] text-[#ffaa5a] mt-0.5">ASSISTÊNCIA TÉCNICA</span>
-          </div>
+          <img src="/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" loading="lazy" decoding="async" class="h-12 w-auto rounded-md mb-3">
           <p class="text-blue-100 leading-relaxed">Smartphones, notebooks, smartwatches e eletrônicos em Goiânia, com atendimento de quem entende de assistência técnica.</p>
         </div>
         <nav aria-label="Departamentos no rodapé">
