@@ -1,0 +1,106 @@
+/* Aviso de cookies (LGPD / guia da ANPD) + Google Tag Manager + Meta Pixel.
+   Estatísticas e anúncios só funcionam depois que o visitante aceita. */
+(function () {
+  var CHAVE = "bueno-cookies-v1";
+  var GTM_ID = "GTM-NQ73JDNP";
+  var PIXEL_ID = "1714929703403078";
+
+  function lerEscolha() {
+    try { return JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (e) { return null; }
+  }
+  function salvarEscolha(c) {
+    try { localStorage.setItem(CHAVE, JSON.stringify(c)); } catch (e) { /* navegador sem armazenamento */ }
+  }
+
+  // Google Consent Mode v2: tudo negado até o visitante escolher
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+  gtag("consent", "default", {
+    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    analytics_storage: "denied", functionality_storage: "granted", security_storage: "granted",
+    wait_for_update: 500
+  });
+
+  // Meta Pixel começa bloqueado
+  !function (f, b, e, v, n, t, s) {
+    if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0;
+    t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+  }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+  fbq("consent", "revoke");
+  fbq("init", PIXEL_ID);
+  fbq("track", "PageView");
+
+  function aplicar(c) {
+    gtag("consent", "update", {
+      analytics_storage: c.estatisticas ? "granted" : "denied",
+      ad_storage: c.anuncios ? "granted" : "denied",
+      ad_user_data: c.anuncios ? "granted" : "denied",
+      ad_personalization: c.anuncios ? "granted" : "denied"
+    });
+    fbq("consent", c.anuncios ? "grant" : "revoke");
+  }
+
+  var escolha = lerEscolha();
+  if (escolha) aplicar(escolha);
+
+  // Google Tag Manager (respeita o Consent Mode acima)
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != "dataLayer" ? "&l=" + l : "";
+    j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl; f.parentNode.insertBefore(j, f);
+  })(window, document, "script", "dataLayer", GTM_ID);
+
+  // ---------- Aviso na tela ----------
+  var BTN = "min-h-[44px] px-4 rounded-full text-sm font-bold cursor-pointer";
+  function montarAviso(abrirPreferencias) {
+    var antigo = document.getElementById("avisoCookies");
+    if (antigo) antigo.remove();
+    var atual = lerEscolha() || { estatisticas: false, anuncios: false };
+    var el = document.createElement("section");
+    el.id = "avisoCookies";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", "Aviso de cookies");
+    el.className = "fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4 aviso-seguro";
+    el.innerHTML =
+      '<div class="max-w-3xl mx-auto bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 p-4 text-sm">' +
+        '<p class="font-bold text-base mb-1">Sua privacidade</p>' +
+        '<p class="text-slate-600">Usamos cookies necessários para o site funcionar. Com a sua permissão, também usamos cookies de <strong>estatísticas</strong> (Google) e de <strong>anúncios</strong> (Meta). Veja a <a href="/#privacidade" class="underline">Política de Privacidade</a>.</p>' +
+        '<div id="cookiesPreferencias" class="' + (abrirPreferencias ? "" : "hidden ") + 'mt-3 space-y-1 border-t border-slate-200 pt-3">' +
+          '<label class="flex items-center gap-3 min-h-[44px]"><input type="checkbox" checked disabled class="w-5 h-5"><span><strong>Necessários</strong> — sempre ativos</span></label>' +
+          '<label class="flex items-center gap-3 min-h-[44px] cursor-pointer"><input id="ckEstatisticas" type="checkbox" class="w-5 h-5 accent-[#0055a5]"' + (atual.estatisticas ? " checked" : "") + '><span><strong>Estatísticas</strong> — quantas pessoas visitam e o que procuram</span></label>' +
+          '<label class="flex items-center gap-3 min-h-[44px] cursor-pointer"><input id="ckAnuncios" type="checkbox" class="w-5 h-5 accent-[#0055a5]"' + (atual.anuncios ? " checked" : "") + '><span><strong>Anúncios</strong> — medir e mostrar nossos anúncios no Facebook e Instagram</span></label>' +
+        '</div>' +
+        '<div class="mt-3 flex flex-wrap gap-2">' +
+          '<button type="button" data-ck="rejeitar" class="' + BTN + ' bg-[#0055a5] text-white hover:bg-[#004284]">Rejeitar</button>' +
+          '<button type="button" data-ck="aceitar" class="' + BTN + ' bg-[#0055a5] text-white hover:bg-[#004284]">Aceitar todos</button>' +
+          '<button type="button" data-ck="' + (abrirPreferencias ? "salvar" : "personalizar") + '" class="' + BTN + ' border border-slate-300 text-[#0055a5] hover:bg-slate-100">' + (abrirPreferencias ? "Salvar escolhas" : "Personalizar") + '</button>' +
+        '</div>' +
+      '</div>';
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ck]");
+      if (!b) return;
+      var acao = b.getAttribute("data-ck");
+      if (acao === "personalizar") { montarAviso(true); return; }
+      var c = acao === "aceitar" ? { estatisticas: true, anuncios: true }
+        : acao === "rejeitar" ? { estatisticas: false, anuncios: false }
+        : { estatisticas: document.getElementById("ckEstatisticas").checked, anuncios: document.getElementById("ckAnuncios").checked };
+      c.data = new Date().toISOString();
+      salvarEscolha(c);
+      aplicar(c);
+      el.remove();
+    });
+    document.body.appendChild(el);
+  }
+
+  window.abrirPreferenciasCookies = function (e) { if (e) e.preventDefault(); montarAviso(true); };
+  function iniciar() {
+    if (!lerEscolha()) montarAviso(false);
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-preferencias-cookies]")) window.abrirPreferenciasCookies(e);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();

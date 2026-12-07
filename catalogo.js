@@ -1,0 +1,144 @@
+/* Regras do catálogo usadas no navegador (index.html) e no servidor (api/*.js).
+   Departamentos por tipo de produto, marca como filtro, variações agrupadas por modelo. */
+(function (raiz) {
+  const SITE = "https://buenoassistenciatecnica.com.br";
+  const WHATSAPP = "5562984702051";
+
+  // Departamentos (o que o cliente procura), na ordem do menu
+  const DEPARTAMENTOS = [
+    { id: "celulares", nome: "Celulares", titulo: "Celulares novos e lacrados em Goiânia", busca: "celular celulares smartphone telefone" },
+    { id: "tablets", nome: "Tablets", titulo: "Tablets novos em Goiânia", busca: "tablet tablets pad" },
+    { id: "notebooks", nome: "Notebooks", titulo: "Notebooks novos em Goiânia", busca: "notebook notebooks laptop computador pc" },
+    { id: "caixas-de-som", nome: "Caixas de som", titulo: "Caixas de som JBL em Goiânia", busca: "caixa caixas som boombox partybox jbl audio" },
+    { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatches e relógios inteligentes em Goiânia", busca: "smartwatch smartwatches relogio relogios watch pulseira band" }
+  ];
+
+  // Marcas de celular com página própria (/celulares/xiaomi...); no menu ficam só os departamentos
+  const MARCAS_MENU = ["xiaomi", "poco", "realme", "samsung"];
+
+  const NOME_MARCA = {
+    xiaomi: "Xiaomi", poco: "POCO", realme: "Realme", samsung: "Samsung", motorola: "Motorola", honor: "Honor",
+    infinix: "Infinix", tecno: "Tecno", hotwav: "Hotwav", oukitel: "Oukitel", apple: "Apple", amazfit: "Amazfit",
+    garmin: "Garmin", haylou: "Haylou", huawei: "Huawei", jbl: "JBL", asus: "ASUS", cat: "CAT", ipro: "iPro",
+    lg: "LG", multi: "Multi", positivo: "Positivo", nokia: "Nokia"
+  };
+
+  function semAcento(t) {
+    return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  }
+
+  function slugTexto(t) {
+    return semAcento(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  function departamentoDe(p) {
+    if (p.tipo === "teclado" || p.categoria === "teclado") return null; // celulares de botão não aparecem na vitrine
+    if (p.categoria === "notebooks" || p.tipo === "notebook") return "notebooks";
+    if (p.categoria === "smartwatch" || p.tipo === "relogio") return "smartwatches";
+    if (p.categoria === "audio" || p.tipo === "boombox") return "caixas-de-som";
+    if (/^tablet\b/i.test(p.nome)) return "tablets";
+    return "celulares";
+  }
+
+  function marcaDe(p) {
+    let primeira = semAcento(p.nome).replace(/^tablet\s+/, "").split(/\s+/)[0] || "";
+    if (primeira === "redmi" || primeira === "mi") primeira = "xiaomi";
+    if (primeira === "moto") primeira = "motorola";
+    if (primeira === "galaxy") primeira = "samsung";
+    return primeira;
+  }
+
+  function nomeMarca(id) {
+    return NOME_MARCA[id] || (id ? id.charAt(0).toUpperCase() + id.slice(1) : "");
+  }
+
+  // Modelo sem a parte de memória: "Redmi 15C (128/4)" -> "Redmi 15C"
+  function modeloBase(nome) {
+    return String(nome)
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/\b\d+\s?\/\s?\d+\b/g, " ")
+      .replace(/\b\d+\s?(GB|TB)\b/gi, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  // Texto da variação: "(128/4)" -> "128GB • 4GB RAM"
+  function rotuloVariacao(nome) {
+    const partes = [];
+    String(nome).replace(/\(([^)]*)\)/g, (_, d) => { partes.push(d.trim()); return ""; });
+    const fora = String(nome).replace(/\([^)]*\)/g, " ");
+    (fora.match(/\b\d+\s?\/\s?\d+\b|\b\d+\s?(GB|TB)\b/gi) || []).forEach(m => partes.push(m.trim()));
+    if (!partes.length) return "";
+    return partes.map(t => {
+      const m = t.match(/^(\d+)\s?\/\s?(\d+)$/);
+      return m ? `${m[1]}GB • ${m[2]}GB RAM` : t;
+    }).join(" • ");
+  }
+
+  // Memória interna (para o filtro): 64, 128, 256, 512, 1024
+  function armazenamentoDe(p) {
+    const texto = `${p.nome} ${p.info || ""}`;
+    const tb = texto.match(/\b(\d+)\s?TB\b/i);
+    if (tb) return Number(tb[1]) * 1024;
+    const barra = String(p.nome).match(/\b(\d{2,4})\s?\/\s?\d+\b/);
+    if (barra) return Number(barra[1]);
+    const gbs = (texto.match(/\b(\d+)\s?GB\b/gi) || []).map(g => parseInt(g, 10)).filter(n => n >= 32);
+    return gbs.length ? Math.max(...gbs) : null;
+  }
+
+  function slugProduto(p) {
+    return `${slugTexto(p.nome)}-${p.id}`;
+  }
+
+  function idDoSlug(slug) {
+    const m = String(slug || "").match(/-(\d+)$/) || String(slug || "").match(/^(\d+)$/);
+    return m ? Number(m[1]) : null;
+  }
+
+  function urlProduto(p) {
+    return `/produto/${slugProduto(p)}`;
+  }
+
+  function urlDepartamento(dep, marca) {
+    return marca ? `/${dep}/${marca}` : `/${dep}`;
+  }
+
+  function precoVenda(p) {
+    const v = p.preco_venda ?? p.preco;
+    return v === null || v === undefined || Number(v) <= 0 ? null : Number(v);
+  }
+
+  function linkWhatsApp(p) {
+    const preco = precoVenda(p);
+    const valor = preco ? preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : null;
+    const msg = valor
+      ? `Olá, Bueno Assistência Técnica! Tenho interesse neste produto da vitrine:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}\n💰 *Valor no catálogo:* ${valor}\n\nPoderia confirmar a disponibilidade e o valor atualizado conforme o dólar?`
+      : `Olá, Bueno Assistência Técnica! Gostaria de consultar disponibilidade e valor do:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}`;
+    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  }
+
+  // Texto onde a busca procura: nome, detalhes, marca e palavras do departamento
+  function textoBusca(p) {
+    const dep = DEPARTAMENTOS.find(d => d.id === departamentoDe(p));
+    return semAcento(`${p.nome} ${p.info || ""} ${nomeMarca(marcaDe(p))} ${dep ? dep.busca : ""}`).replace(/[()\/•,]/g, " ");
+  }
+
+  function palavrasBusca(termo) {
+    return semAcento(termo).replace(/[()\/•,]/g, " ").split(/\s+/).filter(Boolean);
+  }
+
+  // Cada palavra precisa aparecer (aceita plural: "celulares" acha "celular")
+  function bate(texto, palavra) {
+    if (texto.includes(palavra)) return true;
+    if (palavra.length > 3 && /s$/.test(palavra) && texto.includes(palavra.slice(0, -1))) return true;
+    if (/^\d+$/.test(palavra) && texto.includes(palavra + "gb")) return true;
+    return false;
+  }
+
+  const api = {
+    SITE, WHATSAPP, DEPARTAMENTOS, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
+    modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
+    precoVenda, linkWhatsApp, textoBusca, palavrasBusca, bate
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else raiz.Catalogo = api;
+})(typeof window !== "undefined" ? window : globalThis);

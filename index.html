@@ -1,45 +1,23 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-NQ73JDNP');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1714929703403078');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1714929703403078&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
+  <!-- Aviso de cookies + Google Tag Manager + Meta Pixel (só medem depois do "Aceitar") -->
+  <script src="/rastreamento.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0055a5">
-  <meta name="description" content="Bueno | Assistência Técnica - Vitrine de eletrônicos, smartphones, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
+  <meta name="description" content="Bueno | Assistência Técnica - Vitrine de eletrônicos, smartphones, notebooks, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
   <meta name="google-site-verification" content="fNAVzwwEb54KgLtXEGjyAe1NsbSb7ryt3ZjdYsg45u8" />
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Bueno | Assistência Técnica - Vitrine de Eletrônicos">
-  <meta property="og:description" content="Vitrine de eletrônicos, smartphones, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
+  <meta property="og:description" content="Vitrine de eletrônicos, smartphones, notebooks, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
   <meta property="og:url" content="https://buenoassistenciatecnica.com.br/">
   <meta property="og:image" content="https://buenoassistenciatecnica.com.br/logo.png">
   <link rel="canonical" href="https://buenoassistenciatecnica.com.br/">
   <title>Bueno | Assistência Técnica - Vitrine de Eletrônicos</title>
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
   
   <!-- Estilos compilados (Tailwind) — gerados por "npm run css" -->
   <link rel="stylesheet" href="/estilos.css">
@@ -88,20 +66,17 @@
     :focus-visible { outline: 3px solid #ffaa5a; outline-offset: 2px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .aviso-seguro { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
     .linha-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col text-slate-900 antialiased">
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQ73JDNP"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
 
   <!-- Cabeçalho estilo marketplace: logo + busca grande + atalhos -->
   <header id="inicio" class="w-full sticky top-0 z-40 shadow-md bg-[#0055a5] topo-seguro">
     <div>
       <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap md:flex-nowrap items-center gap-x-3 lg:gap-x-4 gap-y-2">
-        <a href="#inicio" onclick="selecionarCategoria('todas', event)" class="flex flex-col justify-center leading-none select-none shrink-0 px-1 min-h-[44px] rounded border border-transparent hover:border-white/60">
+        <a href="/" data-rota aria-label="Bueno Assistência Técnica — página inicial" class="flex flex-col justify-center leading-none select-none shrink-0 px-1 min-h-[44px] rounded border border-transparent hover:border-white/60">
           <span class="text-2xl font-black tracking-tight text-white">BUENO</span>
           <span class="text-[9px] font-extrabold tracking-[0.2em] text-[#ffaa5a] mt-0.5">ASSISTÊNCIA TÉCNICA</span>
         </a>
@@ -111,12 +86,13 @@
           <span class="text-sm font-bold">📍 Goiânia e região</span>
         </div>
 
-        <form role="search" onsubmit="event.preventDefault(); document.getElementById('buscaProduto').blur(); document.getElementById('tituloResultados').scrollIntoView();" class="order-last md:order-none w-full md:flex-1 min-w-0 flex rounded-lg overflow-hidden ring-2 ring-transparent focus-within:ring-[#ffaa5a]">
-          <select id="buscaCategoria" aria-label="Categoria da busca" class="hidden lg:block max-w-[11rem] bg-slate-100 text-slate-700 text-base font-medium px-2 border-r border-slate-300 focus:outline-none cursor-pointer"></select>
-          <input type="search" id="buscaProduto" aria-label="Buscar produtos" placeholder="Buscar modelo, memória, cor ou marca" enterkeyhint="search" autocomplete="off" class="flex-1 min-w-0 px-3 min-h-[44px] text-base text-slate-900 placeholder-slate-500 bg-white focus:outline-none">
-          <button type="submit" aria-label="Buscar" class="bg-[#ffaa5a] hover:bg-[#ff9a3c] min-w-[48px] min-h-[44px] px-3 flex items-center justify-center text-[#0055a5]">
+        <form id="formBusca" role="search" action="/" method="get" class="relative order-last md:order-none w-full md:flex-1 min-w-0 flex rounded-lg ring-2 ring-transparent focus-within:ring-[#ffaa5a]">
+          <select id="buscaCategoria" aria-label="Categoria da busca" class="hidden lg:block max-w-[11rem] rounded-l-lg bg-slate-100 text-slate-700 text-base font-medium px-2 border-r border-slate-300 focus:outline-none cursor-pointer"></select>
+          <input type="search" id="buscaProduto" name="q" aria-label="Buscar produtos" aria-controls="sugestoesBusca" aria-autocomplete="list" placeholder="Buscar modelo, memória, cor ou marca" enterkeyhint="search" autocomplete="off" class="flex-1 min-w-0 rounded-l-lg lg:rounded-none px-3 min-h-[44px] text-base text-slate-900 placeholder-slate-500 bg-white focus:outline-none">
+          <button type="submit" aria-label="Buscar" class="rounded-r-lg bg-[#ffaa5a] hover:bg-[#ff9a3c] min-w-[48px] min-h-[44px] px-3 flex items-center justify-center text-[#0055a5]">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
           </button>
+          <div id="sugestoesBusca" aria-label="Sugestões de busca" class="hidden absolute left-0 right-0 top-full mt-1 z-50 bg-white text-slate-900 rounded-lg shadow-xl border border-slate-200 overflow-hidden"></div>
         </form>
 
         <a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" aria-label="Fale com a gente pelo WhatsApp" class="ml-auto md:ml-0 flex items-center gap-2 text-white shrink-0 px-1 min-h-[44px] min-w-[44px] justify-center rounded border border-transparent hover:border-white/60">
@@ -131,7 +107,7 @@
   </header>
 
   <!-- Faixa de categorias (rola junto com a página para liberar espaço no celular) -->
-  <nav aria-label="Categorias" class="bg-[#004284] text-white">
+  <nav aria-label="Departamentos" class="bg-[#004284] text-white">
     <div id="barraCategorias" class="max-w-7xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar text-sm"></div>
   </nav>
 
@@ -170,45 +146,59 @@
     </section>
 
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-5 space-y-5">
+      <h1 id="tituloInicio" class="text-xl sm:text-2xl font-extrabold leading-tight">Celulares, notebooks e eletrônicos em Goiânia</h1>
 
-      <!-- Vitrine de mais vendidos (só na página inicial, sem busca) -->
-      <section id="secaoMaisVendidos" class="bg-white rounded-lg shadow-sm p-4">
-        <div class="flex items-center justify-between gap-3 mb-3">
-          <div class="min-w-0">
-            <h2 class="text-lg sm:text-xl font-extrabold">🔥 Mais vendidos</h2>
-            <span class="hidden sm:block text-xs text-slate-500">Os modelos mais procurados de cada categoria</span>
-          </div>
-          <div class="flex gap-2 shrink-0">
-            <button type="button" data-carrossel="-1" aria-label="Ver mais vendidos anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">‹</button>
-            <button type="button" data-carrossel="1" aria-label="Ver próximos mais vendidos" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">›</button>
-          </div>
-        </div>
-        <div id="carrosselMaisVendidos" class="flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-smooth pb-1"></div>
-      </section>
+      <!-- Página inicial: uma vitrine por departamento (mais vendidos primeiro, sem preço no fim) -->
+      <div id="secoesInicio" class="space-y-5"></div>
 
       <!-- Resultados -->
-      <section class="bg-white rounded-lg shadow-sm p-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3 mb-4">
-          <div>
-            <h2 id="tituloResultados" class="text-lg sm:text-xl font-extrabold">Todos os produtos</h2>
-            <span id="contadorProdutos" class="text-xs text-slate-500">0 produtos</span>
+      <section id="secaoResultados" aria-labelledby="tituloResultados" class="bg-white rounded-lg shadow-sm p-4">
+        <nav id="trilha" aria-label="Você está em" class="hidden text-xs text-slate-500 mb-1"></nav>
+        <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+          <div class="min-w-0">
+            <h1 id="tituloResultados" class="text-lg sm:text-2xl font-extrabold leading-tight">Resultados</h1>
+            <span id="contadorProdutos" class="text-xs text-slate-500" aria-live="polite">0 produtos</span>
           </div>
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-            <label class="inline-flex items-center gap-2 min-h-[44px] cursor-pointer select-none font-medium">
-              <input type="checkbox" id="apenasEstoque" class="rounded accent-[#0055a5] w-5 h-5 cursor-pointer">
-              <span>Só disponíveis</span>
-            </label>
+          <div class="flex flex-wrap items-center gap-2 text-sm max-w-full">
+            <button type="button" id="botaoFiltros" aria-expanded="false" aria-controls="painelFiltros" class="lg:hidden inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border border-slate-300 font-semibold cursor-pointer hover:bg-slate-100">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h18M6 12h12M10 19h4"/></svg>
+              Filtros <span id="qtdFiltros" class="hidden bg-[#0055a5] text-white text-xs rounded-full px-2"></span>
+            </button>
             <label class="inline-flex items-center gap-2 min-h-[44px]">
-              <span class="text-slate-500">Ordenar:</span>
-              <select id="ordenacao" class="bg-slate-100 border border-slate-300 rounded-md px-2 min-h-[44px] text-base focus:outline-none focus:ring-2 focus:ring-[#ffaa5a] cursor-pointer">
-                <option value="destaques">Destaques</option>
+              <span class="sr-only sm:not-sr-only text-slate-500">Ordenar</span>
+              <select id="ordenacao" aria-label="Ordenar por" class="max-w-[11rem] bg-slate-100 border border-slate-300 rounded-md px-2 min-h-[44px] text-base focus:outline-none focus:ring-2 focus:ring-[#ffaa5a] cursor-pointer">
+                <option value="destaques">Mais vendidos</option>
                 <option value="menor">Menor preço</option>
                 <option value="maior">Maior preço</option>
+                <option value="novidades">Novidades</option>
               </select>
             </label>
           </div>
         </div>
-        <div id="vitrineGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4"></div>
+
+        <!-- Marcas do departamento -->
+        <div id="filtroMarcas" role="group" aria-label="Marcas" class="hidden mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Filtros (abre no botão no celular; sempre aberto no computador) -->
+        <div id="painelFiltros" class="hidden lg:flex mt-3 flex-col lg:flex-row lg:flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 pt-3 text-sm">
+          <div id="grupoMemoria" role="group" aria-labelledby="rotMemoria" class="flex flex-wrap items-center gap-2">
+            <span id="rotMemoria" class="w-full lg:w-auto font-semibold text-slate-700">Memória</span>
+            <div id="filtroMemoria" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div role="group" aria-labelledby="rotPreco" class="flex flex-wrap items-center gap-2">
+            <span id="rotPreco" class="w-full lg:w-auto font-semibold text-slate-700">Preço</span>
+            <div id="filtroPreco" class="flex flex-wrap gap-2"></div>
+          </div>
+          <label class="inline-flex items-center gap-2 min-h-[44px] cursor-pointer select-none font-semibold text-slate-700">
+            <input type="checkbox" id="apenasEstoque" class="rounded accent-[#0055a5] w-5 h-5 cursor-pointer">
+            <span>Só com preço e disponíveis</span>
+          </label>
+        </div>
+
+        <!-- Filtros escolhidos -->
+        <div id="filtrosAtivos" class="hidden mt-3 flex flex-wrap items-center gap-2 text-sm"></div>
+
+        <div id="vitrineGrid" class="mt-4 border-t border-slate-200 pt-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4"></div>
       </section>
 
       <!-- Deixe seu contato -->
@@ -268,14 +258,16 @@
         <p>Nosso site funciona como uma <strong>vitrine online</strong>: não pedimos cadastro para ver os produtos. Ao clicar em um produto, você é direcionado ao nosso atendimento oficial via WhatsApp.</p>
         <p><strong>Cliques nos produtos:</strong> registramos de forma anônima qual produto foi clicado e quando, sem nome, telefone ou qualquer dado que identifique você. Usamos isso só para saber quais aparelhos são mais procurados.</p>
         <p><strong>Formulário "Não achou o que procura?":</strong> se você preencher, guardamos o nome, o WhatsApp e a mensagem que você enviar, com o seu consentimento, apenas para entrar em contato sobre o seu pedido. Esses dados ficam armazenados com segurança no serviço Supabase, só a equipe da Bueno tem acesso e não são vendidos nem compartilhados com terceiros.</p>
-        <p><strong>Estatísticas de visita:</strong> usamos o Google Tag Manager e ferramentas do Google (como o Google Analytics) para medir, de forma agregada, quantas pessoas visitam o site e quais páginas e produtos são mais vistos. Essas ferramentas usam cookies; você pode bloqueá-los ou apagá-los nas configurações do seu navegador.</p>
-        <p><strong>Anúncios da Meta:</strong> usamos o Pixel da Meta (Facebook e Instagram) para medir os resultados dos nossos anúncios e mostrar ofertas a quem já visitou o site. Ele usa cookies e identificadores do navegador; você pode limitar isso nas configurações de anúncios da sua conta Meta e do seu navegador.</p>
+        <p><strong>Cookies:</strong> ao entrar no site, mostramos um aviso para você escolher. Os cookies <strong>necessários</strong> (para o site funcionar e lembrar a sua escolha) ficam sempre ativos. Os de <strong>estatísticas</strong> e de <strong>anúncios</strong> só são usados se você aceitar, e você pode mudar de ideia quando quiser em <a href="#" data-preferencias-cookies class="underline">Preferências de cookies</a>, no rodapé.</p>
+        <p><strong>Estatísticas de visita (com a sua permissão):</strong> usamos o Google Tag Manager e ferramentas do Google (como o Google Analytics) para medir, de forma agregada, quantas pessoas visitam o site e quais páginas e produtos são mais vistos.</p>
+        <p><strong>Anúncios da Meta (com a sua permissão):</strong> usamos o Pixel da Meta (Facebook e Instagram) para medir os resultados dos nossos anúncios e mostrar ofertas a quem já visitou o site. Ele usa cookies e identificadores do navegador; você também pode limitar isso nas configurações de anúncios da sua conta Meta.</p>
+        <p><strong>Segurança:</strong> o site usa conexão criptografada (HTTPS) e regras que bloqueiam conteúdo de origens não autorizadas. Em caso de incidente com dados pessoais, avisaremos a ANPD e as pessoas afetadas nos prazos da lei.</p>
         <p><strong>Seus direitos:</strong> você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados pelos contatos abaixo.</p>
       </div>
 
       <div class="space-y-2">
         <h3 class="text-lg font-bold text-[#0055a5]">3. Contato (LGPD)</h3>
-        <p>Para dúvidas ou solicitações, entre em contato pelo e-mail <strong>bueno.assistencia2@gmail.com</strong> ou pelo WhatsApp <strong>(62) 98470-2051</strong>.</p>
+        <p>Encarregado pelo tratamento de dados: equipe Bueno Assistência Técnica. Para dúvidas ou solicitações, entre em contato pelo e-mail <strong>bueno.assistencia2@gmail.com</strong> ou pelo WhatsApp <strong>(62) 98470-2051</strong>.</p>
       </div>
     </div>
   </section>
@@ -308,14 +300,18 @@
   <footer class="mt-10 text-white">
     <button onclick="rolarParaTopo()" class="w-full bg-[#1a6bb8] hover:bg-[#2476c4] text-sm font-medium py-3.5 transition cursor-pointer">Voltar ao início</button>
     <div class="bg-[#0055a5]">
-      <div class="max-w-6xl mx-auto px-4 py-9 grid grid-cols-1 sm:grid-cols-3 gap-8 text-sm">
+      <div class="max-w-6xl mx-auto px-4 py-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
         <div>
           <div class="flex flex-col leading-none mb-3">
             <span class="text-2xl font-black tracking-tight">BUENO</span>
             <span class="text-[9px] font-extrabold tracking-[0.2em] text-[#ffaa5a] mt-0.5">ASSISTÊNCIA TÉCNICA</span>
           </div>
-          <p class="text-blue-100 leading-relaxed">Smartphones, smartwatches e eletrônicos em Goiânia, com atendimento de quem entende de assistência técnica.</p>
+          <p class="text-blue-100 leading-relaxed">Smartphones, notebooks, smartwatches e eletrônicos em Goiânia, com atendimento de quem entende de assistência técnica.</p>
         </div>
+        <nav aria-label="Departamentos no rodapé">
+          <h4 class="font-bold mb-3">Departamentos</h4>
+          <ul id="rodapeDepartamentos" class="text-blue-100"></ul>
+        </nav>
         <div>
           <h4 class="font-bold mb-3">Contato</h4>
           <ul class="space-y-2 text-blue-100">
@@ -332,6 +328,7 @@
             <li>Sábado: 08h às 18h</li>
             <li class="pt-1"><a href="#privacidade" onclick="navegarPara('privacidade', event)" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">Política de Privacidade</a></li>
             <li><a href="#termos" onclick="navegarPara('termos', event)" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">Termos de Uso</a></li>
+            <li><a href="#" data-preferencias-cookies class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">Preferências de cookies</a></li>
           </ul>
         </div>
       </div>
@@ -354,53 +351,34 @@
     </svg>
   </a>
 
-  <!-- Supabase (banco de produtos e interesses) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Regras do catálogo (departamentos, marcas, variações, endereços) -->
+  <script src="/catalogo.js"></script>
   <script>
-    const WHATSAPP_NUMERO = "5562984702051";
-    let categoriaAtiva = "todas";
+    const C = window.Catalogo;
+    const SUPABASE_URL = "https://qfsrexipmzuyoszusruf.supabase.co";
+    const SUPABASE_CHAVE_PUBLICA = "sb_publishable_pb7oGB8aXvR40E8Oe6-O3A_N96Rn92c";
+    const cabecalhosBanco = { apikey: SUPABASE_CHAVE_PUBLICA, "Content-Type": "application/json" };
 
-    const categorias = [
-      { id: "todas", nome: "☰ Todos" },
-      { id: "xiaomi", nome: "Xiaomi / Redmi" },
-      { id: "poco", nome: "POCO" },
-      { id: "realme", nome: "Realme" },
-      { id: "samsung", nome: "Samsung" },
-      { id: "motorola-tablets", nome: "Motorola & Tablets" },
-      { id: "outras", nome: "Honor, Infinix & Outras" },
-      { id: "teclado", nome: "Celular de Teclado" },
-      { id: "smartwatch", nome: "Smartwatches" },
-      { id: "audio", nome: "Caixas de Som" }
-    ];
-
-    function gerarImagemProduto(titulo, corFundo = "0055a5") {
-      return `https://placehold.co/600x480/${corFundo}/ffffff?text=${encodeURIComponent(titulo)}`;
+    function gerarImagemProduto(titulo) {
+      return `https://placehold.co/600x600/0055a5/ffffff?text=${encodeURIComponent(titulo)}`;
     }
-
-    // Valor de venda = valor de atacado + acréscimo fixo por tipo
-    // Celular +R$200 • Caixa de som +R$150 • Smartwatch +R$100 • Celular de teclado +R$80
-    const ACRESCIMO = { celular: 200, boombox: 150, relogio: 100, teclado: 80 };
+    const ACRESCIMO = { celular: 200, boombox: 150, relogio: 100, teclado: 80, notebook: 200 };
     function calcularPreco(base, tipo) {
       if (!base || base <= 0) return null;
       return base + (ACRESCIMO[tipo] ?? ACRESCIMO.celular);
     }
-
-    // Escapa texto vindo do banco antes de colocar em innerHTML
     function esc(v) {
       return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
-
     function formatarMoeda(valor) {
       return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
-
-    // Preço no estilo marketplace: R$ grande com centavos menores
-    function precoHTML(valor) {
+    function precoHTML(valor, tamanho = "text-2xl") {
       const [inteiro, centavos] = valor.toFixed(2).split(".");
-      const inteiroFmt = Number(inteiro).toLocaleString("pt-BR");
-      return `<span class="inline-flex items-start leading-none text-slate-900"><span class="text-xs font-semibold mt-1 mr-0.5">R$</span><span class="text-2xl font-bold">${inteiroFmt}</span><span class="text-xs font-semibold mt-1">,${centavos}</span></span>`;
+      return `<span class="inline-flex items-start leading-none text-slate-900"><span class="text-xs font-semibold mt-1 mr-0.5">R$</span><span class="${tamanho} font-bold">${Number(inteiro).toLocaleString("pt-BR")}</span><span class="text-xs font-semibold mt-1">,${centavos}</span></span>`;
     }
 
+    // ---------- Lista de reserva (usada só se o banco não responder) ----------
     let produtos = [
       // XIAOMI / REDMI
       { categoria: "xiaomi", nome: "Xiaomi 17T Pro 5G", info: "512GB • 12GB RAM • Global • Novo Lacrado", preco: calcularPreco(4990, "celular"), foto: "https://nanoreview.net/common/images/phone/xiaomi-17t-pro-mini@2x.jpeg" },
@@ -556,238 +534,462 @@
       { categoria: "audio", nome: "JBL PartyBox 320", info: "Alta Potência • Rodinhas e Alça Telescópica", preco: null, foto: "https://support.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw5bbcbe7f/JBL_PARTYBOX_STAGE_320_HERO_2_47988_x3.png?sw=600&sh=600&sm=fit&sfrm=png" }
     ];
 
-    const barraCategorias = document.getElementById("barraCategorias");
-    const vitrineGrid = document.getElementById("vitrineGrid");
-    const carrossel = document.getElementById("carrosselMaisVendidos");
-    const secaoMaisVendidos = document.getElementById("secaoMaisVendidos");
-    const tituloResultados = document.getElementById("tituloResultados");
-    const inputBusca = document.getElementById("buscaProduto");
-    const selectBuscaCategoria = document.getElementById("buscaCategoria");
-    const checkEstoque = document.getElementById("apenasEstoque");
-    const selectOrdenacao = document.getElementById("ordenacao");
-    const contadorProdutos = document.getElementById("contadorProdutos");
-    const ordemCategoria = id => categorias.findIndex(c => c.id === id);
-    const temPreco = p => p.preco !== null && p.preco !== undefined && p.preco > 0;
+    // Completa cada produto com departamento, marca, modelo e memória
+    function preparar(p) {
+      const preco = p.preco !== undefined ? p.preco : C.precoVenda(p);
+      const item = {
+        id: p.id ?? null, categoria: p.categoria, tipo: p.tipo || (p.categoria === "teclado" ? "teclado" : p.categoria === "audio" ? "boombox" : p.categoria === "smartwatch" ? "relogio" : "celular"),
+        nome: p.nome, info: p.info || "", preco: preco === null || preco === undefined || preco <= 0 ? null : Number(preco),
+        emEstoque: p.emEstoque ?? p.em_estoque ?? true, maisVendido: p.maisVendido ?? p.mais_vendido ?? null,
+        foto: p.foto || gerarImagemProduto(p.nome), ordem: p.ordem ?? 0
+      };
+      item.dep = C.departamentoDe(item);
+      item.marca = C.marcaDe(item);
+      item.modelo = C.modeloBase(item.nome);
+      item.variacao = C.rotuloVariacao(item.nome);
+      item.memoria = C.armazenamentoDe(item);
+      item.busca = C.textoBusca(item);
+      item.url = item.id ? C.urlProduto(item) : C.linkWhatsApp(item);
+      return item;
+    }
+    produtos = produtos.map((p, i) => preparar({ ...p, ordem: i })).filter(p => p.dep);
+
+    const temPreco = p => p.preco !== null && p.preco > 0;
     const estaDisponivel = p => temPreco(p) && p.emEstoque !== false;
 
-    function renderizarBotoesCategorias() {
-      barraCategorias.innerHTML = categorias.map(cat => {
-        const ativo = cat.id === categoriaAtiva;
-        return `<button onclick="selecionarCategoria('${cat.id}')" ${ativo ? 'aria-current="true"' : ""} class="px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm cursor-pointer transition ${ativo ? "text-[#ffaa5a] font-bold border-b-2 border-b-[#ffaa5a]" : "hover:border-white/60"}">${cat.nome}</button>`;
+    // ---------- Estado da vitrine (fica no endereço, para compartilhar e voltar) ----------
+    const FAIXAS = [
+      { id: "0-1000", nome: "Até R$ 1.000", min: 0, max: 1000 },
+      { id: "1000-2000", nome: "R$ 1.000 a 2.000", min: 1000, max: 2000 },
+      { id: "2000-3000", nome: "R$ 2.000 a 3.000", min: 2000, max: 3000 },
+      { id: "3000-", nome: "Acima de R$ 3.000", min: 3000, max: Infinity }
+    ];
+    const estado = { dep: "", marca: "", q: "", memoria: "", preco: "", estoque: false, ordem: "destaques" };
+
+    function lerEndereco() {
+      const partes = location.pathname.split("/").filter(Boolean);
+      const dep = C.DEPARTAMENTOS.find(d => d.id === partes[0]);
+      estado.dep = dep ? dep.id : "";
+      estado.marca = dep && partes[1] ? partes[1] : "";
+      const q = new URLSearchParams(location.search);
+      estado.q = q.get("q") || "";
+      estado.memoria = q.get("memoria") || "";
+      estado.preco = q.get("preco") || "";
+      estado.estoque = q.get("estoque") === "1";
+      estado.ordem = ["menor", "maior", "novidades"].includes(q.get("ordem")) ? q.get("ordem") : "destaques";
+      if (!estado.marca && q.get("marca")) estado.marca = q.get("marca");
+    }
+
+    function montarEndereco() {
+      let caminho = estado.dep ? C.urlDepartamento(estado.dep, estado.marca) : "/";
+      const q = new URLSearchParams();
+      if (estado.q) q.set("q", estado.q);
+      if (!estado.dep && estado.marca) q.set("marca", estado.marca);
+      if (estado.memoria) q.set("memoria", estado.memoria);
+      if (estado.preco) q.set("preco", estado.preco);
+      if (estado.estoque) q.set("estoque", "1");
+      if (estado.ordem !== "destaques") q.set("ordem", estado.ordem);
+      const busca = q.toString();
+      return caminho + (busca ? "?" + busca : "");
+    }
+
+    function atualizarEndereco(novo) {
+      const url = montarEndereco();
+      if (url === location.pathname + location.search) return;
+      if (novo) history.pushState(null, "", url); else history.replaceState(null, "", url);
+    }
+
+    // ---------- Elementos ----------
+    const $ = id => document.getElementById(id);
+    const barraCategorias = $("barraCategorias"), vitrineGrid = $("vitrineGrid");
+    const secoesInicio = $("secoesInicio"), secaoResultados = $("secaoResultados"), tituloInicio = $("tituloInicio"), tituloResultados = $("tituloResultados"), contadorProdutos = $("contadorProdutos");
+    const inputBusca = $("buscaProduto"), selectBuscaCategoria = $("buscaCategoria"), checkEstoque = $("apenasEstoque");
+    const selectOrdenacao = $("ordenacao"), trilha = $("trilha"), filtroMarcas = $("filtroMarcas"), painelFiltros = $("painelFiltros");
+    const filtroMemoria = $("filtroMemoria"), grupoMemoria = $("grupoMemoria"), filtroPreco = $("filtroPreco");
+    const filtrosAtivos = $("filtrosAtivos"), botaoFiltros = $("botaoFiltros"), qtdFiltros = $("qtdFiltros"), sugestoes = $("sugestoesBusca");
+
+    const CHIP = "inline-flex items-center gap-1 min-h-[44px] px-3.5 rounded-full border text-sm font-medium whitespace-nowrap cursor-pointer transition";
+    const chipClasse = ativo => `${CHIP} ${ativo ? "bg-[#0055a5] border-[#0055a5] text-white" : "bg-white border-slate-300 text-slate-700 hover:border-[#0055a5]"}`;
+
+    // ---------- Menu de departamentos ----------
+    function itensMenu() {
+      return C.DEPARTAMENTOS.map(d => ({ nome: d.nome, url: C.urlDepartamento(d.id), ativo: estado.dep === d.id }));
+    }
+    function renderizarMenu() {
+      barraCategorias.innerHTML = itensMenu().map(i =>
+        `<a href="${i.url}" data-rota ${i.ativo ? 'aria-current="page"' : ""} class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition ${i.ativo ? "text-[#ffaa5a] font-bold border-b-2 border-b-[#ffaa5a]" : "hover:border-white/60"}">${esc(i.nome)}</a>`).join("");
+      selectBuscaCategoria.innerHTML = `<option value="">Todas as categorias</option>` + C.DEPARTAMENTOS.map(d => `<option value="${d.id}" ${d.id === estado.dep ? "selected" : ""}>${esc(d.nome)}</option>`).join("");
+      $("rodapeDepartamentos").innerHTML = C.DEPARTAMENTOS.map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">${esc(d.nome)}</a></li>`).join("");
+    }
+
+    // ---------- Busca ----------
+    function buscar(lista, termo) {
+      const palavras = C.palavrasBusca(termo);
+      if (!palavras.length) return { itens: lista, parecidos: false };
+      const todas = lista.filter(p => palavras.every(w => C.bate(p.busca, w)));
+      if (todas.length) return { itens: todas, parecidos: false };
+      // Nada com todas as palavras: mostra os que têm mais palavras em comum
+      const pontuados = lista.map(p => ({ p, n: palavras.filter(w => w.length > 1 && C.bate(p.busca, w)).length })).filter(x => x.n > 0);
+      const melhor = Math.max(0, ...pontuados.map(x => x.n));
+      return { itens: pontuados.filter(x => x.n === melhor).map(x => x.p), parecidos: pontuados.length > 0 };
+    }
+
+    // ---------- Agrupa variações do mesmo modelo em um cartão ----------
+    function agrupar(lista) {
+      const grupos = new Map();
+      lista.forEach(p => {
+        const chave = `${p.dep}|${C.semAcento(p.modelo)}`;
+        if (!grupos.has(chave)) grupos.set(chave, []);
+        grupos.get(chave).push(p);
+      });
+      return [...grupos.values()].map(vs => {
+        vs.sort((a, b) => (temPreco(b) - temPreco(a)) || ((a.preco ?? 0) - (b.preco ?? 0)) || (a.memoria ?? 0) - (b.memoria ?? 0));
+        const precos = vs.filter(temPreco).map(v => v.preco);
+        return {
+          variantes: vs, principal: vs[0], modelo: vs.length > 1 ? vs[0].modelo : vs[0].nome,
+          menorPreco: precos.length ? Math.min(...precos) : null, variosPrecos: new Set(precos).size > 1,
+          maisVendido: Math.min(...vs.map(v => v.maisVendido || 99)), ordem: Math.min(...vs.map(v => v.ordem)),
+          novidade: Math.max(...vs.map(v => v.id || 0)), dep: vs[0].dep
+        };
+      });
+    }
+
+    // Em qualquer ordem, quem está "Valor a confirmar" vai para o fim
+    function ordenar(grupos) {
+      const ordemDep = id => C.DEPARTAMENTOS.findIndex(d => d.id === id);
+      const comparar = {
+        menor: (a, b) => a.menorPreco - b.menorPreco,
+        maior: (a, b) => b.menorPreco - a.menorPreco,
+        novidades: (a, b) => b.novidade - a.novidade,
+        destaques: (a, b) => {
+          const va = a.maisVendido < 99, vb = b.maisVendido < 99;
+          if (va !== vb) return va ? -1 : 1;
+          if (va && vb) return (ordemDep(a.dep) - ordemDep(b.dep)) || (a.maisVendido - b.maisVendido);
+          return a.ordem - b.ordem;
+        }
+      }[estado.ordem] || ((a, b) => a.ordem - b.ordem);
+      return grupos.sort((a, b) => ((a.menorPreco === null) - (b.menorPreco === null)) || comparar(a, b));
+    }
+
+    // ---------- Cartões ----------
+    function fotoHTML(item, classes, prioridade) {
+      const carga = prioridade === "alta" ? 'loading="eager" fetchpriority="high"' : prioridade === "normal" ? 'loading="eager"' : 'loading="lazy"';
+      return `<img src="${esc(item.foto)}" alt="${esc(item.nome)}" width="400" height="400" decoding="async" ${carga} referrerpolicy="no-referrer"
+        onerror="this.onerror=null; this.src='https://placehold.co/600x600/0055a5/ffffff?text=' + encodeURIComponent(this.alt);"
+        class="${classes} object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300">`;
+    }
+    const atributosLink = item => item.id ? `href="${esc(item.url)}"` : `href="${esc(item.url)}" data-pid="${esc(item.nome)}" target="_blank" rel="noopener noreferrer"`;
+    const rotuloCurto = v => (v.variacao || v.nome).replace(/(\d+)GB • (\d+)GB RAM/, "$1GB · $2GB");
+
+    function cardGrupo(g, indice, primeira, nivel = "h2") {
+      const p = g.principal;
+      const disponivel = g.variantes.some(estaDisponivel);
+      const varias = g.variantes.length > 1;
+      const chips = varias ? `<ul class="flex flex-wrap gap-1.5" aria-label="Versões">${g.variantes.slice(0, 4).map(v =>
+        `<li><a ${atributosLink(v)} class="inline-flex items-center min-h-[44px] max-w-[9.5rem] px-2.5 rounded-md border border-slate-300 text-[11px] font-semibold text-slate-700 hover:border-[#0055a5] hover:text-[#0055a5]"><span class="truncate">${esc(rotuloCurto(v))}</span></a></li>`).join("")}${g.variantes.length > 4 ? `<li class="self-center text-[11px] text-slate-500">+${g.variantes.length - 4}</li>` : ""}</ul>` : "";
+      const preco = g.menorPreco !== null
+        ? `${g.variosPrecos ? `<span class="block text-[11px] text-slate-500">a partir de</span>` : ""}${precoHTML(g.menorPreco)}<span class="block text-[10px] text-slate-500 mt-0.5">Valor referencial • varia com o dólar</span>`
+        : `<span class="text-base font-bold text-slate-700">Valor a confirmar</span><span class="block text-[10px] text-slate-500 mt-0.5">Consulte pelo WhatsApp</span>`;
+      const acao = varias && p.id
+        ? `<a href="${esc(p.url)}" class="mt-auto pt-2"><span class="w-full min-h-[44px] flex items-center justify-center rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold py-2 shadow-sm transition">Ver ${g.variantes.length} versões</span></a>`
+        : `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="mt-auto pt-2"><span class="w-full min-h-[44px] flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold py-2 shadow-sm transition">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span></a>`;
+      return `
+        <article class="group w-full flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+          <a ${atributosLink(p)} tabindex="-1" aria-hidden="true" class="relative block aspect-square bg-[#f7f8fa] isolate">
+            ${fotoHTML(p, "w-full h-full p-4", primeira ? "alta" : indice < 2 ? "normal" : "")}
+            ${g.maisVendido < 99 ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#0055a5] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais vendido</span>` : ""}
+          </a>
+          <div class="flex flex-col flex-grow p-3 gap-1.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">${esc(C.nomeMarca(p.marca))}</span>
+            <${nivel} class="text-sm font-semibold leading-snug"><a ${atributosLink(p)} class="linha-2 min-h-[44px] hover:text-[#0055a5] hover:underline">${esc(g.modelo)}</a></${nivel}>
+            ${varias ? chips : `<p class="linha-2 text-[11px] text-slate-500 leading-snug">${esc(p.info)}</p>`}
+            <div class="mt-1">${preco}</div>
+            <p class="text-[11px] font-semibold ${disponivel ? "text-[#007600]" : "text-amber-600"}">${disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
+            <p class="text-[11px] text-slate-600">✔ Novo e lacrado • Pix ou cartão</p>
+            ${acao}
+          </div>
+        </article>`;
+    }
+
+    function secaoDepartamento(dep, grupos, posicao) {
+      const LIMITE = 12;
+      const mostrar = grupos.slice(0, LIMITE);
+      const id = "carrossel-" + dep.id;
+      return `
+        <section aria-labelledby="tit-${dep.id}" class="bg-white rounded-lg shadow-sm p-4">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div class="min-w-0">
+              <h2 id="tit-${dep.id}" class="text-lg sm:text-xl font-extrabold"><a href="${C.urlDepartamento(dep.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline">${esc(dep.nome)}</a></h2>
+              <span class="block text-xs text-slate-500">${grupos.length} ${grupos.length === 1 ? "modelo" : "modelos"}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="${C.urlDepartamento(dep.id)}" data-rota class="hidden sm:inline-flex items-center min-h-[44px] px-3 text-sm font-bold text-[#0055a5] hover:underline">Ver todos</a>
+              <button type="button" data-rolar="${id}" data-dir="-1" aria-label="Ver ${esc(dep.nome)} anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">‹</button>
+              <button type="button" data-rolar="${id}" data-dir="1" aria-label="Ver mais ${esc(dep.nome)}" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">›</button>
+            </div>
+          </div>
+          <div id="${id}" class="flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-smooth pb-1">
+            ${mostrar.map((g, i) => `<div class="snap-start shrink-0 w-40 sm:w-48 flex">${cardGrupo(g, posicao === 0 ? i : 99, posicao === 0 && i === 0, "h3")}</div>`).join("")}
+            <a href="${C.urlDepartamento(dep.id)}" data-rota class="snap-start shrink-0 w-40 sm:w-48 min-h-[44px] flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-300 text-[#0055a5] font-bold hover:border-[#0055a5] hover:bg-[#f5f9fd]">
+              <span class="text-3xl" aria-hidden="true">→</span><span>Ver todos os ${grupos.length}<br>${esc(dep.nome.toLowerCase())}</span>
+            </a>
+          </div>
+        </section>`;
+    }
+
+    // ---------- Filtros ----------
+    function chipsFiltros(base) {
+      // Marcas do departamento (ou de tudo, numa busca)
+      const contagem = new Map();
+      base.forEach(p => contagem.set(p.marca, (contagem.get(p.marca) || 0) + 1));
+      const marcas = [...contagem.entries()].sort((a, b) => b[1] - a[1]);
+      const mostrarMarcas = (estado.dep || estado.q) && marcas.length > 1;
+      filtroMarcas.classList.toggle("hidden", !mostrarMarcas);
+      if (mostrarMarcas) {
+        filtroMarcas.innerHTML = `<button type="button" data-marca="" aria-pressed="${!estado.marca}" class="${chipClasse(!estado.marca)}">Todas</button>` +
+          marcas.map(([m, n]) => `<button type="button" data-marca="${esc(m)}" aria-pressed="${estado.marca === m}" class="${chipClasse(estado.marca === m)}">${esc(C.nomeMarca(m))} <span class="opacity-70 text-xs">${n}</span></button>`).join("");
+      }
+      // Memória (celulares e tablets)
+      const memorias = [...new Set(base.filter(p => p.dep === "celulares" || p.dep === "tablets").map(p => p.memoria).filter(Boolean))].sort((a, b) => a - b);
+      grupoMemoria.classList.toggle("hidden", memorias.length < 2);
+      filtroMemoria.innerHTML = memorias.map(m => {
+        const ativo = estado.memoria === String(m);
+        return `<button type="button" data-memoria="${m}" aria-pressed="${ativo}" class="${chipClasse(ativo)}">${m >= 1024 ? m / 1024 + "TB" : m + "GB"}</button>`;
       }).join("");
-      selectBuscaCategoria.innerHTML = categorias.map(cat => `<option value="${cat.id}" ${cat.id === categoriaAtiva ? "selected" : ""}>${cat.id === "todas" ? "Todos" : cat.nome}</option>`).join("");
+      filtroPreco.innerHTML = FAIXAS.map(f => {
+        const ativo = estado.preco === f.id;
+        return `<button type="button" data-preco="${f.id}" aria-pressed="${ativo}" class="${chipClasse(ativo)}">${f.nome}</button>`;
+      }).join("");
+      checkEstoque.checked = estado.estoque;
+      selectOrdenacao.value = estado.ordem;
+
+      // Pílulas dos filtros escolhidos, com "x" para tirar
+      const ativos = [];
+      if (estado.memoria) ativos.push({ t: (Number(estado.memoria) >= 1024 ? Number(estado.memoria) / 1024 + "TB" : estado.memoria + "GB"), k: "memoria" });
+      if (estado.preco) { const f = FAIXAS.find(x => x.id === estado.preco); if (f) ativos.push({ t: f.nome, k: "preco" }); }
+      if (estado.estoque) ativos.push({ t: "Só disponíveis", k: "estoque" });
+      if (estado.q) ativos.push({ t: `Busca: "${estado.q}"`, k: "q" });
+      filtrosAtivos.classList.toggle("hidden", !ativos.length);
+      filtrosAtivos.innerHTML = ativos.map(a => `<button type="button" data-tirar="${a.k}" class="${CHIP} bg-[#e8f0fa] border-[#bcd3ee] text-[#0055a5]">${esc(a.t)} <span aria-hidden="true" class="text-base leading-none">×</span><span class="sr-only">(remover)</span></button>`).join("") +
+        (ativos.length > 1 ? `<button type="button" data-tirar="tudo" class="min-h-[44px] px-2 text-sm font-semibold text-[#0055a5] underline cursor-pointer">Limpar filtros</button>` : "");
+      const n = ativos.filter(a => a.k !== "q").length;
+      qtdFiltros.textContent = n; qtdFiltros.classList.toggle("hidden", !n);
     }
 
-    function selecionarCategoria(id, e) {
-      if (e) e.preventDefault();
-      navegarPara("catalogo");
-      categoriaAtiva = id;
-      renderizarBotoesCategorias();
+    // ---------- Títulos, trilha e dados da página ----------
+    function definirCabecalho(parecidos) {
+      const dep = C.DEPARTAMENTOS.find(d => d.id === estado.dep);
+      const marca = estado.marca ? C.nomeMarca(estado.marca) : "";
+      let titulo = "Celulares, notebooks e eletrônicos em Goiânia";
+      if (estado.q) titulo = parecidos ? `Nada exato para "${estado.q}" — veja parecidos` : `Resultados para "${estado.q}"`;
+      else if (dep) titulo = marca ? `${dep.nome} ${marca}` : dep.nome;
+      else if (marca) titulo = `Produtos ${marca}`;
+      tituloResultados.textContent = titulo;
+
+      const passos = [`<a href="/" data-rota class="underline hover:text-[#0055a5]">Início</a>`];
+      if (dep) passos.push(marca ? `<a href="${C.urlDepartamento(dep.id)}" data-rota class="underline hover:text-[#0055a5]">${esc(dep.nome)}</a>` : `<span aria-current="page">${esc(dep.nome)}</span>`);
+      if (dep && marca) passos.push(`<span aria-current="page">${esc(marca)}</span>`);
+      trilha.innerHTML = passos.join(` <span aria-hidden="true">›</span> `);
+      trilha.classList.toggle("hidden", !dep);
+
+      const tituloPagina = dep
+        ? `${marca ? `${dep.nome} ${marca} em Goiânia` : dep.titulo} | Bueno Assistência Técnica`
+        : "Bueno | Assistência Técnica - Vitrine de Eletrônicos";
+      document.title = estado.q ? `Busca: ${estado.q} | Bueno Assistência Técnica` : tituloPagina;
+      const canonica = document.querySelector('link[rel="canonical"]');
+      if (canonica) canonica.href = C.SITE + (dep ? C.urlDepartamento(dep.id, estado.marca) : "/");
+    }
+
+    // ---------- Renderização ----------
+    function renderizarProdutos() {
+      renderizarMenu();
+      const naInicial = !estado.dep && !estado.marca && !estado.q && !estado.memoria && !estado.preco && !estado.estoque;
+      secoesInicio.classList.toggle("hidden", !naInicial);
+      secaoResultados.classList.toggle("hidden", naInicial);
+      tituloInicio.classList.toggle("hidden", !naInicial);
+      if (naInicial) {
+        const ordemAntes = estado.ordem; estado.ordem = "destaques";
+        secoesInicio.innerHTML = C.DEPARTAMENTOS.map(d => ({ d, grupos: ordenar(agrupar(produtos.filter(p => p.dep === d.id))) }))
+          .filter(x => x.grupos.length).map((x, i) => secaoDepartamento(x.d, x.grupos, i)).join("");
+        estado.ordem = ordemAntes;
+        definirCabecalho(false);
+        return;
+      }
+
+      // 1) departamento  2) busca  3) marca, memória, preço, estoque
+      let base = produtos.filter(p => !estado.dep || p.dep === estado.dep);
+      const { itens, parecidos } = buscar(base, estado.q);
+      chipsFiltros(itens);
+      const faixa = FAIXAS.find(f => f.id === estado.preco);
+      const filtrados = itens.filter(p =>
+        (!estado.marca || p.marca === estado.marca) &&
+        (!estado.memoria || String(p.memoria) === estado.memoria) &&
+        (!faixa || (temPreco(p) && p.preco >= faixa.min && p.preco < faixa.max)) &&
+        (!estado.estoque || estaDisponivel(p)));
+      const grupos = ordenar(agrupar(filtrados));
+
+      definirCabecalho(parecidos);
+      contadorProdutos.textContent = `${grupos.length} ${grupos.length === 1 ? "modelo" : "modelos"} • ${filtrados.length} ${filtrados.length === 1 ? "opção" : "opções"}`;
+
+      if (!grupos.length) {
+        vitrineGrid.innerHTML = `
+          <div class="col-span-full text-center py-10 px-4">
+            <p class="text-lg font-bold mb-1">Nenhum produto com esses filtros</p>
+            <p class="text-sm text-slate-500 mb-4">Tire algum filtro ou veja um destes departamentos. Se não achar, chame no WhatsApp que a gente procura para você.</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              ${estado.memoria || estado.preco || estado.estoque || estado.marca ? `<button type="button" data-tirar="tudo" class="${chipClasse(true)}">Limpar filtros</button>` : ""}
+              ${C.DEPARTAMENTOS.map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="${chipClasse(false)}">${esc(d.nome)}</a>`).join("")}
+              <a href="#secaoContato" class="${chipClasse(false)}">Pedir um modelo</a>
+            </div>
+          </div>`;
+        return;
+      }
+      vitrineGrid.innerHTML = grupos.map((g, i) => cardGrupo(g, i)).join("");
+    }
+
+    function mudar(alteracoes, { novo = false, rolar = false } = {}) {
+      Object.assign(estado, alteracoes);
+      if (estado.marca && !estado.dep && C.MARCAS_MENU.includes(estado.marca)) estado.dep = "celulares";
+      atualizarEndereco(novo);
+      navegarPara("catalogo", null, false);
       renderizarProdutos();
+      if (rolar) document.getElementById("tituloResultados").scrollIntoView({ block: "start", behavior: reduzirMovimento.matches ? "auto" : "smooth" });
     }
 
-    // Supabase: produtos vêm do banco; a lista acima fica como reserva se o banco não responder
-    const SUPABASE_URL = "https://qfsrexipmzuyoszusruf.supabase.co";
-    const SUPABASE_CHAVE_PUBLICA = "sb_publishable_pb7oGB8aXvR40E8Oe6-O3A_N96Rn92c";
-    const banco = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_CHAVE_PUBLICA) : null;
-
+    // ---------- Banco de dados (Supabase, via REST) ----------
     async function carregarProdutosDoBanco() {
-      if (!banco) return;
       try {
-        const { data, error } = await banco.from("produtos")
-          .select("id,categoria,nome,info,preco_venda,em_estoque,mais_vendido,foto,ordem")
-          .eq("ativo", true).order("ordem", { ascending: true });
-        if (error || !data || data.length === 0) return;
-        produtos = data.map(p => ({
-          id: p.id, categoria: p.categoria, nome: p.nome, info: p.info || "",
-          preco: p.preco_venda === null ? null : Number(p.preco_venda),
-          emEstoque: p.em_estoque, maisVendido: p.mais_vendido || undefined,
-          foto: p.foto || gerarImagemProduto(p.nome)
-        }));
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,em_estoque,mais_vendido,foto,ordem&ativo=eq.true&order=ordem.asc`, { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
+        if (!r.ok) return;
+        const data = await r.json();
+        if (!Array.isArray(data) || !data.length) return;
+        produtos = data.map(preparar).filter(p => p.dep); // celulares de botão ficam fora da vitrine
         renderizarProdutos();
       } catch (e) { /* mantém a lista de reserva */ }
     }
 
     function registrarClique(id) {
       const item = produtos.find(p => String(p.id ?? p.nome) === String(id));
-      if (!banco || !item) return;
-      banco.from("interesses").insert({ tipo: "clique", produto_id: item.id ?? null, produto_nome: item.nome.slice(0, 120) }).then(() => {}, () => {});
+      if (!item) return;
+      fetch(`${SUPABASE_URL}/rest/v1/interesses`, {
+        method: "POST", keepalive: true, headers: { ...cabecalhosBanco, Prefer: "return=minimal" },
+        body: JSON.stringify({ tipo: "clique", produto_id: item.id ?? null, produto_nome: item.nome.slice(0, 120) })
+      }).catch(() => {});
+      if (window.fbq) fbq("track", "Contact");
     }
-    document.addEventListener("click", e => {
-      const a = e.target.closest("a[data-pid]");
-      if (a) registrarClique(a.dataset.pid);
-    });
 
     document.getElementById("formContato").addEventListener("submit", async e => {
       e.preventDefault();
-      const status = document.getElementById("contatoStatus");
+      const status = $("contatoStatus");
       const botao = e.target.querySelector("button[type=submit]");
-      const nome = document.getElementById("contatoNome").value.trim();
-      const telefone = document.getElementById("contatoTelefone").value.trim();
-      const mensagem = document.getElementById("contatoMensagem").value.trim();
+      const nome = $("contatoNome").value.trim(), telefone = $("contatoTelefone").value.trim(), mensagem = $("contatoMensagem").value.trim();
       const mostrar = (txt, ok) => { status.textContent = txt; status.className = "text-sm font-semibold " + (ok ? "text-[#007600]" : "text-red-600"); };
-      if (!banco) { mostrar("Não foi possível enviar agora. Chame no WhatsApp (62) 98470-2051.", false); return; }
       botao.disabled = true;
-      let error = null;
+      let erro = null;
       try {
-        ({ error } = await banco.from("interesses").insert({ tipo: "contato", nome, telefone, mensagem: mensagem || null }));
-      } catch (err) { error = err; }
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/interesses`, { method: "POST", headers: { ...cabecalhosBanco, Prefer: "return=minimal" }, body: JSON.stringify({ tipo: "contato", nome, telefone, mensagem: mensagem || null }) });
+        if (!r.ok) erro = (await r.json().catch(() => ({}))).message || "erro";
+      } catch (err) { erro = "erro"; }
       botao.disabled = false;
-      if (error) { mostrar("Não foi possível enviar agora. Chame no WhatsApp (62) 98470-2051.", false); return; }
+      if (erro) { mostrar(/Muitos envios/.test(erro) ? "Você já enviou alguns pedidos agora. Aguarde um pouco ou chame no WhatsApp (62) 98470-2051." : "Não foi possível enviar agora. Chame no WhatsApp (62) 98470-2051.", false); return; }
       e.target.reset();
       mostrar("Recebemos seu contato! Vamos te chamar no WhatsApp em breve.", true);
+      if (window.fbq) fbq("track", "Lead");
     });
-
-    function linkWhatsApp(item) {
-      const disponivel = temPreco(item);
-      const precoTexto = disponivel ? formatarMoeda(item.preco) : "a confirmar";
-      const mensagem = disponivel
-        ? `Olá, Bueno Assistência Técnica! Tenho interesse neste produto da vitrine:\n\n📱 *Produto:* ${item.nome}\n📋 *Detalhes:* ${item.info}\n💰 *Valor no catálogo:* ${precoTexto}\n\nPoderia confirmar a disponibilidade e o valor atualizado conforme o dólar?`
-        : `Olá, Bueno Assistência Técnica! Gostaria de consultar disponibilidade e valor do:\n\n📱 *Produto:* ${item.nome}\n📋 *Detalhes:* ${item.info}`;
-      return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
-    }
-
-    // prioridade: "alta" só para as primeiras fotos visíveis (melhora o LCP); o resto carrega sob demanda
-    function fotoHTML(item, classes, prioridade) {
-      const carga = prioridade === "alta" ? 'loading="eager" fetchpriority="high"' : prioridade === "normal" ? 'loading="eager"' : 'loading="lazy"';
-      return `<img src="${esc(item.foto || gerarImagemProduto(item.nome))}" alt="${esc(item.nome)}" width="400" height="400" decoding="async" ${carga} referrerpolicy="no-referrer"
-        onerror="this.onerror=null; this.src='https://placehold.co/600x480/0055a5/ffffff?text=' + encodeURIComponent(this.alt);"
-        class="${classes} object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300">`;
-    }
-
-    // Card no estilo marketplace
-    function cardProduto(item, indice) {
-      const disponivel = estaDisponivel(item);
-      const comPreco = temPreco(item);
-      const link = linkWhatsApp(item);
-      return `
-        <article class="group flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
-          <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" title="Pedir ${esc(item.nome)} pelo WhatsApp" class="relative block aspect-square bg-[#f7f8fa] isolate">
-            ${fotoHTML(item, "w-full h-full p-4", indice < 2 ? "normal" : "")}
-            ${item.maisVendido ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#0055a5] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais vendido</span>` : ""}
-          </a>
-          <div class="flex flex-col flex-grow p-3 gap-1.5">
-            <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" class="linha-2 min-h-[44px] text-sm font-semibold leading-snug hover:text-[#0055a5] hover:underline">${esc(item.nome)}</a>
-            <p class="linha-2 text-[11px] text-slate-500 leading-snug">${esc(item.info)}</p>
-            <div class="mt-1">
-              ${comPreco
-                ? `${precoHTML(item.preco)}<span class="block text-[10px] text-slate-500 mt-0.5">Valor referencial • varia com o dólar</span>`
-                : `<span class="text-base font-bold text-slate-700">Valor a confirmar</span><span class="block text-[10px] text-slate-500 mt-0.5">Consulte pelo WhatsApp</span>`}
-            </div>
-            <ul class="text-[11px] space-y-0.5 mt-0.5">
-              <li class="${disponivel ? "text-[#007600] font-semibold" : "text-amber-600 font-semibold"}">${disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</li>
-              <li class="text-slate-600">✔ Novo e lacrado</li>
-              <li class="text-slate-600">✔ Pix ou cartão parcelado</li>
-            </ul>
-            <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" class="mt-auto pt-2">
-              <span class="w-full min-h-[44px] flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold py-2 shadow-sm transition">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span>
-            </a>
-          </div>
-        </article>`;
-    }
-
-    function cardMaisVendido(item, indice) {
-      const link = linkWhatsApp(item);
-      return `
-        <a href="${esc(link)}" data-pid="${esc(item.id ?? item.nome)}" target="_blank" rel="noopener noreferrer" class="group snap-start shrink-0 w-36 sm:w-44 flex flex-col gap-1.5">
-          <span class="relative block aspect-square bg-[#f7f8fa] rounded-md isolate overflow-hidden">${fotoHTML(item, "w-full h-full p-3", indice === 0 ? "alta" : indice < 3 ? "normal" : "")}</span>
-          <span class="linha-2 text-xs font-semibold leading-snug group-hover:text-[#0055a5] group-hover:underline">${esc(item.nome)}</span>
-          ${temPreco(item) ? precoHTML(item.preco) : `<span class="text-sm font-bold text-slate-700">Valor a confirmar</span>`}
-        </a>`;
-    }
-
-    function renderizarProdutos() {
-      const termo = inputBusca.value.toLowerCase().trim();
-      const filtrarEstoque = checkEstoque.checked;
-      const ordem = selectOrdenacao.value;
-
-      // Mais vendidos: página inicial, sem busca e sem filtro
-      const mostrarDestaques = categoriaAtiva === "todas" && !termo && !filtrarEstoque;
-      secaoMaisVendidos.classList.toggle("hidden", !mostrarDestaques);
-      if (mostrarDestaques) {
-        const destaques = produtos.filter(p => p.maisVendido)
-          .sort((a, b) => (ordemCategoria(a.categoria) - ordemCategoria(b.categoria)) || (a.maisVendido - b.maisVendido));
-        carrossel.innerHTML = destaques.map((p, i) => cardMaisVendido(p, i)).join("");
-      }
-
-      const filtrados = produtos.filter(p => {
-        const bateCategoria = categoriaAtiva === "todas" || p.categoria === categoriaAtiva;
-        const bateTexto = !termo || p.nome.toLowerCase().includes(termo) || p.info.toLowerCase().includes(termo);
-        return bateCategoria && bateTexto && (!filtrarEstoque || estaDisponivel(p));
-      });
-
-      if (ordem === "menor" || ordem === "maior") {
-        filtrados.sort((a, b) => {
-          if (temPreco(a) !== temPreco(b)) return temPreco(a) ? -1 : 1;
-          if (!temPreco(a)) return 0;
-          return ordem === "menor" ? a.preco - b.preco : b.preco - a.preco;
-        });
-      } else {
-        // Destaques: mais vendidos primeiro (na ordem das categorias e do ranking)
-        filtrados.sort((a, b) => {
-          const va = a.maisVendido || 99, vb = b.maisVendido || 99;
-          if ((va < 99) !== (vb < 99)) return va < 99 ? -1 : 1;
-          if (va < 99 && vb < 99) return (ordemCategoria(a.categoria) - ordemCategoria(b.categoria)) || (va - vb);
-          return 0;
-        });
-      }
-
-      const cat = categorias.find(c => c.id === categoriaAtiva);
-      tituloResultados.textContent = termo ? `Resultados para "${inputBusca.value.trim()}"` : (categoriaAtiva === "todas" ? "Todos os produtos" : cat.nome);
-      contadorProdutos.textContent = `${filtrados.length} ${filtrados.length === 1 ? "produto" : "produtos"}`;
-
-      if (filtrados.length === 0) {
-        vitrineGrid.innerHTML = `
-          <div class="col-span-full text-center py-12 px-4">
-            <p class="text-lg font-bold mb-1">Nenhum produto encontrado</p>
-            <p class="text-sm text-slate-500">Tente buscar por outro modelo ou escolha "Todos" nas categorias. Se não achar, chame no WhatsApp que a gente procura para você.</p>
-          </div>`;
-        return;
-      }
-      vitrineGrid.innerHTML = filtrados.map((p, i) => cardProduto(p, i)).join("");
-    }
 
     const WA_SVG = `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>`;
 
-    // Navegação entre Vitrine, Política de Privacidade e Termos
+    // ---------- Sugestões enquanto digita ----------
+    let tempoBusca = null;
+    function mostrarSugestoes() {
+      const termo = inputBusca.value.trim();
+      if (termo.length < 2) { sugestoes.classList.add("hidden"); return; }
+      const deps = C.DEPARTAMENTOS.filter(d => C.palavrasBusca(termo).every(w => C.bate(C.semAcento(d.nome + " " + d.busca), w)));
+      const grupos = agrupar(buscar(produtos, termo).itens).slice(0, 6);
+      if (!grupos.length && !deps.length) { sugestoes.classList.add("hidden"); return; }
+      sugestoes.innerHTML =
+        deps.map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="flex items-center min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 border-b border-slate-100">Ver ${esc(d.nome)}</a>`).join("") +
+        grupos.map(g => `<a ${atributosLink(g.principal)} class="flex items-center gap-3 min-h-[52px] px-3 py-1.5 text-sm hover:bg-slate-100 border-b border-slate-100">
+          <img src="${esc(g.principal.foto)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" class="w-10 h-10 object-contain shrink-0">
+          <span class="min-w-0 flex-1"><span class="block truncate font-semibold">${esc(g.modelo)}</span><span class="block text-xs text-slate-500">${g.menorPreco !== null ? (g.variosPrecos ? "a partir de " : "") + formatarMoeda(g.menorPreco) : "Valor a confirmar"}</span></span></a>`).join("") +
+        `<button type="submit" class="w-full text-left min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 cursor-pointer">Ver todos os resultados para "${esc(termo)}"</button>`;
+      sugestoes.classList.remove("hidden");
+    }
+    inputBusca.addEventListener("input", () => { clearTimeout(tempoBusca); tempoBusca = setTimeout(mostrarSugestoes, 120); });
+    inputBusca.addEventListener("keydown", e => { if (e.key === "Escape") sugestoes.classList.add("hidden"); });
+    document.addEventListener("click", e => { if (!e.target.closest("#formBusca")) sugestoes.classList.add("hidden"); });
+    $("formBusca").addEventListener("submit", e => {
+      e.preventDefault();
+      sugestoes.classList.add("hidden");
+      inputBusca.blur();
+      mudar({ q: inputBusca.value.trim(), dep: selectBuscaCategoria.value || (inputBusca.value.trim() ? "" : estado.dep), marca: "", memoria: "", preco: "" }, { novo: true, rolar: true });
+    });
+
+    // ---------- Cliques: links internos sem recarregar, filtros, WhatsApp ----------
+    document.addEventListener("click", e => {
+      const wa = e.target.closest("a[data-pid]");
+      if (wa) registrarClique(wa.dataset.pid);
+      const rota = e.target.closest("a[data-rota]");
+      if (rota && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+        e.preventDefault();
+        sugestoes.classList.add("hidden");
+        history.pushState(null, "", rota.getAttribute("href"));
+        lerEndereco();
+        inputBusca.value = estado.q;
+        navegarPara("catalogo", null, false);
+        renderizarProdutos();
+        if (rota.closest("#barraCategorias, #trilha, #vitrineGrid, #sugestoesBusca, #secoesInicio, footer") && !secaoResultados.classList.contains("hidden")) tituloResultados.scrollIntoView({ block: "start" });
+        else rolarParaTopo();
+        return;
+      }
+      const b = e.target.closest("[data-marca],[data-memoria],[data-preco],[data-tirar]");
+      if (!b) return;
+      if (b.dataset.marca !== undefined) mudar({ marca: b.dataset.marca });
+      else if (b.dataset.memoria !== undefined) mudar({ memoria: estado.memoria === b.dataset.memoria ? "" : b.dataset.memoria });
+      else if (b.dataset.preco !== undefined) mudar({ preco: estado.preco === b.dataset.preco ? "" : b.dataset.preco });
+      else if (b.dataset.tirar === "tudo") { inputBusca.value = ""; mudar({ memoria: "", preco: "", estoque: false, marca: "", q: "" }); }
+      else if (b.dataset.tirar === "q") { inputBusca.value = ""; mudar({ q: "" }); }
+      else mudar({ [b.dataset.tirar]: b.dataset.tirar === "estoque" ? false : "" });
+    });
+    checkEstoque.addEventListener("change", () => mudar({ estoque: checkEstoque.checked }));
+    selectOrdenacao.addEventListener("change", () => mudar({ ordem: selectOrdenacao.value }));
+    selectBuscaCategoria.addEventListener("change", () => { if (!inputBusca.value.trim()) mudar({ dep: selectBuscaCategoria.value, marca: "" }, { novo: true }); });
+    botaoFiltros.addEventListener("click", () => {
+      const abrir = painelFiltros.classList.contains("hidden");
+      painelFiltros.classList.toggle("hidden", !abrir);
+      painelFiltros.classList.toggle("flex", abrir);
+      botaoFiltros.setAttribute("aria-expanded", String(abrir));
+    });
+    window.addEventListener("popstate", () => { lerEndereco(); inputBusca.value = estado.q; navegarPara(location.hash === "#privacidade" ? "privacidade" : location.hash === "#termos" ? "termos" : "catalogo", null, false); renderizarProdutos(); });
+
+    // ---------- Navegação entre Vitrine, Política de Privacidade e Termos ----------
     const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
     function rolarParaTopo() { window.scrollTo({ top: 0, behavior: reduzirMovimento.matches ? "auto" : "smooth" }); }
-    document.querySelectorAll("[data-carrossel]").forEach(b => b.addEventListener("click", () => {
-      carrossel.scrollBy({ left: Number(b.dataset.carrossel) * carrossel.clientWidth * 0.85, behavior: reduzirMovimento.matches ? "auto" : "smooth" });
-    }));
-    // Guarda a altura do cabeçalho fixo para o foco e as âncoras não ficarem escondidos atrás dele
-    const topoFixo = document.getElementById("inicio");
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-rolar]");
+      if (!b) return;
+      const faixa = document.getElementById(b.dataset.rolar);
+      faixa.scrollBy({ left: Number(b.dataset.dir) * faixa.clientWidth * 0.85, behavior: reduzirMovimento.matches ? "auto" : "smooth" });
+    });
+    const topoFixo = $("inicio");
     const medirTopo = () => document.documentElement.style.setProperty("--altura-topo", (topoFixo.offsetHeight + 8) + "px");
     medirTopo(); window.addEventListener("resize", medirTopo);
 
-    function navegarPara(pagina, e) {
+    function navegarPara(pagina, e, rolar = true) {
       if (e) e.preventDefault();
-      const viewCatalogo = document.getElementById("viewCatalogo");
-      const viewPrivacidade = document.getElementById("viewPrivacidade");
-      const viewTermos = document.getElementById("viewTermos");
-
-      viewCatalogo.classList.add("hidden");
-      viewPrivacidade.classList.add("hidden");
-      viewTermos.classList.add("hidden");
-
-      if (pagina === "privacidade") {
-        viewPrivacidade.classList.remove("hidden");
-      } else if (pagina === "termos") {
-        viewTermos.classList.remove("hidden");
-      } else {
-        viewCatalogo.classList.remove("hidden");
-      }
-      rolarParaTopo();
+      $("viewCatalogo").classList.toggle("hidden", pagina === "privacidade" || pagina === "termos");
+      $("viewPrivacidade").classList.toggle("hidden", pagina !== "privacidade");
+      $("viewTermos").classList.toggle("hidden", pagina !== "termos");
+      if (pagina === "privacidade" || pagina === "termos") { if (location.hash !== "#" + pagina) history.pushState(null, "", "#" + pagina); }
+      else if (location.hash === "#privacidade" || location.hash === "#termos") history.pushState(null, "", location.pathname + location.search);
+      if (rolar) rolarParaTopo();
     }
 
-    inputBusca.addEventListener("input", renderizarProdutos);
-    checkEstoque.addEventListener("change", renderizarProdutos);
-    selectOrdenacao.addEventListener("change", renderizarProdutos);
-    selectBuscaCategoria.addEventListener("change", () => selecionarCategoria(selectBuscaCategoria.value));
-
-    // Inicializa a vitrine
-    renderizarBotoesCategorias();
+    // ---------- Início ----------
+    lerEndereco();
+    inputBusca.value = estado.q;
     renderizarProdutos();
+    if (location.hash === "#privacidade" || location.hash === "#termos") navegarPara(location.hash.slice(1));
     carregarProdutosDoBanco();
   </script>
 
