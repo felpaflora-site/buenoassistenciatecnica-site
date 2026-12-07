@@ -1,4 +1,8 @@
 .mcp.json
 .claude
-.omc
+node_modules
+package.json
+package-lock.json
+tailwind.config.js
+estilos-fonte.css
 supabase
