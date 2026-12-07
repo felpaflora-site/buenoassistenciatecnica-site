@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /api/
+# Filtros, ordenação e busca (?memoria=, ?preco=, ?ordem=, ?q=) não precisam ser rastreados
+Disallow: /*?
 
 Sitemap: https://buenoassistenciatecnica.com.br/sitemap.xml
