@@ -28,12 +28,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0055a5">
-  <meta name="description" content="Bueno | Assistência Técnica - Vitrine de eletrônicos, smartphones, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
+  <meta name="description" content="Bueno | Assistência Técnica - Vitrine de eletrônicos, smartphones, notebooks, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
   <meta name="google-site-verification" content="fNAVzwwEb54KgLtXEGjyAe1NsbSb7ryt3ZjdYsg45u8" />
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Bueno | Assistência Técnica - Vitrine de Eletrônicos">
-  <meta property="og:description" content="Vitrine de eletrônicos, smartphones, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
+  <meta property="og:description" content="Vitrine de eletrônicos, smartphones, notebooks, smartwatches e caixas de som em Goiânia. Confira fotos, especificações e valores.">
   <meta property="og:url" content="https://buenoassistenciatecnica.com.br/">
   <meta property="og:image" content="https://buenoassistenciatecnica.com.br/logo.png">
   <link rel="canonical" href="https://buenoassistenciatecnica.com.br/">
@@ -314,7 +314,7 @@
             <span class="text-2xl font-black tracking-tight">BUENO</span>
             <span class="text-[9px] font-extrabold tracking-[0.2em] text-[#ffaa5a] mt-0.5">ASSISTÊNCIA TÉCNICA</span>
           </div>
-          <p class="text-blue-100 leading-relaxed">Smartphones, smartwatches e eletrônicos em Goiânia, com atendimento de quem entende de assistência técnica.</p>
+          <p class="text-blue-100 leading-relaxed">Smartphones, notebooks, smartwatches e eletrônicos em Goiânia, com atendimento de quem entende de assistência técnica.</p>
         </div>
         <div>
           <h4 class="font-bold mb-3">Contato</h4>
@@ -370,7 +370,8 @@
       { id: "outras", nome: "Honor, Infinix & Outras" },
       { id: "teclado", nome: "Celular de Teclado" },
       { id: "smartwatch", nome: "Smartwatches" },
-      { id: "audio", nome: "Caixas de Som" }
+      { id: "audio", nome: "Caixas de Som" },
+      { id: "notebooks", nome: "Notebooks" }
     ];
 
     function gerarImagemProduto(titulo, corFundo = "0055a5") {
@@ -379,7 +380,7 @@
 
     // Valor de venda = valor de atacado + acréscimo fixo por tipo
     // Celular +R$200 • Caixa de som +R$150 • Smartwatch +R$100 • Celular de teclado +R$80
-    const ACRESCIMO = { celular: 200, boombox: 150, relogio: 100, teclado: 80 };
+    const ACRESCIMO = { celular: 200, boombox: 150, relogio: 100, teclado: 80, notebook: 200 };
     function calcularPreco(base, tipo) {
       if (!base || base <= 0) return null;
       return base + (ACRESCIMO[tipo] ?? ACRESCIMO.celular);

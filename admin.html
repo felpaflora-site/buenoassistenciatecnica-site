@@ -62,7 +62,7 @@
         <button id="botaoSalvarTudo" class="px-4 py-2 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold cursor-pointer">Salvar alterações (<span id="qtdAlterados">0</span>)</button>
         <span id="statusProdutos" class="text-sm font-semibold"></span>
       </div>
-      <p class="text-xs text-slate-500">Digite o <strong>valor de atacado</strong>; o site soma sozinho: celular e tablet +R$200, caixa de som +R$150, smartwatch +R$100, celular de teclado +R$80. Produto sem valor aparece como "Valor a confirmar".</p>
+      <p class="text-xs text-slate-500">Digite o <strong>valor de atacado</strong>; o site soma sozinho: celular e tablet +R$200, caixa de som +R$150, smartwatch +R$100, celular de teclado +R$80, notebook +R$200. Produto sem valor aparece como "Valor a confirmar".</p>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead class="text-slate-500 border-b">
@@ -116,11 +116,11 @@
     const CATEGORIAS = [
       ["xiaomi", "Xiaomi / Redmi"], ["poco", "POCO"], ["realme", "Realme"], ["samsung", "Samsung"],
       ["motorola-tablets", "Motorola & Tablets"], ["outras", "Honor, Infinix & Outras"], ["teclado", "Celular de Teclado"],
-      ["smartwatch", "Smartwatches"], ["audio", "Caixas de Som"]
+      ["smartwatch", "Smartwatches"], ["audio", "Caixas de Som"], ["notebooks", "Notebooks"]
     ];
-    const TIPOS = [["celular", "Celular/Tablet (+200)"], ["boombox", "Caixa de som (+150)"], ["relogio", "Smartwatch (+100)"], ["teclado", "Teclado (+80)"]];
-    const ACRESCIMO = { celular: 200, boombox: 150, relogio: 100, teclado: 80 };
-    const TIPO_PADRAO = { smartwatch: "relogio", audio: "boombox", teclado: "teclado" };
+    const TIPOS = [["celular", "Celular/Tablet (+200)"], ["boombox", "Caixa de som (+150)"], ["relogio", "Smartwatch (+100)"], ["teclado", "Teclado (+80)"], ["notebook", "Notebook (+200)"]];
+    const ACRESCIMO = { celular: 200, boombox: 150, relogio: 100, teclado: 80, notebook: 200 };
+    const TIPO_PADRAO = { smartwatch: "relogio", audio: "boombox", teclado: "teclado", notebooks: "notebook" };
 
     let produtos = [];
     const alterados = new Map(); // id -> campos alterados
