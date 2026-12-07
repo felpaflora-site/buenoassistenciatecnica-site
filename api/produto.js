@@ -38,26 +38,26 @@ function cabecalho() {
 
 function rodape() {
   return `
-  <footer class="mt-10 text-white">
-    <div class="bg-[#0055a5]">
+  <footer class="mt-10 text-[#003a73]">
+    <div class="bg-[#ffaa5a]">
       <div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
         <div>
-          <img src="/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" loading="lazy" decoding="async" class="h-12 w-auto rounded-md mb-3">
-          <p class="text-blue-100">Rua FN21, Quadra 15, Lote 26 — Jardim Fonte Nova, Goiânia - GO</p>
+          <img src="/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" loading="lazy" decoding="async" class="h-12 w-auto -ml-2 mb-3">
+          <p class="text-[#003a73]">Rua FN21, Quadra 15, Lote 26 — Jardim Fonte Nova, Goiânia - GO</p>
         </div>
-        <nav aria-label="Departamentos no rodapé"><h2 class="font-bold mb-2">Departamentos</h2><ul class="text-blue-100">
-          ${C.DEPARTAMENTOS.map(d => `<li><a href="${C.urlDepartamento(d.id)}" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">${esc(d.nome)}</a></li>`).join("")}
+        <nav aria-label="Departamentos no rodapé"><h2 class="font-extrabold text-[#0055a5] mb-2">Departamentos</h2><ul class="text-[#003a73]">
+          ${C.DEPARTAMENTOS.map(d => `<li><a href="${C.urlDepartamento(d.id)}" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">${esc(d.nome)}</a></li>`).join("")}
         </ul></nav>
-        <div><h2 class="font-bold mb-2">Atendimento</h2><ul class="text-blue-100">
+        <div><h2 class="font-extrabold text-[#0055a5] mb-2">Atendimento</h2><ul class="text-[#003a73]">
           <li>Segunda a sexta: 13h às 18h • Sábado: 08h às 18h</li>
-          <li><a href="https://wa.me/${C.WHATSAPP}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">📱 WhatsApp: (62) 98470-2051</a></li>
-          <li><a href="/#privacidade" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">Política de Privacidade</a></li>
-          <li><a href="/#termos" class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">Termos de Uso</a></li>
-          <li><a href="#" data-preferencias-cookies class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">Preferências de cookies</a></li>
+          <li><a href="https://wa.me/${C.WHATSAPP}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">📱 WhatsApp: (62) 98470-2051</a></li>
+          <li><a href="/#privacidade" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Política de Privacidade</a></li>
+          <li><a href="/#termos" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Termos de Uso</a></li>
+          <li><a href="#" data-preferencias-cookies class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Preferências de cookies</a></li>
         </ul></div>
       </div>
     </div>
-    <div class="bg-[#003a73] text-center text-xs text-blue-100 pt-4 px-4 rodape-seguro">&copy; 2026 <strong class="text-white">Bueno | Assistência Técnica</strong>. Todos os direitos reservados.</div>
+    <div class="bg-[#0055a5] text-center text-xs text-white/90 pt-4 px-4 rodape-seguro">&copy; 2026 <strong class="text-white">Bueno | Assistência Técnica</strong>. Todos os direitos reservados.</div>
   </footer>`;
 }
 
