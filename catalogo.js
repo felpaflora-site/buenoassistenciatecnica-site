@@ -7,14 +7,13 @@
   // Departamentos (o que o cliente procura), na ordem do menu
   const DEPARTAMENTOS = [
     { id: "celulares", nome: "Celulares", titulo: "Celulares novos e lacrados em Goiânia", busca: "celular celulares smartphone telefone" },
-    { id: "notebooks", nome: "Notebooks", titulo: "Notebooks novos em Goiânia", busca: "notebook notebooks laptop computador pc" },
     { id: "tablets", nome: "Tablets", titulo: "Tablets novos em Goiânia", busca: "tablet tablets pad" },
-    { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatches e relógios inteligentes em Goiânia", busca: "smartwatch smartwatches relogio relogios watch pulseira band" },
+    { id: "notebooks", nome: "Notebooks", titulo: "Notebooks novos em Goiânia", busca: "notebook notebooks laptop computador pc" },
     { id: "caixas-de-som", nome: "Caixas de som", titulo: "Caixas de som JBL em Goiânia", busca: "caixa caixas som boombox partybox jbl audio" },
-    { id: "celulares-de-teclado", nome: "Celulares de teclado", titulo: "Celulares de teclado (botão) em Goiânia", busca: "teclado botao flip idoso simples basico" }
+    { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatches e relógios inteligentes em Goiânia", busca: "smartwatch smartwatches relogio relogios watch pulseira band" }
   ];
 
-  // Atalhos de marca no menu (filtram a lista de Celulares, sem separar a vitrine)
+  // Marcas de celular com página própria (/celulares/xiaomi...); no menu ficam só os departamentos
   const MARCAS_MENU = ["xiaomi", "poco", "realme", "samsung"];
 
   const NOME_MARCA = {
@@ -33,7 +32,7 @@
   }
 
   function departamentoDe(p) {
-    if (p.tipo === "teclado" || p.categoria === "teclado") return "celulares-de-teclado";
+    if (p.tipo === "teclado" || p.categoria === "teclado") return null; // celulares de botão não aparecem na vitrine
     if (p.categoria === "notebooks" || p.tipo === "notebook") return "notebooks";
     if (p.categoria === "smartwatch" || p.tipo === "relogio") return "smartwatches";
     if (p.categoria === "audio" || p.tipo === "boombox") return "caixas-de-som";

@@ -9,11 +9,11 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/:d(celulares|notebooks|tablets|smartwatches|caixas-de-som|celulares-de-teclado)",
+      "source": "/:d(celulares|tablets|notebooks|caixas-de-som|smartwatches)",
       "destination": "/api/pagina?d=:d"
     },
     {
-      "source": "/:d(celulares|notebooks|tablets|smartwatches|caixas-de-som|celulares-de-teclado)/:m",
+      "source": "/:d(celulares|tablets|notebooks|caixas-de-som|smartwatches)/:m",
       "destination": "/api/pagina?d=:d&m=:m"
     }
   ],

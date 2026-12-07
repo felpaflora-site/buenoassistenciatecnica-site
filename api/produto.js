@@ -10,11 +10,7 @@ function precoGrande(v) {
 }
 
 function cabecalho() {
-  const menu = [{ nome: "☰ Todos", url: "/" }];
-  C.DEPARTAMENTOS.forEach(d => {
-    menu.push({ nome: d.nome, url: C.urlDepartamento(d.id) });
-    if (d.id === "celulares") C.MARCAS_MENU.forEach(m => menu.push({ nome: C.nomeMarca(m), url: C.urlDepartamento("celulares", m) }));
-  });
+  const menu = C.DEPARTAMENTOS.map(d => ({ nome: d.nome, url: C.urlDepartamento(d.id) }));
   return `
   <header id="inicio" class="w-full sticky top-0 z-40 shadow-md bg-[#0055a5] topo-seguro">
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap md:flex-nowrap items-center gap-x-3 lg:gap-x-4 gap-y-2">

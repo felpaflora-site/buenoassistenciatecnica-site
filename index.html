@@ -146,28 +146,17 @@
     </section>
 
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-5 space-y-5">
+      <h1 id="tituloInicio" class="text-xl sm:text-2xl font-extrabold leading-tight">Celulares, notebooks e eletrônicos em Goiânia</h1>
 
-      <!-- Vitrine de mais vendidos (só na página inicial, sem busca) -->
-      <section id="secaoMaisVendidos" class="bg-white rounded-lg shadow-sm p-4">
-        <div class="flex items-center justify-between gap-3 mb-3">
-          <div class="min-w-0">
-            <h2 class="text-lg sm:text-xl font-extrabold">🔥 Mais vendidos</h2>
-            <span class="hidden sm:block text-xs text-slate-500">Os modelos mais procurados de cada categoria</span>
-          </div>
-          <div class="flex gap-2 shrink-0">
-            <button type="button" data-carrossel="-1" aria-label="Ver mais vendidos anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">‹</button>
-            <button type="button" data-carrossel="1" aria-label="Ver próximos mais vendidos" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">›</button>
-          </div>
-        </div>
-        <div id="carrosselMaisVendidos" class="flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-smooth pb-1"></div>
-      </section>
+      <!-- Página inicial: uma vitrine por departamento (mais vendidos primeiro, sem preço no fim) -->
+      <div id="secoesInicio" class="space-y-5"></div>
 
       <!-- Resultados -->
-      <section aria-labelledby="tituloResultados" class="bg-white rounded-lg shadow-sm p-4">
+      <section id="secaoResultados" aria-labelledby="tituloResultados" class="bg-white rounded-lg shadow-sm p-4">
         <nav id="trilha" aria-label="Você está em" class="hidden text-xs text-slate-500 mb-1"></nav>
         <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div class="min-w-0">
-            <h1 id="tituloResultados" class="text-lg sm:text-2xl font-extrabold leading-tight">Celulares, notebooks e eletrônicos em Goiânia</h1>
+            <h1 id="tituloResultados" class="text-lg sm:text-2xl font-extrabold leading-tight">Resultados</h1>
             <span id="contadorProdutos" class="text-xs text-slate-500" aria-live="polite">0 produtos</span>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-sm max-w-full">
@@ -563,7 +552,7 @@
       item.url = item.id ? C.urlProduto(item) : C.linkWhatsApp(item);
       return item;
     }
-    produtos = produtos.map((p, i) => preparar({ ...p, ordem: i }));
+    produtos = produtos.map((p, i) => preparar({ ...p, ordem: i })).filter(p => p.dep);
 
     const temPreco = p => p.preco !== null && p.preco > 0;
     const estaDisponivel = p => temPreco(p) && p.emEstoque !== false;
@@ -612,8 +601,8 @@
 
     // ---------- Elementos ----------
     const $ = id => document.getElementById(id);
-    const barraCategorias = $("barraCategorias"), vitrineGrid = $("vitrineGrid"), carrossel = $("carrosselMaisVendidos");
-    const secaoMaisVendidos = $("secaoMaisVendidos"), tituloResultados = $("tituloResultados"), contadorProdutos = $("contadorProdutos");
+    const barraCategorias = $("barraCategorias"), vitrineGrid = $("vitrineGrid");
+    const secoesInicio = $("secoesInicio"), secaoResultados = $("secaoResultados"), tituloInicio = $("tituloInicio"), tituloResultados = $("tituloResultados"), contadorProdutos = $("contadorProdutos");
     const inputBusca = $("buscaProduto"), selectBuscaCategoria = $("buscaCategoria"), checkEstoque = $("apenasEstoque");
     const selectOrdenacao = $("ordenacao"), trilha = $("trilha"), filtroMarcas = $("filtroMarcas"), painelFiltros = $("painelFiltros");
     const filtroMemoria = $("filtroMemoria"), grupoMemoria = $("grupoMemoria"), filtroPreco = $("filtroPreco");
@@ -624,17 +613,12 @@
 
     // ---------- Menu de departamentos ----------
     function itensMenu() {
-      const itens = [{ nome: "☰ Todos", url: "/", ativo: !estado.dep && !estado.marca }];
-      C.DEPARTAMENTOS.forEach(d => {
-        itens.push({ nome: d.nome, url: C.urlDepartamento(d.id), ativo: estado.dep === d.id && !estado.marca });
-        if (d.id === "celulares") C.MARCAS_MENU.forEach(m => itens.push({ nome: C.nomeMarca(m), url: C.urlDepartamento("celulares", m), ativo: estado.dep === "celulares" && estado.marca === m }));
-      });
-      return itens;
+      return C.DEPARTAMENTOS.map(d => ({ nome: d.nome, url: C.urlDepartamento(d.id), ativo: estado.dep === d.id }));
     }
     function renderizarMenu() {
       barraCategorias.innerHTML = itensMenu().map(i =>
         `<a href="${i.url}" data-rota ${i.ativo ? 'aria-current="page"' : ""} class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition ${i.ativo ? "text-[#ffaa5a] font-bold border-b-2 border-b-[#ffaa5a]" : "hover:border-white/60"}">${esc(i.nome)}</a>`).join("");
-      selectBuscaCategoria.innerHTML = `<option value="">Todos</option>` + C.DEPARTAMENTOS.map(d => `<option value="${d.id}" ${d.id === estado.dep ? "selected" : ""}>${esc(d.nome)}</option>`).join("");
+      selectBuscaCategoria.innerHTML = `<option value="">Todas as categorias</option>` + C.DEPARTAMENTOS.map(d => `<option value="${d.id}" ${d.id === estado.dep ? "selected" : ""}>${esc(d.nome)}</option>`).join("");
       $("rodapeDepartamentos").innerHTML = C.DEPARTAMENTOS.map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-white">${esc(d.nome)}</a></li>`).join("");
     }
 
@@ -647,7 +631,7 @@
       // Nada com todas as palavras: mostra os que têm mais palavras em comum
       const pontuados = lista.map(p => ({ p, n: palavras.filter(w => w.length > 1 && C.bate(p.busca, w)).length })).filter(x => x.n > 0);
       const melhor = Math.max(0, ...pontuados.map(x => x.n));
-      return { itens: pontuados.filter(x => x.n === melhor).map(x => x.p), parecidos: true };
+      return { itens: pontuados.filter(x => x.n === melhor).map(x => x.p), parecidos: pontuados.length > 0 };
     }
 
     // ---------- Agrupa variações do mesmo modelo em um cartão ----------
@@ -670,19 +654,21 @@
       });
     }
 
+    // Em qualquer ordem, quem está "Valor a confirmar" vai para o fim
     function ordenar(grupos) {
-      const semPrecoNoFim = (a, b) => (a.menorPreco === null) - (b.menorPreco === null);
-      if (estado.ordem === "menor") return grupos.sort((a, b) => semPrecoNoFim(a, b) || a.menorPreco - b.menorPreco);
-      if (estado.ordem === "maior") return grupos.sort((a, b) => semPrecoNoFim(a, b) || b.menorPreco - a.menorPreco);
-      if (estado.ordem === "novidades") return grupos.sort((a, b) => b.novidade - a.novidade);
-      // Mais vendidos primeiro; depois a ordem da vitrine (menor para maior preço)
       const ordemDep = id => C.DEPARTAMENTOS.findIndex(d => d.id === id);
-      return grupos.sort((a, b) => {
-        const va = a.maisVendido < 99, vb = b.maisVendido < 99;
-        if (va !== vb) return va ? -1 : 1;
-        if (va && vb) return (ordemDep(a.dep) - ordemDep(b.dep)) || (a.maisVendido - b.maisVendido);
-        return a.ordem - b.ordem;
-      });
+      const comparar = {
+        menor: (a, b) => a.menorPreco - b.menorPreco,
+        maior: (a, b) => b.menorPreco - a.menorPreco,
+        novidades: (a, b) => b.novidade - a.novidade,
+        destaques: (a, b) => {
+          const va = a.maisVendido < 99, vb = b.maisVendido < 99;
+          if (va !== vb) return va ? -1 : 1;
+          if (va && vb) return (ordemDep(a.dep) - ordemDep(b.dep)) || (a.maisVendido - b.maisVendido);
+          return a.ordem - b.ordem;
+        }
+      }[estado.ordem] || ((a, b) => a.ordem - b.ordem);
+      return grupos.sort((a, b) => ((a.menorPreco === null) - (b.menorPreco === null)) || comparar(a, b));
     }
 
     // ---------- Cartões ----------
@@ -695,7 +681,7 @@
     const atributosLink = item => item.id ? `href="${esc(item.url)}"` : `href="${esc(item.url)}" data-pid="${esc(item.nome)}" target="_blank" rel="noopener noreferrer"`;
     const rotuloCurto = v => (v.variacao || v.nome).replace(/(\d+)GB • (\d+)GB RAM/, "$1GB · $2GB");
 
-    function cardGrupo(g, indice) {
+    function cardGrupo(g, indice, primeira, nivel = "h2") {
       const p = g.principal;
       const disponivel = g.variantes.some(estaDisponivel);
       const varias = g.variantes.length > 1;
@@ -708,14 +694,14 @@
         ? `<a href="${esc(p.url)}" class="mt-auto pt-2"><span class="w-full min-h-[44px] flex items-center justify-center rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold py-2 shadow-sm transition">Ver ${g.variantes.length} versões</span></a>`
         : `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="mt-auto pt-2"><span class="w-full min-h-[44px] flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold py-2 shadow-sm transition">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span></a>`;
       return `
-        <article class="group flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+        <article class="group w-full flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
           <a ${atributosLink(p)} tabindex="-1" aria-hidden="true" class="relative block aspect-square bg-[#f7f8fa] isolate">
-            ${fotoHTML(p, "w-full h-full p-4", indice < 2 ? "normal" : "")}
+            ${fotoHTML(p, "w-full h-full p-4", primeira ? "alta" : indice < 2 ? "normal" : "")}
             ${g.maisVendido < 99 ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#0055a5] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais vendido</span>` : ""}
           </a>
           <div class="flex flex-col flex-grow p-3 gap-1.5">
             <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">${esc(C.nomeMarca(p.marca))}</span>
-            <h2 class="text-sm font-semibold leading-snug"><a ${atributosLink(p)} class="linha-2 min-h-[44px] hover:text-[#0055a5] hover:underline">${esc(g.modelo)}</a></h2>
+            <${nivel} class="text-sm font-semibold leading-snug"><a ${atributosLink(p)} class="linha-2 min-h-[44px] hover:text-[#0055a5] hover:underline">${esc(g.modelo)}</a></${nivel}>
             ${varias ? chips : `<p class="linha-2 text-[11px] text-slate-500 leading-snug">${esc(p.info)}</p>`}
             <div class="mt-1">${preco}</div>
             <p class="text-[11px] font-semibold ${disponivel ? "text-[#007600]" : "text-amber-600"}">${disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
@@ -725,13 +711,30 @@
         </article>`;
     }
 
-    function cardMaisVendido(item, indice) {
+    function secaoDepartamento(dep, grupos, posicao) {
+      const LIMITE = 12;
+      const mostrar = grupos.slice(0, LIMITE);
+      const id = "carrossel-" + dep.id;
       return `
-        <a ${atributosLink(item)} class="group snap-start shrink-0 w-36 sm:w-44 flex flex-col gap-1.5">
-          <span class="relative block aspect-square bg-[#f7f8fa] rounded-md isolate overflow-hidden">${fotoHTML(item, "w-full h-full p-3", indice === 0 ? "alta" : indice < 3 ? "normal" : "")}</span>
-          <span class="linha-2 text-xs font-semibold leading-snug group-hover:text-[#0055a5] group-hover:underline">${esc(item.nome)}</span>
-          ${temPreco(item) ? precoHTML(item.preco) : `<span class="text-sm font-bold text-slate-700">Valor a confirmar</span>`}
-        </a>`;
+        <section aria-labelledby="tit-${dep.id}" class="bg-white rounded-lg shadow-sm p-4">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div class="min-w-0">
+              <h2 id="tit-${dep.id}" class="text-lg sm:text-xl font-extrabold"><a href="${C.urlDepartamento(dep.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline">${esc(dep.nome)}</a></h2>
+              <span class="block text-xs text-slate-500">${grupos.length} ${grupos.length === 1 ? "modelo" : "modelos"}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="${C.urlDepartamento(dep.id)}" data-rota class="hidden sm:inline-flex items-center min-h-[44px] px-3 text-sm font-bold text-[#0055a5] hover:underline">Ver todos</a>
+              <button type="button" data-rolar="${id}" data-dir="-1" aria-label="Ver ${esc(dep.nome)} anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">‹</button>
+              <button type="button" data-rolar="${id}" data-dir="1" aria-label="Ver mais ${esc(dep.nome)}" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">›</button>
+            </div>
+          </div>
+          <div id="${id}" class="flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-smooth pb-1">
+            ${mostrar.map((g, i) => `<div class="snap-start shrink-0 w-40 sm:w-48 flex">${cardGrupo(g, posicao === 0 ? i : 99, posicao === 0 && i === 0, "h3")}</div>`).join("")}
+            <a href="${C.urlDepartamento(dep.id)}" data-rota class="snap-start shrink-0 w-40 sm:w-48 min-h-[44px] flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-300 text-[#0055a5] font-bold hover:border-[#0055a5] hover:bg-[#f5f9fd]">
+              <span class="text-3xl" aria-hidden="true">→</span><span>Ver todos os ${grupos.length}<br>${esc(dep.nome.toLowerCase())}</span>
+            </a>
+          </div>
+        </section>`;
     }
 
     // ---------- Filtros ----------
@@ -801,11 +804,16 @@
     function renderizarProdutos() {
       renderizarMenu();
       const naInicial = !estado.dep && !estado.marca && !estado.q && !estado.memoria && !estado.preco && !estado.estoque;
-      secaoMaisVendidos.classList.toggle("hidden", !naInicial);
+      secoesInicio.classList.toggle("hidden", !naInicial);
+      secaoResultados.classList.toggle("hidden", naInicial);
+      tituloInicio.classList.toggle("hidden", !naInicial);
       if (naInicial) {
-        const ordemDep = id => C.DEPARTAMENTOS.findIndex(d => d.id === id);
-        const destaques = produtos.filter(p => p.maisVendido).sort((a, b) => (ordemDep(a.dep) - ordemDep(b.dep)) || (a.maisVendido - b.maisVendido));
-        carrossel.innerHTML = destaques.map((p, i) => cardMaisVendido(p, i)).join("");
+        const ordemAntes = estado.ordem; estado.ordem = "destaques";
+        secoesInicio.innerHTML = C.DEPARTAMENTOS.map(d => ({ d, grupos: ordenar(agrupar(produtos.filter(p => p.dep === d.id))) }))
+          .filter(x => x.grupos.length).map((x, i) => secaoDepartamento(x.d, x.grupos, i)).join("");
+        estado.ordem = ordemAntes;
+        definirCabecalho(false);
+        return;
       }
 
       // 1) departamento  2) busca  3) marca, memória, preço, estoque
@@ -855,7 +863,7 @@
         if (!r.ok) return;
         const data = await r.json();
         if (!Array.isArray(data) || !data.length) return;
-        produtos = data.map(preparar);
+        produtos = data.map(preparar).filter(p => p.dep); // celulares de botão ficam fora da vitrine
         renderizarProdutos();
       } catch (e) { /* mantém a lista de reserva */ }
     }
@@ -930,7 +938,7 @@
         inputBusca.value = estado.q;
         navegarPara("catalogo", null, false);
         renderizarProdutos();
-        if (rota.closest("#barraCategorias, #trilha, #vitrineGrid, #sugestoesBusca, footer")) tituloResultados.scrollIntoView({ block: "start" });
+        if (rota.closest("#barraCategorias, #trilha, #vitrineGrid, #sugestoesBusca, #secoesInicio, footer") && !secaoResultados.classList.contains("hidden")) tituloResultados.scrollIntoView({ block: "start" });
         else rolarParaTopo();
         return;
       }
@@ -957,9 +965,12 @@
     // ---------- Navegação entre Vitrine, Política de Privacidade e Termos ----------
     const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
     function rolarParaTopo() { window.scrollTo({ top: 0, behavior: reduzirMovimento.matches ? "auto" : "smooth" }); }
-    document.querySelectorAll("[data-carrossel]").forEach(b => b.addEventListener("click", () => {
-      carrossel.scrollBy({ left: Number(b.dataset.carrossel) * carrossel.clientWidth * 0.85, behavior: reduzirMovimento.matches ? "auto" : "smooth" });
-    }));
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-rolar]");
+      if (!b) return;
+      const faixa = document.getElementById(b.dataset.rolar);
+      faixa.scrollBy({ left: Number(b.dataset.dir) * faixa.clientWidth * 0.85, behavior: reduzirMovimento.matches ? "auto" : "smooth" });
+    });
     const topoFixo = $("inicio");
     const medirTopo = () => document.documentElement.style.setProperty("--altura-topo", (topoFixo.offsetHeight + 8) + "px");
     medirTopo(); window.addEventListener("resize", medirTopo);
