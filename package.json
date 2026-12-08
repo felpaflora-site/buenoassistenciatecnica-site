@@ -5,6 +5,6 @@
     "css": "tailwindcss -i ./css/estilos-fonte.css -o ./css/estilos.css --minify"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^4.3.5"
   }
 }
