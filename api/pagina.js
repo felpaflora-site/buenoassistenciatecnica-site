@@ -2,13 +2,9 @@
 // a mesma vitrine do index.html, com título, descrição, endereço canônico e H1 próprios para o Google.
 const fs = require("fs");
 const path = require("path");
-const { C, produtosAtivos, esc, cacheCurto } = require("./_comum.js");
+const { C, produtosAtivos, esc, cacheCurto, lerIndex } = require("./_comum.js");
 
-let modelo = null;
-function lerModelo() {
-  if (!modelo) modelo = fs.readFileSync(path.join(process.cwd(), "index.html"), "utf8");
-  return modelo;
-}
+const lerModelo = lerIndex;
 
 function trocar(html, regex, novo) {
   return html.replace(regex, novo);
@@ -44,7 +40,8 @@ module.exports = async (req, res) => {
   const nomeMarca = marca ? C.nomeMarca(marca) : "";
   const h1 = marca ? `${dep.nome} ${nomeMarca}` : dep.nome;
   const titulo = `${marca ? `${dep.nome} ${nomeMarca} em Goiânia` : dep.titulo} | Bueno Assistência Técnica`;
-  const descricao = `${h1} novos e lacrados em Goiânia${qtd ? ` (${qtd} opções)` : ""}. Veja fotos, versões e valores e peça pelo WhatsApp. Pix ou cartão parcelado; entrega combinada em Goiânia e região.`;
+  const descricao = `${h1} novos e lacrados em Goiânia${qtd ? ` (${qtd} opções)` : ""}: fotos, versões e valores. Entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista, Jardim Goiás e região. Pix ou cartão parcelado.`;
+  const intro = marca ? `${dep.nome} ${nomeMarca} novos e lacrados, com entrega combinada no ${C.BAIRROS_TEXTO}.` : dep.intro;
   const url = C.SITE + C.urlDepartamento(dep.id, marca);
 
   html = trocar(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(titulo)}</title>`);
@@ -54,6 +51,7 @@ module.exports = async (req, res) => {
   html = trocar(html, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${esc(url)}">`);
   html = trocar(html, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${esc(url)}">`);
   html = trocar(html, /(<h1 id="tituloResultados"[^>]*>)[\s\S]*?(<\/h1>)/, `$1${esc(h1)}$2`);
+  html = trocar(html, /<p id="introDepartamento" class="hidden ([^"]*)"><\/p>/, `<p id="introDepartamento" class="$1">${esc(intro)}</p>`);
 
   // Trilha de navegação para o Google
   const trilha = [{ nome: "Início", url: C.SITE + "/" }, { nome: dep.nome, url: C.SITE + C.urlDepartamento(dep.id) }];

@@ -21,6 +21,14 @@
     if (window.fbq) fbq("track", "Contact");
   });
 
+  // Botão "Voltar ao início" do rodapé
+  document.addEventListener("click", function (e) {
+    var alvo = e.target.closest('[data-ir="topo"]');
+    if (!alvo) return;
+    var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduzir ? "auto" : "smooth" });
+  });
+
   // "Voltar aos resultados" mantém busca e filtros de onde a pessoa veio
   var voltar = document.getElementById("voltarResultados");
   if (voltar && document.referrer) {

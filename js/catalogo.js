@@ -5,12 +5,22 @@
   const WHATSAPP = "5562984702051";
 
   // Departamentos (o que o cliente procura), na ordem do menu
+  // Bairros onde a Bueno atende e entrega (a loja fica no Jardim Fonte Nova)
+  const BAIRROS = ["Jardim Fonte Nova", "Setor Bueno", "Setor Marista", "Setor Oeste", "Setor Sul", "Jardim Goiás",
+    "Jardim América", "Nova Suíça", "Setor Pedro Ludovico", "Parque Amazônia", "Alphaville Flamboyant", "Park Lozandes"];
+  const BAIRROS_TEXTO = "Jardim Fonte Nova, Setor Bueno, Setor Marista, Setor Oeste, Jardim Goiás e toda Goiânia";
+
   const DEPARTAMENTOS = [
-    { id: "celulares", nome: "Celulares", titulo: "Celulares novos e lacrados em Goiânia", busca: "celular celulares smartphone telefone" },
-    { id: "tablets", nome: "Tablets", titulo: "Tablets novos em Goiânia", busca: "tablet tablets pad" },
-    { id: "notebooks", nome: "Notebooks", titulo: "Notebooks novos em Goiânia", busca: "notebook notebooks laptop computador pc" },
-    { id: "caixas-de-som", nome: "Caixas de som", titulo: "Caixas de som JBL em Goiânia", busca: "caixa caixas som boombox partybox jbl audio" },
-    { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatches e relógios inteligentes em Goiânia", busca: "smartwatch smartwatches relogio relogios watch pulseira band" }
+    { id: "celulares", nome: "Celulares", titulo: "Celulares novos e lacrados em Goiânia", busca: "celular celulares smartphone telefone",
+      intro: "Smartphones Xiaomi, POCO, Realme, Samsung, Motorola e outras marcas, novos e lacrados, com entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
+    { id: "tablets", nome: "Tablets", titulo: "Tablets novos em Goiânia", busca: "tablet tablets pad",
+      intro: "Tablets Samsung e Xiaomi novos e lacrados para estudo, trabalho e lazer, com entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
+    { id: "notebooks", nome: "Notebooks", titulo: "Notebooks novos em Goiânia", busca: "notebook notebooks laptop computador pc",
+      intro: "Notebooks ASUS novos para estudo, trabalho e jogos, com atendimento de quem faz assistência técnica e entrega combinada no Jardim Fonte Nova, Setor Bueno e toda Goiânia." },
+    { id: "caixas-de-som", nome: "Caixas de som", titulo: "Caixas de som JBL em Goiânia", busca: "caixa caixas som boombox partybox jbl audio",
+      intro: "Caixas de som JBL Boombox e PartyBox novas e lacradas, com entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
+    { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatches e relógios inteligentes em Goiânia", busca: "smartwatch smartwatches relogio relogios watch pulseira band",
+      intro: "Apple Watch, Amazfit, Garmin, Huawei e Xiaomi novos e lacrados, com entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista e toda Goiânia." }
   ];
 
   // Marcas de celular com página própria (/celulares/xiaomi...); no menu ficam só os departamentos
@@ -148,7 +158,7 @@
   }
 
   const api = {
-    SITE, WHATSAPP, DEPARTAMENTOS, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
+    SITE, WHATSAPP, BAIRROS, BAIRROS_TEXTO, DEPARTAMENTOS, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
     precoVenda, linkWhatsApp, textoBusca, palavrasBusca, bate, imagemReserva
   };
