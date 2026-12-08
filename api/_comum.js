@@ -28,7 +28,7 @@ function esc(v) {
   return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-// JSON dentro de <script>: impede fechar a tag por engano
+// JSON para blocos de dados (ld+json): impede fechar a tag por engano
 function jsonSeguro(obj) {
   return JSON.stringify(obj).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 }

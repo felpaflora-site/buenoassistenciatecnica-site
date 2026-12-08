@@ -307,7 +307,7 @@
   // Em qualquer ordem, quem está "Valor a confirmar" vai para o fim
   function ordenar(grupos) {
     const ordemDep = id => C.DEPARTAMENTOS.findIndex(d => d.id === id);
-    const comparar = {
+    const ORDENS = {
       menor: (a, b) => a.menorPreco - b.menorPreco,
       maior: (a, b) => b.menorPreco - a.menorPreco,
       novidades: (a, b) => b.novidade - a.novidade,
@@ -317,7 +317,9 @@
         if (va && vb) return (ordemDep(a.dep) - ordemDep(b.dep)) || (a.maisVendido - b.maisVendido);
         return a.ordem - b.ordem;
       }
-    }[estado.ordem] || ((a, b) => a.ordem - b.ordem);
+    };
+    // Só aceita as ordens conhecidas (nada de "constructor", "toString"...)
+    const comparar = Object.prototype.hasOwnProperty.call(ORDENS, estado.ordem) ? ORDENS[estado.ordem] : ((a, b) => a.ordem - b.ordem);
     return grupos.sort((a, b) => ((a.menorPreco === null) - (b.menorPreco === null)) || comparar(a, b));
   }
 
@@ -601,7 +603,7 @@
     else mudar({ [b.dataset.tirar]: b.dataset.tirar === "estoque" ? false : "" });
   });
   checkEstoque.addEventListener("change", () => mudar({ estoque: checkEstoque.checked }));
-  selectOrdenacao.addEventListener("change", () => mudar({ ordem: selectOrdenacao.value }));
+  selectOrdenacao.addEventListener("change", () => mudar({ ordem: ["menor", "maior", "novidades"].includes(selectOrdenacao.value) ? selectOrdenacao.value : "destaques" }));
   selectBuscaCategoria.addEventListener("change", () => { if (!inputBusca.value.trim()) mudar({ dep: selectBuscaCategoria.value, marca: "" }, { novo: true }); });
   botaoFiltros.addEventListener("click", () => {
     const abrir = painelFiltros.classList.contains("hidden");
