@@ -1,6 +1,6 @@
-/** Gera o estilos.css a partir das classes usadas no site, no painel e nas páginas geradas no servidor. Rode: npm run css */
+/** Gera css/estilos.css a partir das classes usadas no site, no painel e nas páginas do servidor. Rode: npm run css */
 module.exports = {
-  content: ["./index.html", "./admin.html", "./catalogo.js", "./rastreamento.js", "./api/**/*.js"],
+  content: ["./index.html", "./admin.html", "./js/*.js", "./api/**/*.js"],
   theme: { extend: {} },
   plugins: [],
 };

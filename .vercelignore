@@ -1,8 +1,13 @@
 .mcp.json
 .claude
+.github
 node_modules
 package.json
 package-lock.json
 tailwind.config.js
-estilos-fonte.css
+css/estilos-fonte.css
 supabase
+docs
+README.md
+SECURITY.md
+CLAUDE.md

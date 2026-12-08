@@ -134,10 +134,23 @@
     return false;
   }
 
+  // Imagem reserva desenhada pelo próprio site (cores da marca + nome do produto)
+  function imagemReserva(nome) {
+    const linhas = [];
+    String(nome || "Bueno").split(/\s+/).forEach(p => {
+      const ultima = linhas[linhas.length - 1];
+      if (ultima && (ultima + " " + p).length <= 16) linhas[linhas.length - 1] = ultima + " " + p; else linhas.push(p);
+    });
+    const texto = linhas.slice(0, 4).map((l, i) => `<tspan x="300" dy="${i ? 52 : 0}">${l.replace(/[&<>"]/g, "")}</tspan>`).join("");
+    const y = 300 - (Math.min(linhas.length, 4) - 1) * 26;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><rect width="600" height="600" fill="#fff4e8"/><rect x="215" y="90" width="170" height="300" rx="26" fill="#ffaa5a" opacity=".35"/><text x="300" y="${y + 130}" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#0055a5" text-anchor="middle">${texto}</text><text x="300" y="560" font-family="Arial, sans-serif" font-size="22" fill="#003a73" text-anchor="middle">Foto ilustrativa • Bueno</text></svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
   const api = {
     SITE, WHATSAPP, DEPARTAMENTOS, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
-    precoVenda, linkWhatsApp, textoBusca, palavrasBusca, bate
+    precoVenda, linkWhatsApp, textoBusca, palavrasBusca, bate, imagemReserva
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Catalogo = api;

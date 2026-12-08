@@ -1,4 +1,41 @@
 {
+  "redirects": [
+    {
+      "source": "/logo.png",
+      "destination": "/imagens/marca/logo.png",
+      "permanent": true
+    },
+    {
+      "source": "/logo-cabecalho.png",
+      "destination": "/imagens/marca/logo-cabecalho.png",
+      "permanent": true
+    },
+    {
+      "source": "/logo-bueno-original.png",
+      "destination": "/imagens/marca/logo-bueno-original.png",
+      "permanent": true
+    },
+    {
+      "source": "/icone-:t.png",
+      "destination": "/imagens/marca/icone-:t.png",
+      "permanent": true
+    },
+    {
+      "source": "/estilos.css",
+      "destination": "/css/estilos.css",
+      "permanent": true
+    },
+    {
+      "source": "/catalogo.js",
+      "destination": "/js/catalogo.js",
+      "permanent": true
+    },
+    {
+      "source": "/rastreamento.js",
+      "destination": "/js/rastreamento.js",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/produto/:slug",
@@ -28,7 +65,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://connect.facebook.net https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://tagassistant.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com https://tagassistant.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://qfsrexipmzuyoszusruf.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://*.doubleclick.net https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://tagassistant.google.com https://td.doubleclick.net https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://connect.facebook.net https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://tagassistant.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com https://tagassistant.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://qfsrexipmzuyoszusruf.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://*.doubleclick.net https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://tagassistant.google.com https://td.doubleclick.net https://www.facebook.com; script-src-attr 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests; worker-src 'self'; manifest-src 'self'"
         },
         {
           "key": "Strict-Transport-Security",
@@ -53,6 +90,10 @@
         {
           "key": "Cross-Origin-Opener-Policy",
           "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
         }
       ]
     },
@@ -70,11 +111,29 @@
       ]
     },
     {
-      "source": "/vendor/(.*)",
+      "source": "/js/vendor/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/imagens/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }

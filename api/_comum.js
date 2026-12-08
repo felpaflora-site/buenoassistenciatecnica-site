@@ -1,5 +1,5 @@
 // Partes compartilhadas pelas páginas geradas no servidor (Vercel Functions).
-const C = require("../catalogo.js");
+const C = require("../js/catalogo.js");
 
 const SUPABASE_URL = "https://qfsrexipmzuyoszusruf.supabase.co";
 const SUPABASE_CHAVE_PUBLICA = "sb_publishable_pb7oGB8aXvR40E8Oe6-O3A_N96Rn92c";
@@ -28,7 +28,7 @@ function esc(v) {
   return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-// JSON dentro de <script>: impede fechar a tag por engano
+// JSON para blocos de dados (ld+json): impede fechar a tag por engano
 function jsonSeguro(obj) {
   return JSON.stringify(obj).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 }

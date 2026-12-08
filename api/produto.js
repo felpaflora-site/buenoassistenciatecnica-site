@@ -15,7 +15,7 @@ function cabecalho() {
   <header id="inicio" class="w-full sticky top-0 z-40 shadow-md bg-[#ffaa5a] topo-seguro">
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap md:flex-nowrap items-center gap-x-3 lg:gap-x-4 gap-y-2">
       <a href="/" aria-label="Bueno Assistência Técnica — página inicial" class="flex items-center shrink-0 min-h-[44px] rounded border border-transparent hover:border-[#0055a5]/40">
-        <img src="/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" decoding="async" class="h-10 sm:h-11 w-auto">
+        <img src="/imagens/marca/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" decoding="async" class="h-10 sm:h-11 w-auto">
       </a>
       <form role="search" action="/" method="get" class="order-last md:order-none w-full md:flex-1 min-w-0 flex rounded-lg ring-2 ring-transparent focus-within:ring-[#0055a5] shadow-sm">
         <input type="search" name="q" aria-label="Buscar produtos" placeholder="Buscar modelo, memória, cor ou marca" enterkeyhint="search" autocomplete="off" class="flex-1 min-w-0 rounded-l-lg px-3 min-h-[44px] text-base text-slate-900 placeholder-slate-500 bg-white focus:outline-none">
@@ -42,7 +42,7 @@ function rodape() {
     <div class="bg-[#ffaa5a]">
       <div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
         <div>
-          <img src="/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" loading="lazy" decoding="async" class="h-12 w-auto -ml-2 mb-3">
+          <img src="/imagens/marca/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" loading="lazy" decoding="async" class="h-12 w-auto -ml-2 mb-3">
           <p class="text-[#003a73]">Rua FN21, Quadra 15, Lote 26 — Jardim Fonte Nova, Goiânia - GO</p>
         </div>
         <nav aria-label="Departamentos no rodapé"><h2 class="font-extrabold text-[#0055a5] mb-2">Departamentos</h2><ul class="text-[#003a73]">
@@ -77,13 +77,13 @@ function pagina({ titulo, descricao, canonica, imagem, ldJson, corpo, status }) 
   <meta property="og:title" content="${esc(titulo)}">
   <meta property="og:description" content="${esc(descricao)}">
   ${canonica ? `<meta property="og:url" content="${esc(canonica)}">` : ""}
-  <meta property="og:image" content="${esc(imagem || C.SITE + "/logo.png")}">
+  <meta property="og:image" content="${esc(imagem || C.SITE + "/imagens/marca/logo.png")}">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/png" sizes="32x32" href="/icone-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icone-192.png">
-  <link rel="apple-touch-icon" href="/icone-180.png">
-  <script src="/rastreamento.js"></script>
-  <link rel="stylesheet" href="/estilos.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
+  <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
+  <script src="/js/rastreamento.js"></script>
+  <link rel="stylesheet" href="/css/estilos.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -113,23 +113,8 @@ ${corpo}
   </main>
 ${rodape()}
   <a href="https://wa.me/${C.WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-label="Falar conosco no WhatsApp" class="fixed flutuante-seguro z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 rounded-full shadow-2xl flex items-center justify-center"><span class="[&>svg]:w-8 [&>svg]:h-8">${WA_SVG}</span></a>
-  <script>
-    // Registra o interesse (anônimo) quando a pessoa toca em "Pedir no WhatsApp"
-    document.addEventListener("click", function (e) {
-      var a = e.target.closest("a[data-pid]");
-      if (!a) return;
-      fetch("${SUPABASE_URL}/rest/v1/interesses", { method: "POST", keepalive: true,
-        headers: { apikey: "${SUPABASE_CHAVE_PUBLICA}", "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify({ tipo: "clique", produto_id: Number(a.dataset.pid), produto_nome: a.dataset.nome.slice(0, 120) }) }).catch(function () {});
-      if (window.fbq) fbq("track", "Contact");
-    });
-    // "Voltar aos resultados" mantém busca e filtros de onde a pessoa veio
-    var voltar = document.getElementById("voltarResultados");
-    if (voltar && document.referrer && new URL(document.referrer).origin === location.origin && !/\\/produto\\//.test(new URL(document.referrer).pathname)) {
-      voltar.href = document.referrer;
-      voltar.addEventListener("click", function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
-    }
-  </script>
+  <script src="/js/catalogo.js"></script>
+  <script src="/js/pagina-produto.js"></script>
 </body>
 </html>`;
 }
@@ -224,7 +209,6 @@ module.exports = async (req, res) => {
       <article class="bg-white rounded-lg shadow-sm p-4 sm:p-6 grid md:grid-cols-2 gap-6">
         <div class="bg-[#f7f8fa] rounded-lg aspect-square flex items-center justify-center isolate">
           <img src="${esc(p.foto || "")}" alt="${esc(p.nome)}" width="600" height="600" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"
-            onerror="this.onerror=null; this.src='https://placehold.co/600x600/0055a5/ffffff?text=' + encodeURIComponent(this.alt);"
             class="w-full h-full object-contain p-6 mix-blend-multiply">
         </div>
         <div class="flex flex-col gap-3">
