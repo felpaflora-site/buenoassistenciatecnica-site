@@ -1,5 +1,30 @@
 // Partes compartilhadas pelas páginas geradas no servidor (Vercel Functions).
+const fs = require("fs");
+const path = require("path");
 const C = require("../js/catalogo.js");
+
+// Cabeçalho, menu e rodapé vêm do próprio index.html (entre os marcadores <!--TOPO-...--> e <!--RODAPE-...-->),
+// para todas as páginas ficarem sempre iguais.
+let indexHtml = null;
+function lerIndex() {
+  if (!indexHtml) indexHtml = fs.readFileSync(path.join(process.cwd(), "index.html"), "utf8");
+  return indexHtml;
+}
+function trecho(html, inicio, fim) {
+  const a = html.indexOf(inicio), b = html.indexOf(fim);
+  return a >= 0 && b > a ? html.slice(a + inicio.length, b) : "";
+}
+function partesDoSite(depAtivo) {
+  const html = lerIndex();
+  let topo = trecho(html, "<!--TOPO-INICIO-->", "<!--TOPO-FIM-->");
+  const rodape = trecho(html, "<!--RODAPE-INICIO-->", "<!--RODAPE-FIM-->");
+  if (depAtivo) {
+    // Destaca o departamento atual no menu
+    topo = topo.replace(`<a href="/${depAtivo}" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">`,
+      `<a href="/${depAtivo}" data-rota aria-current="page" class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-bold border border-transparent rounded-sm transition text-[#ffaa5a] border-b-2 border-b-[#ffaa5a]">`);
+  }
+  return { topo, rodape };
+}
 
 const SUPABASE_URL = "https://qfsrexipmzuyoszusruf.supabase.co";
 const SUPABASE_CHAVE_PUBLICA = "sb_publishable_pb7oGB8aXvR40E8Oe6-O3A_N96Rn92c";
@@ -42,4 +67,4 @@ function cacheCurto(res) {
   res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300, stale-while-revalidate=86400");
 }
 
-module.exports = { C, produtosAtivos, esc, jsonSeguro, moeda, cacheCurto, SUPABASE_URL, SUPABASE_CHAVE_PUBLICA };
+module.exports = { C, partesDoSite, lerIndex, produtosAtivos, esc, jsonSeguro, moeda, cacheCurto, SUPABASE_URL, SUPABASE_CHAVE_PUBLICA };

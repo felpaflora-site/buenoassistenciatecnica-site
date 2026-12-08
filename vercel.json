@@ -57,6 +57,9 @@
   "functions": {
     "api/pagina.js": {
       "includeFiles": "index.html"
+    },
+    "api/produto.js": {
+      "includeFiles": "index.html"
     }
   },
   "headers": [

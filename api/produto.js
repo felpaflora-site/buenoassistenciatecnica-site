@@ -1,6 +1,6 @@
 // Página dedicada de cada produto: /produto/<nome-do-produto>-<id>
 // HTML completo gerado no servidor (bom para o Google) e guardado no CDN por alguns minutos.
-const { C, produtosAtivos, esc, jsonSeguro, moeda, cacheCurto, SUPABASE_URL, SUPABASE_CHAVE_PUBLICA } = require("./_comum.js");
+const { C, partesDoSite, produtosAtivos, esc, jsonSeguro, moeda, cacheCurto, SUPABASE_URL, SUPABASE_CHAVE_PUBLICA } = require("./_comum.js");
 
 const WA_SVG = `<svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>`;
 
@@ -9,65 +9,16 @@ function precoGrande(v) {
   return `<span class="inline-flex items-start leading-none"><span class="text-sm font-semibold mt-1.5 mr-0.5">R$</span><span class="text-4xl font-extrabold">${Number(inteiro).toLocaleString("pt-BR")}</span><span class="text-sm font-semibold mt-1.5">,${centavos}</span></span>`;
 }
 
-function cabecalho() {
-  const menu = C.DEPARTAMENTOS.map(d => ({ nome: d.nome, url: C.urlDepartamento(d.id) }));
-  return `
-  <header id="inicio" class="w-full sticky top-0 z-40 shadow-md bg-[#ffaa5a] topo-seguro">
-    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap md:flex-nowrap items-center gap-x-3 lg:gap-x-4 gap-y-2">
-      <a href="/" aria-label="Bueno Assistência Técnica — página inicial" class="flex items-center shrink-0 min-h-[44px] rounded border border-transparent hover:border-[#0055a5]/40">
-        <img src="/imagens/marca/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" decoding="async" class="h-10 sm:h-11 w-auto">
-      </a>
-      <form role="search" action="/" method="get" class="order-last md:order-none w-full md:flex-1 min-w-0 flex rounded-lg ring-2 ring-transparent focus-within:ring-[#0055a5] shadow-sm">
-        <input type="search" name="q" aria-label="Buscar produtos" placeholder="Buscar modelo, memória, cor ou marca" enterkeyhint="search" autocomplete="off" class="flex-1 min-w-0 rounded-l-lg px-3 min-h-[44px] text-base text-slate-900 placeholder-slate-500 bg-white focus:outline-none">
-        <button type="submit" aria-label="Buscar" class="rounded-r-lg bg-[#0055a5] hover:bg-[#004284] min-w-[48px] min-h-[44px] px-3 flex items-center justify-center text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
-        </button>
-      </form>
-      <a href="https://wa.me/${C.WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-label="Fale com a gente pelo WhatsApp" class="ml-auto md:ml-0 flex items-center gap-2 text-[#003a73] shrink-0 px-1 min-h-[44px] min-w-[44px] justify-center rounded border border-transparent hover:border-[#0055a5]/40">
-        <span class="hidden lg:flex flex-col leading-tight text-right"><span class="text-[11px]">Fale com a gente</span><span class="text-sm font-bold">WhatsApp</span></span>
-        <span class="bg-[#25D366] text-white rounded-full p-2">${WA_SVG}</span>
-      </a>
-    </div>
-  </header>
-  <nav aria-label="Departamentos" class="bg-[#0055a5] text-white">
-    <div class="max-w-7xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar text-sm">
-      ${menu.map(i => `<a href="${i.url}" class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm hover:border-white/60">${esc(i.nome)}</a>`).join("")}
-    </div>
-  </nav>`;
-}
-
-function rodape() {
-  return `
-  <footer class="mt-10 text-[#003a73]">
-    <div class="bg-[#ffaa5a]">
-      <div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
-        <div>
-          <img src="/imagens/marca/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" loading="lazy" decoding="async" class="h-12 w-auto -ml-2 mb-3">
-          <p class="text-[#003a73]">Rua FN21, Quadra 15, Lote 26 — Jardim Fonte Nova, Goiânia - GO</p>
-        </div>
-        <nav aria-label="Departamentos no rodapé"><h2 class="font-extrabold text-[#0055a5] mb-2">Departamentos</h2><ul class="text-[#003a73]">
-          ${C.DEPARTAMENTOS.map(d => `<li><a href="${C.urlDepartamento(d.id)}" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">${esc(d.nome)}</a></li>`).join("")}
-        </ul></nav>
-        <div><h2 class="font-extrabold text-[#0055a5] mb-2">Atendimento</h2><ul class="text-[#003a73]">
-          <li>Segunda a sexta: 13h às 18h • Sábado: 08h às 18h</li>
-          <li><a href="https://wa.me/${C.WHATSAPP}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">📱 WhatsApp: (62) 98470-2051</a></li>
-          <li><a href="/#privacidade" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Política de Privacidade</a></li>
-          <li><a href="/#termos" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Termos de Uso</a></li>
-          <li><a href="#" data-preferencias-cookies class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Preferências de cookies</a></li>
-        </ul></div>
-      </div>
-    </div>
-    <div class="bg-[#0055a5] text-center text-xs text-white/90 pt-4 px-4 rodape-seguro">&copy; 2026 <strong class="text-white">Bueno | Assistência Técnica</strong>. Todos os direitos reservados.</div>
-  </footer>`;
-}
-
-function pagina({ titulo, descricao, canonica, imagem, ldJson, corpo, status }) {
+function pagina({ titulo, descricao, canonica, imagem, ldJson, corpo, status, dep }) {
+  const { topo, rodape } = partesDoSite(dep);
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#ffaa5a">
+  <meta name="geo.region" content="BR-GO">
+  <meta name="geo.placename" content="Goiânia">
   ${status === 404 ? '<meta name="robots" content="noindex">' : ""}
   <title>${esc(titulo)}</title>
   <meta name="description" content="${esc(descricao)}">
@@ -106,13 +57,11 @@ function pagina({ titulo, descricao, canonica, imagem, ldJson, corpo, status }) 
   </style>
 </head>
 <body class="min-h-screen flex flex-col text-slate-900 antialiased">
-${cabecalho()}
-  <div class="bg-[#fff4e8] text-slate-800 text-xs text-center px-3 py-2 border-b border-[#ffd9b3]">💱 Os valores <strong>variam de acordo com a cotação do dólar</strong>. Confirme o valor pelo WhatsApp antes de fechar.</div>
+${topo}
   <main class="w-full flex-grow">
 ${corpo}
   </main>
-${rodape()}
-  <a href="https://wa.me/${C.WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-label="Falar conosco no WhatsApp" class="fixed flutuante-seguro z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 rounded-full shadow-2xl flex items-center justify-center"><span class="[&>svg]:w-8 [&>svg]:h-8">${WA_SVG}</span></a>
+${rodape}
   <script src="/js/catalogo.js"></script>
   <script src="/js/pagina-produto.js"></script>
 </body>
@@ -174,8 +123,8 @@ module.exports = async (req, res) => {
     .sort((a, b) => a.pontos - b.pontos).slice(0, 4).map(o => o.x);
 
   const precoTexto = p.preco ? moeda(p.preco) : "valor a confirmar";
-  const titulo = `${p.nome} novo e lacrado em Goiânia | Bueno Assistência Técnica`;
-  const descricao = `${p.nome} novo e lacrado em Goiânia${caracteristicas.length ? ": " + caracteristicas.slice(0, 3).join(", ") : ""}. ${p.preco ? "Por " + precoTexto + " (varia com o dólar)." : "Consulte o valor."} Peça pelo WhatsApp, Pix ou cartão parcelado.`;
+  const titulo = `${p.nome} em Goiânia${p.preco ? " por " + precoTexto : ""} | Bueno`;
+  const descricao = `${p.nome} novo e lacrado em Goiânia${caracteristicas.length ? ": " + caracteristicas.slice(0, 3).join(", ") : ""}. ${p.preco ? "Por " + precoTexto + " (varia com o dólar)." : "Consulte o valor."} Novo e lacrado, Pix ou cartão parcelado e entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista e Jardim Goiás.`;
 
   const trilha = [{ nome: "Início", url: C.SITE + "/" }, { nome: dep.nome, url: C.SITE + C.urlDepartamento(dep.id) }];
   if (dep.id === "celulares") trilha.push({ nome: nomeMarca, url: C.SITE + C.urlDepartamento(dep.id, p.marca) });
@@ -190,7 +139,9 @@ module.exports = async (req, res) => {
       "@type": "Offer", url, priceCurrency: "BRL", price: Number(p.preco).toFixed(2),
       itemCondition: "https://schema.org/NewCondition",
       availability: p.em_estoque === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
-      seller: { "@type": "Organization", name: "Bueno | Assistência Técnica" }
+      priceValidUntil: new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10),
+      areaServed: [{ "@type": "City", name: "Goiânia" }, ...C.BAIRROS.map(b => ({ "@type": "Place", name: b + ", Goiânia - GO" }))],
+      seller: { "@type": "MobilePhoneStore", "@id": C.SITE + "/#loja", name: "Bueno | Assistência Técnica" }
     } : undefined
   };
   const trilhaLD = {
@@ -266,11 +217,23 @@ module.exports = async (req, res) => {
         </section>
       </div>
 
+      <section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
+        <h2 class="text-lg font-extrabold mb-3">${esc(p.nome)} em Goiânia</h2>
+        <p class="text-sm text-slate-700 leading-relaxed">O <strong>${esc(p.nome)}</strong>${caracteristicas.length ? " (" + esc(caracteristicas.join(", ")) + ")" : ""} está na vitrine da <strong>Bueno Assistência Técnica</strong>, no Jardim Fonte Nova, novo e lacrado. ${p.preco ? "O valor de referência hoje é <strong>" + esc(precoTexto) + "</strong>, que pode variar com a cotação do dólar." : "Chame no WhatsApp para saber o valor de hoje."} A entrega é combinada pelo WhatsApp para ${esc(C.BAIRROS.slice(0, -1).join(", "))} e ${esc(C.BAIRROS[C.BAIRROS.length - 1])}, além dos demais bairros de Goiânia e região.</p>
+        <h3 class="text-base font-extrabold mt-5 mb-2">Perguntas frequentes</h3>
+        <dl class="space-y-3 text-sm">
+          <div><dt class="font-semibold">O ${esc(p.nome)} é original e lacrado?</dt><dd class="text-slate-600">Sim. Todos os produtos da vitrine são novos e lacrados de fábrica.</dd></div>
+          <div><dt class="font-semibold">Vocês entregam no Setor Bueno, Setor Marista e Jardim Goiás?</dt><dd class="text-slate-600">Sim. A entrega é combinada pelo WhatsApp para esses e outros bairros de Goiânia, como Jardim Fonte Nova, Setor Oeste, Setor Sul, Jardim América, Nova Suíça e Alphaville Flamboyant.</dd></div>
+          <div><dt class="font-semibold">Quais as formas de pagamento?</dt><dd class="text-slate-600">Pix ou cartão de crédito parcelado (com a taxa da maquininha).</dd></div>
+          <div><dt class="font-semibold">Por que o preço pode mudar?</dt><dd class="text-slate-600">Os valores acompanham a cotação do dólar. Confirme o valor do dia pelo WhatsApp antes de fechar.</dd></div>
+        </dl>
+      </section>
+
       ${relacionados.length ? `<section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
         <h2 class="text-lg font-extrabold mb-3">Veja também</h2>
         <ul class="grid grid-cols-2 md:grid-cols-4 gap-3">${relacionados.map(r => `<li><a href="${esc(C.urlProduto(r))}" class="group flex flex-col gap-1.5">
-          <span class="block aspect-square bg-[#f7f8fa] rounded-md isolate overflow-hidden"><img src="${esc(r.foto || "")}" alt="${esc(r.nome)}" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-full h-full object-contain p-3 mix-blend-multiply"></span>
-          <span class="linha-2 text-sm font-semibold group-hover:text-[#0055a5] group-hover:underline">${esc(r.nome)}</span>
+          <span class="relative block aspect-square bg-white border border-slate-100 rounded-md isolate overflow-hidden"><img src="${esc(r.foto || "")}" alt="${esc(r.nome)}" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-contain p-3 mix-blend-multiply"></span>
+          <span class="linha-2 h-10 text-sm font-semibold leading-5 group-hover:text-[#0055a5] group-hover:underline">${esc(r.nome)}</span>
           <span class="text-sm font-bold">${r.preco ? moeda(r.preco) : "Valor a confirmar"}</span></a></li>`).join("")}</ul>
       </section>` : ""}
     </div>`;
@@ -278,5 +241,5 @@ module.exports = async (req, res) => {
   res.statusCode = 200;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   cacheCurto(res);
-  res.end(pagina({ titulo, descricao, canonica: url, imagem: p.foto, ldJson: [produtoLD, trilhaLD], corpo }));
+  res.end(pagina({ titulo, descricao, canonica: url, imagem: p.foto, ldJson: [produtoLD, trilhaLD], corpo, dep: dep.id }));
 };

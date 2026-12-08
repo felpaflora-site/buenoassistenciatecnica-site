@@ -330,33 +330,38 @@
       class="${classes} object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300">`;
   }
   const atributosLink = item => item.id ? `href="${esc(item.url)}"` : `href="${esc(item.url)}" data-pid="${esc(item.nome)}" target="_blank" rel="noopener noreferrer"`;
-  const rotuloCurto = v => (v.variacao || v.nome).replace(/(\d+)GB • (\d+)GB RAM/, "$1GB · $2GB");
 
+  // Cartão com tamanho padrão: cada parte tem altura fixa, então foto, nome, preço e botão
+  // ficam sempre na mesma posição, em qualquer cartão e em qualquer tela.
   function cardGrupo(g, indice, primeira, nivel = "h2") {
     const p = g.principal;
     const disponivel = g.variantes.some(estaDisponivel);
     const varias = g.variantes.length > 1;
-    const chips = varias ? `<ul class="flex flex-wrap gap-1.5" aria-label="Versões">${g.variantes.slice(0, 4).map(v =>
-      `<li><a ${atributosLink(v)} class="inline-flex items-center min-h-[44px] max-w-[9.5rem] px-2.5 rounded-md border border-slate-300 text-[11px] font-semibold text-slate-700 hover:border-[#0055a5] hover:text-[#0055a5]"><span class="truncate">${esc(rotuloCurto(v))}</span></a></li>`).join("")}${g.variantes.length > 4 ? `<li class="self-center text-[11px] text-slate-500">+${g.variantes.length - 4}</li>` : ""}</ul>` : "";
+    // Várias versões: uma linha de texto (nunca corta); a escolha da versão fica na página do produto
+    const memorias = [...new Set(g.variantes.map(v => v.memoria).filter(Boolean))].sort((x, y) => x - y).map(m => m >= 1024 ? m / 1024 + "TB" : m + "GB");
+    const meio = varias
+      ? `<p class="linha-2 h-11 text-[11px] leading-snug text-slate-600"><span class="font-bold text-[#0055a5]">${g.variantes.length} versões</span>${memorias.length ? " • " + esc(memorias.join(", ")) : ""}</p>`
+      : `<p class="linha-2 h-11 text-[11px] text-slate-500 leading-snug">${esc(p.info)}</p>`;
     const preco = g.menorPreco !== null
-      ? `${g.variosPrecos ? `<span class="block text-[11px] text-slate-500">a partir de</span>` : ""}${precoHTML(g.menorPreco)}<span class="block text-[10px] text-slate-500 mt-0.5">Valor referencial • varia com o dólar</span>`
-      : `<span class="text-base font-bold text-slate-700">Valor a confirmar</span><span class="block text-[10px] text-slate-500 mt-0.5">Consulte pelo WhatsApp</span>`;
+      ? `<span class="block h-4 text-[11px] text-slate-500 ${g.variosPrecos ? "" : "invisible"}">a partir de</span><span class="block h-7">${precoHTML(g.menorPreco)}</span><span class="block h-4 text-[10px] text-slate-500 truncate">Varia com o dólar</span>`
+      : `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-700 leading-7">Valor a confirmar</span><span class="block h-4 text-[10px] text-slate-500 truncate">Consulte pelo WhatsApp</span>`;
+    const botao = "w-full h-11 flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold shadow-sm transition";
     const acao = varias && p.id
-      ? `<a href="${esc(p.url)}" class="mt-auto pt-2"><span class="w-full min-h-[44px] flex items-center justify-center rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold py-2 shadow-sm transition">Ver ${g.variantes.length} versões</span></a>`
-      : `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="mt-auto pt-2"><span class="w-full min-h-[44px] flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold py-2 shadow-sm transition">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span></a>`;
+      ? `<a href="${esc(p.url)}" class="block mt-auto pt-2"><span class="${botao}">Ver ${g.variantes.length} versões</span></a>`
+      : `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${botao}">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span></a>`;
     return `
-      <article class="group w-full flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
-        <a ${atributosLink(p)} tabindex="-1" aria-hidden="true" class="relative block aspect-square bg-[#f7f8fa] isolate">
-          ${fotoHTML(p, "w-full h-full p-4", primeira ? "alta" : indice < 2 ? "normal" : "")}
+      <article class="group w-full h-full flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+        <a ${atributosLink(p)} tabindex="-1" aria-hidden="true" class="relative block w-full aspect-square shrink-0 bg-white border-b border-slate-100 isolate overflow-hidden">
+          ${fotoHTML(p, "absolute inset-0 w-full h-full p-4", primeira ? "alta" : indice < 2 ? "normal" : "")}
           ${g.maisVendido < 99 ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#0055a5] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais vendido</span>` : ""}
         </a>
         <div class="flex flex-col flex-grow p-3 gap-1.5">
-          <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">${esc(C.nomeMarca(p.marca))}</span>
-          <${nivel} class="text-sm font-semibold leading-snug"><a ${atributosLink(p)} class="linha-2 min-h-[44px] hover:text-[#0055a5] hover:underline">${esc(g.modelo)}</a></${nivel}>
-          ${varias ? chips : `<p class="linha-2 text-[11px] text-slate-500 leading-snug">${esc(p.info)}</p>`}
-          <div class="mt-1">${preco}</div>
-          <p class="text-[11px] font-semibold ${disponivel ? "text-[#007600]" : "text-amber-600"}">${disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
-          <p class="text-[11px] text-slate-600">✔ Novo e lacrado • Pix ou cartão</p>
+          <span class="block h-4 text-[11px] font-semibold uppercase tracking-wide text-slate-500 truncate">${esc(C.nomeMarca(p.marca))}</span>
+          <${nivel} class="h-11 text-sm font-semibold leading-[22px]"><a ${atributosLink(p)} class="linha-2 h-11 hover:text-[#0055a5] hover:underline">${esc(g.modelo)}</a></${nivel}>
+          ${meio}
+          <div>${preco}</div>
+          <p class="h-4 text-[11px] font-semibold truncate ${disponivel ? "text-[#007600]" : "text-amber-600"}">${disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
+          <p class="h-4 text-[11px] text-slate-600 truncate">✔ Novo e lacrado</p>
           ${acao}
         </div>
       </article>`;
@@ -428,6 +433,7 @@
   }
 
   // ---------- Títulos, trilha e dados da página ----------
+  const introDepartamento = document.getElementById("introDepartamento");
   function definirCabecalho(parecidos) {
     const dep = C.DEPARTAMENTOS.find(d => d.id === estado.dep);
     const marca = estado.marca ? C.nomeMarca(estado.marca) : "";
@@ -436,6 +442,8 @@
     else if (dep) titulo = marca ? `${dep.nome} ${marca}` : dep.nome;
     else if (marca) titulo = `Produtos ${marca}`;
     tituloResultados.textContent = titulo;
+    introDepartamento.textContent = dep && !estado.q ? dep.intro : "";
+    introDepartamento.classList.toggle("hidden", !(dep && !estado.q));
 
     const passos = [`<a href="/" data-rota class="underline hover:text-[#0055a5]">Início</a>`];
     if (dep) passos.push(marca ? `<a href="${C.urlDepartamento(dep.id)}" data-rota class="underline hover:text-[#0055a5]">${esc(dep.nome)}</a>` : `<span aria-current="page">${esc(dep.nome)}</span>`);
@@ -445,7 +453,7 @@
 
     const tituloPagina = dep
       ? `${marca ? `${dep.nome} ${marca} em Goiânia` : dep.titulo} | Bueno Assistência Técnica`
-      : "Bueno | Assistência Técnica - Vitrine de Eletrônicos";
+      : "Bueno Assistência Técnica | Celulares e eletrônicos em Goiânia";
     document.title = estado.q ? `Busca: ${estado.q} | Bueno Assistência Técnica` : tituloPagina;
     const canonica = document.querySelector('link[rel="canonical"]');
     if (canonica) canonica.href = C.SITE + (dep ? C.urlDepartamento(dep.id, estado.marca) : "/");
