@@ -307,19 +307,19 @@
   // Em qualquer ordem, quem está "Valor a confirmar" vai para o fim
   function ordenar(grupos) {
     const ordemDep = id => C.DEPARTAMENTOS.findIndex(d => d.id === id);
-    const ORDENS = {
-      menor: (a, b) => a.menorPreco - b.menorPreco,
-      maior: (a, b) => b.menorPreco - a.menorPreco,
-      novidades: (a, b) => b.novidade - a.novidade,
-      destaques: (a, b) => {
+    let comparar;
+    switch (estado.ordem) {
+      case "menor": comparar = (a, b) => a.menorPreco - b.menorPreco; break;
+      case "maior": comparar = (a, b) => b.menorPreco - a.menorPreco; break;
+      case "novidades": comparar = (a, b) => b.novidade - a.novidade; break;
+      default: comparar = (a, b) => {
+        // Mais vendidos primeiro; depois a ordem da vitrine (menor para maior preço)
         const va = a.maisVendido < 99, vb = b.maisVendido < 99;
         if (va !== vb) return va ? -1 : 1;
         if (va && vb) return (ordemDep(a.dep) - ordemDep(b.dep)) || (a.maisVendido - b.maisVendido);
         return a.ordem - b.ordem;
-      }
-    };
-    // Só aceita as ordens conhecidas (nada de "constructor", "toString"...)
-    const comparar = Object.prototype.hasOwnProperty.call(ORDENS, estado.ordem) ? ORDENS[estado.ordem] : ((a, b) => a.ordem - b.ordem);
+      };
+    }
     return grupos.sort((a, b) => ((a.menorPreco === null) - (b.menorPreco === null)) || comparar(a, b));
   }
 
