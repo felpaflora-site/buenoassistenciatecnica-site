@@ -1,5 +1,5 @@
 // Partes compartilhadas pelas páginas geradas no servidor (Vercel Functions).
-const C = require("../catalogo.js");
+const C = require("../js/catalogo.js");
 
 const SUPABASE_URL = "https://qfsrexipmzuyoszusruf.supabase.co";
 const SUPABASE_CHAVE_PUBLICA = "sb_publishable_pb7oGB8aXvR40E8Oe6-O3A_N96Rn92c";

@@ -1,0 +1,20 @@
+# Confere se o CSS compilado está atualizado e se os scripts não têm erro de sintaxe
+name: Verificações
+on:
+  pull_request: { branches: [main] }
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Sintaxe dos scripts
+        run: for f in js/*.js api/*.js; do node --check "$f"; done
+      - name: CSS compilado atualizado
+        run: npm run css && git diff --exit-code css/estilos.css || (echo "Rode 'npm run css' e inclua css/estilos.css no commit" && exit 1)
+      - name: Sem JavaScript dentro do HTML (a CSP bloqueia)
+        run: "! grep -nE '<script>|\\son(click|error|load|change|submit|input)=' index.html admin.html api/*.js"

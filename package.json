@@ -2,7 +2,7 @@
   "name": "buenoassistenciatecnica-site",
   "private": true,
   "scripts": {
-    "css": "tailwindcss -i ./estilos-fonte.css -o ./estilos.css --minify"
+    "css": "tailwindcss -i ./css/estilos-fonte.css -o ./css/estilos.css --minify"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17"
