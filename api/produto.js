@@ -213,7 +213,7 @@ module.exports = async (req, res) => {
             <li>Pagamento por <strong>Pix</strong> (com desconto) ou <strong>cartão parcelado</strong> (com a taxa da maquininha).</li>
             <li>Entrega combinada em <strong>Goiânia e região</strong>.</li>
           </ol>
-          <p class="text-xs text-slate-500 mt-3">Veja os <a href="/#termos" class="underline">Termos de Uso</a>.</p>
+          <p class="text-xs text-slate-500 mt-3"><strong>Garantia opcional:</strong> para ter garantia, pague 30% a mais sobre o valor do aparelho, no ato da compra. Veja os <a href="/#termos" class="underline">Termos de Uso</a>.</p>
         </section>
       </div>
 
@@ -225,6 +225,7 @@ module.exports = async (req, res) => {
           <div><dt class="font-semibold">O ${esc(p.nome)} é original e lacrado?</dt><dd class="text-slate-600">Sim. Todos os produtos da vitrine são novos e lacrados de fábrica.</dd></div>
           <div><dt class="font-semibold">Vocês entregam no Setor Bueno, Setor Marista e Jardim Goiás?</dt><dd class="text-slate-600">Sim. A entrega é combinada pelo WhatsApp para esses e outros bairros de Goiânia, como Jardim Fonte Nova, Setor Oeste, Setor Sul, Jardim América, Nova Suíça e Alphaville Flamboyant.</dd></div>
           <div><dt class="font-semibold">Quais as formas de pagamento?</dt><dd class="text-slate-600">Pix ou cartão de crédito parcelado (com a taxa da maquininha).</dd></div>
+          <div><dt class="font-semibold">O aparelho tem garantia?</dt><dd class="text-slate-600">A garantia é opcional: para ter, é preciso pagar 30% a mais sobre o valor do aparelho, no ato da compra.</dd></div>
           <div><dt class="font-semibold">Por que o preço pode mudar?</dt><dd class="text-slate-600">Os valores acompanham a cotação do dólar. Confirme o valor do dia pelo WhatsApp antes de fechar.</dd></div>
         </dl>
       </section>
