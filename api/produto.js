@@ -213,7 +213,7 @@ module.exports = async (req, res) => {
             <li>Pagamento por <strong>Pix</strong> (com desconto) ou <strong>cartão parcelado</strong> (com a taxa da maquininha).</li>
             <li>Entrega combinada em <strong>Goiânia e região</strong>.</li>
           </ol>
-          <p class="text-xs text-slate-500 mt-3">Garantia de 90 dias para defeitos do aparelho. Veja os <a href="/#termos" class="underline">Termos de Uso</a>.</p>
+          <p class="text-xs text-slate-500 mt-3">Veja os <a href="/#termos" class="underline">Termos de Uso</a>.</p>
         </section>
       </div>
 
