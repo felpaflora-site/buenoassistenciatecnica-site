@@ -188,7 +188,7 @@ module.exports = async (req, res) => {
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             <li class="flex gap-2"><span aria-hidden="true">✔</span><span><strong>Novo e lacrado</strong> de fábrica</span></li>
             <li class="flex gap-2"><span aria-hidden="true">✔</span><span><strong>Pix</strong> ou <strong>cartão parcelado</strong></span></li>
-            <li class="flex gap-2"><span aria-hidden="true">✔</span><span>Entrega combinada em <strong>Goiânia e região</strong></span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✔</span><span>Entrega em <strong>Goiânia e região</strong> após o pagamento</span></li>
             <li class="flex gap-2"><span aria-hidden="true">✔</span><span>Atendimento de quem faz <strong>assistência técnica</strong></span></li>
           </ul>
         </div>
@@ -211,9 +211,9 @@ module.exports = async (req, res) => {
             <li>Toque em <strong>Pedir no WhatsApp</strong>: a mensagem já vai com o produto.</li>
             <li>A gente confirma o <strong>valor do dia</strong> (varia com o dólar) e a disponibilidade.</li>
             <li>Pagamento por <strong>Pix</strong> (com desconto) ou <strong>cartão parcelado</strong> (com a taxa da maquininha).</li>
-            <li>Entrega combinada em <strong>Goiânia e região</strong>.</li>
+            <li>Entrega combinada em <strong>Goiânia e região</strong>, <strong>somente após a confirmação do pagamento</strong>.</li>
           </ol>
-          <p class="text-xs text-slate-500 mt-3">Garantia de 90 dias para defeitos do aparelho. Veja os <a href="/#termos" class="underline">Termos de Uso</a>.</p>
+          <p class="text-xs text-slate-500 mt-3"><strong>Garantia opcional:</strong> para ter garantia, pague 30% a mais sobre o valor do aparelho, no ato da compra. Veja os <a href="/#termos" class="underline">Termos de Uso</a>.</p>
         </section>
       </div>
 
@@ -225,6 +225,8 @@ module.exports = async (req, res) => {
           <div><dt class="font-semibold">O ${esc(p.nome)} é original e lacrado?</dt><dd class="text-slate-600">Sim. Todos os produtos da vitrine são novos e lacrados de fábrica.</dd></div>
           <div><dt class="font-semibold">Vocês entregam no Setor Bueno, Setor Marista e Jardim Goiás?</dt><dd class="text-slate-600">Sim. A entrega é combinada pelo WhatsApp para esses e outros bairros de Goiânia, como Jardim Fonte Nova, Setor Oeste, Setor Sul, Jardim América, Nova Suíça e Alphaville Flamboyant.</dd></div>
           <div><dt class="font-semibold">Quais as formas de pagamento?</dt><dd class="text-slate-600">Pix ou cartão de crédito parcelado (com a taxa da maquininha).</dd></div>
+          <div><dt class="font-semibold">Quando o aparelho é entregue?</dt><dd class="text-slate-600">Somente após a confirmação do pagamento. A entrega é combinada pelo WhatsApp.</dd></div>
+          <div><dt class="font-semibold">O aparelho tem garantia?</dt><dd class="text-slate-600">A garantia é opcional: para ter, é preciso pagar 30% a mais sobre o valor do aparelho, no ato da compra.</dd></div>
           <div><dt class="font-semibold">Por que o preço pode mudar?</dt><dd class="text-slate-600">Os valores acompanham a cotação do dólar. Confirme o valor do dia pelo WhatsApp antes de fechar.</dd></div>
         </dl>
       </section>
