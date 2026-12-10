@@ -230,7 +230,7 @@ module.exports = async (req, res) => {
           <div><dt class="font-semibold">Quais as formas de pagamento?</dt><dd class="text-slate-600">Pix ou cartão de crédito parcelado (com a taxa da maquininha).</dd></div>
           <div><dt class="font-semibold">Quando o aparelho é entregue?</dt><dd class="text-slate-600">Somente após a confirmação do pagamento. A entrega é combinada pelo WhatsApp.</dd></div>
           <div><dt class="font-semibold">O aparelho tem garantia?</dt><dd class="text-slate-600">A garantia é opcional: para ter, é preciso pagar 30% a mais sobre o valor do aparelho, no ato da compra.</dd></div>
-          <div><dt class="font-semibold">Por que o preço pode mudar?</dt><dd class="text-slate-600">Os valores acompanham a cotação do dólar. Confirme o valor do dia pelo WhatsApp antes de fechar.</dd></div>
+          ${acessorio ? "" : `          <div><dt class="font-semibold">Por que o preço pode mudar?</dt><dd class="text-slate-600">Os valores acompanham a cotação do dólar. Confirme o valor do dia pelo WhatsApp antes de fechar.</dd></div>`}
         </dl>
       </section>
 
