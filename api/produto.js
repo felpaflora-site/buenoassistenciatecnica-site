@@ -127,7 +127,7 @@ module.exports = async (req, res) => {
   const acessorio = p.dep === "acessorios";
   const condicao = acessorio ? "novo" : "novo e lacrado";
   const titulo = `${p.nome} em Goiânia${p.preco ? " por " + precoTexto : ""} | Bueno`;
-  const descricao = `${p.nome} ${condicao} em Goiânia${caracteristicas.length ? ": " + caracteristicas.slice(0, 3).join(", ") : ""}. ${p.preco ? "Por " + precoTexto + " (varia com o dólar)." : "Consulte o valor."} Novo e lacrado, Pix ou cartão parcelado e entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista e Jardim Goiás.`;
+  const descricao = `${p.nome} ${condicao} em Goiânia${caracteristicas.length ? ": " + caracteristicas.slice(0, 3).join(", ") : ""}. ${p.preco ? "Por " + precoTexto + (acessorio ? "." : " (varia com o dólar).") : "Consulte o valor."} ${acessorio ? "Produto novo" : "Novo e lacrado"}, Pix ou cartão parcelado e entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista e Jardim Goiás.`;
 
   const trilha = [{ nome: "Início", url: C.SITE + "/" }, { nome: dep.nome, url: C.SITE + C.urlDepartamento(dep.id) }];
   if (dep.id === "celulares") trilha.push({ nome: nomeMarca, url: C.SITE + C.urlDepartamento(dep.id, p.marca) });
@@ -171,7 +171,7 @@ module.exports = async (req, res) => {
           ${p.mais_vendido ? `<span class="w-fit bg-[#ffaa5a] text-[#0055a5] text-xs font-extrabold px-2 py-1 rounded">🔥 Mais vendido</span>` : ""}
 
           <div class="border-y border-slate-200 py-3">
-            ${p.preco ? `${precoGrande(p.preco)}<p class="text-xs text-slate-500 mt-1">Valor referencial • varia com a cotação do dólar. Confirme antes de fechar.</p>`
+            ${p.preco ? `${precoGrande(p.preco)}<p class="text-xs text-slate-500 mt-1">${acessorio ? "Preço fixo." : "Valor referencial • varia com a cotação do dólar. Confirme antes de fechar."}</p>`
               : `<p class="text-2xl font-extrabold text-slate-700">Valor a confirmar</p><p class="text-xs text-slate-500 mt-1">Chame no WhatsApp para saber o valor de hoje.</p>`}
             <p class="mt-2 text-sm font-bold ${disponivel ? "text-[#007600]" : "text-amber-600"}">${disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
           </div>
@@ -212,7 +212,7 @@ module.exports = async (req, res) => {
           <h2 class="text-lg font-extrabold mb-3">Como comprar</h2>
           <ol class="space-y-2 text-sm list-decimal pl-5">
             <li>Toque em <strong>Pedir no WhatsApp</strong>: a mensagem já vai com o produto.</li>
-            <li>A gente confirma o <strong>valor do dia</strong> (varia com o dólar) e a disponibilidade.</li>
+            <li>${acessorio ? "A gente confirma o <strong>modelo do seu celular</strong> e a disponibilidade." : "A gente confirma o <strong>valor do dia</strong> (varia com o dólar) e a disponibilidade."}</li>
             <li>Pagamento por <strong>Pix</strong> (com desconto) ou <strong>cartão parcelado</strong> (com a taxa da maquininha).</li>
             <li>Entrega combinada em <strong>Goiânia e região</strong>, <strong>somente após a confirmação do pagamento</strong>.</li>
           </ol>
@@ -222,7 +222,7 @@ module.exports = async (req, res) => {
 
       <section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
         <h2 class="text-lg font-extrabold mb-3">${esc(p.nome)} em Goiânia</h2>
-        <p class="text-sm text-slate-700 leading-relaxed">O <strong>${esc(p.nome)}</strong>${caracteristicas.length ? " (" + esc(caracteristicas.join(", ")) + ")" : ""} está na vitrine da <strong>Bueno Assistência Técnica</strong>, no Jardim Fonte Nova, ${condicao}. ${p.preco ? "O valor de referência hoje é <strong>" + esc(precoTexto) + "</strong>, que pode variar com a cotação do dólar." : "Chame no WhatsApp para saber o valor de hoje."} A entrega é combinada pelo WhatsApp para ${esc(C.BAIRROS.slice(0, -1).join(", "))} e ${esc(C.BAIRROS[C.BAIRROS.length - 1])}, além dos demais bairros de Goiânia e região.</p>
+        <p class="text-sm text-slate-700 leading-relaxed">O <strong>${esc(p.nome)}</strong>${caracteristicas.length ? " (" + esc(caracteristicas.join(", ")) + ")" : ""} está na vitrine da <strong>Bueno Assistência Técnica</strong>, no Jardim Fonte Nova, ${condicao}. ${p.preco ? "O valor de referência hoje é <strong>" + esc(precoTexto) + "</strong>, " + (acessorio ? "preço fixo." : "que pode variar com a cotação do dólar.") + "" : "Chame no WhatsApp para saber o valor de hoje."} A entrega é combinada pelo WhatsApp para ${esc(C.BAIRROS.slice(0, -1).join(", "))} e ${esc(C.BAIRROS[C.BAIRROS.length - 1])}, além dos demais bairros de Goiânia e região.</p>
         <h3 class="text-base font-extrabold mt-5 mb-2">Perguntas frequentes</h3>
         <dl class="space-y-3 text-sm">
           ${acessorio ? "" : `          <div><dt class="font-semibold">O ${esc(p.nome)} é original e lacrado?</dt><dd class="text-slate-600">Sim. Todos os produtos da vitrine são novos e lacrados de fábrica.</dd></div>`}

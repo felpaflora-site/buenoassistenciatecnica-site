@@ -343,7 +343,7 @@
       ? `<p class="linha-2 h-11 text-[11px] leading-snug text-slate-600"><span class="font-bold text-[#0055a5]">${g.variantes.length} versões</span>${memorias.length ? " • " + esc(memorias.join(", ")) : ""}</p>`
       : `<p class="linha-2 h-11 text-[11px] text-slate-500 leading-snug">${esc(p.info)}</p>`;
     const preco = g.menorPreco !== null
-      ? `<span class="block h-4 text-[11px] text-slate-500 ${g.variosPrecos ? "" : "invisible"}">a partir de</span><span class="block h-7">${precoHTML(g.menorPreco)}</span><span class="block h-4 text-[10px] text-slate-500 truncate">Varia com o dólar</span>`
+      ? `<span class="block h-4 text-[11px] text-slate-500 ${g.variosPrecos ? "" : "invisible"}">a partir de</span><span class="block h-7">${precoHTML(g.menorPreco)}</span><span class="block h-4 text-[10px] text-slate-500 truncate">${p.dep === "acessorios" ? "Preço fixo" : "Varia com o dólar"}</span>`
       : `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-700 leading-7">Valor a confirmar</span><span class="block h-4 text-[10px] text-slate-500 truncate">Consulte pelo WhatsApp</span>`;
     const botao = "w-full h-11 flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold shadow-sm transition";
     const acao = varias && p.id
