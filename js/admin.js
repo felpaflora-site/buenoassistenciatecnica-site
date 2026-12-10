@@ -9,11 +9,11 @@
   const CATEGORIAS = [
     ["xiaomi", "Xiaomi / Redmi"], ["poco", "POCO"], ["realme", "Realme"], ["samsung", "Samsung"],
     ["motorola-tablets", "Motorola & Tablets"], ["outras", "Honor, Infinix & Outras"], ["teclado", "Celular de Teclado"],
-    ["smartwatch", "Smartwatches"], ["audio", "Caixas de Som"], ["notebooks", "Notebooks"]
+    ["smartwatch", "Smartwatches"], ["audio", "Caixas de Som"], ["notebooks", "Notebooks"], ["acessorios", "Acessórios"]
   ];
-  const TIPOS = [["celular", "Celular/Tablet (+200)"], ["boombox", "Caixa de som (+150)"], ["relogio", "Smartwatch (+100)"], ["teclado", "Teclado (+80)"], ["notebook", "Notebook (+200)"]];
-  const ACRESCIMO = { celular: 200, boombox: 150, relogio: 100, teclado: 80, notebook: 200 };
-  const TIPO_PADRAO = { smartwatch: "relogio", audio: "boombox", teclado: "teclado", notebooks: "notebook" };
+  const TIPOS = [["celular", "Celular/Tablet (+200)"], ["boombox", "Caixa de som (+150)"], ["relogio", "Smartwatch (+100)"], ["teclado", "Teclado (+80)"], ["notebook", "Notebook (+200)"], ["acessorio", "Acessório (+20 a +35)"]];
+  const ACRESCIMO = { celular: 200, boombox: 150, relogio: 100, teclado: 80, notebook: 200, acessorio: 20 };
+  const TIPO_PADRAO = { smartwatch: "relogio", audio: "boombox", teclado: "teclado", notebooks: "notebook", acessorios: "acessorio" };
 
   let produtos = [];
   const alterados = new Map(); // id -> campos alterados
@@ -22,7 +22,9 @@
   const $ = id => document.getElementById(id);
   const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const moeda = v => v == null ? "—" : Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  const vendaDe = (atacado, tipo) => (atacado && atacado > 0) ? Number(atacado) + (ACRESCIMO[tipo] ?? 200) : null;
+  // Preço fixo vence tudo; depois atacado + acréscimo do produto (acessórios) ou do tipo
+  const vendaDe = p => p.preco_fixo > 0 ? Number(p.preco_fixo)
+    : (p.preco_atacado && p.preco_atacado > 0) ? Number(p.preco_atacado) + (p.acrescimo ?? ACRESCIMO[p.tipo] ?? 200) : null;
 
   // ---------- Login ----------
   async function verificarSessao() {
@@ -138,7 +140,7 @@
   function opcoes(lista, atual) { return lista.map(([v, n]) => `<option value="${v}" ${v === atual ? "selected" : ""}>${n}</option>`).join(""); }
 
   function linhaProduto(p) {
-    const venda = vendaDe(p.preco_atacado, p.tipo);
+    const venda = vendaDe(p);
     return `
       <tr data-id="${p.id}" class="border-b align-middle ${alterados.has(p.id) ? "alterado" : ""}">
         <td class="py-1.5 pr-2">
@@ -151,6 +153,7 @@
         <td class="py-1.5 pr-2"><select data-campo="categoria" class="campo">${opcoes(CATEGORIAS, p.categoria)}</select></td>
         <td class="py-1.5 pr-2"><select data-campo="tipo" class="campo">${opcoes(TIPOS, p.tipo)}</select></td>
         <td class="py-1.5 pr-2"><input data-campo="preco_atacado" type="number" min="0" step="0.01" value="${p.preco_atacado ?? ""}" placeholder="sem valor" class="campo !w-24"></td>
+        <td class="py-1.5 pr-2"><input data-campo="preco_fixo" type="number" min="0" step="0.01" value="${p.preco_fixo ?? ""}" placeholder="—" title="Preço fixo de venda: listas não mudam" class="campo !w-20"></td>
         <td class="py-1.5 pr-2 font-semibold whitespace-nowrap" data-venda>${moeda(venda)}</td>
         <td class="py-1.5 pr-2 text-center"><input data-campo="em_estoque" type="checkbox" ${p.em_estoque ? "checked" : ""} class="w-4 h-4 accent-[#0055a5]"></td>
         <td class="py-1.5 pr-2"><select data-campo="mais_vendido" class="campo !w-16"><option value="">—</option>${[1,2,3,4,5].map(n => `<option value="${n}" ${p.mais_vendido === n ? "selected" : ""}>${n}º</option>`).join("")}</select></td>
@@ -165,7 +168,7 @@
     const cat = $("filtroCategoria").value;
     const lista = produtos.filter(p => (!cat || p.categoria === cat) && (!termo || (p.nome + " " + p.info).toLowerCase().includes(termo)));
     $("tabelaProdutos").innerHTML = lista.map(linhaProduto).join("") ||
-      `<tr><td colspan="12" class="py-8 text-center text-slate-500">Nenhum produto encontrado.</td></tr>`;
+      `<tr><td colspan="13" class="py-8 text-center text-slate-500">Nenhum produto encontrado.</td></tr>`;
   }
   $("filtroBusca").addEventListener("input", desenharTabela);
   $("filtroCategoria").addEventListener("change", desenharTabela);
@@ -175,7 +178,7 @@
   function lerCampo(el) {
     const c = el.dataset.campo;
     if (el.type === "checkbox") return el.checked;
-    if (c === "preco_atacado") return el.value === "" ? null : Number(el.value);
+    if (c === "preco_atacado" || c === "preco_fixo") return el.value === "" || Number(el.value) <= 0 ? null : Number(el.value);
     if (c === "mais_vendido") return el.value === "" ? null : Number(el.value);
     if (c === "ordem") return Number(el.value || 0);
     return el.value.trim();
@@ -195,7 +198,7 @@
     }
     alterados.set(id, { ...(alterados.get(id) || {}), [el.dataset.campo]: valor });
     tr.classList.add("alterado");
-    tr.querySelector("[data-venda]").textContent = moeda(vendaDe(p.preco_atacado, p.tipo));
+    tr.querySelector("[data-venda]").textContent = moeda(vendaDe(p));
     atualizarContador();
   }
 

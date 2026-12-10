@@ -123,8 +123,11 @@ module.exports = async (req, res) => {
     .sort((a, b) => a.pontos - b.pontos).slice(0, 4).map(o => o.x);
 
   const precoTexto = p.preco ? moeda(p.preco) : "valor a confirmar";
+  // Acessórios genéricos não são "originais lacrados de fábrica": dizemos só "novo"
+  const acessorio = p.dep === "acessorios";
+  const condicao = acessorio ? "novo" : "novo e lacrado";
   const titulo = `${p.nome} em Goiânia${p.preco ? " por " + precoTexto : ""} | Bueno`;
-  const descricao = `${p.nome} novo e lacrado em Goiânia${caracteristicas.length ? ": " + caracteristicas.slice(0, 3).join(", ") : ""}. ${p.preco ? "Por " + precoTexto + " (varia com o dólar)." : "Consulte o valor."} Novo e lacrado, Pix ou cartão parcelado e entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista e Jardim Goiás.`;
+  const descricao = `${p.nome} ${condicao} em Goiânia${caracteristicas.length ? ": " + caracteristicas.slice(0, 3).join(", ") : ""}. ${p.preco ? "Por " + precoTexto + " (varia com o dólar)." : "Consulte o valor."} Novo e lacrado, Pix ou cartão parcelado e entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista e Jardim Goiás.`;
 
   const trilha = [{ nome: "Início", url: C.SITE + "/" }, { nome: dep.nome, url: C.SITE + C.urlDepartamento(dep.id) }];
   if (dep.id === "celulares") trilha.push({ nome: nomeMarca, url: C.SITE + C.urlDepartamento(dep.id, p.marca) });
@@ -133,7 +136,7 @@ module.exports = async (req, res) => {
   const produtoLD = {
     "@context": "https://schema.org", "@type": "Product",
     name: p.nome, sku: String(p.id), image: p.foto ? [p.foto] : undefined,
-    description: `${p.nome}${caracteristicas.length ? " — " + caracteristicas.join(", ") : ""}. Produto novo e lacrado.`,
+    description: `${p.nome}${caracteristicas.length ? " — " + caracteristicas.join(", ") : ""}. Produto ${condicao}.`,
     brand: { "@type": "Brand", name: nomeMarca }, category: dep.nome,
     offers: p.preco ? {
       "@type": "Offer", url, priceCurrency: "BRL", price: Number(p.preco).toFixed(2),
@@ -186,7 +189,7 @@ module.exports = async (req, res) => {
             class="flex items-center justify-center gap-2 min-h-[52px] rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-base font-bold shadow">${WA_SVG} Pedir no WhatsApp</a>
 
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-            <li class="flex gap-2"><span aria-hidden="true">✔</span><span><strong>Novo e lacrado</strong> de fábrica</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✔</span><span>${acessorio ? "<strong>Produto novo</strong>" : "<strong>Novo e lacrado</strong> de fábrica"}</span></li>
             <li class="flex gap-2"><span aria-hidden="true">✔</span><span><strong>Pix</strong> ou <strong>cartão parcelado</strong></span></li>
             <li class="flex gap-2"><span aria-hidden="true">✔</span><span>Entrega em <strong>Goiânia e região</strong> após o pagamento</span></li>
             <li class="flex gap-2"><span aria-hidden="true">✔</span><span>Atendimento de quem faz <strong>assistência técnica</strong></span></li>
@@ -201,7 +204,7 @@ module.exports = async (req, res) => {
             <div class="flex justify-between gap-4 py-2"><dt class="text-slate-500">Marca</dt><dd class="font-semibold text-right">${esc(nomeMarca)}</dd></div>
             <div class="flex justify-between gap-4 py-2"><dt class="text-slate-500">Categoria</dt><dd class="font-semibold text-right">${esc(dep.nome)}</dd></div>
             ${p.variacao ? `<div class="flex justify-between gap-4 py-2"><dt class="text-slate-500">Versão</dt><dd class="font-semibold text-right">${esc(p.variacao)}</dd></div>` : ""}
-            <div class="flex justify-between gap-4 py-2"><dt class="text-slate-500">Condição</dt><dd class="font-semibold text-right">Novo e lacrado</dd></div>
+            <div class="flex justify-between gap-4 py-2"><dt class="text-slate-500">Condição</dt><dd class="font-semibold text-right">${acessorio ? "Novo" : "Novo e lacrado"}</dd></div>
           </dl>
           ${caracteristicas.length ? `<ul class="mt-3 flex flex-wrap gap-2">${caracteristicas.map(c => `<li class="bg-slate-100 rounded-full px-3 py-1 text-xs font-semibold">${esc(c)}</li>`).join("")}</ul>` : ""}
         </section>
@@ -219,10 +222,10 @@ module.exports = async (req, res) => {
 
       <section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
         <h2 class="text-lg font-extrabold mb-3">${esc(p.nome)} em Goiânia</h2>
-        <p class="text-sm text-slate-700 leading-relaxed">O <strong>${esc(p.nome)}</strong>${caracteristicas.length ? " (" + esc(caracteristicas.join(", ")) + ")" : ""} está na vitrine da <strong>Bueno Assistência Técnica</strong>, no Jardim Fonte Nova, novo e lacrado. ${p.preco ? "O valor de referência hoje é <strong>" + esc(precoTexto) + "</strong>, que pode variar com a cotação do dólar." : "Chame no WhatsApp para saber o valor de hoje."} A entrega é combinada pelo WhatsApp para ${esc(C.BAIRROS.slice(0, -1).join(", "))} e ${esc(C.BAIRROS[C.BAIRROS.length - 1])}, além dos demais bairros de Goiânia e região.</p>
+        <p class="text-sm text-slate-700 leading-relaxed">O <strong>${esc(p.nome)}</strong>${caracteristicas.length ? " (" + esc(caracteristicas.join(", ")) + ")" : ""} está na vitrine da <strong>Bueno Assistência Técnica</strong>, no Jardim Fonte Nova, ${condicao}. ${p.preco ? "O valor de referência hoje é <strong>" + esc(precoTexto) + "</strong>, que pode variar com a cotação do dólar." : "Chame no WhatsApp para saber o valor de hoje."} A entrega é combinada pelo WhatsApp para ${esc(C.BAIRROS.slice(0, -1).join(", "))} e ${esc(C.BAIRROS[C.BAIRROS.length - 1])}, além dos demais bairros de Goiânia e região.</p>
         <h3 class="text-base font-extrabold mt-5 mb-2">Perguntas frequentes</h3>
         <dl class="space-y-3 text-sm">
-          <div><dt class="font-semibold">O ${esc(p.nome)} é original e lacrado?</dt><dd class="text-slate-600">Sim. Todos os produtos da vitrine são novos e lacrados de fábrica.</dd></div>
+          ${acessorio ? "" : `          <div><dt class="font-semibold">O ${esc(p.nome)} é original e lacrado?</dt><dd class="text-slate-600">Sim. Todos os produtos da vitrine são novos e lacrados de fábrica.</dd></div>`}
           <div><dt class="font-semibold">Vocês entregam no Setor Bueno, Setor Marista e Jardim Goiás?</dt><dd class="text-slate-600">Sim. A entrega é combinada pelo WhatsApp para esses e outros bairros de Goiânia, como Jardim Fonte Nova, Setor Oeste, Setor Sul, Jardim América, Nova Suíça e Alphaville Flamboyant.</dd></div>
           <div><dt class="font-semibold">Quais as formas de pagamento?</dt><dd class="text-slate-600">Pix ou cartão de crédito parcelado (com a taxa da maquininha).</dd></div>
           <div><dt class="font-semibold">Quando o aparelho é entregue?</dt><dd class="text-slate-600">Somente após a confirmação do pagamento. A entrega é combinada pelo WhatsApp.</dd></div>

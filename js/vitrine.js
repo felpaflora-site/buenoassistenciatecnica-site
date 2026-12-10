@@ -361,7 +361,7 @@
           ${meio}
           <div>${preco}</div>
           <p class="h-4 text-[11px] font-semibold truncate ${disponivel ? "text-[#007600]" : "text-amber-600"}">${disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
-          <p class="h-4 text-[11px] text-slate-600 truncate">✔ Novo e lacrado</p>
+          <p class="h-4 text-[11px] text-slate-600 truncate">${p.dep === "acessorios" ? "✔ Produto novo" : "✔ Novo e lacrado"}</p>
           ${acao}
         </div>
       </article>`;

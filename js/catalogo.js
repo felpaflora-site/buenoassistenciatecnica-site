@@ -20,7 +20,9 @@
     { id: "caixas-de-som", nome: "Caixas de som", titulo: "Caixas de som JBL em Goiânia", busca: "caixa caixas som boombox partybox jbl audio",
       intro: "Caixas de som JBL Boombox e PartyBox novas e lacradas, com entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
     { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatches e relógios inteligentes em Goiânia", busca: "smartwatch smartwatches relogio relogios watch pulseira band",
-      intro: "Apple Watch, Amazfit, Garmin, Huawei e Xiaomi novos e lacrados, com entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista e toda Goiânia." }
+      intro: "Apple Watch, Amazfit, Garmin, Huawei e Xiaomi novos e lacrados, com entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista e toda Goiânia." },
+    { id: "acessorios", nome: "Acessórios", titulo: "Acessórios para celular em Goiânia", busca: "acessorio acessorios pelicula capinha capa case cabo fonte carregador kit",
+      intro: "Películas, capinhas, cabos e carregadores para o seu celular, com entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." }
   ];
 
   // Marcas de celular com página própria (/celulares/xiaomi...); no menu ficam só os departamentos
@@ -30,7 +32,7 @@
     xiaomi: "Xiaomi", poco: "POCO", realme: "Realme", samsung: "Samsung", motorola: "Motorola", honor: "Honor",
     infinix: "Infinix", tecno: "Tecno", hotwav: "Hotwav", oukitel: "Oukitel", apple: "Apple", amazfit: "Amazfit",
     garmin: "Garmin", haylou: "Haylou", huawei: "Huawei", jbl: "JBL", asus: "ASUS", cat: "CAT", ipro: "iPro",
-    lg: "LG", multi: "Multi", positivo: "Positivo", nokia: "Nokia"
+    lg: "LG", multi: "Multi", positivo: "Positivo", nokia: "Nokia", acessorio: "Acessório"
   };
 
   function semAcento(t) {
@@ -43,6 +45,7 @@
 
   function departamentoDe(p) {
     if (p.tipo === "teclado" || p.categoria === "teclado") return null; // celulares de botão não aparecem na vitrine
+    if (p.categoria === "acessorios" || p.tipo === "acessorio") return "acessorios";
     if (p.categoria === "notebooks" || p.tipo === "notebook") return "notebooks";
     if (p.categoria === "smartwatch" || p.tipo === "relogio") return "smartwatches";
     if (p.categoria === "audio" || p.tipo === "boombox") return "caixas-de-som";
@@ -51,6 +54,7 @@
   }
 
   function marcaDe(p) {
+    if (p.categoria === "acessorios" || p.tipo === "acessorio") return /^apple\b/i.test(p.nome) ? "apple" : "acessorio";
     let primeira = semAcento(p.nome).replace(/^tablet\s+/, "").split(/\s+/)[0] || "";
     if (primeira === "redmi" || primeira === "mi") primeira = "xiaomi";
     if (primeira === "moto") primeira = "motorola";
