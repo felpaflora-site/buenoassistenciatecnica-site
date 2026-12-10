@@ -46,11 +46,11 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/:d(celulares|tablets|notebooks|caixas-de-som|smartwatches)",
+      "source": "/:d(celulares|tablets|notebooks|caixas-de-som|smartwatches|acessorios)",
       "destination": "/api/pagina?d=:d"
     },
     {
-      "source": "/:d(celulares|tablets|notebooks|caixas-de-som|smartwatches)/:m",
+      "source": "/:d(celulares|tablets|notebooks|caixas-de-som|smartwatches|acessorios)/:m",
       "destination": "/api/pagina?d=:d&m=:m"
     }
   ],
