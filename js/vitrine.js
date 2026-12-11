@@ -466,6 +466,7 @@
     secoesInicio.classList.toggle("hidden", !naInicial);
     secaoResultados.classList.toggle("hidden", naInicial);
     tituloInicio.classList.toggle("hidden", !naInicial);
+    renderizarOfertas(naInicial);
     if (naInicial) {
       const ordemAntes = estado.ordem; estado.ordem = "destaques";
       secoesInicio.innerHTML = C.DEPARTAMENTOS.map(d => ({ d, grupos: ordenar(agrupar(produtos.filter(p => p.dep === d.id))) }))
@@ -526,6 +527,69 @@
       renderizarProdutos();
     } catch (e) { /* mantém a lista de reserva */ }
   }
+
+  // ---------- Ofertas do dia (tabela ofertas_dia: o banco só devolve as de hoje) ----------
+  let ofertas = [];
+  const secaoOfertas = $("ofertasDia");
+  function cardOferta(o, i) {
+    const preco = o.preco ? Number(o.preco) : null;
+    const item = { nome: o.titulo, info: (o.detalhes || []).join(" • "), preco };
+    return `
+      <article class="snap-start shrink-0 w-44 sm:w-56 flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+        <div class="relative w-full aspect-[4/5] bg-slate-100 overflow-hidden">
+          <img src="${esc(o.foto_url)}" alt="${esc(o.titulo)}" width="400" height="500" decoding="async" ${i < 2 ? 'loading="eager"' : 'loading="lazy"'} class="absolute inset-0 w-full h-full object-cover">
+          ${o.selo ? `<span class="absolute top-2 left-2 bg-red-600 text-white text-[11px] font-extrabold px-2 py-1 rounded-full shadow">${esc(o.selo)}</span>` : ""}
+        </div>
+        <div class="flex flex-col flex-grow p-3 gap-1.5">
+          <h3 class="text-sm font-bold leading-snug">${esc(o.titulo)}</h3>
+          <p class="text-[11px] text-slate-600 leading-snug">${esc(item.info)}</p>
+          <div class="mt-auto pt-1">
+            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span><span class="block text-[10px] text-slate-500">Varia com o dólar</span>` : `<span class="block text-base font-bold text-slate-700">Valor a confirmar</span>`}
+          </div>
+          <a href="${esc(C.linkWhatsApp(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="block pt-1"><span class="w-full h-11 flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold shadow-sm transition">${WA_SVG}<span>Pedir</span></span></a>
+        </div>
+      </article>`;
+  }
+  function renderizarOfertas(naInicial) {
+    const mostrar = naInicial && ofertas.length > 0;
+    secaoOfertas.classList.toggle("hidden", !mostrar);
+    if (!mostrar) return;
+    const hoje = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" });
+    secaoOfertas.innerHTML = `
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <div class="min-w-0">
+          <h2 id="tituloOfertas" class="text-lg sm:text-xl font-extrabold">🔥 Ofertas do dia</h2>
+          <span class="block text-xs text-slate-500">Só hoje, ${hoje} • ${ofertas.length} ${ofertas.length === 1 ? "oferta" : "ofertas"}</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" data-rolar="carrossel-ofertas" data-dir="-1" aria-label="Ofertas anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">‹</button>
+          <button type="button" data-rolar="carrossel-ofertas" data-dir="1" aria-label="Mais ofertas" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">›</button>
+        </div>
+      </div>
+      <div id="carrossel-ofertas" class="flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-smooth pb-1">
+        ${ofertas.map(cardOferta).join("")}
+      </div>`;
+  }
+  async function carregarOfertas() {
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/ofertas_dia?select=id,ordem,titulo,detalhes,preco,selo,foto_url&order=ordem.asc`, { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
+      if (!r.ok) return;
+      const data = await r.json();
+      ofertas = Array.isArray(data) ? data : [];
+      renderizarProdutos();
+    } catch (e) { /* sem ofertas */ }
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-oferta]");
+    if (!a) return;
+    const o = ofertas.find(x => x.id === a.dataset.oferta);
+    if (!o) return;
+    fetch(`${SUPABASE_URL}/rest/v1/interesses`, {
+      method: "POST", keepalive: true, headers: { ...cabecalhosBanco, Prefer: "return=minimal" },
+      body: JSON.stringify({ tipo: "clique", produto_id: null, produto_nome: ("Oferta do dia: " + o.titulo).slice(0, 120) })
+    }).catch(() => {});
+    if (window.fbq) fbq("track", "Contact");
+  });
 
   function registrarClique(id) {
     const item = produtos.find(p => String(p.id ?? p.nome) === String(id));
@@ -657,4 +721,5 @@
   renderizarProdutos();
   if (location.hash === "#privacidade" || location.hash === "#termos") navegarPara(location.hash.slice(1));
   carregarProdutosDoBanco();
+  carregarOfertas();
 })();
