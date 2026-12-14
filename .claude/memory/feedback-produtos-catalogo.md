@@ -1,0 +1,15 @@
+---
+name: feedback-produtos-catalogo
+description: Regras do dono para listas de fornecedores, produtos sem preço e itens que não entram no site
+type: feedback
+---
+
+- Quando duas listas de fornecedores divergem, usar o **menor preço**.
+- Produto da lista sem valor, ou que não aparece na lista, fica no site **sem valor e com "estoque a confirmar"**.
+- **Não** colocar no site celulares de teclado "1ª linha" (não originais), como Samsung E1272 e Nokia NK110.
+- Fotos de produtos novos o dono envia depois; até lá, usar a imagem ilustrativa. Nos acessórios ele quer fotos reais.
+- Não é preciso pedir a regra de preço a cada lista: ela está no `CLAUDE.md`.
+
+**Why:** decisões do dono entre 02/12 e 10/12/2026.
+
+**How to apply:** sempre que chegar uma lista nova de fornecedor ou de produtos.
