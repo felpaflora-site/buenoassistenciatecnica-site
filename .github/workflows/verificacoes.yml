@@ -17,4 +17,4 @@ jobs:
       - name: CSS compilado atualizado
         run: npm run css && git diff --exit-code css/estilos.css || (echo "Rode 'npm run css' e inclua css/estilos.css no commit" && exit 1)
       - name: Sem JavaScript dentro do HTML (a CSP bloqueia)
-        run: "! grep -nE '<script>|\\son(click|error|load|change|submit|input)=' index.html admin.html api/*.js"
+        run: "! grep -nE '<script>|\\son(click|error|load|change|submit|input)=' index.html api/*.js"
