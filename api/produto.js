@@ -213,10 +213,10 @@ module.exports = async (req, res) => {
           <ol class="space-y-2 text-sm list-decimal pl-5">
             <li>Toque em <strong>Pedir no WhatsApp</strong>: a mensagem já vai com o produto.</li>
             <li>${acessorio ? "A gente confirma o <strong>modelo do seu celular</strong> e a disponibilidade." : "A gente confirma o <strong>valor do dia</strong> (varia com o dólar) e a disponibilidade."}</li>
-            <li>Pagamento por <strong>Pix</strong> (com desconto) ou <strong>cartão parcelado</strong> (com a taxa da maquininha).</li>
-            <li>Entrega combinada em <strong>Goiânia e região</strong>, <strong>somente após a confirmação do pagamento</strong>.</li>
+            <li>Pagamento por <strong>Pix</strong> (R$ 50,00 de desconto) ou <strong>cartão parcelado</strong> (com a taxa da maquininha).</li>
+            <li>Entrega combinada em <strong>Goiânia e região</strong>, <strong>somente após a confirmação do pagamento</strong> (não temos retirada no local).</li>
           </ol>
-          <p class="text-xs text-slate-500 mt-3"><strong>Garantia opcional:</strong> para ter garantia, pague 30% a mais sobre o valor do aparelho, no ato da compra. Veja os <a href="/#termos" class="underline">Termos de Uso</a>.</p>
+          <p class="text-xs text-slate-500 mt-3"><strong>Garantia:</strong> 90 dias de garantia legal contra defeitos. Garantia estendida opcional de 3 meses, pagando 30% a mais no ato da compra (não cobre estragos). Você pode desistir em até 7 dias após receber. Veja os <a href="/#termos" class="underline">Termos de Uso</a>.</p>
         </section>
       </div>
 
@@ -227,9 +227,10 @@ module.exports = async (req, res) => {
         <dl class="space-y-3 text-sm">
           ${acessorio ? "" : `          <div><dt class="font-semibold">O ${esc(p.nome)} é original e lacrado?</dt><dd class="text-slate-600">Sim. Todos os produtos da vitrine são novos e lacrados de fábrica.</dd></div>`}
           <div><dt class="font-semibold">Vocês entregam no Setor Bueno, Setor Marista e Jardim Goiás?</dt><dd class="text-slate-600">Sim. A entrega é combinada pelo WhatsApp para esses e outros bairros de Goiânia, como Jardim Fonte Nova, Setor Oeste, Setor Sul, Jardim América, Nova Suíça e Alphaville Flamboyant.</dd></div>
-          <div><dt class="font-semibold">Quais as formas de pagamento?</dt><dd class="text-slate-600">Pix ou cartão de crédito parcelado (com a taxa da maquininha).</dd></div>
+          <div><dt class="font-semibold">Quais as formas de pagamento?</dt><dd class="text-slate-600">Pix, com R$ 50,00 de desconto, ou cartão de crédito parcelado (com a taxa da maquininha).</dd></div>
           <div><dt class="font-semibold">Quando o aparelho é entregue?</dt><dd class="text-slate-600">Somente após a confirmação do pagamento. A entrega é combinada pelo WhatsApp.</dd></div>
-          <div><dt class="font-semibold">O aparelho tem garantia?</dt><dd class="text-slate-600">A garantia é opcional: para ter, é preciso pagar 30% a mais sobre o valor do aparelho, no ato da compra.</dd></div>
+          <div><dt class="font-semibold">O aparelho tem garantia?</dt><dd class="text-slate-600">Sim: 90 dias de garantia legal contra defeitos. Se quiser mais proteção, a garantia estendida da Bueno dura 3 meses e custa 30% a mais sobre o valor do aparelho, pago no ato da compra; ela não cobre produtos com qualquer tipo de estrago.</dd></div>
+          <div><dt class="font-semibold">Posso desistir da compra?</dt><dd class="text-slate-600">Sim. Você pode desistir em até 7 dias depois de receber o produto, como garante o Código de Defesa do Consumidor. É só chamar no WhatsApp.</dd></div>
           ${acessorio ? "" : `          <div><dt class="font-semibold">Por que o preço pode mudar?</dt><dd class="text-slate-600">Os valores acompanham a cotação do dólar. Confirme o valor do dia pelo WhatsApp antes de fechar.</dd></div>`}
         </dl>
       </section>

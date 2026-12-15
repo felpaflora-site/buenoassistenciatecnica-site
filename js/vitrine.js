@@ -202,7 +202,7 @@
     item.url = item.id ? C.urlProduto(item) : C.linkWhatsApp(item);
     return item;
   }
-  produtos = produtos.map((p, i) => preparar({ ...p, ordem: i })).filter(p => p.dep);
+  produtos = produtos.filter(C.temFoto).map((p, i) => preparar({ ...p, ordem: i })).filter(p => p.dep); // sem foto fica fora
 
   const temPreco = p => p.preco !== null && p.preco > 0;
   const estaDisponivel = p => temPreco(p) && p.emEstoque !== false;
@@ -523,7 +523,7 @@
       if (!r.ok) return;
       const data = await r.json();
       if (!Array.isArray(data) || !data.length) return;
-      produtos = data.map(preparar).filter(p => p.dep); // celulares de botão ficam fora da vitrine
+      produtos = data.filter(C.temFoto).map(preparar).filter(p => p.dep); // celulares de botão e produtos sem foto ficam fora da vitrine
       renderizarProdutos();
     } catch (e) { /* mantém a lista de reserva */ }
   }

@@ -116,6 +116,11 @@
     return marca ? `/${dep}/${marca}` : `/${dep}`;
   }
 
+  // Só entra no site o produto que tem foto cadastrada
+  function temFoto(p) {
+    return typeof p.foto === "string" && p.foto.trim() !== "";
+  }
+
   function precoVenda(p) {
     const v = p.preco_venda ?? p.preco;
     return v === null || v === undefined || Number(v) <= 0 ? null : Number(v);
@@ -164,7 +169,7 @@
   const api = {
     SITE, WHATSAPP, BAIRROS, BAIRROS_TEXTO, DEPARTAMENTOS, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
-    precoVenda, linkWhatsApp, textoBusca, palavrasBusca, bate, imagemReserva
+    precoVenda, temFoto, linkWhatsApp, textoBusca, palavrasBusca, bate, imagemReserva
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Catalogo = api;
