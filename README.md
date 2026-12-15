@@ -9,7 +9,6 @@ smartwatches novos e lacrados, com pedidos pelo WhatsApp.
 
 ```
 ├── index.html               Vitrine (página inicial e departamentos)
-├── admin.html               Painel do administrador (login + verificação em duas etapas)
 ├── api/                     Vercel Functions (páginas geradas no servidor)
 │   ├── produto.js           /produto/<nome>-<id>  — página de cada produto
 │   ├── pagina.js            /celulares, /celulares/xiaomi, /notebooks…
@@ -19,9 +18,7 @@ smartwatches novos e lacrados, com pedidos pelo WhatsApp.
 │   ├── catalogo.js          regras compartilhadas (departamentos, marcas, versões, endereços)
 │   ├── vitrine.js           busca, filtros, cartões e formulário da vitrine
 │   ├── pagina-produto.js    cliques e "voltar aos resultados" na página de produto
-│   ├── admin.js             painel: produtos, fotos, interesses, verificação em duas etapas
-│   ├── rastreamento.js      aviso de cookies (LGPD) + Google Tag Manager + Meta Pixel
-│   └── vendor/              bibliotecas de terceiros servidas pelo próprio site
+│   └── rastreamento.js      aviso de cookies (LGPD) + Google Tag Manager + Meta Pixel
 ├── css/
 │   ├── estilos-fonte.css    entrada do Tailwind
 │   └── estilos.css          CSS compilado (gerado — não editar à mão)

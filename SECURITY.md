@@ -13,9 +13,9 @@ Encontrou uma falha de segurança no site da Bueno Assistência Técnica?
 | Camada | Proteção |
 |---|---|
 | Navegador | CSP sem scripts inline, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` (em `vercel.json`) |
-| Banco (Supabase) | RLS em todas as tabelas; visitantes só leem produtos ativos (sem valor de atacado) e só registram interesse; limite de envios anti-spam; funções privilegiadas em esquema privado com `search_path` fixo |
-| Fotos (Storage) | Só o administrador envia/altera; apenas JPEG/PNG/WebP até 5 MB |
-| Painel | Login do Supabase Auth com verificação em duas etapas (TOTP) e `noindex` |
+| Banco (Supabase) | RLS em todas as tabelas; visitantes só leem produtos ativos (sem valor de atacado) e só registram interesse; ninguém lê contatos de clientes nem altera dados pela internet; limite de envios anti-spam; funções privilegiadas em esquema privado com `search_path` fixo |
+| Fotos (Storage) | Leitura pública; envio e alteração só pelo servidor; apenas JPEG/PNG/WebP até 5 MB |
+| Administração | Não há painel no site: as alterações são feitas direto no banco, sem página de login exposta |
 | Repositório | Varredura de segredos com bloqueio de push, Dependabot e CodeQL |
 | Privacidade | Aviso de cookies (LGPD/ANPD) — estatísticas e anúncios só após o aceite |
 | Pagamentos | O site não recebe dados de cartão: a venda é fechada pelo WhatsApp |
