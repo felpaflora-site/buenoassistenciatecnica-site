@@ -175,7 +175,7 @@ module.exports = async (req, res) => {
         <div class="flex flex-col gap-3">
           <a href="${esc(C.urlDepartamento(dep.id, dep.id === "celulares" ? p.marca : ""))}" class="inline-flex items-center min-h-[44px] text-xs font-bold uppercase tracking-wide text-[#0055a5] hover:underline w-fit">${esc(nomeMarca)}</a>
           <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">${esc(p.nome)}</h1>
-          ${p.mais_vendido ? `<span class="w-fit bg-[#ffaa5a] text-[#0055a5] text-xs font-extrabold px-2 py-1 rounded">🔥 Mais vendido</span>` : ""}
+          ${p.mais_vendido || promocao ? `<span class="w-fit bg-[#ffaa5a] text-[#0055a5] text-xs font-extrabold px-2 py-1 rounded">🔥 Mais vendido</span>` : ""}
 
           <div class="border-y border-slate-200 py-3">
             ${promocao ? `<p class="flex flex-wrap items-center gap-2 mb-1"><span class="bg-[#0055a5] text-white text-xs font-extrabold px-2 py-1 rounded">Promoção do dia</span><span class="text-sm text-slate-500">De <s>${esc(precoAntes)}</s> por</span></p>` : ""}
