@@ -191,13 +191,14 @@
       id: p.id ?? null, categoria: p.categoria, tipo: p.tipo || (p.categoria === "teclado" ? "teclado" : p.categoria === "audio" ? "boombox" : p.categoria === "smartwatch" ? "relogio" : "celular"),
       nome: p.nome, info: p.info || "", preco: preco === null || preco === undefined || preco <= 0 ? null : Number(preco),
       emEstoque: p.emEstoque ?? p.em_estoque ?? true, maisVendido: p.maisVendido ?? p.mais_vendido ?? null,
-      foto: p.foto || gerarImagemProduto(p.nome), ordem: p.ordem ?? 0
+      foto: p.foto || gerarImagemProduto(p.nome), ordem: p.ordem ?? 0, preco_anterior: p.preco_anterior ?? null
     };
     item.dep = C.departamentoDe(item);
     item.marca = C.marcaDe(item);
     item.modelo = C.modeloBase(item.nome);
     item.variacao = C.rotuloVariacao(item.nome);
     item.memoria = C.armazenamentoDe(item);
+    item.promocao = C.emPromocao(item);
     item.busca = C.textoBusca(item);
     item.url = item.id ? C.urlProduto(item) : C.linkWhatsApp(item);
     return item;
@@ -262,14 +263,16 @@
   const chipClasse = ativo => `${CHIP} ${ativo ? "bg-[#0055a5] border-[#0055a5] text-white" : "bg-white border-slate-300 text-slate-700 hover:border-[#0055a5]"}`;
 
   // ---------- Menu de departamentos ----------
+  // "Promoção do dia" só aparece no menu quando há produto em promoção
+  const departamentosVisiveis = () => C.DEPARTAMENTOS.filter(d => !d.promocao || produtos.some(p => p.promocao));
   function itensMenu() {
-    return C.DEPARTAMENTOS.map(d => ({ nome: d.nome, url: C.urlDepartamento(d.id), ativo: estado.dep === d.id }));
+    return departamentosVisiveis().map(d => ({ nome: d.nome, url: C.urlDepartamento(d.id), ativo: estado.dep === d.id }));
   }
   function renderizarMenu() {
     barraCategorias.innerHTML = itensMenu().map(i =>
       `<a href="${i.url}" data-rota ${i.ativo ? 'aria-current="page"' : ""} class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition ${i.ativo ? "text-[#ffaa5a] font-bold border-b-2 border-b-[#ffaa5a]" : "hover:border-white/60"}">${esc(i.nome)}</a>`).join("");
-    selectBuscaCategoria.innerHTML = `<option value="">Todas as categorias</option>` + C.DEPARTAMENTOS.map(d => `<option value="${d.id}" ${d.id === estado.dep ? "selected" : ""}>${esc(d.nome)}</option>`).join("");
-    $("rodapeDepartamentos").innerHTML = C.DEPARTAMENTOS.map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">${esc(d.nome)}</a></li>`).join("");
+    selectBuscaCategoria.innerHTML = `<option value="">Todas as categorias</option>` + departamentosVisiveis().map(d => `<option value="${d.id}" ${d.id === estado.dep ? "selected" : ""}>${esc(d.nome)}</option>`).join("");
+    $("rodapeDepartamentos").innerHTML = departamentosVisiveis().map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">${esc(d.nome)}</a></li>`).join("");
   }
 
   // ---------- Busca ----------
@@ -342,8 +345,13 @@
     const meio = varias
       ? `<p class="linha-2 h-11 text-[11px] leading-snug text-slate-600"><span class="font-bold text-[#0055a5]">${g.variantes.length} versões</span>${memorias.length ? " • " + esc(memorias.join(", ")) : ""}</p>`
       : `<p class="linha-2 h-11 text-[11px] text-slate-500 leading-snug">${esc(p.info)}</p>`;
+    // Promoção: a versão mais barata baixou de preço → mostra o valor antigo riscado
+    const promo = g.variantes.find(v => v.promocao && v.preco === g.menorPreco);
+    const linhaAntes = promo
+      ? `<span class="block h-4 text-[11px] text-slate-500 truncate">${g.variosPrecos ? "a partir de " : ""}<s>${esc(formatarMoeda(Number(promo.preco_anterior)))}</s> <span class="sr-only">(preço anterior)</span></span>`
+      : `<span class="block h-4 text-[11px] text-slate-500 ${g.variosPrecos ? "" : "invisible"}">a partir de</span>`;
     const preco = g.menorPreco !== null
-      ? `<span class="block h-4 text-[11px] text-slate-500 ${g.variosPrecos ? "" : "invisible"}">a partir de</span><span class="block h-7">${precoHTML(g.menorPreco)}</span><span class="block h-4 text-[10px] text-slate-500 truncate">${p.dep === "acessorios" ? "Preço fixo" : "Varia com o dólar"}</span>`
+      ? `${linhaAntes}<span class="block h-7">${precoHTML(g.menorPreco)}</span><span class="block h-4 text-[10px] text-slate-500 truncate">${p.dep === "acessorios" ? "Preço fixo" : "Varia com o dólar"}</span>`
       : `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-700 leading-7">Valor a confirmar</span><span class="block h-4 text-[10px] text-slate-500 truncate">Consulte pelo WhatsApp</span>`;
     const botao = "w-full h-11 flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#0055a5] text-sm font-bold shadow-sm transition";
     const acao = varias && p.id
@@ -353,6 +361,7 @@
       <article class="group w-full h-full flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
         <a ${atributosLink(p)} tabindex="-1" aria-hidden="true" class="relative block w-full aspect-square shrink-0 bg-white border-b border-slate-100 isolate overflow-hidden">
           ${fotoHTML(p, "absolute inset-0 w-full h-full p-4", primeira ? "alta" : indice < 2 ? "normal" : "")}
+          ${promo ? `<span class="absolute top-0 right-0 bg-[#0055a5] text-white text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-bl-lg">Promoção</span>` : ""}
           ${g.maisVendido < 99 ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#0055a5] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais vendido</span>` : ""}
         </a>
         <div class="flex flex-col flex-grow p-3 gap-1.5">
@@ -361,7 +370,7 @@
           ${meio}
           <div>${preco}</div>
           <p class="h-4 text-[11px] font-semibold truncate ${disponivel ? "text-[#007600]" : "text-amber-600"}">${disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
-          <p class="h-4 text-[11px] text-slate-600 truncate">${p.dep === "acessorios" ? "✔ Produto novo" : "✔ Novo e lacrado"}</p>
+          <p class="h-4 text-[11px] text-slate-600 truncate">${p.dep === "acessorios" ? "✔ Produto novo" : C.ehCPO(p) ? "✔ CPO lacrado" : "✔ Novo e lacrado"}</p>
           ${acao}
         </div>
       </article>`;
@@ -469,7 +478,7 @@
     renderizarOfertas(naInicial);
     if (naInicial) {
       const ordemAntes = estado.ordem; estado.ordem = "destaques";
-      secoesInicio.innerHTML = C.DEPARTAMENTOS.map(d => ({ d, grupos: ordenar(agrupar(produtos.filter(p => p.dep === d.id))) }))
+      secoesInicio.innerHTML = C.DEPARTAMENTOS.map(d => ({ d, grupos: ordenar(agrupar(produtos.filter(p => C.noDepartamento(p, d.id)))) }))
         .filter(x => x.grupos.length).map((x, i) => secaoDepartamento(x.d, x.grupos, i)).join("");
       estado.ordem = ordemAntes;
       definirCabecalho(false);
@@ -477,7 +486,7 @@
     }
 
     // 1) departamento  2) busca  3) marca, memória, preço, estoque
-    let base = produtos.filter(p => !estado.dep || p.dep === estado.dep);
+    let base = produtos.filter(p => !estado.dep || C.noDepartamento(p, estado.dep));
     const { itens, parecidos } = buscar(base, estado.q);
     chipsFiltros(itens);
     const faixa = FAIXAS.find(f => f.id === estado.preco);
@@ -519,7 +528,7 @@
   // ---------- Banco de dados (Supabase, via REST) ----------
   async function carregarProdutosDoBanco() {
     try {
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,em_estoque,mais_vendido,foto,ordem&ativo=eq.true&order=ordem.asc`, { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,preco_anterior,em_estoque,mais_vendido,foto,ordem&ativo=eq.true&order=ordem.asc`, { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
       if (!r.ok) return;
       const data = await r.json();
       if (!Array.isArray(data) || !data.length) return;

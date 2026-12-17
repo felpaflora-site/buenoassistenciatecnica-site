@@ -7,7 +7,8 @@ module.exports = async (req, res) => {
   let produtos = [];
   try { produtos = await produtosAtivos(); } catch (e) { /* sitemap só com as páginas fixas */ }
   C.DEPARTAMENTOS.forEach(d => {
-    if (produtos.length && !produtos.some(p => p.dep === d.id)) return;
+    if (d.promocao && !produtos.length) return;
+    if (produtos.length && !produtos.some(p => C.noDepartamento(p, d.id))) return;
     urls.push({ loc: C.urlDepartamento(d.id), prioridade: "0.8" });
   });
   [...new Set(produtos.filter(p => p.dep === "celulares").map(p => p.marca))].sort()

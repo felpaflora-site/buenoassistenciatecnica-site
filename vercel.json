@@ -67,11 +67,11 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/:d(celulares|tablets|notebooks|caixas-de-som|smartwatches|acessorios)",
+      "source": "/:d(promocao-do-dia|celulares|tablets|notebooks|caixas-de-som|smartwatches|acessorios)",
       "destination": "/api/pagina?d=:d"
     },
     {
-      "source": "/:d(celulares|tablets|notebooks|caixas-de-som|smartwatches|acessorios)/:m",
+      "source": "/:d(promocao-do-dia|celulares|tablets|notebooks|caixas-de-som|smartwatches|acessorios)/:m",
       "destination": "/api/pagina?d=:d&m=:m"
     }
   ],
