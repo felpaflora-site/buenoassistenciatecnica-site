@@ -133,10 +133,11 @@
     return v === null || v === undefined || Number(v) <= 0 ? null : Number(v);
   }
 
-  // Em promoção: tem preço anterior (da lista passada) maior que o preço de hoje
+  // Em promoção: tem preço anterior (da lista passada) maior que o de hoje e a oferta ainda vale (promocao_ate)
   function emPromocao(p) {
     const antes = Number(p.preco_anterior ?? 0), agora = precoVenda(p);
-    return antes > 0 && agora !== null && antes > agora;
+    const ate = p.promocao_ate ? Date.parse(p.promocao_ate) : NaN;
+    return antes > 0 && agora !== null && antes > agora && ate > Date.now();
   }
 
   // O produto entra na página deste departamento? ("Promoção do dia" junta produtos de todos)

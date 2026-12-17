@@ -191,7 +191,7 @@
       id: p.id ?? null, categoria: p.categoria, tipo: p.tipo || (p.categoria === "teclado" ? "teclado" : p.categoria === "audio" ? "boombox" : p.categoria === "smartwatch" ? "relogio" : "celular"),
       nome: p.nome, info: p.info || "", preco: preco === null || preco === undefined || preco <= 0 ? null : Number(preco),
       emEstoque: p.emEstoque ?? p.em_estoque ?? true, maisVendido: p.maisVendido ?? p.mais_vendido ?? null,
-      foto: p.foto || gerarImagemProduto(p.nome), ordem: p.ordem ?? 0, preco_anterior: p.preco_anterior ?? null
+      foto: p.foto || gerarImagemProduto(p.nome), ordem: p.ordem ?? 0, preco_anterior: p.preco_anterior ?? null, promocao_ate: p.promocao_ate ?? null
     };
     item.dep = C.departamentoDe(item);
     item.marca = C.marcaDe(item);
@@ -528,7 +528,7 @@
   // ---------- Banco de dados (Supabase, via REST) ----------
   async function carregarProdutosDoBanco() {
     try {
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,preco_anterior,em_estoque,mais_vendido,foto,ordem&ativo=eq.true&order=ordem.asc`, { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,ordem&ativo=eq.true&order=ordem.asc`, { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
       if (!r.ok) return;
       const data = await r.json();
       if (!Array.isArray(data) || !data.length) return;
