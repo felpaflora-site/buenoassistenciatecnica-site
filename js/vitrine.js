@@ -302,7 +302,7 @@
         variantes: vs, principal: vs[0], modelo: vs.length > 1 ? vs[0].modelo : vs[0].nome,
         menorPreco: precos.length ? Math.min(...precos) : null, variosPrecos: new Set(precos).size > 1,
         maisVendido: Math.min(...vs.map(v => v.maisVendido || 99)), ordem: Math.min(...vs.map(v => v.ordem)),
-        novidade: Math.max(...vs.map(v => v.id || 0)), dep: vs[0].dep
+        novidade: Math.max(...vs.map(v => v.id || 0)), dep: vs[0].dep, promocao: vs.some(v => v.promocao)
       };
     });
   }
@@ -316,7 +316,9 @@
       case "maior": comparar = (a, b) => b.menorPreco - a.menorPreco; break;
       case "novidades": comparar = (a, b) => b.novidade - a.novidade; break;
       default: comparar = (a, b) => {
-        // Mais vendidos primeiro; depois a ordem da vitrine (menor para maior preço)
+        // Promoção do dia primeiro (da mais barata para a mais cara); depois mais vendidos; depois a ordem da vitrine
+        if (a.promocao !== b.promocao) return a.promocao ? -1 : 1;
+        if (a.promocao && b.promocao) return a.menorPreco - b.menorPreco;
         const va = a.maisVendido < 99, vb = b.maisVendido < 99;
         if (va !== vb) return va ? -1 : 1;
         if (va && vb) return (ordemDep(a.dep) - ordemDep(b.dep)) || (a.maisVendido - b.maisVendido);
@@ -362,7 +364,7 @@
         <a ${atributosLink(p)} tabindex="-1" aria-hidden="true" class="relative block w-full aspect-square shrink-0 bg-white border-b border-slate-100 isolate overflow-hidden">
           ${fotoHTML(p, "absolute inset-0 w-full h-full p-4", primeira ? "alta" : indice < 2 ? "normal" : "")}
           ${promo ? `<span class="absolute top-0 right-0 bg-[#0055a5] text-white text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-bl-lg">Promoção</span>` : ""}
-          ${g.maisVendido < 99 ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#0055a5] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais vendido</span>` : ""}
+          ${g.maisVendido < 99 || g.promocao ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#0055a5] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais vendido</span>` : ""}
         </a>
         <div class="flex flex-col flex-grow p-3 gap-1.5">
           <span class="block h-4 text-[11px] font-semibold uppercase tracking-wide text-slate-500 truncate">${esc(C.nomeMarca(p.marca))}</span>
