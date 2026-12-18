@@ -44,7 +44,9 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-foto]");
     if (!b || !principal) return;
-    principal.src = b.getAttribute("data-foto");
+    var nova = new URL(b.getAttribute("data-foto") || "", location.href);
+    if (nova.protocol !== "https:" && nova.origin !== location.origin) return; // só fotos do site ou https
+    principal.src = nova.href;
     document.querySelectorAll("[data-foto]").forEach(function (x) {
       var atual = x === b;
       x.classList.toggle("border-[#0055a5]", atual); x.classList.toggle("border-slate-200", !atual);
