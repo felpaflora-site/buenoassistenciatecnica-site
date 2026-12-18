@@ -1,5 +1,7 @@
 {
   "redirects": [
+    { "source": "/acessorios", "destination": "/", "permanent": true },
+    { "source": "/acessorios/:m", "destination": "/", "permanent": true },
     {
       "source": "/:path*",
       "has": [
@@ -67,11 +69,11 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/:d(promocao-do-dia|celulares|tablets|notebooks|caixas-de-som|smartwatches|acessorios)",
+      "source": "/:d(promocao-do-dia|celulares|tablets|notebooks|caixas-de-som|smartwatches)",
       "destination": "/api/pagina?d=:d"
     },
     {
-      "source": "/:d(promocao-do-dia|celulares|tablets|notebooks|caixas-de-som|smartwatches|acessorios)/:m",
+      "source": "/:d(promocao-do-dia|celulares|tablets|notebooks|caixas-de-som|smartwatches)/:m",
       "destination": "/api/pagina?d=:d&m=:m"
     }
   ],

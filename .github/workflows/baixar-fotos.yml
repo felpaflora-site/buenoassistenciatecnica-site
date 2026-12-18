@@ -1,0 +1,31 @@
+# Baixa as fotos dos produtos (hoje em sites de terceiros) para dentro do site, em WebP,
+# e procura fotos extras (galeria). Roda quando .github/fotos/lista.json muda num branch claude/*.
+name: Baixar fotos dos produtos
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/fotos/lista.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: baixar-fotos-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm install --no-save sharp@0.34
+      - run: node .github/fotos/baixar.mjs
+      - name: Salvar no branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add imagens/produtos .github/fotos/resultado.json
+          git diff --cached --quiet || git commit -m "Fotos dos produtos baixadas para o site (WebP)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

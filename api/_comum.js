@@ -16,7 +16,7 @@ function trecho(html, inicio, fim) {
 }
 function partesDoSite(depAtivo) {
   const html = lerIndex();
-  let topo = trecho(html, "<!--TOPO-INICIO-->", "<!--TOPO-FIM-->");
+  let topo = comDataDeHoje(trecho(html, "<!--TOPO-INICIO-->", "<!--TOPO-FIM-->"));
   const rodape = trecho(html, "<!--RODAPE-INICIO-->", "<!--RODAPE-FIM-->");
   if (depAtivo) {
     // Destaca o departamento atual no menu
@@ -34,13 +34,13 @@ let cache = { em: 0, dados: null };
 // Lê os produtos ativos (guarda 60 s na memória da função)
 async function produtosAtivos() {
   if (cache.dados && Date.now() - cache.em < 60000) return cache.dados;
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,ordem&ativo=eq.true&order=ordem.asc`,
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,fotos,ordem&ativo=eq.true&order=ordem.asc`,
     { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
   if (!r.ok) throw new Error(`Supabase respondeu ${r.status}: ${(await r.text()).slice(0, 150)}`);
   // Produto sem foto fica fora do site até chegar a foto (decisão do dono em 15/12/2026)
   const dados = (await r.json()).filter(p => C.departamentoDe(p) && C.temFoto(p)).map(p => ({
     ...p,
-    preco: C.precoVenda(p),
+    preco: p.em_estoque === false ? null : C.precoVenda(p), // esgotado: o preço antigo não vale mais
     dep: C.departamentoDe(p),
     marca: C.marcaDe(p),
     modelo: C.modeloBase(p.nome),
@@ -48,6 +48,17 @@ async function produtosAtivos() {
   }));
   cache = { em: Date.now(), dados };
   return dados;
+}
+
+// Data de hoje em Goiânia na faixa "Preços de hoje" (o navegador confirma ao abrir a página)
+function comDataDeHoje(html) {
+  const hoje = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" });
+  return html.replace('<span id="dataPrecos">hoje</span>', `<span id="dataPrecos">${hoje}</span>`);
+}
+
+// Foto guardada no próprio site ("/imagens/...") vira endereço completo para o Google e redes sociais
+function urlAbsoluta(u) {
+  return u && u.startsWith("/") ? C.SITE + u : u;
 }
 
 function esc(v) {
@@ -68,4 +79,4 @@ function cacheCurto(res) {
   res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300, stale-while-revalidate=86400");
 }
 
-module.exports = { C, partesDoSite, lerIndex, produtosAtivos, esc, jsonSeguro, moeda, cacheCurto, SUPABASE_URL, SUPABASE_CHAVE_PUBLICA };
+module.exports = { C, partesDoSite, lerIndex, comDataDeHoje, urlAbsoluta, produtosAtivos, esc, jsonSeguro, moeda, cacheCurto, SUPABASE_URL, SUPABASE_CHAVE_PUBLICA };

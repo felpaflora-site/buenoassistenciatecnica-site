@@ -16,25 +16,22 @@
     { id: "promocao-do-dia", nome: "Promoção do dia", promocao: true, titulo: "Promoção do dia: celulares e eletrônicos com preço baixo em Goiânia",
       busca: "promocao promocoes oferta ofertas desconto barato barata preco baixo",
       termo: "produto em promoção",
-      intro: "Produtos que baixaram de preço na última atualização da nossa tabela. O valor antigo aparece riscado ao lado do novo. Pix ou cartão parcelado e entrega combinada em Goiânia." },
+      intro: "Produtos que baixaram de preço na última atualização da nossa tabela. O valor antigo aparece riscado ao lado do novo. Pix ou cartão parcelado e entrega em Goiânia." },
     { id: "celulares", nome: "Celulares", titulo: "Celular bom e barato em Goiânia: novos e lacrados", busca: "celular celulares smartphone telefone barato custo beneficio preco",
       termo: "celular bom e barato",
-      intro: "Celular bom e barato, com custo-benefício de verdade: Xiaomi, POCO, Realme, Samsung, Motorola, iPhone e outras marcas, novos e lacrados, com Pix ou cartão parcelado e entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
+      intro: "Celular bom e barato, com custo-benefício de verdade: Xiaomi, POCO, Realme, Samsung, Motorola, iPhone e outras marcas, novos e lacrados, com Pix ou cartão parcelado e entrega no Jardim Fonte Nova, Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
     { id: "tablets", nome: "Tablets", titulo: "Tablet bom e barato em Goiânia: novos e lacrados", busca: "tablet tablets pad barato custo beneficio preco",
       termo: "tablet bom e barato",
-      intro: "Tablets Samsung e Xiaomi novos e lacrados, com bom custo-benefício para estudo, trabalho e lazer, Pix ou cartão parcelado e entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
+      intro: "Tablets Samsung e Xiaomi novos e lacrados, com bom custo-benefício para estudo, trabalho e lazer, Pix ou cartão parcelado e entrega no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
     { id: "notebooks", nome: "Notebooks", titulo: "Notebook bom e barato em Goiânia: novos", busca: "notebook notebooks laptop computador pc barato custo beneficio preco",
       termo: "notebook com bom custo-benefício",
-      intro: "Notebooks ASUS novos com bom custo-benefício para estudo, trabalho e jogos, com atendimento de quem faz assistência técnica e entrega combinada no Jardim Fonte Nova, Setor Bueno e toda Goiânia." },
+      intro: "Notebooks ASUS novos com bom custo-benefício para estudo, trabalho e jogos, com atendimento de quem faz assistência técnica e entrega no Jardim Fonte Nova, Setor Bueno e toda Goiânia." },
     { id: "caixas-de-som", nome: "Caixas de som", titulo: "Caixa de som JBL em Goiânia: Boombox e PartyBox com bom preço", busca: "caixa caixas som boombox bombox partybox jbl audio barata preco",
       termo: "caixa de som JBL com bom preço",
-      intro: "Caixas de som JBL Boombox e PartyBox novas e lacradas, com bom preço, Pix ou cartão parcelado e entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
+      intro: "Caixas de som JBL Boombox e PartyBox novas e lacradas, com bom preço, Pix ou cartão parcelado e entrega no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
     { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatch barato em Goiânia: Apple Watch, Amazfit e mais", busca: "smartwatch smartwatches relogio relogios watch pulseira band barato preco",
       termo: "smartwatch bom e barato",
-      intro: "Smartwatch bom e barato ou top de linha: Apple Watch, Amazfit, Garmin, Huawei e Xiaomi novos e lacrados, com Pix ou cartão parcelado e entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista e toda Goiânia." },
-    { id: "acessorios", nome: "Acessórios", titulo: "Acessórios para celular baratos em Goiânia", busca: "acessorio acessorios pelicula capinha capa case cabo fonte carregador kit barato",
-      termo: "acessório para celular barato",
-      intro: "Películas, capinhas, cabos e carregadores para o seu celular com preço fixo e baixo, com entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." }
+      intro: "Smartwatch bom e barato ou top de linha: Apple Watch, Amazfit, Garmin, Huawei e Xiaomi novos e lacrados, com Pix ou cartão parcelado e entrega no Jardim Fonte Nova, Setor Bueno, Setor Marista e toda Goiânia." }
   ];
 
   // Marcas de celular com página própria (/celulares/xiaomi...); no menu ficam só os departamentos
@@ -57,7 +54,7 @@
 
   function departamentoDe(p) {
     if (p.tipo === "teclado" || p.categoria === "teclado") return null; // celulares de botão não aparecem na vitrine
-    if (p.categoria === "acessorios" || p.tipo === "acessorio") return "acessorios";
+    if (p.categoria === "acessorios" || p.tipo === "acessorio") return null; // acessórios saíram do site (18/12/2026)
     if (p.categoria === "notebooks" || p.tipo === "notebook") return "notebooks";
     if (p.categoria === "smartwatch" || p.tipo === "relogio") return "smartwatches";
     if (p.categoria === "audio" || p.tipo === "boombox") return "caixas-de-som";
@@ -159,9 +156,31 @@
     const preco = precoVenda(p);
     const valor = preco ? preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : null;
     const msg = valor
-      ? `Olá, Bueno Assistência Técnica! Tenho interesse neste produto da vitrine:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}\n💰 *Valor no catálogo:* ${valor}\n\nPoderia confirmar a disponibilidade e o valor atualizado conforme o dólar?`
+      ? `Olá, Bueno Assistência Técnica! Tenho interesse neste produto da vitrine:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}\n💰 *Valor no site:* ${valor}\n\nPoderia confirmar a disponibilidade?`
       : `Olá, Bueno Assistência Técnica! Gostaria de consultar disponibilidade e valor do:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}`;
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  }
+
+  // Produto esgotado: pede para ser avisado quando chegar
+  function linkAviseMe(p) {
+    const msg = `Olá, Bueno Assistência Técnica! O *${p.nome}* está esgotado no site. Pode me avisar quando chegar?`;
+    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  }
+
+  // Cartão parcelado em até 12x com os juros da maquininha.
+  // ACRESCIMO_CARTAO = acréscimo total (%) por número de parcelas, da tabela da maquininha. Enquanto estiver vazio,
+  // o site não mostra valor de parcela (a lei pede número de parcelas, valor, juros e total juntos: Decreto 5.903/2006, art. 3º).
+  const MAX_PARCELAS = 12;
+  const ACRESCIMO_CARTAO = {};
+  function parcelamento(preco, n = MAX_PARCELAS) {
+    const taxa = ACRESCIMO_CARTAO[n];
+    if (!preco || taxa === undefined) return null;
+    const total = Math.round(preco * (1 + taxa / 100) * 100) / 100;
+    return { n, parcela: Math.ceil((total / n) * 100) / 100, total, taxa };
+  }
+  function textoParcela(preco) {
+    const pr = parcelamento(preco);
+    return pr ? `ou ${pr.n}x de ${pr.parcela.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} no cartão` : "";
   }
 
   // Texto onde a busca procura: nome, detalhes, marca e palavras do departamento
@@ -199,7 +218,7 @@
   const api = {
     SITE, WHATSAPP, BAIRROS, BAIRROS_TEXTO, DEPARTAMENTOS, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
-    precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, linkWhatsApp, textoBusca, palavrasBusca, bate, imagemReserva
+    precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, linkWhatsApp, linkAviseMe, MAX_PARCELAS, parcelamento, textoParcela, textoBusca, palavrasBusca, bate, imagemReserva
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Catalogo = api;
