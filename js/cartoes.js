@@ -120,7 +120,7 @@
       ? `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span><span class="block h-4 text-[10px] text-slate-600 truncate">Avisamos quando chegar</span>`
       : g.menorPreco !== null
         ? `${linhaAntes}<span class="block h-7">${precoHTML(g.menorPreco)}</span><span class="block h-4 text-[10px] text-slate-600 truncate">${p.dep === "acessorios" ? "Preço fixo" : esc(parcela || "Pix ou cartão parcelado")}</span>`
-        : `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-700 leading-7 truncate">Consulte o valor</span><span class="block h-4 text-[10px] text-slate-600 truncate">pelo WhatsApp</span>`;
+        : `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-700 leading-7 truncate">Confirmar valor</span><span class="block h-4 text-[10px] text-slate-600 truncate">no WhatsApp</span>`;
     const acao = g.esgotado
       ? `<a href="${esc(C.linkAviseMe(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_AVISE}">Avise-me</span></a>`
       : varias && p.id
@@ -221,7 +221,7 @@
       deps.map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="flex items-center min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 border-b border-slate-100">Ver ${esc(d.nome)}</a>`).join("") +
       grupos.map(g => `<a href="${esc(g.principal.url)}" class="flex items-center gap-3 min-h-[52px] px-3 py-1.5 text-sm hover:bg-slate-100 border-b border-slate-100">
         <img src="${esc(C.foto400(g.principal.foto))}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" class="w-10 h-10 object-contain shrink-0">
-        <span class="min-w-0 flex-1"><span class="block truncate font-semibold">${esc(g.modelo)}</span><span class="block text-xs text-slate-500">${g.esgotado ? "Esgotado" : g.menorPreco !== null ? (g.variosPrecos ? "a partir de " : "") + formatarMoeda(g.menorPreco) : "Consulte o valor"}</span></span></a>`).join("") +
+        <span class="min-w-0 flex-1"><span class="block truncate font-semibold">${esc(g.modelo)}</span><span class="block text-xs text-slate-500">${g.esgotado ? "Esgotado" : g.menorPreco !== null ? (g.variosPrecos ? "a partir de " : "") + formatarMoeda(g.menorPreco) : "Confirmar no WhatsApp"}</span></span></a>`).join("") +
       `<button type="submit" class="w-full text-left min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 cursor-pointer">Ver todos os resultados para "${esc(termo)}"</button>`);
   }
 
