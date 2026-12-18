@@ -257,7 +257,7 @@
           <h3 class="text-sm font-bold leading-snug">${esc(o.titulo)}</h3>
           <p class="text-[11px] text-slate-600 leading-snug">${esc(item.info)}</p>
           <div class="mt-auto pt-1">
-            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span><span class="block text-[10px] text-slate-600">Pix ou cartão parcelado</span>` : `<span class="block text-base font-bold text-slate-700">Valor a confirmar</span>`}
+            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span><span class="block text-[10px] text-slate-600">Pix ou cartão parcelado</span>` : `<span class="block text-base font-bold text-slate-700">Consulte o valor</span>`}
           </div>
           <a href="${esc(C.linkWhatsApp(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="block pt-1"><span class="${K.BOTAO_PEDIR}">${WA_SVG}<span>Pedir</span></span></a>
         </div>

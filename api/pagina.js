@@ -45,8 +45,8 @@ module.exports = async (req, res) => {
   const termo = dep.termo ? dep.termo.charAt(0).toUpperCase() + dep.termo.slice(1) : "";
   const descricao = dep.promocao
     ? `Promoção do dia na Bueno: ${qtd === 1 ? "1 produto que baixou" : qtd ? `${qtd} produtos que baixaram` : "produtos que baixaram"} de preço, com o valor antigo riscado. Pix ou cartão parcelado e entrega em Goiânia.`
-    : `${termo && !marca ? `${termo} em Goiânia: ${h1.toLowerCase()}` : h1} novos e lacrados${qtd ? ` (${qtd} opções)` : ""}, com fotos, versões e valores. Pix ou cartão parcelado, entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e região.`;
-  const intro = marca ? `${dep.nome} ${nomeMarca} novos e lacrados, com entrega combinada no ${C.BAIRROS_TEXTO}.` : dep.intro;
+    : `${termo && !marca ? `${termo} em Goiânia: ${h1.toLowerCase()}` : h1} novos e lacrados${qtd ? ` (${qtd} opções)` : ""}, com fotos, versões e valores. Pix ou cartão parcelado, entrega no Setor Bueno, Setor Marista, Jardim Goiás e região.`;
+  const intro = marca ? `${dep.nome} ${nomeMarca} novos e lacrados, com entrega no ${C.BAIRROS_TEXTO}.` : dep.intro;
   const url = C.SITE + C.urlDepartamento(dep.id, marca);
 
   html = trocar(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(titulo)}</title>`);
