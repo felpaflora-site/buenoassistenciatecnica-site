@@ -21,6 +21,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-save sharp@0.34
       - run: node .github/fotos/baixar.mjs
+      - run: node scripts/fotos-400.mjs
       - name: Salvar no branch
         run: |
           git config user.name "github-actions[bot]"

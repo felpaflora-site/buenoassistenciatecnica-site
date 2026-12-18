@@ -13,6 +13,7 @@ Manter abaixo de 200 linhas. Regras técnicas e de preço ficam no `CLAUDE.md`; 
 ## Project
 - [project-vitrine.md](project-vitrine.md) — Organização da vitrine e do menu (decidida em 07/12/2026)
 - [project-sem-painel.md](project-sem-painel.md) — Painel admin removido; produtos e contatos geridos pelo Claude (15/12/2026)
+- [project-frontend.md](project-frontend.md) — Decisões do Agente Frontend (18/12/2026): GTM após aceite, fotos 400/800, cache 1 ano
 
 ## Reference
 - [reference-servicos.md](reference-servicos.md) — Domínio, Vercel, Supabase, Google Ads

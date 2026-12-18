@@ -14,7 +14,17 @@ jobs:
       - run: npm ci
       - name: Sintaxe dos scripts
         run: for f in js/*.js api/*.js; do node --check "$f"; done
+      - name: Versões (?v=) dos CSS/JS em dia (eles ficam 1 ano no cache do navegador)
+        run: node scripts/versao.mjs --verificar
       - name: CSS compilado atualizado
         run: npm run css && git diff --exit-code css/estilos.css || (echo "Rode 'npm run css' e inclua css/estilos.css no commit" && exit 1)
+      - name: Toda foto WebP tem a versão de 400 px
+        run: |
+          falta=0
+          for f in imagens/produtos/*.webp imagens/produtos/galeria/*.webp; do
+            [ -e "$f" ] || continue
+            [ -e "imagens/produtos/400/${f#imagens/produtos/}" ] || { echo "Falta 400 px: $f"; falta=1; }
+          done
+          [ $falta = 0 ] || (echo "Rode 'npm install --no-save sharp && npm run fotos'" && exit 1)
       - name: Sem JavaScript dentro do HTML (a CSP bloqueia)
-        run: "! grep -nE '<script>|\\son(click|error|load|change|submit|input)=' index.html api/*.js"
+        run: "! grep -nE '<script>|\\son(click|error|load|change|submit|input)=' modelo.html api/*.js"

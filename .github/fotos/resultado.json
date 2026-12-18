@@ -1,47 +1,1005 @@
 {
- "65": {
-  "de": "https://static2.realme.net/images/realme-c75-5g-global/1749634946939b699f3e5240c4cdca00375d3c10a4d05.webp",
+ "busca:xiaomi-15-ultra-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15-ultra-5g.jpg",
   "foto": null,
   "galeria": []
  },
- "18pro": {
-  "de": "https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-color-lineup-260909_big.jpg.large.jpg",
-  "foto": "/imagens/produtos/61835fbd96fe.webp",
+ "busca:xiaomi-15-ultra-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15-ultra-ofic.jpg",
+  "foto": null,
   "galeria": []
  },
- "18pro-2": {
-  "de": "https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/geo/Apple-iPhone-18-Pro-2up-Geo-260909_inline.jpg.large.jpg",
-  "foto": "/imagens/produtos/209958600f9a.webp",
+ "busca:xiaomi-15-ultra-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15-ultra-r.jpg",
+  "foto": null,
   "galeria": []
  },
- "18pro-3": {
-  "de": "https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-photography-aperture-low-light-260909_big.jpg.large.jpg",
-  "foto": "/imagens/produtos/e3b3cd1aae38.webp",
+ "busca:xiaomi-15-ultra-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15-ultra-new.jpg",
+  "foto": null,
   "galeria": []
  },
- "duo": {
-  "de": "https://www.apple.com/newsroom/images/2026/09/apple-unveils-iphone-duo/article/Apple-iPhone-Duo-colors-260909_big.jpg.large.jpg",
-  "foto": "/imagens/produtos/e3c47d0a3acd.webp",
+ "busca:xiaomi-15-ultra-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15-ultra-global.jpg",
+  "foto": null,
   "galeria": []
  },
- "duo-2": {
-  "de": "https://www.apple.com/newsroom/images/2026/09/apple-unveils-iphone-duo/article/Apple-iPhone-Duo-display-sizes-260909_big.jpg.large.jpg",
-  "foto": "/imagens/produtos/d800fb7b6b0a.webp",
+ "busca:xiaomi15-ultra-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi15-ultra-5g.jpg",
+  "foto": null,
   "galeria": []
  },
- "duo-3": {
-  "de": "https://www.apple.com/newsroom/images/2026/09/apple-unveils-iphone-duo/article/Apple-iPhone-Duo-48MP-Fusion-Main-camera-260909_big.jpg.large.jpg",
-  "foto": "/imagens/produtos/bde82bf81418.webp",
+ "busca:xiaomi15-ultra-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi15-ultra-ofic.jpg",
+  "foto": null,
   "galeria": []
  },
- "s11": {
-  "de": "https://www.apple.com/newsroom/images/2025/09/apple-debuts-apple-watch-series-11-featuring-groundbreaking-health-insights/article/Apple-Watch-Series-11-hero-250909_big.jpg.large.jpg",
-  "foto": "/imagens/produtos/ed1b30327614.webp",
+ "busca:xiaomi15-ultra-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi15-ultra-r.jpg",
+  "foto": null,
   "galeria": []
  },
- "s11-2": {
-  "de": "https://www.apple.com/newsroom/images/2025/09/apple-debuts-apple-watch-series-11-featuring-groundbreaking-health-insights/article/Apple-Watch-Series-11-display-250909_big.jpg.large.jpg",
-  "foto": "/imagens/produtos/25de40d1749c.webp",
+ "busca:xiaomi15-ultra-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi15-ultra-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi15-ultra-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi15-ultra-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-plus-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-plus-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-plus-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-plus-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-plus-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-plus-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-plus-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-plus-global.jpg",
+  "foto": "/imagens/produtos/ef4dc79a08ed.webp",
+  "galeria": [
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-pro-plus-global-1.webp",
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-pro-plus-global-2.webp",
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-pro-plus-global-3.webp"
+  ]
+ },
+ "busca:xiaomi-redmi-note15-pro-plus-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro-plus-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-pro-plus-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro-plus-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-pro-plus-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro-plus-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-pro-plus-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro-plus-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-pro-plus-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro-plus-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-global.jpg",
+  "foto": "/imagens/produtos/893b76b60a9e.webp",
+  "galeria": [
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-pro-global-1.webp",
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-pro-global-2.webp",
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-pro-global-3.webp"
+  ]
+ },
+ "busca:xiaomi-redmi-note15-pro-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-pro-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-pro-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-pro-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-pro-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-4g-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-4g-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-4g-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-4g-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-4g-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-4g-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-4g-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-4g-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-pro-4g-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-pro-4g-global.jpg",
+  "foto": "/imagens/produtos/56d317ef6b5a.webp",
+  "galeria": [
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-pro-4g-global-1.webp",
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-pro-4g-global-2.webp",
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-pro-4g-global-3.webp"
+  ]
+ },
+ "busca:xiaomi-redmi-note15-pro4g-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro4g-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-pro4g-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro4g-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-pro4g-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro4g-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-pro4g-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro4g-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-pro4g-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-pro4g-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-14-pro-4g-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-14-pro-4g-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-14-pro-4g-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-14-pro-4g-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-14-pro-4g-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-14-pro-4g-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-14-pro-4g-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-14-pro-4g-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-14-pro-4g-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-14-pro-4g-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note14-pro4g-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note14-pro4g-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note14-pro4g-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note14-pro4g-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note14-pro4g-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note14-pro4g-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note14-pro4g-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note14-pro4g-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note14-pro4g-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note14-pro4g-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-5g.jpg",
+  "foto": "/imagens/produtos/d7126d79d679.webp",
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-global.jpg",
+  "foto": "/imagens/produtos/3711debbaa49.webp",
+  "galeria": [
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-global-1.webp",
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-global-2.webp"
+  ]
+ },
+ "busca:xiaomi-redmi-note15-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-4g-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-4g-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-4g-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-4g-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-4g-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-4g-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-4g-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-4g-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note-15-4g-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-15-4g-global.jpg",
+  "foto": "/imagens/produtos/05cae11b62a0.webp",
+  "galeria": [
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-4g-global-1.webp",
+   "/imagens/produtos/galeria/xiaomi-redmi-note-15-4g-global-2.webp"
+  ]
+ },
+ "busca:xiaomi-redmi-note15-4g-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-4g-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-4g-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-4g-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-4g-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-4g-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-4g-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-4g-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:xiaomi-redmi-note15-4g-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note15-4g-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-14-pro-plus-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-14-pro-plus-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-14-pro-plus-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-14-pro-plus-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-14-pro-plus-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-14-pro-plus-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-14-pro-plus-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-14-pro-plus-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme14-pro-plus-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme14-pro-plus-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme14-pro-plus-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme14-pro-plus-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme14-pro-plus-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme14-pro-plus-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme14-pro-plus-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme14-pro-plus-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme14-pro-plus-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme14-pro-plus-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-c67-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-c67-5g.jpg",
+  "foto": "/imagens/produtos/54262be6aa67.webp",
+  "galeria": [
+   "/imagens/produtos/galeria/realme-c67-5g-1.webp",
+   "/imagens/produtos/galeria/realme-c67-5g-2.webp",
+   "/imagens/produtos/galeria/realme-c67-5g-3.webp"
+  ]
+ },
+ "busca:realme-c67-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-c67-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-c67-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-c67-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-c67-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-c67-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-c67-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-c67-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-c67-4g-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-c67-4g-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-c67-4g-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-c67-4g-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-c67-4g-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-c67-4g-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-c67-4g-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-c67-4g-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:realme-c67-4g-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-c67-4g-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-ultra-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-ultra-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-ultra-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-ultra-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-ultra-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-ultra-sm-s938": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-sm-s938.jpg",
+  "foto": "/imagens/produtos/690b975021b6.webp",
+  "galeria": [
+   "/imagens/produtos/galeria/samsung-galaxy-s25-ultra-sm-s938-1.webp",
+   "/imagens/produtos/galeria/samsung-galaxy-s25-ultra-sm-s938-2.webp",
+   "/imagens/produtos/galeria/samsung-galaxy-s25-ultra-sm-s938-3.webp",
+   "/imagens/produtos/galeria/samsung-galaxy-s25-ultra-sm-s938-4.webp"
+  ]
+ },
+ "busca:samsung-galaxy-s25-ultra-sm-s938-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-sm-s938-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-ultra-sm-s938-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-sm-s938-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-ultra-sm-s938-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-sm-s938-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-ultra-sm-s938-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-sm-s938-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-ultra-sm-s938-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-sm-s938-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s24-ultra-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s24-ultra-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s24-ultra-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s24-ultra-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s24-ultra-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s24-ultra-sm-s928": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-sm-s928.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s24-ultra-sm-s928-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-sm-s928-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s24-ultra-sm-s928-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-sm-s928-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s24-ultra-sm-s928-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-sm-s928-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s24-ultra-sm-s928-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-sm-s928-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s24-ultra-sm-s928-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-sm-s928-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-plus-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-plus-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-plus-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-plus-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-plus-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-plus-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-plus-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-plus-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-plus-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-plus-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-plus-sm-s936": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-plus-sm-s936.jpg",
+  "foto": "/imagens/produtos/036d8374a042.webp",
+  "galeria": [
+   "/imagens/produtos/galeria/samsung-galaxy-s25-plus-sm-s936-1.webp",
+   "/imagens/produtos/galeria/samsung-galaxy-s25-plus-sm-s936-2.webp",
+   "/imagens/produtos/galeria/samsung-galaxy-s25-plus-sm-s936-3.webp"
+  ]
+ },
+ "busca:samsung-galaxy-s25-plus-sm-s936-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-plus-sm-s936-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-plus-sm-s936-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-plus-sm-s936-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-plus-sm-s936-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-plus-sm-s936-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-plus-sm-s936-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-plus-sm-s936-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-plus-sm-s936-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-plus-sm-s936-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-fe-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-fe-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-fe-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-fe-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-fe-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-fe-r.jpg",
+  "foto": "/imagens/produtos/cdf859d523f5.webp",
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-fe-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-fe-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-fe-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-fe-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-fe-sm-s731": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-fe-sm-s731.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-fe-sm-s731-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-fe-sm-s731-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-fe-sm-s731-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-fe-sm-s731-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-fe-sm-s731-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-fe-sm-s731-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-fe-sm-s731-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-fe-sm-s731-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-s25-fe-sm-s731-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-fe-sm-s731-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-5g-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-5g-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-5g-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-5g-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-5g-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-5g-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-5g-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-5g-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-5g-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-5g-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17.jpg",
+  "foto": "/imagens/produtos/c44862490553.webp",
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-5g-sm-a176": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-5g-sm-a176.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-5g-sm-a176-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-5g-sm-a176-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-5g-sm-a176-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-5g-sm-a176-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-5g-sm-a176-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-5g-sm-a176-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-5g-sm-a176-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-5g-sm-a176-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:samsung-galaxy-a17-5g-sm-a176-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a17-5g-sm-a176-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:motorola-moto-g35-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g35-5g.jpg",
+  "foto": "/imagens/produtos/e94dc8f8b88d.webp",
+  "galeria": []
+ },
+ "busca:motorola-moto-g35-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g35-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:motorola-moto-g35-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g35-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:motorola-moto-g35-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g35-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:motorola-moto-g35-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g35-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:motorola-moto-g47-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g47-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:motorola-moto-g47-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g47-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:motorola-moto-g47-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g47-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:motorola-moto-g47-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g47-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:motorola-moto-g47-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g47-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:honor-x7d-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/honor-x7d-5g.jpg",
+  "foto": null,
+  "galeria": [
+   "/imagens/produtos/galeria/honor-x7d-5g-2.webp"
+  ]
+ },
+ "busca:honor-x7d-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/honor-x7d-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:honor-x7d-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/honor-x7d-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:honor-x7d-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/honor-x7d-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:honor-x7d-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/honor-x7d-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:infinix-hot-70-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-70-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:infinix-hot-70-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-70-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:infinix-hot-70-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-70-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:infinix-hot-70-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-70-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:infinix-hot-70-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-70-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:infinix-hot70-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/infinix-hot70-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:infinix-hot70-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/infinix-hot70-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:infinix-hot70-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/infinix-hot70-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:infinix-hot70-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/infinix-hot70-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:infinix-hot70-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/infinix-hot70-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark-40-pro-plus-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40-pro-plus-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark-40-pro-plus-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40-pro-plus-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark-40-pro-plus-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40-pro-plus-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark-40-pro-plus-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40-pro-plus-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark-40-pro-plus-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40-pro-plus-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark40-pro-plus-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark40-pro-plus-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark40-pro-plus-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark40-pro-plus-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark40-pro-plus-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark40-pro-plus-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark40-pro-plus-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark40-pro-plus-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark40-pro-plus-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark40-pro-plus-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark-40-pro": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40-pro.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark-40-pro-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40-pro-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark-40-pro-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40-pro-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark-40-pro-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40-pro-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark-40-pro-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40-pro-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark-40-pro-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40-pro-global.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark40-pro": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark40-pro.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark40-pro-5g": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark40-pro-5g.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark40-pro-ofic": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark40-pro-ofic.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark40-pro-r": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark40-pro-r.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark40-pro-new": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark40-pro-new.jpg",
+  "foto": null,
+  "galeria": []
+ },
+ "busca:tecno-spark40-pro-global": {
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/tecno-spark40-pro-global.jpg",
+  "foto": null,
   "galeria": []
  }
 }

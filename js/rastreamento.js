@@ -1,5 +1,7 @@
 /* Aviso de cookies (LGPD / guia da ANPD) + Google Tag Manager + Meta Pixel.
-   Estatísticas e anúncios só funcionam depois que o visitante aceita. */
+   Modo mais seguro (decisão do dono em 18/12/2026): nenhum arquivo do Google ou da Meta é baixado antes do aceite.
+   O GTM só carrega se a pessoa aceitar estatísticas ou anúncios; o Pixel, só se aceitar anúncios.
+   Carregado com "defer": não segura o desenho da página. */
 (function () {
   var CHAVE = "bueno-cookies-v1";
   var GTM_ID = "GTM-NQ73JDNP";
@@ -33,9 +35,20 @@
     if (pixelCarregado) return;
     pixelCarregado = true;
     var t = document.createElement("script"); t.async = true; t.src = "https://connect.facebook.net/en_US/fbevents.js";
-    var s0 = document.getElementsByTagName("script")[0]; s0.parentNode.insertBefore(t, s0);
+    document.head.appendChild(t);
     fbq("init", PIXEL_ID);
     fbq("track", "PageView");
+  }
+
+  // Google Tag Manager: só depois do aceite (respeita o Consent Mode acima)
+  var gtmCarregado = false;
+  function carregarGTM() {
+    if (gtmCarregado) return;
+    gtmCarregado = true;
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    var j = document.createElement("script");
+    j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+    document.head.appendChild(j);
   }
 
   function aplicar(c) {
@@ -45,6 +58,7 @@
       ad_user_data: c.anuncios ? "granted" : "denied",
       ad_personalization: c.anuncios ? "granted" : "denied"
     });
+    if (c.estatisticas || c.anuncios) carregarGTM();
     if (c.anuncios) { fbq("consent", "grant"); carregarPixel(); }
     else if (pixelCarregado) fbq("consent", "revoke");
   }
@@ -52,12 +66,6 @@
   var escolha = lerEscolha();
   if (escolha) aplicar(escolha);
 
-  // Google Tag Manager (respeita o Consent Mode acima)
-  (function (w, d, s, l, i) {
-    w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-    var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != "dataLayer" ? "&l=" + l : "";
-    j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl; f.parentNode.insertBefore(j, f);
-  })(window, document, "script", "dataLayer", GTM_ID);
 
   // ---------- Aviso na tela ----------
   var BTN = "min-h-[44px] px-4 rounded-full text-sm font-bold cursor-pointer";
@@ -72,7 +80,7 @@
     el.className = "fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4 aviso-seguro";
     el.innerHTML =
       '<div class="max-w-3xl mx-auto bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 p-3 sm:p-4 text-sm">' +
-        '<p class="text-slate-700 leading-snug">Usamos cookies para medir visitas e anúncios, só se você aceitar. Veja a <a href="/#privacidade" class="underline">Política de Privacidade</a>.</p>' +
+        '<p class="text-slate-700 leading-snug">Usamos cookies para medir visitas e anúncios, só se você aceitar. Veja a <a href="/privacidade" class="underline">Política de Privacidade</a>.</p>' +
         '<div id="cookiesPreferencias" class="' + (abrirPreferencias ? "" : "hidden ") + 'mt-2 space-y-1 border-t border-slate-200 pt-2">' +
           '<label class="flex items-center gap-3 min-h-[44px]"><input type="checkbox" checked disabled class="w-5 h-5"><span><strong>Necessários</strong> — sempre ativos</span></label>' +
           '<label class="flex items-center gap-3 min-h-[44px] cursor-pointer"><input id="ckEstatisticas" type="checkbox" class="w-5 h-5 accent-[#0055a5]"' + (atual.estatisticas ? " checked" : "") + '><span><strong>Estatísticas</strong> — quantas pessoas visitam e o que procuram</span></label>' +

@@ -3,11 +3,11 @@ const fs = require("fs");
 const path = require("path");
 const C = require("../js/catalogo.js");
 
-// Cabeçalho, menu e rodapé vêm do próprio index.html (entre os marcadores <!--TOPO-...--> e <!--RODAPE-...-->),
+// Cabeçalho, menu e rodapé vêm do modelo da vitrine (modelo.html) (entre os marcadores <!--TOPO-...--> e <!--RODAPE-...-->),
 // para todas as páginas ficarem sempre iguais.
 let indexHtml = null;
 function lerIndex() {
-  if (!indexHtml) indexHtml = fs.readFileSync(path.join(process.cwd(), "index.html"), "utf8");
+  if (!indexHtml) indexHtml = fs.readFileSync(path.join(process.cwd(), "modelo.html"), "utf8");
   return indexHtml;
 }
 function trecho(html, inicio, fim) {
@@ -21,7 +21,7 @@ function partesDoSite(depAtivo) {
   if (depAtivo) {
     // Destaca o departamento atual no menu
     topo = topo.replace(`<a href="/${depAtivo}" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">`,
-      `<a href="/${depAtivo}" data-rota aria-current="page" class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-bold border border-transparent rounded-sm transition text-[#ffaa5a] border-b-2 border-b-[#ffaa5a]">`);
+      `<a href="/${depAtivo}" data-rota aria-current="page" class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-bold border border-transparent rounded-sm transition text-white border-b-4 border-b-[#ffaa5a]">`);
   }
   return { topo, rodape };
 }
@@ -29,16 +29,26 @@ function partesDoSite(depAtivo) {
 const SUPABASE_URL = "https://qfsrexipmzuyoszusruf.supabase.co";
 const SUPABASE_CHAVE_PUBLICA = "sb_publishable_pb7oGB8aXvR40E8Oe6-O3A_N96Rn92c";
 
-let cache = { em: 0, dados: null };
+let cache = { em: 0, brutos: null, dados: null };
 
-// Lê os produtos ativos (guarda 60 s na memória da função)
-async function produtosAtivos() {
-  if (cache.dados && Date.now() - cache.em < 60000) return cache.dados;
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,fotos,ordem&ativo=eq.true&order=ordem.asc`,
-    { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
+// Lê os produtos ativos do banco, como o banco devolve (guarda 60 s na memória da função).
+// Desiste em 4 s para a página não ficar presa se o banco demorar.
+async function produtosBrutos() {
+  if (cache.brutos && Date.now() - cache.em < 60000) return cache.brutos;
+  const r = await C.buscarComLimite(`${SUPABASE_URL}/rest/v1/produtos?select=${C.CAMPOS_VITRINE},alterado_em&ativo=eq.true&order=ordem.asc`,
+    { headers: { apikey: SUPABASE_CHAVE_PUBLICA } }, 4000);
   if (!r.ok) throw new Error(`Supabase respondeu ${r.status}: ${(await r.text()).slice(0, 150)}`);
   // Produto sem foto fica fora do site até chegar a foto (decisão do dono em 15/12/2026)
-  const dados = (await r.json()).filter(p => C.departamentoDe(p) && C.temFoto(p)).map(p => ({
+  const brutos = (await r.json()).filter(p => C.departamentoDe(p) && C.temFoto(p));
+  cache = { em: Date.now(), brutos, dados: null };
+  return brutos;
+}
+
+// Produtos ativos já com preço de venda, departamento, marca, modelo e versão
+async function produtosAtivos() {
+  const brutos = await produtosBrutos();
+  if (cache.dados && cache.brutos === brutos) return cache.dados;
+  const dados = brutos.map(p => ({
     ...p,
     preco: p.em_estoque === false ? null : C.precoVenda(p), // esgotado: o preço antigo não vale mais
     dep: C.departamentoDe(p),
@@ -46,7 +56,7 @@ async function produtosAtivos() {
     modelo: C.modeloBase(p.nome),
     variacao: C.rotuloVariacao(p.nome)
   }));
-  cache = { em: Date.now(), dados };
+  cache.dados = dados;
   return dados;
 }
 
@@ -79,4 +89,4 @@ function cacheCurto(res) {
   res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300, stale-while-revalidate=86400");
 }
 
-module.exports = { C, partesDoSite, lerIndex, comDataDeHoje, urlAbsoluta, produtosAtivos, esc, jsonSeguro, moeda, cacheCurto, SUPABASE_URL, SUPABASE_CHAVE_PUBLICA };
+module.exports = { C, partesDoSite, lerIndex, comDataDeHoje, urlAbsoluta, produtosAtivos, produtosBrutos, esc, jsonSeguro, moeda, cacheCurto, SUPABASE_URL, SUPABASE_CHAVE_PUBLICA };

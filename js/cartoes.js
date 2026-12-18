@@ -88,9 +88,16 @@
     return grupos.sort((a, b) => (a.esgotado - b.esgotado) || ((a.menorPreco === null) - (b.menorPreco === null)) || comparar(a, b));
   }
 
+  // srcset: o celular baixa a foto de 400 px; tela grande ou de alta densidade, a de 800 px
+  const TAMANHOS_CARTAO = "(min-width: 1280px) 240px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw";
+  function tamanhos(u) {
+    const ss = C.srcsetFoto(u);
+    return ss ? ` srcset="${esc(ss)}" sizes="${TAMANHOS_CARTAO}"` : "";
+  }
+
   function fotoHTML(item, classes, prioridade) {
     const carga = prioridade === "alta" ? 'loading="eager" fetchpriority="high"' : prioridade === "normal" ? 'loading="eager"' : 'loading="lazy"';
-    return `<img src="${esc(item.foto)}" alt="${esc(item.nome)}" width="400" height="400" decoding="async" ${carga} referrerpolicy="no-referrer"
+    return `<img src="${esc(item.foto)}"${tamanhos(item.foto)} alt="${esc(item.nome)}" width="400" height="400" decoding="async" ${carga} referrerpolicy="no-referrer"
       class="${classes} object-contain mix-blend-multiply transition duration-300">`;
   }
 
@@ -121,10 +128,10 @@
         : `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_PEDIR}">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span></a>`;
     // Segunda foto aparece ao passar o mouse (computador), quando o produto tem galeria
     const segunda = p.fotos && p.fotos[1] && !g.esgotado
-      ? `<img src="${esc(p.fotos[1])}" alt="" width="400" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full p-4 object-contain mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-300">`
+      ? `<img src="${esc(p.fotos[1])}"${tamanhos(p.fotos[1])} alt="" width="400" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full p-4 object-contain mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-300">`
       : "";
     return `
-      <article class="group w-full h-full flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+      <article class="group relative w-full h-full flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
         <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true" class="relative block w-full aspect-square shrink-0 bg-white border-b border-slate-100 isolate overflow-hidden">
           ${fotoHTML(p, `absolute inset-0 w-full h-full p-4 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : "group-hover:scale-105"}`, primeira ? "alta" : indice < 2 ? "normal" : "")}
           ${segunda}
@@ -213,7 +220,7 @@
     return (
       deps.map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="flex items-center min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 border-b border-slate-100">Ver ${esc(d.nome)}</a>`).join("") +
       grupos.map(g => `<a href="${esc(g.principal.url)}" class="flex items-center gap-3 min-h-[52px] px-3 py-1.5 text-sm hover:bg-slate-100 border-b border-slate-100">
-        <img src="${esc(g.principal.foto)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" class="w-10 h-10 object-contain shrink-0">
+        <img src="${esc(C.foto400(g.principal.foto))}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" class="w-10 h-10 object-contain shrink-0">
         <span class="min-w-0 flex-1"><span class="block truncate font-semibold">${esc(g.modelo)}</span><span class="block text-xs text-slate-500">${g.esgotado ? "Esgotado" : g.menorPreco !== null ? (g.variosPrecos ? "a partir de " : "") + formatarMoeda(g.menorPreco) : "Confirmar no WhatsApp"}</span></span></a>`).join("") +
       `<button type="submit" class="w-full text-left min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 cursor-pointer">Ver todos os resultados para "${esc(termo)}"</button>`);
   }
@@ -260,9 +267,19 @@
     if (data) data.textContent = hojeCurto();
     const itens = [...document.querySelectorAll("#faixaAvisos [data-aviso]")];
     if (itens.length < 2 || reduzir()) return;
+    // Para quando a pessoa passa o mouse, toca ou navega pelo teclado na faixa (WCAG 2.2.2)
+    const faixa = document.getElementById("faixaAvisos");
+    let parado = false, paradoAte = 0;
+    if (faixa) {
+      faixa.addEventListener("pointerenter", () => { parado = true; });
+      faixa.addEventListener("pointerleave", () => { parado = false; });
+      faixa.addEventListener("focusin", () => { parado = true; });
+      faixa.addEventListener("focusout", () => { parado = false; });
+      faixa.addEventListener("touchstart", () => { paradoAte = Date.now() + 15000; }, { passive: true });
+    }
     let i = 0;
     setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || parado || Date.now() < paradoAte) return;
       itens[i].classList.add("hidden");
       i = (i + 1) % itens.length;
       itens[i].classList.remove("hidden");

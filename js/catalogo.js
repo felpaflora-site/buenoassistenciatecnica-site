@@ -220,7 +220,40 @@
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
+  // Fotos do próprio site têm uma cópia de 400 px em imagens/produtos/400/ (npm run fotos).
+  // Devolve o srcset para o navegador escolher o tamanho certo; "" para fotos de fora ou PNG.
+  function srcsetFoto(u) {
+    const m = /^\/imagens\/produtos\/((?:galeria\/)?[\w.-]+\.webp)$/.exec(String(u || ""));
+    return m ? `/imagens/produtos/400/${m[1]} 400w, ${u} 800w` : "";
+  }
+
+  function foto400(u) {
+    const m = /^\/imagens\/produtos\/((?:galeria\/)?[\w.-]+\.webp)$/.exec(String(u || ""));
+    return m ? `/imagens/produtos/400/${m[1]}` : u;
+  }
+
+  // "Impressão digital" da lista de produtos: o servidor grava no HTML e o navegador compara com o que
+  // baixou. Se for igual, a vitrine que veio pronta do servidor fica como está (sem redesenhar).
+  function assinaturaProdutos(lista) {
+    const texto = (lista || []).map(p => [p.id, p.nome, p.info, p.preco_venda, p.preco_anterior, p.promocao_ate, p.em_estoque, p.mais_vendido, p.foto, (p.fotos || []).join(","), p.ordem].join("|"))
+      .sort().join("\n");
+    let h = 5381;
+    for (let i = 0; i < texto.length; i++) h = ((h << 5) + h + texto.charCodeAt(i)) >>> 0;
+    return h.toString(36) + "-" + (lista || []).length;
+  }
+
+  // Campos que a vitrine usa (a rota /api/produtos e o banco pedem só estes)
+  const CAMPOS_VITRINE = "id,categoria,tipo,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,fotos,ordem";
+
+  // fetch com tempo-limite: se o banco não responder em "ms", desiste (a página mostra aviso e WhatsApp)
+  function buscarComLimite(url, opcoes = {}, ms = 8000) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+    return fetch(url, ctrl ? { ...opcoes, signal: ctrl.signal } : opcoes).finally(() => timer && clearTimeout(timer));
+  }
+
   const api = {
+    srcsetFoto, foto400, assinaturaProdutos, CAMPOS_VITRINE, buscarComLimite,
     SITE, WHATSAPP, BAIRROS, BAIRROS_TEXTO, DEPARTAMENTOS, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
     precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, linkWhatsApp, linkAviseMe, MAX_PARCELAS, parcelamento, textoParcela, textoBusca, palavrasBusca, bate, imagemReserva
