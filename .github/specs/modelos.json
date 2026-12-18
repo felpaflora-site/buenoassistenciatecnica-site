@@ -1,0 +1,609 @@
+[
+ {
+  "busca": "Xiaomi 17T Pro",
+  "ids": [
+   1
+  ]
+ },
+ {
+  "busca": "Xiaomi 17T",
+  "ids": [
+   2
+  ]
+ },
+ {
+  "busca": "Redmi Note 17 Pro Max",
+  "ids": [
+   3
+  ]
+ },
+ {
+  "busca": "Redmi Note 17 Pro 5G",
+  "ids": [
+   4
+  ]
+ },
+ {
+  "busca": "Redmi Note 17 4G",
+  "ids": [
+   5,
+   6
+  ]
+ },
+ {
+  "busca": "Redmi Note 17",
+  "ids": [
+   7
+  ]
+ },
+ {
+  "busca": "Xiaomi 15",
+  "ids": [
+   11
+  ]
+ },
+ {
+  "busca": "Xiaomi 15T Pro",
+  "ids": [
+   12
+  ]
+ },
+ {
+  "busca": "Xiaomi 15T",
+  "ids": [
+   13
+  ]
+ },
+ {
+  "busca": "Redmi Note 15 Pro+",
+  "ids": [
+   14
+  ]
+ },
+ {
+  "busca": "Redmi Note 15 Pro 5G",
+  "ids": [
+   15,
+   16
+  ]
+ },
+ {
+  "busca": "Redmi Note 15 Pro 4G",
+  "ids": [
+   17
+  ]
+ },
+ {
+  "busca": "Redmi Note 15",
+  "ids": [
+   19,
+   20
+  ]
+ },
+ {
+  "busca": "Redmi Note 14S",
+  "ids": [
+   21
+  ]
+ },
+ {
+  "busca": "Redmi 17",
+  "ids": [
+   22,
+   23,
+   24
+  ]
+ },
+ {
+  "busca": "Redmi 15",
+  "ids": [
+   25
+  ]
+ },
+ {
+  "busca": "Redmi 15C",
+  "ids": [
+   27,
+   28,
+   29
+  ]
+ },
+ {
+  "busca": "Redmi A7 Pro",
+  "ids": [
+   30
+  ]
+ },
+ {
+  "busca": "Poco F8 Ultra",
+  "ids": [
+   31,
+   32
+  ]
+ },
+ {
+  "busca": "Poco F8 Pro",
+  "ids": [
+   33
+  ]
+ },
+ {
+  "busca": "Poco X8 Pro Max",
+  "ids": [
+   35
+  ]
+ },
+ {
+  "busca": "Poco X8 Pro",
+  "ids": [
+   36,
+   37,
+   38
+  ]
+ },
+ {
+  "busca": "Poco X8",
+  "ids": [
+   39
+  ]
+ },
+ {
+  "busca": "Poco X7 Pro",
+  "ids": [
+   40
+  ]
+ },
+ {
+  "busca": "Poco M8 Pro",
+  "ids": [
+   42,
+   43
+  ]
+ },
+ {
+  "busca": "Poco M8",
+  "ids": [
+   44,
+   45
+  ]
+ },
+ {
+  "busca": "Poco C95 Pro",
+  "ids": [
+   46,
+   47
+  ]
+ },
+ {
+  "busca": "Poco C85",
+  "ids": [
+   48,
+   49
+  ]
+ },
+ {
+  "busca": "Poco C81 Pro",
+  "ids": [
+   50,
+   51
+  ]
+ },
+ {
+  "busca": "Poco C71",
+  "ids": [
+   53,
+   54
+  ]
+ },
+ {
+  "busca": "Realme P4 Power",
+  "ids": [
+   57,
+   58
+  ]
+ },
+ {
+  "busca": "Realme P4 Lite",
+  "ids": [
+   59
+  ]
+ },
+ {
+  "busca": "Realme C100x",
+  "ids": [
+   60,
+   61
+  ]
+ },
+ {
+  "busca": "Realme C100i",
+  "ids": [
+   62
+  ]
+ },
+ {
+  "busca": "Realme C85",
+  "ids": [
+   63
+  ]
+ },
+ {
+  "busca": "Realme C85 Pro",
+  "ids": [
+   64
+  ]
+ },
+ {
+  "busca": "Realme C75 5G",
+  "ids": [
+   65
+  ]
+ },
+ {
+  "busca": "Realme C75",
+  "ids": [
+   66
+  ]
+ },
+ {
+  "busca": "Realme C75x",
+  "ids": [
+   67
+  ]
+ },
+ {
+  "busca": "Realme C71",
+  "ids": [
+   68,
+   69
+  ]
+ },
+ {
+  "busca": "Realme Note 80",
+  "ids": [
+   76
+  ]
+ },
+ {
+  "busca": "Realme Note 70",
+  "ids": [
+   77,
+   78,
+   79
+  ]
+ },
+ {
+  "busca": "Realme Note 60x",
+  "ids": [
+   80,
+   81
+  ]
+ },
+ {
+  "busca": "Galaxy S26 Ultra",
+  "ids": [
+   83,
+   84
+  ]
+ },
+ {
+  "busca": "Galaxy S26+",
+  "ids": [
+   86
+  ]
+ },
+ {
+  "busca": "Galaxy S25 Ultra",
+  "ids": [
+   87,
+   164
+  ]
+ },
+ {
+  "busca": "Galaxy A57",
+  "ids": [
+   88,
+   159
+  ]
+ },
+ {
+  "busca": "Galaxy A37",
+  "ids": [
+   89
+  ]
+ },
+ {
+  "busca": "Galaxy A17 5G",
+  "ids": [
+   90
+  ]
+ },
+ {
+  "busca": "Galaxy A17 4G",
+  "ids": [
+   157
+  ]
+ },
+ {
+  "busca": "Galaxy A07",
+  "ids": [
+   91
+  ]
+ },
+ {
+  "busca": "Galaxy A08",
+  "ids": [
+   147
+  ]
+ },
+ {
+  "busca": "Galaxy S26 FE",
+  "ids": [
+   165
+  ]
+ },
+ {
+  "busca": "Galaxy Z Flip8",
+  "ids": [
+   166
+  ]
+ },
+ {
+  "busca": "Galaxy Z Fold8",
+  "ids": [
+   167
+  ]
+ },
+ {
+  "busca": "Galaxy Tab S10 Lite",
+  "ids": [
+   93
+  ]
+ },
+ {
+  "busca": "Galaxy Tab A11+",
+  "ids": [
+   94
+  ]
+ },
+ {
+  "busca": "Xiaomi Pad 2",
+  "ids": [
+   95,
+   96,
+   177
+  ]
+ },
+ {
+  "busca": "Hotwav A18 Pro Max",
+  "ids": [
+   110,
+   111
+  ]
+ },
+ {
+  "busca": "Hotwav A17 Pro Max",
+  "ids": [
+   112,
+   113
+  ]
+ },
+ {
+  "busca": "Moto G06",
+  "ids": [
+   168
+  ]
+ },
+ {
+  "busca": "Edge 60 Fusion",
+  "ids": [
+   175
+  ]
+ },
+ {
+  "busca": "Motorola Signature",
+  "ids": [
+   176
+  ]
+ },
+ {
+  "busca": "iPhone 15",
+  "ids": [
+   220,
+   272
+  ]
+ },
+ {
+  "busca": "iPhone 16",
+  "ids": [
+   221,
+   273
+  ]
+ },
+ {
+  "busca": "iPhone 16e",
+  "ids": [
+   274
+  ]
+ },
+ {
+  "busca": "iPhone 17",
+  "ids": [
+   222
+  ]
+ },
+ {
+  "busca": "iPhone 17 Pro Max",
+  "ids": [
+   275
+  ]
+ },
+ {
+  "busca": "iPhone 18 Pro Max",
+  "ids": [
+   276,
+   277
+  ]
+ },
+ {
+  "busca": "iPhone 13",
+  "ids": [
+   270
+  ]
+ },
+ {
+  "busca": "iPhone 14",
+  "ids": [
+   271
+  ]
+ },
+ {
+  "busca": "Smart Band 10 Pro",
+  "ids": [
+   124
+  ]
+ },
+ {
+  "busca": "Smart Band 10",
+  "ids": [
+   227
+  ]
+ },
+ {
+  "busca": "Smart Band 9 Active",
+  "ids": [
+   225
+  ]
+ },
+ {
+  "busca": "Redmi Watch 6",
+  "ids": [
+   125
+  ]
+ },
+ {
+  "busca": "Redmi Watch 5 Active",
+  "ids": [
+   228
+  ]
+ },
+ {
+  "busca": "Xiaomi Watch 2",
+  "ids": [
+   231
+  ]
+ },
+ {
+  "busca": "Huawei Watch GT 5",
+  "ids": [
+   128
+  ]
+ },
+ {
+  "busca": "Apple Watch Ultra 4",
+  "ids": [
+   138
+  ]
+ },
+ {
+  "busca": "Apple Watch Ultra 3",
+  "ids": [
+   282
+  ]
+ },
+ {
+  "busca": "Apple Watch Series 12",
+  "ids": [
+   139,
+   140,
+   280,
+   281
+  ]
+ },
+ {
+  "busca": "Apple Watch Series 11",
+  "ids": [
+   278,
+   279
+  ]
+ },
+ {
+  "busca": "Apple Watch SE 3",
+  "ids": [
+   141,
+   142
+  ]
+ },
+ {
+  "busca": "Amazfit T-Rex 3 Pro",
+  "ids": [
+   126
+  ]
+ },
+ {
+  "busca": "Amazfit T-Rex 3",
+  "ids": [
+   241
+  ]
+ },
+ {
+  "busca": "Amazfit Balance 3",
+  "ids": [
+   127
+  ]
+ },
+ {
+  "busca": "Amazfit Balance",
+  "ids": [
+   239
+  ]
+ },
+ {
+  "busca": "Amazfit Balance 2",
+  "ids": [
+   240
+  ]
+ },
+ {
+  "busca": "Amazfit Bip 6",
+  "ids": [
+   232
+  ]
+ },
+ {
+  "busca": "Amazfit Bip Max",
+  "ids": [
+   233
+  ]
+ },
+ {
+  "busca": "Amazfit Active 2 Square",
+  "ids": [
+   235
+  ]
+ },
+ {
+  "busca": "Amazfit Active 2",
+  "ids": [
+   236
+  ]
+ },
+ {
+  "busca": "Amazfit Active 3",
+  "ids": [
+   237
+  ]
+ },
+ {
+  "busca": "Amazfit Active Max",
+  "ids": [
+   238
+  ]
+ },
+ {
+  "busca": "Amazfit Cheetah 2 Pro",
+  "ids": [
+   242
+  ]
+ }
+]
