@@ -200,7 +200,7 @@ module.exports = async (req, res) => {
                   ? `ou <strong>${parcelas.n}x de ${esc(moeda(parcelas.parcela))}</strong> no cartão (total ${esc(moeda(parcelas.total))}, com ${String(parcelas.taxa).replace(".", ",")}% de juros da maquininha).`
                   : `Pix ou cartão em até ${C.MAX_PARCELAS}x, com os juros da maquininha (valor da parcela e total informados antes de fechar).`}</p>
                 <p class="text-xs text-slate-600 mt-1">Preço de hoje, <span data-hoje>${esc(K.hojeCurto())}</span>.</p>`
-              : `<p class="text-2xl font-extrabold text-slate-700">Consulte o valor</p><p class="text-xs text-slate-600 mt-1">Chame no WhatsApp para saber o valor de hoje.</p>`}
+              : `<p class="text-2xl font-extrabold text-slate-700">Confirmar no WhatsApp</p><p class="text-xs text-slate-600 mt-1">Valor e estoque confirmados pelo WhatsApp.</p>`}
             <p class="mt-2 text-sm font-bold ${esgotado ? "text-slate-600" : disponivel ? "text-[#007600]" : "text-[#9a4a00]"}">${esgotado ? "Sem estoque no momento" : disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
           </div>
 
@@ -209,7 +209,7 @@ module.exports = async (req, res) => {
             <ul class="flex flex-wrap gap-2">${variantes.map(v => {
               const atual = v.id === p.id;
               return `<li><a href="${esc(C.urlProduto(v))}" ${atual ? 'aria-current="page"' : ""} class="flex flex-col justify-center min-h-[52px] px-3 py-1.5 rounded-lg border-2 text-sm ${atual ? "border-[#0055a5] bg-[#e8f0fa]" : "border-slate-300 hover:border-[#0055a5]"}">
-                <span class="font-semibold">${esc(v.variacao || v.nome)}</span><span class="text-xs text-slate-600">${v.em_estoque === false ? "Esgotado" : v.preco ? moeda(v.preco) : "Consulte o valor"}</span></a></li>`;
+                <span class="font-semibold">${esc(v.variacao || v.nome)}</span><span class="text-xs text-slate-600">${v.em_estoque === false ? "Esgotado" : v.preco ? moeda(v.preco) : "Confirmar no WhatsApp"}</span></a></li>`;
             }).join("")}</ul>
           </div>` : ""}
 
@@ -258,7 +258,7 @@ module.exports = async (req, res) => {
 
       <section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
         <h2 class="text-lg font-extrabold mb-3">${esc(p.nome)} em Goiânia</h2>
-        <p class="text-sm text-slate-700 leading-relaxed">O <strong>${esc(p.nome)}</strong>${caracteristicas.length ? " (" + esc(caracteristicas.join(", ")) + ")" : ""} está na vitrine da <strong>Bueno Assistência Técnica</strong>, no Jardim Fonte Nova, ${condicao}. ${esgotado ? "No momento ele está esgotado: toque em Avise-me para saber quando chegar." : p.preco ? "O preço de hoje é <strong>" + esc(precoTexto) + "</strong>" + (acessorio ? " (preço fixo)." : ".") : "Chame no WhatsApp para saber o valor de hoje."} ${termo && p.preco && !acessorio ? `Para quem procura ${esc(termo)} em Goiânia, ${promocao ? `ele está na Promoção do dia (antes ${esc(precoAntes)}) e ` : ""}sai por ${esc(precoTexto)} no Pix ou no cartão parcelado. ` : ""}Fazemos entrega em ${esc(C.BAIRROS.slice(0, -1).join(", "))} e ${esc(C.BAIRROS[C.BAIRROS.length - 1])}, além dos demais bairros de Goiânia e região.</p>
+        <p class="text-sm text-slate-700 leading-relaxed">O <strong>${esc(p.nome)}</strong>${caracteristicas.length ? " (" + esc(caracteristicas.join(", ")) + ")" : ""} está na vitrine da <strong>Bueno Assistência Técnica</strong>, no Jardim Fonte Nova, ${condicao}. ${esgotado ? "No momento ele está esgotado: toque em Avise-me para saber quando chegar." : p.preco ? "O preço de hoje é <strong>" + esc(precoTexto) + "</strong>" + (acessorio ? " (preço fixo)." : ".") : "Valor e estoque confirmados pelo WhatsApp."} ${termo && p.preco && !acessorio ? `Para quem procura ${esc(termo)} em Goiânia, ${promocao ? `ele está na Promoção do dia (antes ${esc(precoAntes)}) e ` : ""}sai por ${esc(precoTexto)} no Pix ou no cartão parcelado. ` : ""}Fazemos entrega em ${esc(C.BAIRROS.slice(0, -1).join(", "))} e ${esc(C.BAIRROS[C.BAIRROS.length - 1])}, além dos demais bairros de Goiânia e região.</p>
         <h3 class="text-base font-extrabold mt-5 mb-2">Perguntas frequentes</h3>
         <dl class="space-y-3 text-sm">
           ${acessorio ? "" : `          <div><dt class="font-semibold">O ${esc(p.nome)} é original e lacrado?</dt><dd class="text-slate-600">${cpo ? "É original Apple e vem lacrado, mas não é novo: é CPO, recondicionado e certificado. Os demais aparelhos da vitrine são novos e lacrados de fábrica." : "Sim. Todos os produtos da vitrine são novos e lacrados de fábrica."}</dd></div>`}
@@ -276,7 +276,7 @@ module.exports = async (req, res) => {
         <ul class="grid grid-cols-2 md:grid-cols-4 gap-3">${relacionados.map(r => `<li><a href="${esc(C.urlProduto(r))}" class="group flex flex-col gap-1.5">
           <span class="relative block aspect-square bg-white border border-slate-100 rounded-md isolate overflow-hidden"><img src="${esc(r.foto || "")}" alt="${esc(r.nome)}" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-contain p-3 mix-blend-multiply"></span>
           <span class="linha-2 h-10 text-sm font-semibold leading-5 group-hover:text-[#0055a5] group-hover:underline">${esc(r.nome)}</span>
-          <span class="text-sm font-bold">${r.preco ? moeda(r.preco) : "Consulte o valor"}</span></a></li>`).join("")}</ul>
+          <span class="text-sm font-bold">${r.preco ? moeda(r.preco) : "Confirmar no WhatsApp"}</span></a></li>`).join("")}</ul>
       </section>` : ""}
     </div>
 
@@ -285,7 +285,7 @@ module.exports = async (req, res) => {
       <div class="flex items-center gap-3">
         <div class="min-w-0 flex-1 leading-tight">
           <span class="block text-xs text-slate-600 truncate">${esc(p.nome)}</span>
-          <span class="block text-lg font-extrabold">${esgotado ? "Esgotado" : p.preco ? esc(precoTexto) : "Consulte o valor"}</span>
+          <span class="block text-lg font-extrabold">${esgotado ? "Esgotado" : p.preco ? esc(precoTexto) : "Confirmar valor"}</span>
         </div>
         <a href="${esc(esgotado ? C.linkAviseMe(p) : wa)}" data-pid="${p.id}" data-nome="${esc(p.nome)}" target="_blank" rel="noopener noreferrer"
           class="shrink-0 inline-flex items-center gap-1.5 min-h-[48px] px-5 rounded-full ${esgotado ? "bg-white text-[#0055a5] border-2 border-[#0055a5]" : "bg-[#ffaa5a] text-[#003a73] ring-1 ring-inset ring-[#e8893a]"} text-sm font-extrabold">${WA_SVG} ${esgotado ? "Avise-me" : "Pedir"}</a>
