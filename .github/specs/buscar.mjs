@@ -22,7 +22,7 @@ for (const m of modelos) {
   const lista = await baixar('https://www.gsmarena.com/results.php3?sQuickSearch=yes&sName=' + encodeURIComponent(m.busca));
   if (!lista) { saida[m.busca] = { erro: 'busca' }; continue; }
   const achados = [...lista.matchAll(/<li><a href="([a-z0-9_]+-\d+\.php)"[^>]*>.*?<strong><span>(.*?)<\/span><\/strong>/gs)].map(x => ({ url: x[1], nome: limpar(x[2]) }));
-  if (!achados.length) { saida[m.busca] = { erro: 'nada' }; continue; }
+  if (!achados.length) { saida[m.busca] = { erro: 'nada', trecho: lista.slice(0, 300) + ' ... ' + (lista.match(/makers[\s\S]{0,600}/) || [''])[0] }; if (modelos.indexOf(m) > 2) break; continue; }
   const alvo = m.busca.toLowerCase().replace(/[^a-z0-9]/g, '');
   const escolha = achados.find(a => a.nome.toLowerCase().replace(/[^a-z0-9]/g, '') === alvo.replace(/^(xiaomi|samsung|apple|motorola|realme|huawei|garmin|amazfit)/, '')) || achados.find(a => (a.nome.toLowerCase().replace(/[^a-z0-9]/g, '')).endsWith(alvo.replace(/^(xiaomi|samsung|apple|motorola|realme|huawei|garmin|amazfit)/, ''))) || achados[0];
   await espera(3500);
