@@ -167,16 +167,21 @@
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   }
 
-  // Cartão parcelado em até 12x com os juros da maquininha.
-  // ACRESCIMO_CARTAO = acréscimo total (%) por número de parcelas, da tabela da maquininha. Enquanto estiver vazio,
-  // o site não mostra valor de parcela (a lei pede número de parcelas, valor, juros e total juntos: Decreto 5.903/2006, art. 3º).
+  // Cartão parcelado em até 12x com os juros da maquininha (InfinitePay).
+  // TAXA_MAQUININHA = taxa (%) que a InfinitePay desconta por número de parcelas. Tabela oficial para conta no CPF
+  // (PF e PJ), faturamento até R$ 20 mil/mês, Mastercard/Visa (infinitepay.io/maquininha; dono escolheu em 18/12/2026).
+  // O total no cartão é calculado para a loja receber o preço cheio depois da taxa: total = preço / (1 - taxa).
+  // A lei pede número de parcelas, valor, juros e total juntos (Decreto 5.903/2006, art. 3º): a página do produto mostra tudo.
   const MAX_PARCELAS = 12;
-  const ACRESCIMO_CARTAO = {};
+  const TAXA_MAQUININHA = { 1: 3.15, 2: 5.39, 3: 6.12, 4: 6.85, 5: 7.57, 6: 8.28, 7: 8.99, 8: 9.69, 9: 10.38, 10: 11.06, 11: 11.74, 12: 12.40 };
   function parcelamento(preco, n = MAX_PARCELAS) {
-    const taxa = ACRESCIMO_CARTAO[n];
+    const taxa = TAXA_MAQUININHA[n];
     if (!preco || taxa === undefined) return null;
-    const total = Math.round(preco * (1 + taxa / 100) * 100) / 100;
-    return { n, parcela: Math.ceil((total / n) * 100) / 100, total, taxa };
+    const parcela = Math.ceil((preco / (1 - taxa / 100) / n) * 100) / 100;
+    const total = Math.round(parcela * n * 100) / 100;
+    // acréscimo sobre o preço à vista, em %, com 2 casas
+    const acrescimo = Math.round((total / preco - 1) * 10000) / 100;
+    return { n, parcela, total, taxa: acrescimo };
   }
   function textoParcela(preco) {
     const pr = parcelamento(preco);
