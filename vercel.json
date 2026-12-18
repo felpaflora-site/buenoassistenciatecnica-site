@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.buenoassistenciatecnica.com.br"
+        }
+      ],
+      "destination": "https://buenoassistenciatecnica.com.br/:path*",
+      "permanent": true
+    },
+    {
       "source": "/logo.png",
       "destination": "/imagens/marca/logo.png",
       "permanent": true
@@ -56,11 +67,11 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/:d(celulares|tablets|notebooks|caixas-de-som|smartwatches|acessorios)",
+      "source": "/:d(promocao-do-dia|celulares|tablets|notebooks|caixas-de-som|smartwatches|acessorios)",
       "destination": "/api/pagina?d=:d"
     },
     {
-      "source": "/:d(celulares|tablets|notebooks|caixas-de-som|smartwatches|acessorios)/:m",
+      "source": "/:d(promocao-do-dia|celulares|tablets|notebooks|caixas-de-som|smartwatches|acessorios)/:m",
       "destination": "/api/pagina?d=:d&m=:m"
     }
   ],

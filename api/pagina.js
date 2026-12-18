@@ -19,9 +19,9 @@ module.exports = async (req, res) => {
   let qtd = 0;
   if (dep) {
     try {
-      const lista = (await produtosAtivos()).filter(p => p.dep === dep.id && (!marca || p.marca === marca));
+      const lista = (await produtosAtivos()).filter(p => C.noDepartamento(p, dep.id) && (!marca || p.marca === marca));
       qtd = lista.length;
-      if (marca && !qtd) existe = false;
+      if ((marca || dep.promocao) && !qtd) existe = false;
     } catch (e) {
       if (marca && !C.MARCAS_MENU.includes(marca)) existe = false;
     }
@@ -40,7 +40,10 @@ module.exports = async (req, res) => {
   const nomeMarca = marca ? C.nomeMarca(marca) : "";
   const h1 = marca ? `${dep.nome} ${nomeMarca}` : dep.nome;
   const titulo = `${marca ? `${dep.nome} ${nomeMarca} em Goiânia` : dep.titulo} | Bueno Assistência Técnica`;
-  const descricao = `${h1} novos e lacrados em Goiânia${qtd ? ` (${qtd} opções)` : ""}: fotos, versões e valores. Entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista, Jardim Goiás e região. Pix ou cartão parcelado.`;
+  const termo = dep.termo ? dep.termo.charAt(0).toUpperCase() + dep.termo.slice(1) : "";
+  const descricao = dep.promocao
+    ? `Promoção do dia na Bueno: ${qtd === 1 ? "1 produto que baixou" : qtd ? `${qtd} produtos que baixaram` : "produtos que baixaram"} de preço, com o valor antigo riscado. Pix ou cartão parcelado e entrega em Goiânia.`
+    : `${termo && !marca ? `${termo} em Goiânia: ${h1.toLowerCase()}` : h1} novos e lacrados${qtd ? ` (${qtd} opções)` : ""}, com fotos, versões e valores. Pix ou cartão parcelado, entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e região.`;
   const intro = marca ? `${dep.nome} ${nomeMarca} novos e lacrados, com entrega combinada no ${C.BAIRROS_TEXTO}.` : dep.intro;
   const url = C.SITE + C.urlDepartamento(dep.id, marca);
 

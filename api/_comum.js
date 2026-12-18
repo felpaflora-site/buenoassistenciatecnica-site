@@ -34,7 +34,7 @@ let cache = { em: 0, dados: null };
 // Lê os produtos ativos (guarda 60 s na memória da função)
 async function produtosAtivos() {
   if (cache.dados && Date.now() - cache.em < 60000) return cache.dados;
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,em_estoque,mais_vendido,foto,ordem&ativo=eq.true&order=ordem.asc`,
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,ordem&ativo=eq.true&order=ordem.asc`,
     { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
   if (!r.ok) throw new Error(`Supabase respondeu ${r.status}: ${(await r.text()).slice(0, 150)}`);
   // Produto sem foto fica fora do site até chegar a foto (decisão do dono em 15/12/2026)
