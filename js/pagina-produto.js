@@ -1,4 +1,4 @@
-/* Página de produto (/produto/...), gerada por api/produto.js. Depende de /js/catalogo.js. */
+/* Página de produto (/produto/...), gerada por api/produto.js. Depende de /js/catalogo.js e /js/cartoes.js. */
 (function () {
   var SUPABASE_URL = "https://qfsrexipmzuyoszusruf.supabase.co";
   var CHAVE_PUBLICA = "sb_publishable_pb7oGB8aXvR40E8Oe6-O3A_N96Rn92c";
@@ -37,5 +37,54 @@
       voltar.href = document.referrer;
       voltar.addEventListener("click", function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
     }
+  }
+
+  // Galeria: tocar numa miniatura troca a foto grande
+  var principal = document.getElementById("fotoPrincipal");
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-foto]");
+    if (!b || !principal) return;
+    principal.src = b.getAttribute("data-foto");
+    document.querySelectorAll("[data-foto]").forEach(function (x) {
+      var atual = x === b;
+      x.classList.toggle("border-[#0055a5]", atual); x.classList.toggle("border-slate-200", !atual);
+      if (atual) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current");
+    });
+  });
+
+  var K = window.Cartoes, C = window.Catalogo;
+  if (!K || !C) return;
+  K.iniciarFaixaAvisos();
+  K.iniciarEsmaecer();
+  document.querySelectorAll("[data-hoje]").forEach(function (el) { el.textContent = K.hojeCurto(); });
+
+  // Busca do topo com sugestões (foto, nome e preço), igual à vitrine. Os produtos só são lidos quando a pessoa usa a busca.
+  var input = document.getElementById("buscaProduto"), caixa = document.getElementById("sugestoesBusca");
+  var produtos = null, carregando = null, tempo = null;
+  function carregar() {
+    if (produtos || carregando) return carregando;
+    carregando = fetch(SUPABASE_URL + "/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,fotos,ordem&ativo=eq.true&order=ordem.asc", { headers: { apikey: CHAVE_PUBLICA } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (d) { produtos = (Array.isArray(d) ? d : []).filter(C.temFoto).map(K.preparar).filter(function (p) { return p.dep; }); })
+      .catch(function () { produtos = []; });
+    return carregando;
+  }
+  function mostrar() {
+    var termo = input.value.trim();
+    if (termo.length < 2) { caixa.classList.add("hidden"); return; }
+    carregar().then(function () {
+      if (input.value.trim() !== termo) return;
+      var deps = C.DEPARTAMENTOS.filter(function (d) { return C.palavrasBusca(termo).every(function (w) { return C.bate(C.semAcento(d.nome + " " + d.busca), w); }); });
+      var grupos = K.agrupar(K.buscar(produtos, termo).itens).slice(0, 6);
+      if (!grupos.length && !deps.length) { caixa.classList.add("hidden"); return; }
+      caixa.innerHTML = K.sugestoesHTML(termo, deps, grupos);
+      caixa.classList.remove("hidden");
+    });
+  }
+  if (input && caixa) {
+    input.addEventListener("focus", carregar);
+    input.addEventListener("input", function () { clearTimeout(tempo); tempo = setTimeout(mostrar, 120); });
+    input.addEventListener("keydown", function (e) { if (e.key === "Escape") caixa.classList.add("hidden"); });
+    document.addEventListener("click", function (e) { if (!e.target.closest("#formBusca")) caixa.classList.add("hidden"); });
   }
 })();

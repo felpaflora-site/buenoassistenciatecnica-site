@@ -155,7 +155,7 @@
     input, select, textarea { font-size: 16px; }
     /* Áreas seguras (entalhe da câmera e barra de gestos) */
     .topo-seguro { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
-    .flutuante-seguro { bottom: calc(1.25rem + env(safe-area-inset-bottom)); right: calc(1.25rem + env(safe-area-inset-right)); }
+    .flutuante-seguro { bottom: calc(1.25rem + env(safe-area-inset-bottom) + var(--aviso-altura, 0px)); right: calc(1.25rem + env(safe-area-inset-right)); }
     .rodape-seguro { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
     @media (min-width: 640px) { .rodape-seguro { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); } }
     /* Menos movimento para quem pede isso no sistema */
@@ -166,6 +166,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .aviso-seguro { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+    [data-esmaecer].tem-mais { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
     .linha-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
 </head>
@@ -207,12 +208,14 @@
 
   <!-- Faixa de categorias (rola junto com a página para liberar espaço no celular) -->
   <nav aria-label="Departamentos" class="bg-[#0055a5] text-white">
-    <div id="barraCategorias" class="max-w-7xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar text-sm"><a href="/celulares" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Celulares</a><a href="/tablets" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Tablets</a><a href="/notebooks" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Notebooks</a><a href="/caixas-de-som" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Caixas de som</a><a href="/smartwatches" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Smartwatches</a><a href="/acessorios" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Acessórios</a></div>
+    <div id="barraCategorias" data-esmaecer class="max-w-7xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar text-sm"><a href="/celulares" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Celulares</a><a href="/tablets" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Tablets</a><a href="/notebooks" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Notebooks</a><a href="/caixas-de-som" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Caixas de som</a><a href="/smartwatches" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Smartwatches</a><a href="/acessorios" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Acessórios</a></div>
   </nav>
 
-  <!-- Aviso do dólar -->
-  <div class="bg-[#fff4e8] text-slate-800 text-xs text-center px-3 py-2 border-b border-[#ffd9b3]">
-    💱 Os valores <strong>variam de acordo com a cotação do dólar</strong>. Confirme o valor pelo WhatsApp antes de fechar.
+  <!-- Faixa de avisos (os avisos se revezam devagar; a data é a de hoje em Goiânia) -->
+  <div id="faixaAvisos" class="bg-[#fff4e8] text-[#003a73] text-xs text-center px-3 py-2 border-b border-[#ffd9b3] min-h-[33px]">
+    <p data-aviso>📅 <strong>Preços de hoje, <span id="dataPrecos">hoje</span></strong> • produtos novos e lacrados</p>
+    <p data-aviso class="hidden">💳 <strong>Pix ou cartão parcelado</strong> • atendimento direto no WhatsApp</p>
+    <p data-aviso class="hidden">🚚 <strong>Entrega em Goiânia e região</strong> • após a confirmação do pagamento</p>
   </div>
   <!--TOPO-FIM-->
 
@@ -221,7 +224,7 @@
 
     <!-- Faixa de selos de confiança -->
     <section aria-label="Por que comprar na Bueno" class="bg-white border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 md:py-3 flex lg:grid lg:grid-cols-5 gap-5 lg:gap-3 overflow-x-auto no-scrollbar snap-x">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 md:py-3 flex lg:grid lg:grid-cols-5 gap-5 lg:gap-3 overflow-x-auto no-scrollbar snap-x" data-esmaecer>
         <div class="flex items-center gap-2.5 shrink-0 snap-start">
           <span class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#e8f0fa] text-[#0055a5] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg></span>
           <span class="leading-tight"><strong class="block text-xs sm:text-sm">Produtos novos</strong><span class="text-[11px] text-slate-500">Lacrados de fábrica</span></span>
@@ -262,9 +265,9 @@
         <nav id="trilha" aria-label="Você está em" class="hidden text-xs text-slate-500 mb-1"></nav>
         <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div class="min-w-0">
-            <h1 id="tituloResultados" class="text-lg sm:text-2xl font-extrabold leading-tight">Resultados</h1>
+            <h2 id="tituloResultados" class="text-lg sm:text-2xl font-extrabold leading-tight">Resultados</h2>
             <p id="introDepartamento" class="hidden mt-1 text-sm text-slate-600 max-w-3xl"></p>
-            <span id="contadorProdutos" class="text-xs text-slate-500" aria-live="polite">0 produtos</span>
+            <span id="contadorProdutos" class="text-xs text-slate-500" aria-live="polite"></span>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-sm max-w-full">
             <button type="button" id="botaoFiltros" aria-expanded="false" aria-controls="painelFiltros" class="lg:hidden inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border border-slate-300 font-semibold cursor-pointer hover:bg-slate-100">
@@ -274,7 +277,7 @@
             <label class="inline-flex items-center gap-2 min-h-[44px]">
               <span class="sr-only sm:not-sr-only text-slate-500">Ordenar</span>
               <select id="ordenacao" aria-label="Ordenar por" class="max-w-[11rem] bg-slate-100 border border-slate-300 rounded-md px-2 min-h-[44px] text-base focus:outline-none focus:ring-2 focus:ring-[#ffaa5a] cursor-pointer">
-                <option value="destaques">Mais vendidos</option>
+                <option value="destaques">Mais procurados</option>
                 <option value="menor">Menor preço</option>
                 <option value="maior">Maior preço</option>
                 <option value="novidades">Novidades</option>
@@ -327,7 +330,8 @@
               </div>
               <div>
                 <label for="contatoTelefone" class="block font-semibold text-slate-700 mb-1">WhatsApp com DDD</label>
-                <input id="contatoTelefone" name="tel" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" required maxlength="30" placeholder="(62) 90000-0000" class="w-full px-3 min-h-[48px] text-base border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]">
+                <input id="contatoTelefone" name="tel" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" required maxlength="16" aria-describedby="contatoTelefoneErro" placeholder="(62) 90000-0000" class="w-full px-3 min-h-[48px] text-base border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ffaa5a]">
+                <p id="contatoTelefoneErro" role="alert" class="hidden mt-1 text-sm font-semibold text-red-700"></p>
               </div>
             </div>
             <div>
@@ -338,7 +342,7 @@
               <input id="contatoConsentimento" type="checkbox" required class="mt-0.5 w-5 h-5 shrink-0 accent-[#0055a5]">
               <span>Autorizo a Bueno a guardar meu nome e WhatsApp para entrar em contato sobre este pedido, conforme a <a href="/#privacidade" data-ir="privacidade" class="underline">Política de Privacidade</a>.</span>
             </label>
-            <button type="submit" class="w-full sm:w-auto px-6 min-h-[48px] rounded-full bg-[#0055a5] hover:bg-[#004284] text-white text-base font-bold cursor-pointer">Quero ser chamado</button>
+            <button type="submit" class="w-full sm:w-auto px-6 min-h-[48px] rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#003a73] ring-1 ring-inset ring-[#e8893a] text-base font-extrabold cursor-pointer">Quero ser chamado</button>
             <p id="contatoStatus" role="status" class="text-sm font-semibold hidden"></p>
           </form>
         </div>
@@ -387,8 +391,8 @@
         <button data-ir="catalogo" class="w-fit px-5 min-h-[44px] rounded-full bg-[#ffaa5a] text-[#0055a5] font-bold text-sm hover:bg-[#ff9a3c] transition cursor-pointer">← Voltar à vitrine</button>
       </div>
       <div class="space-y-2">
-        <h3 class="text-lg font-bold text-[#0055a5]">1. Preços e Variação do Dólar</h3>
-        <p>Os valores exibidos são referenciais e <strong>variam de acordo com a cotação do dólar</strong> e disponibilidade de estoque. Toda negociação é concluída exclusivamente pelo WhatsApp <strong>(62) 98470-2051</strong>.</p>
+        <h3 class="text-lg font-bold text-[#0055a5]">1. Preços</h3>
+        <p>Os preços mostrados no site valem para o dia indicado no topo da página (“Preços de hoje”). Como os aparelhos acompanham a cotação do dólar, a nossa tabela pode ser atualizada de um dia para o outro: vale sempre o preço mostrado no dia do seu pedido. A disponibilidade de estoque é confirmada pelo WhatsApp <strong>(62) 98470-2051</strong>, onde a compra é concluída.</p>
       </div>
 
       <div class="space-y-2">
@@ -432,6 +436,7 @@
             <li><a href="mailto:bueno.assistencia2@gmail.com" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">✉️ bueno.assistencia2@gmail.com</a></li>
             <li><a href="https://www.instagram.com/bueno.assistenciatecnica" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">📸 @bueno.assistenciatecnica</a></li>
             <li><a href="https://maps.app.goo.gl/jAVfUB8HrH359zQ89" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">📍 Rua FN21, Quadra 15, Lote 26 — Jardim Fonte Nova, Goiânia - GO (ver no mapa)</a></li>
+            <li><a href="https://maps.app.goo.gl/jAVfUB8HrH359zQ89" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">⭐ Veja nossas avaliações no Google</a></li>
           </ul>
         </div>
         <div>
@@ -476,6 +481,7 @@
   <!-- Regras do catálogo (departamentos, marcas, variações, endereços) -->
   <script src="/js/catalogo.js"></script>
   <!-- Vitrine: busca, filtros, cartões, formulário de contato -->
+  <script src="/js/cartoes.js"></script>
   <script src="/js/vitrine.js"></script>
 
 </body>

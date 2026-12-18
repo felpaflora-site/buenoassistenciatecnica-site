@@ -1,0 +1,289 @@
+/* Cartões e vitrines da Bueno, usados no navegador (vitrine.js, pagina-produto.js) e no servidor (api/pagina.js),
+   para a página chegar ao Google já com os produtos e o navegador desenhar exatamente o mesmo HTML.
+   Depende de /js/catalogo.js (carregado antes). */
+(function (raiz) {
+  const C = typeof module !== "undefined" && module.exports ? require("./catalogo.js") : raiz.Catalogo;
+
+  function esc(v) {
+    return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function formatarMoeda(valor) {
+    return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  }
+  function precoHTML(valor, tamanho = "text-2xl") {
+    const [inteiro, centavos] = Number(valor).toFixed(2).split(".");
+    return `<span class="inline-flex items-start leading-none text-slate-900"><span class="text-xs font-semibold mt-1 mr-0.5">R$</span><span class="${tamanho} font-bold">${Number(inteiro).toLocaleString("pt-BR")}</span><span class="text-xs font-semibold mt-1">,${centavos}</span></span>`;
+  }
+  const WA_SVG = `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>`;
+
+  // Botão de ação principal ("Pedir"): uma cor só em todo o site — laranja da marca com texto azul-escuro (contraste 6:1)
+  const BOTAO_PEDIR = "w-full h-11 flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#003a73] text-sm font-extrabold shadow-sm ring-1 ring-inset ring-[#e8893a] transition";
+  const BOTAO_AVISE = "w-full h-11 flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#f5f9fd] text-[#0055a5] text-sm font-bold border-2 border-[#0055a5] transition";
+
+  const temPreco = p => p.preco !== null && p.preco > 0;
+  const esgotado = p => p.emEstoque === false;
+  const estaDisponivel = p => temPreco(p) && !esgotado(p);
+
+  // Completa cada produto com departamento, marca, modelo e memória
+  function preparar(p) {
+    const preco = p.preco !== undefined ? p.preco : C.precoVenda(p);
+    const item = {
+      id: p.id ?? null, categoria: p.categoria, tipo: p.tipo || "celular",
+      nome: p.nome, info: p.info || "", preco: preco === null || preco === undefined || preco <= 0 ? null : Number(preco),
+      emEstoque: p.emEstoque ?? p.em_estoque ?? true, maisVendido: p.maisVendido ?? p.mais_vendido ?? null,
+      foto: p.foto || C.imagemReserva(p.nome), fotos: Array.isArray(p.fotos) ? p.fotos.filter(Boolean) : [],
+      ordem: p.ordem ?? 0, preco_anterior: p.preco_anterior ?? null, promocao_ate: p.promocao_ate ?? null
+    };
+    if (item.emEstoque === false) item.preco = null; // esgotado: o preço antigo não vale mais
+    item.dep = C.departamentoDe(item);
+    item.marca = C.marcaDe(item);
+    item.modelo = C.modeloBase(item.nome);
+    item.variacao = C.rotuloVariacao(item.nome);
+    item.memoria = C.armazenamentoDe(item);
+    item.promocao = C.emPromocao(item);
+    item.busca = C.textoBusca(item);
+    item.url = C.urlProduto(item);
+    return item;
+  }
+
+  // Agrupa variações do mesmo modelo em um cartão
+  function agrupar(lista) {
+    const grupos = new Map();
+    lista.forEach(p => {
+      const chave = `${p.dep}|${C.semAcento(p.modelo)}`;
+      if (!grupos.has(chave)) grupos.set(chave, []);
+      grupos.get(chave).push(p);
+    });
+    return [...grupos.values()].map(vs => {
+      vs.sort((a, b) => (esgotado(a) - esgotado(b)) || (temPreco(b) - temPreco(a)) || ((a.preco ?? 0) - (b.preco ?? 0)) || (a.memoria ?? 0) - (b.memoria ?? 0));
+      const precos = vs.filter(estaDisponivel).map(v => v.preco);
+      return {
+        variantes: vs, principal: vs[0], modelo: vs.length > 1 ? vs[0].modelo : vs[0].nome,
+        menorPreco: precos.length ? Math.min(...precos) : null, variosPrecos: new Set(precos).size > 1,
+        esgotado: vs.every(esgotado),
+        maisVendido: Math.min(...vs.map(v => v.maisVendido || 99)), ordem: Math.min(...vs.map(v => v.ordem)),
+        novidade: Math.max(...vs.map(v => v.id || 0)), dep: vs[0].dep, promocao: vs.some(v => v.promocao)
+      };
+    });
+  }
+
+  // Em qualquer ordem: sem preço vai para o fim e esgotado fica por último
+  function ordenar(grupos, ordem = "destaques") {
+    const ordemDep = id => C.DEPARTAMENTOS.findIndex(d => d.id === id);
+    let comparar;
+    switch (ordem) {
+      case "menor": comparar = (a, b) => a.menorPreco - b.menorPreco; break;
+      case "maior": comparar = (a, b) => b.menorPreco - a.menorPreco; break;
+      case "novidades": comparar = (a, b) => b.novidade - a.novidade; break;
+      default: comparar = (a, b) => {
+        // Promoção do dia primeiro (mais barata primeiro); depois os mais procurados; depois a ordem da vitrine
+        if (a.promocao !== b.promocao) return a.promocao ? -1 : 1;
+        if (a.promocao && b.promocao) return a.menorPreco - b.menorPreco;
+        const va = a.maisVendido < 99, vb = b.maisVendido < 99;
+        if (va !== vb) return va ? -1 : 1;
+        if (va && vb) return (ordemDep(a.dep) - ordemDep(b.dep)) || (a.maisVendido - b.maisVendido);
+        return a.ordem - b.ordem;
+      };
+    }
+    return grupos.sort((a, b) => (a.esgotado - b.esgotado) || ((a.menorPreco === null) - (b.menorPreco === null)) || comparar(a, b));
+  }
+
+  function fotoHTML(item, classes, prioridade) {
+    const carga = prioridade === "alta" ? 'loading="eager" fetchpriority="high"' : prioridade === "normal" ? 'loading="eager"' : 'loading="lazy"';
+    return `<img src="${esc(item.foto)}" alt="${esc(item.nome)}" width="400" height="400" decoding="async" ${carga} referrerpolicy="no-referrer"
+      class="${classes} object-contain mix-blend-multiply transition duration-300">`;
+  }
+
+  // Cartão com tamanho padrão: cada parte tem altura fixa, então foto, nome, preço e botão
+  // ficam sempre na mesma posição, em qualquer cartão e em qualquer tela.
+  function cardGrupo(g, indice, primeira, nivel = "h2") {
+    const p = g.principal;
+    const disponivel = g.variantes.some(estaDisponivel);
+    const varias = g.variantes.length > 1;
+    const memorias = [...new Set(g.variantes.map(v => v.memoria).filter(Boolean))].sort((x, y) => x - y).map(m => m >= 1024 ? m / 1024 + "TB" : m + "GB");
+    const meio = varias
+      ? `<p class="linha-2 h-11 text-[11px] leading-snug text-slate-600"><span class="font-bold text-[#0055a5]">${g.variantes.length} versões</span>${memorias.length ? " • " + esc(memorias.join(", ")) : ""}</p>`
+      : `<p class="linha-2 h-11 text-[11px] text-slate-600 leading-snug">${esc(p.info)}</p>`;
+    const promo = g.variantes.find(v => v.promocao && v.preco === g.menorPreco);
+    const linhaAntes = promo
+      ? `<span class="block h-4 text-[11px] text-slate-600 truncate">${g.variosPrecos ? "a partir de " : ""}<s>${esc(formatarMoeda(Number(promo.preco_anterior)))}</s> <span class="sr-only">(preço anterior)</span></span>`
+      : `<span class="block h-4 text-[11px] text-slate-600 ${g.variosPrecos ? "" : "invisible"}">a partir de</span>`;
+    const parcela = g.menorPreco !== null && p.dep !== "acessorios" ? C.textoParcela(g.menorPreco) : "";
+    const preco = g.esgotado
+      ? `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span><span class="block h-4 text-[10px] text-slate-600 truncate">Avisamos quando chegar</span>`
+      : g.menorPreco !== null
+        ? `${linhaAntes}<span class="block h-7">${precoHTML(g.menorPreco)}</span><span class="block h-4 text-[10px] text-slate-600 truncate">${p.dep === "acessorios" ? "Preço fixo" : esc(parcela || "Pix ou cartão parcelado")}</span>`
+        : `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-700 leading-7">Valor a confirmar</span><span class="block h-4 text-[10px] text-slate-600 truncate">Consulte pelo WhatsApp</span>`;
+    const acao = g.esgotado
+      ? `<a href="${esc(C.linkAviseMe(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_AVISE}">Avise-me</span></a>`
+      : varias && p.id
+        ? `<a href="${esc(p.url)}" class="block mt-auto pt-2"><span class="${BOTAO_PEDIR}">Ver ${g.variantes.length} versões</span></a>`
+        : `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_PEDIR}">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span></a>`;
+    // Segunda foto aparece ao passar o mouse (computador), quando o produto tem galeria
+    const segunda = p.fotos && p.fotos[1] && !g.esgotado
+      ? `<img src="${esc(p.fotos[1])}" alt="" width="400" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full p-4 object-contain mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-300">`
+      : "";
+    return `
+      <article class="group w-full h-full flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+        <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true" class="relative block w-full aspect-square shrink-0 bg-white border-b border-slate-100 isolate overflow-hidden">
+          ${fotoHTML(p, `absolute inset-0 w-full h-full p-4 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : "group-hover:scale-105"}`, primeira ? "alta" : indice < 2 ? "normal" : "")}
+          ${segunda}
+          ${g.esgotado ? `<span class="absolute top-0 right-0 bg-slate-700 text-white text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-bl-lg">Esgotado</span>`
+            : promo ? `<span class="absolute top-0 right-0 bg-[#0055a5] text-white text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-bl-lg">Promoção</span>` : ""}
+          ${g.maisVendido < 99 && !g.esgotado ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#003a73] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais procurado</span>` : ""}
+        </a>
+        <div class="flex flex-col flex-grow p-3 gap-1.5">
+          <span class="block h-4 text-[11px] font-semibold uppercase tracking-wide text-slate-600 truncate">${esc(C.nomeMarca(p.marca))}</span>
+          <${nivel} class="h-11 text-sm font-semibold leading-[22px]"><a href="${esc(p.url)}" class="linha-2 h-11 hover:text-[#0055a5] hover:underline">${esc(g.modelo)}</a></${nivel}>
+          ${meio}
+          <div>${preco}</div>
+          <p class="h-4 text-[11px] font-semibold truncate ${g.esgotado ? "text-slate-600" : disponivel ? "text-[#007600]" : "text-[#9a4a00]"}">${g.esgotado ? "Sem estoque no momento" : disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
+          <p class="h-4 text-[11px] text-slate-600 truncate">${p.dep === "acessorios" ? "✔ Produto novo" : C.ehCPO(p) ? "✔ CPO lacrado" : "✔ Novo e lacrado"}</p>
+          ${acao}
+        </div>
+      </article>`;
+  }
+
+  // Vitrine de um departamento na página inicial (carrossel que anda sozinho devagar)
+  function secaoDepartamento(dep, grupos, posicao) {
+    const LIMITE = 12;
+    const mostrar = grupos.slice(0, LIMITE);
+    const id = "carrossel-" + dep.id;
+    return `
+      <section aria-labelledby="tit-${dep.id}" class="bg-white rounded-lg shadow-sm p-4">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <div class="min-w-0">
+            <h2 id="tit-${dep.id}" class="text-lg sm:text-xl font-extrabold"><a href="${C.urlDepartamento(dep.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline">${esc(dep.nome)}</a></h2>
+            <span class="block text-xs text-slate-600">${grupos.length} ${grupos.length === 1 ? "modelo" : "modelos"}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="${C.urlDepartamento(dep.id)}" data-rota class="hidden sm:inline-flex items-center min-h-[44px] px-3 text-sm font-bold text-[#0055a5] hover:underline">Ver todos</a>
+            <button type="button" data-rolar="${id}" data-dir="-1" aria-label="Ver ${esc(dep.nome)} anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">‹</button>
+            <button type="button" data-rolar="${id}" data-dir="1" aria-label="Ver mais ${esc(dep.nome)}" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">›</button>
+          </div>
+        </div>
+        <div id="${id}" data-auto class="flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-smooth pb-1">
+          ${mostrar.map((g, i) => `<div class="snap-start shrink-0 w-40 sm:w-48 flex">${cardGrupo(g, posicao === 0 ? i : 99, posicao === 0 && i === 0, "h3")}</div>`).join("")}
+          <a href="${C.urlDepartamento(dep.id)}" data-rota class="snap-start shrink-0 w-40 sm:w-48 min-h-[44px] flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-300 text-[#0055a5] font-bold hover:border-[#0055a5] hover:bg-[#f5f9fd]">
+            <span class="text-3xl" aria-hidden="true">→</span><span>Ver todos os ${grupos.length}<br>${esc(dep.nome.toLowerCase())}</span>
+          </a>
+        </div>
+      </section>`;
+  }
+
+  // Cartões cinza enquanto o banco responde (em vez de tela branca ou de produtos antigos)
+  function cartaoEsqueleto() {
+    return `<div aria-hidden="true" class="w-full flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden animate-pulse">
+      <div class="w-full aspect-square bg-slate-200"></div>
+      <div class="p-3 space-y-2"><div class="h-3 w-1/3 bg-slate-200 rounded"></div><div class="h-4 w-5/6 bg-slate-200 rounded"></div>
+      <div class="h-3 w-2/3 bg-slate-200 rounded"></div><div class="h-6 w-1/2 bg-slate-200 rounded"></div><div class="h-11 w-full bg-slate-200 rounded-full"></div></div>
+    </div>`;
+  }
+  function gradeEsqueleto(n = 10) {
+    return Array.from({ length: n }, cartaoEsqueleto).join("");
+  }
+  function secoesEsqueleto() {
+    return [0, 1].map(() => `<section aria-hidden="true" class="bg-white rounded-lg shadow-sm p-4">
+      <div class="h-6 w-40 bg-slate-200 rounded mb-4 animate-pulse"></div>
+      <div class="flex gap-3 overflow-hidden">${Array.from({ length: 6 }, () => `<div class="shrink-0 w-40 sm:w-48 flex">${cartaoEsqueleto()}</div>`).join("")}</div>
+    </section>`).join("");
+  }
+  function avisoFalha() {
+    return `<div class="col-span-full bg-white rounded-lg shadow-sm p-6 text-center">
+      <p class="text-lg font-bold mb-1">Vitrine em atualização</p>
+      <p class="text-sm text-slate-600 mb-4">Estamos atualizando os produtos agora. Chame no WhatsApp que a gente te passa os modelos e valores de hoje.</p>
+      <a href="https://wa.me/${C.WHATSAPP}" target="_blank" rel="noopener noreferrer" class="inline-flex"><span class="${BOTAO_PEDIR} px-6">${WA_SVG}<span>Chamar no WhatsApp</span></span></a>
+    </div>`;
+  }
+
+  // Busca: todas as palavras; se nada bater, os que têm mais palavras em comum
+  function buscar(lista, termo) {
+    const palavras = C.palavrasBusca(termo);
+    if (!palavras.length) return { itens: lista, parecidos: false };
+    const todas = lista.filter(p => palavras.every(w => C.bate(p.busca, w)));
+    if (todas.length) return { itens: todas, parecidos: false };
+    // Nada com todas as palavras: mostra os que têm mais palavras em comum
+    const pontuados = lista.map(p => ({ p, n: palavras.filter(w => w.length > 1 && C.bate(p.busca, w)).length })).filter(x => x.n > 0);
+    const melhor = Math.max(0, ...pontuados.map(x => x.n));
+    return { itens: pontuados.filter(x => x.n === melhor).map(x => x.p), parecidos: pontuados.length > 0 };
+  }
+
+  // Lista de sugestões da busca do topo (departamentos + até 6 modelos com foto e preço)
+  function sugestoesHTML(termo, deps, grupos) {
+    return (
+      deps.map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="flex items-center min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 border-b border-slate-100">Ver ${esc(d.nome)}</a>`).join("") +
+      grupos.map(g => `<a href="${esc(g.principal.url)}" class="flex items-center gap-3 min-h-[52px] px-3 py-1.5 text-sm hover:bg-slate-100 border-b border-slate-100">
+        <img src="${esc(g.principal.foto)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" class="w-10 h-10 object-contain shrink-0">
+        <span class="min-w-0 flex-1"><span class="block truncate font-semibold">${esc(g.modelo)}</span><span class="block text-xs text-slate-500">${g.esgotado ? "Esgotado" : g.menorPreco !== null ? (g.variosPrecos ? "a partir de " : "") + formatarMoeda(g.menorPreco) : "Valor a confirmar"}</span></span></a>`).join("") +
+      `<button type="submit" class="w-full text-left min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 cursor-pointer">Ver todos os resultados para "${esc(termo)}"</button>`);
+  }
+
+  // Data de hoje em Goiânia (dd/mm), para "Preços de hoje"
+  function hojeCurto() {
+    return new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" });
+  }
+
+
+  // ---------- Só no navegador: movimento e acabamentos do topo ----------
+  const reduzir = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Carrosséis que andam sozinhos, devagar (um cartão a cada 4 s). Param quando a pessoa passa o mouse,
+  // toca, rola ou usa o teclado neles, quando estão fora da tela e quando o sistema pede menos movimento.
+  function iniciarCarrosseis(raizEl) {
+    if (typeof window === "undefined" || reduzir()) return;
+    (raizEl || document).querySelectorAll("[data-auto]").forEach(faixa => {
+      if (faixa.dataset.autoAtivo) return;
+      faixa.dataset.autoAtivo = "1";
+      let pausadoAte = 0, visivel = false;
+      const pausar = ms => { pausadoAte = Date.now() + ms; };
+      ["pointerenter", "touchstart", "focusin", "wheel"].forEach(ev => faixa.addEventListener(ev, () => pausar(8000), { passive: true }));
+      faixa.addEventListener("pointerleave", () => pausar(2500));
+      const secao = faixa.closest("section");
+      if (secao) secao.addEventListener("click", e => { if (e.target.closest("[data-rolar]")) pausar(10000); });
+      if ("IntersectionObserver" in window) new IntersectionObserver(es => { visivel = es[0].isIntersecting; }, { threshold: 0.4 }).observe(faixa);
+      const passo = () => {
+        if (!document.body.contains(faixa)) { clearInterval(timer); return; }
+        if (!visivel || document.hidden || Date.now() < pausadoAte) return;
+        const cartao = faixa.firstElementChild;
+        const largura = cartao ? cartao.getBoundingClientRect().width + 12 : faixa.clientWidth * 0.5;
+        const fim = faixa.scrollLeft + faixa.clientWidth >= faixa.scrollWidth - 8;
+        faixa.scrollTo({ left: fim ? 0 : faixa.scrollLeft + largura, behavior: "smooth" });
+      };
+      const timer = setInterval(passo, 4000);
+    });
+  }
+
+  // Faixa do topo com avisos que se revezam (Preços de hoje / pagamento / entrega)
+  function iniciarFaixaAvisos() {
+    if (typeof document === "undefined") return;
+    const data = document.getElementById("dataPrecos");
+    if (data) data.textContent = hojeCurto();
+    const itens = [...document.querySelectorAll("#faixaAvisos [data-aviso]")];
+    if (itens.length < 2 || reduzir()) return;
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      itens[i].classList.add("hidden");
+      i = (i + 1) % itens.length;
+      itens[i].classList.remove("hidden");
+    }, 4500);
+  }
+
+  // Menus que rolam para o lado: borda direita esmaecida enquanto houver mais itens
+  function iniciarEsmaecer() {
+    if (typeof document === "undefined") return;
+    document.querySelectorAll("[data-esmaecer]").forEach(el => {
+      const atualizar = () => el.classList.toggle("tem-mais", el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+      el.addEventListener("scroll", atualizar, { passive: true });
+      window.addEventListener("resize", atualizar);
+      atualizar();
+    });
+  }
+
+  const api = {
+    esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_AVISE, temPreco, esgotado, estaDisponivel,
+    preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secaoDepartamento, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else raiz.Cartoes = api;
+})(typeof window !== "undefined" ? window : globalThis);

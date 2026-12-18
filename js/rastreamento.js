@@ -22,15 +22,21 @@
     wait_for_update: 500
   });
 
-  // Meta Pixel começa bloqueado
-  !function (f, b, e, v, n, t, s) {
+  // Meta Pixel: só a "fila" fica pronta aqui. O arquivo da Meta só é baixado depois que a pessoa
+  // aceita os cookies de anúncios (antes disso o navegador não conversa com a Meta).
+  !function (f, b, e, v, n) {
     if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0;
-    t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-  }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-  fbq("consent", "revoke");
-  fbq("init", PIXEL_ID);
-  fbq("track", "PageView");
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+  }(window, document, "script");
+  var pixelCarregado = false;
+  function carregarPixel() {
+    if (pixelCarregado) return;
+    pixelCarregado = true;
+    var t = document.createElement("script"); t.async = true; t.src = "https://connect.facebook.net/en_US/fbevents.js";
+    var s0 = document.getElementsByTagName("script")[0]; s0.parentNode.insertBefore(t, s0);
+    fbq("init", PIXEL_ID);
+    fbq("track", "PageView");
+  }
 
   function aplicar(c) {
     gtag("consent", "update", {
@@ -39,7 +45,8 @@
       ad_user_data: c.anuncios ? "granted" : "denied",
       ad_personalization: c.anuncios ? "granted" : "denied"
     });
-    fbq("consent", c.anuncios ? "grant" : "revoke");
+    if (c.anuncios) { fbq("consent", "grant"); carregarPixel(); }
+    else if (pixelCarregado) fbq("consent", "revoke");
   }
 
   var escolha = lerEscolha();
@@ -64,18 +71,17 @@
     el.setAttribute("aria-label", "Aviso de cookies");
     el.className = "fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4 aviso-seguro";
     el.innerHTML =
-      '<div class="max-w-3xl mx-auto bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 p-4 text-sm">' +
-        '<p class="font-bold text-base mb-1">Sua privacidade</p>' +
-        '<p class="text-slate-600">Usamos cookies necessários para o site funcionar. Com a sua permissão, também usamos cookies de <strong>estatísticas</strong> (Google) e de <strong>anúncios</strong> (Meta). Veja a <a href="/#privacidade" class="underline">Política de Privacidade</a>.</p>' +
-        '<div id="cookiesPreferencias" class="' + (abrirPreferencias ? "" : "hidden ") + 'mt-3 space-y-1 border-t border-slate-200 pt-3">' +
+      '<div class="max-w-3xl mx-auto bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 p-3 sm:p-4 text-sm">' +
+        '<p class="text-slate-700 leading-snug">Usamos cookies para medir visitas e anúncios, só se você aceitar. Veja a <a href="/#privacidade" class="underline">Política de Privacidade</a>.</p>' +
+        '<div id="cookiesPreferencias" class="' + (abrirPreferencias ? "" : "hidden ") + 'mt-2 space-y-1 border-t border-slate-200 pt-2">' +
           '<label class="flex items-center gap-3 min-h-[44px]"><input type="checkbox" checked disabled class="w-5 h-5"><span><strong>Necessários</strong> — sempre ativos</span></label>' +
           '<label class="flex items-center gap-3 min-h-[44px] cursor-pointer"><input id="ckEstatisticas" type="checkbox" class="w-5 h-5 accent-[#0055a5]"' + (atual.estatisticas ? " checked" : "") + '><span><strong>Estatísticas</strong> — quantas pessoas visitam e o que procuram</span></label>' +
           '<label class="flex items-center gap-3 min-h-[44px] cursor-pointer"><input id="ckAnuncios" type="checkbox" class="w-5 h-5 accent-[#0055a5]"' + (atual.anuncios ? " checked" : "") + '><span><strong>Anúncios</strong> — medir e mostrar nossos anúncios no Facebook e Instagram</span></label>' +
         '</div>' +
-        '<div class="mt-3 flex flex-wrap gap-2">' +
-          '<button type="button" data-ck="rejeitar" class="' + BTN + ' bg-[#0055a5] text-white hover:bg-[#004284]">Rejeitar</button>' +
-          '<button type="button" data-ck="aceitar" class="' + BTN + ' bg-[#0055a5] text-white hover:bg-[#004284]">Aceitar todos</button>' +
-          '<button type="button" data-ck="' + (abrirPreferencias ? "salvar" : "personalizar") + '" class="' + BTN + ' border border-slate-300 text-[#0055a5] hover:bg-slate-100">' + (abrirPreferencias ? "Salvar escolhas" : "Personalizar") + '</button>' +
+        '<div class="mt-2 grid grid-cols-3 gap-2">' +
+          '<button type="button" data-ck="' + (abrirPreferencias ? "salvar" : "personalizar") + '" class="min-h-[44px] px-1 text-sm font-semibold text-[#0055a5] underline cursor-pointer">' + (abrirPreferencias ? "Salvar" : "Personalizar") + '</button>' +
+          '<button type="button" data-ck="rejeitar" class="' + BTN + ' border border-slate-300 text-[#0055a5] hover:bg-slate-100">Rejeitar</button>' +
+          '<button type="button" data-ck="aceitar" class="' + BTN + ' bg-[#0055a5] text-white hover:bg-[#004284]">Aceitar</button>' +
         '</div>' +
       '</div>';
     el.addEventListener("click", function (e) {
@@ -90,8 +96,13 @@
       salvarEscolha(c);
       aplicar(c);
       el.remove();
+      document.documentElement.style.setProperty("--aviso-altura", "0px");
     });
     document.body.appendChild(el);
+    // O botão flutuante do WhatsApp sobe para ficar visível acima do aviso
+    var medir = function () { if (document.body.contains(el)) document.documentElement.style.setProperty("--aviso-altura", el.offsetHeight + "px"); };
+    medir();
+    window.addEventListener("resize", medir);
   }
 
   window.abrirPreferenciasCookies = function (e) { if (e) e.preventDefault(); montarAviso(true); };

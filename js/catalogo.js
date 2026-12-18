@@ -159,9 +159,31 @@
     const preco = precoVenda(p);
     const valor = preco ? preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : null;
     const msg = valor
-      ? `Olá, Bueno Assistência Técnica! Tenho interesse neste produto da vitrine:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}\n💰 *Valor no catálogo:* ${valor}\n\nPoderia confirmar a disponibilidade e o valor atualizado conforme o dólar?`
+      ? `Olá, Bueno Assistência Técnica! Tenho interesse neste produto da vitrine:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}\n💰 *Valor no site:* ${valor}\n\nPoderia confirmar a disponibilidade?`
       : `Olá, Bueno Assistência Técnica! Gostaria de consultar disponibilidade e valor do:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}`;
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  }
+
+  // Produto esgotado: pede para ser avisado quando chegar
+  function linkAviseMe(p) {
+    const msg = `Olá, Bueno Assistência Técnica! O *${p.nome}* está esgotado no site. Pode me avisar quando chegar?`;
+    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  }
+
+  // Cartão parcelado em até 12x com os juros da maquininha.
+  // ACRESCIMO_CARTAO = acréscimo total (%) por número de parcelas, da tabela da maquininha. Enquanto estiver vazio,
+  // o site não mostra valor de parcela (a lei pede número de parcelas, valor, juros e total juntos: Decreto 5.903/2006, art. 3º).
+  const MAX_PARCELAS = 12;
+  const ACRESCIMO_CARTAO = {};
+  function parcelamento(preco, n = MAX_PARCELAS) {
+    const taxa = ACRESCIMO_CARTAO[n];
+    if (!preco || taxa === undefined) return null;
+    const total = Math.round(preco * (1 + taxa / 100) * 100) / 100;
+    return { n, parcela: Math.ceil((total / n) * 100) / 100, total, taxa };
+  }
+  function textoParcela(preco) {
+    const pr = parcelamento(preco);
+    return pr ? `ou ${pr.n}x de ${pr.parcela.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} no cartão` : "";
   }
 
   // Texto onde a busca procura: nome, detalhes, marca e palavras do departamento
@@ -199,7 +221,7 @@
   const api = {
     SITE, WHATSAPP, BAIRROS, BAIRROS_TEXTO, DEPARTAMENTOS, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
-    precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, linkWhatsApp, textoBusca, palavrasBusca, bate, imagemReserva
+    precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, linkWhatsApp, linkAviseMe, MAX_PARCELAS, parcelamento, textoParcela, textoBusca, palavrasBusca, bate, imagemReserva
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Catalogo = api;
