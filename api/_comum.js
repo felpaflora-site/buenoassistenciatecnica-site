@@ -37,7 +37,8 @@ async function produtosAtivos() {
   const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,ordem&ativo=eq.true&order=ordem.asc`,
     { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
   if (!r.ok) throw new Error(`Supabase respondeu ${r.status}: ${(await r.text()).slice(0, 150)}`);
-  const dados = (await r.json()).filter(p => C.departamentoDe(p)).map(p => ({
+  // Produto sem foto fica fora do site até chegar a foto (decisão do dono em 15/12/2026)
+  const dados = (await r.json()).filter(p => C.departamentoDe(p) && C.temFoto(p)).map(p => ({
     ...p,
     preco: C.precoVenda(p),
     dep: C.departamentoDe(p),

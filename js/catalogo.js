@@ -16,22 +16,22 @@
     { id: "promocao-do-dia", nome: "Promoção do dia", promocao: true, titulo: "Promoção do dia: celulares e eletrônicos com preço baixo em Goiânia",
       busca: "promocao promocoes oferta ofertas desconto barato barata preco baixo",
       termo: "produto em promoção",
-      intro: "Produtos que baixaram de preço na última atualização da nossa tabela. O valor antigo aparece riscado ao lado do novo. Pix com R$ 50 de desconto e entrega combinada em Goiânia." },
+      intro: "Produtos que baixaram de preço na última atualização da nossa tabela. O valor antigo aparece riscado ao lado do novo. Pix ou cartão parcelado e entrega combinada em Goiânia." },
     { id: "celulares", nome: "Celulares", titulo: "Celular bom e barato em Goiânia: novos e lacrados", busca: "celular celulares smartphone telefone barato custo beneficio preco",
       termo: "celular bom e barato",
-      intro: "Celular bom e barato, com custo-benefício de verdade: Xiaomi, POCO, Realme, Samsung, Motorola, iPhone e outras marcas, novos e lacrados, com Pix com desconto e entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
+      intro: "Celular bom e barato, com custo-benefício de verdade: Xiaomi, POCO, Realme, Samsung, Motorola, iPhone e outras marcas, novos e lacrados, com Pix ou cartão parcelado e entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
     { id: "tablets", nome: "Tablets", titulo: "Tablet bom e barato em Goiânia: novos e lacrados", busca: "tablet tablets pad barato custo beneficio preco",
       termo: "tablet bom e barato",
-      intro: "Tablets Samsung e Xiaomi novos e lacrados, com bom custo-benefício para estudo, trabalho e lazer, Pix com desconto e entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
+      intro: "Tablets Samsung e Xiaomi novos e lacrados, com bom custo-benefício para estudo, trabalho e lazer, Pix ou cartão parcelado e entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
     { id: "notebooks", nome: "Notebooks", titulo: "Notebook bom e barato em Goiânia: novos", busca: "notebook notebooks laptop computador pc barato custo beneficio preco",
       termo: "notebook com bom custo-benefício",
       intro: "Notebooks ASUS novos com bom custo-benefício para estudo, trabalho e jogos, com atendimento de quem faz assistência técnica e entrega combinada no Jardim Fonte Nova, Setor Bueno e toda Goiânia." },
     { id: "caixas-de-som", nome: "Caixas de som", titulo: "Caixa de som JBL em Goiânia: Boombox e PartyBox com bom preço", busca: "caixa caixas som boombox bombox partybox jbl audio barata preco",
       termo: "caixa de som JBL com bom preço",
-      intro: "Caixas de som JBL Boombox e PartyBox novas e lacradas, com bom preço, Pix com desconto e entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
+      intro: "Caixas de som JBL Boombox e PartyBox novas e lacradas, com bom preço, Pix ou cartão parcelado e entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
     { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatch barato em Goiânia: Apple Watch, Amazfit e mais", busca: "smartwatch smartwatches relogio relogios watch pulseira band barato preco",
       termo: "smartwatch bom e barato",
-      intro: "Smartwatch bom e barato ou top de linha: Apple Watch, Amazfit, Garmin, Huawei e Xiaomi novos e lacrados, com Pix com desconto e entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista e toda Goiânia." },
+      intro: "Smartwatch bom e barato ou top de linha: Apple Watch, Amazfit, Garmin, Huawei e Xiaomi novos e lacrados, com Pix ou cartão parcelado e entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista e toda Goiânia." },
     { id: "acessorios", nome: "Acessórios", titulo: "Acessórios para celular baratos em Goiânia", busca: "acessorio acessorios pelicula capinha capa case cabo fonte carregador kit barato",
       termo: "acessório para celular barato",
       intro: "Películas, capinhas, cabos e carregadores para o seu celular com preço fixo e baixo, com entrega combinada no Jardim Fonte Nova, Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." }
@@ -128,6 +128,11 @@
     return marca ? `/${dep}/${marca}` : `/${dep}`;
   }
 
+  // Só entra no site o produto que tem foto cadastrada
+  function temFoto(p) {
+    return typeof p.foto === "string" && p.foto.trim() !== "";
+  }
+
   function precoVenda(p) {
     const v = p.preco_venda ?? p.preco;
     return v === null || v === undefined || Number(v) <= 0 ? null : Number(v);
@@ -194,7 +199,7 @@
   const api = {
     SITE, WHATSAPP, BAIRROS, BAIRROS_TEXTO, DEPARTAMENTOS, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
-    precoVenda, emPromocao, noDepartamento, ehCPO, linkWhatsApp, textoBusca, palavrasBusca, bate, imagemReserva
+    precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, linkWhatsApp, textoBusca, palavrasBusca, bate, imagemReserva
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Catalogo = api;

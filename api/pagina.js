@@ -42,8 +42,8 @@ module.exports = async (req, res) => {
   const titulo = `${marca ? `${dep.nome} ${nomeMarca} em Goiânia` : dep.titulo} | Bueno Assistência Técnica`;
   const termo = dep.termo ? dep.termo.charAt(0).toUpperCase() + dep.termo.slice(1) : "";
   const descricao = dep.promocao
-    ? `Promoção do dia na Bueno: ${qtd === 1 ? "1 produto que baixou" : qtd ? `${qtd} produtos que baixaram` : "produtos que baixaram"} de preço, com o valor antigo riscado. Pix com R$ 50 de desconto, cartão parcelado e entrega em Goiânia.`
-    : `${termo && !marca ? `${termo} em Goiânia: ${h1.toLowerCase()}` : h1} novos e lacrados${qtd ? ` (${qtd} opções)` : ""}, com fotos, versões e valores. Pix com desconto ou cartão parcelado, entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e região.`;
+    ? `Promoção do dia na Bueno: ${qtd === 1 ? "1 produto que baixou" : qtd ? `${qtd} produtos que baixaram` : "produtos que baixaram"} de preço, com o valor antigo riscado. Pix ou cartão parcelado e entrega em Goiânia.`
+    : `${termo && !marca ? `${termo} em Goiânia: ${h1.toLowerCase()}` : h1} novos e lacrados${qtd ? ` (${qtd} opções)` : ""}, com fotos, versões e valores. Pix ou cartão parcelado, entrega combinada no Setor Bueno, Setor Marista, Jardim Goiás e região.`;
   const intro = marca ? `${dep.nome} ${nomeMarca} novos e lacrados, com entrega combinada no ${C.BAIRROS_TEXTO}.` : dep.intro;
   const url = C.SITE + C.urlDepartamento(dep.id, marca);
 
