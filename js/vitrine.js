@@ -515,7 +515,8 @@
 
   // ---------- Início ----------
   // Links antigos (/#privacidade, /#termos) vão para as páginas novas
-  if (location.hash === "#privacidade" || location.hash === "#termos") { location.replace("/" + location.hash.slice(1)); return; }
+  if (location.hash === "#privacidade") { location.replace("/privacidade"); return; }
+  if (location.hash === "#termos") { location.replace("/termos"); return; }
   lerEndereco();
   enderecoGradeServidor = C.urlDepartamento(estado.dep, estado.marca);
   inputBusca.value = estado.q;
