@@ -8,7 +8,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: { group: baixar-fotos-${{ github.ref }}, cancel-in-progress: false }
+concurrency:
+  group: baixar-fotos-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   baixar:
     runs-on: ubuntu-latest
