@@ -46,6 +46,8 @@
     if (!b || !principal) return;
     var nova = new URL(b.getAttribute("data-foto") || "", location.href);
     if (nova.protocol !== "https:" && nova.origin !== location.origin) return; // só fotos do site ou https
+    var ss = b.getAttribute("data-srcset") || "";
+    if (ss) principal.setAttribute("srcset", ss); else principal.removeAttribute("srcset");
     principal.src = nova.href;
     document.querySelectorAll("[data-foto]").forEach(function (x) {
       var atual = x === b;
@@ -65,7 +67,8 @@
   var produtos = null, carregando = null, tempo = null;
   function carregar() {
     if (produtos || carregando) return carregando;
-    carregando = fetch(SUPABASE_URL + "/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,fotos,ordem&ativo=eq.true&order=ordem.asc", { headers: { apikey: CHAVE_PUBLICA } })
+    // Lista da rota do próprio site (com cache); espera no máximo 8 s
+    carregando = C.buscarComLimite("/api/produtos", {}, 8000)
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (d) { produtos = (Array.isArray(d) ? d : []).filter(C.temFoto).map(K.preparar).filter(function (p) { return p.dep; }); })
       .catch(function () { produtos = []; });

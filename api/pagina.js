@@ -1,8 +1,10 @@
-// Páginas de departamento (/celulares, /celulares/xiaomi, /notebooks...):
-// a mesma vitrine do index.html, com título, descrição, endereço canônico e H1 próprios para o Google.
+// Páginas geradas no servidor a partir do modelo da vitrine (modelo.html):
+// - página inicial (/): as vitrines de cada departamento já vêm no HTML (o Google e o celular não esperam o JavaScript);
+// - departamentos (/celulares, /celulares/xiaomi, /notebooks...): título, descrição, endereço canônico, H1 e produtos próprios;
+// - /privacidade e /termos: páginas de verdade (antes eram só partes escondidas da inicial).
 const fs = require("fs");
 const path = require("path");
-const { C, produtosAtivos, esc, cacheCurto, lerIndex, comDataDeHoje } = require("./_comum.js");
+const { C, produtosAtivos, produtosBrutos, esc, cacheCurto, lerIndex, comDataDeHoje } = require("./_comum.js");
 const K = require("../js/cartoes.js");
 
 const lerModelo = lerIndex;
@@ -11,8 +13,68 @@ function trocar(html, regex, novo) {
   return html.replace(regex, novo);
 }
 
+const LEGAIS = {
+  privacidade: { view: "viewPrivacidade", titulo: "Política de Privacidade | Bueno Assistência Técnica", descricao: "Como a Bueno Assistência Técnica trata os seus dados (LGPD): formulário de contato, cliques anônimos, cookies de estatísticas e anúncios só com o seu aceite." },
+  termos: { view: "viewTermos", titulo: "Termos de Uso | Bueno Assistência Técnica", descricao: "Preços, pagamento por Pix ou cartão, entrega em Goiânia, direito de arrependimento de 7 dias e garantia na Bueno Assistência Técnica." }
+};
+
+// Troca título, descrição e endereço canônico do modelo
+function metas(html, { titulo, descricao, url }) {
+  html = trocar(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(titulo)}</title>`);
+  html = trocar(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(descricao)}">`);
+  html = trocar(html, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(titulo)}">`);
+  html = trocar(html, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(descricao)}">`);
+  html = trocar(html, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${esc(url)}">`);
+  return trocar(html, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${esc(url)}">`);
+}
+
+// "Impressão digital" da lista que gerou a página: o navegador compara e só redesenha se algo mudou
+async function marcarAssinatura(html) {
+  try {
+    const brutos = await produtosBrutos();
+    return html.replace("<body ", `<body data-assinatura="${esc(C.assinaturaProdutos(brutos))}" `);
+  } catch (e) { return html; }
+}
+
+async function paginaInicial(res) {
+  let html = comDataDeHoje(lerModelo());
+  try {
+    const todos = (await produtosAtivos()).map(K.preparar);
+    const secoes = C.DEPARTAMENTOS.map(d => ({ d, grupos: K.ordenar(K.agrupar(todos.filter(p => C.noDepartamento(p, d.id))), "destaques") }))
+      .filter(x => x.grupos.length).map((x, i) => K.secaoDepartamento(x.d, x.grupos, i)).join("");
+    if (secoes) html = html.replace('<div id="secoesInicio" class="space-y-5"></div>', `<div id="secoesInicio" data-ssr="1" class="space-y-5">${secoes}</div>`);
+    html = await marcarAssinatura(html);
+  } catch (e) {
+    console.error("pagina inicial: falha ao ler o banco", e); // a página vai sem produtos e o navegador tenta de novo
+  }
+  res.statusCode = 200;
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  cacheCurto(res);
+  res.end(html);
+}
+
+function paginaLegal(res, id) {
+  const L = LEGAIS[id];
+  let html = metas(comDataDeHoje(lerModelo()), { titulo: L.titulo, descricao: L.descricao, url: C.SITE + "/" + id });
+  html = html.replace('<main id="viewCatalogo" class="w-full flex-grow">', '<main id="viewCatalogo" class="hidden w-full flex-grow">');
+  html = trocar(html, /<div id="tituloInicio">\s*<h1([^>]*)>([\s\S]*?)<\/h1>/, '<div id="tituloInicio">\n        <p$1>$2</p>');
+  html = html.replace(`<section id="${L.view}" class="hidden `, `<section id="${L.view}" role="main" class="`);
+  // Títulos das partes viram H2 (logo abaixo do H1)
+  html = html.replace(new RegExp(`(<section id="${L.view}"[\\s\\S]*?</section>)`), parte => parte.replace(/<h3 class="text-lg font-bold text-\[#0055a5\]">([^<]*)<\/h3>/g, '<h2 class="text-lg font-bold text-[#0055a5]">$1</h2>'));
+  // O título da seção vira o H1 desta página
+  html = html.replace(new RegExp(`(<section id="${L.view}"[\\s\\S]*?)<h2 class="([^"]*)">([^<]*)</h2>`), "$1<h1 class=\"$2\">$3</h1>");
+  html = html.replace("<body ", `<body data-pagina="${id}" `);
+  res.statusCode = 200;
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  cacheCurto(res);
+  res.end(html);
+}
+
 module.exports = async (req, res) => {
-  const dep = C.DEPARTAMENTOS.find(d => d.id === String(req.query.d || ""));
+  const d = String(req.query.d || "");
+  if (!d) return paginaInicial(res);
+  if (LEGAIS[d]) return paginaLegal(res, d);
+  const dep = C.DEPARTAMENTOS.find(d2 => d2.id === d);
   const marca = C.semAcento(String(req.query.m || "")).replace(/[^a-z0-9-]/g, "");
   let html = comDataDeHoje(lerModelo());
 
@@ -49,12 +111,7 @@ module.exports = async (req, res) => {
   const intro = marca ? `${dep.nome} ${nomeMarca} novos e lacrados, com entrega no ${C.BAIRROS_TEXTO}.` : dep.intro;
   const url = C.SITE + C.urlDepartamento(dep.id, marca);
 
-  html = trocar(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(titulo)}</title>`);
-  html = trocar(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(descricao)}">`);
-  html = trocar(html, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(titulo)}">`);
-  html = trocar(html, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(descricao)}">`);
-  html = trocar(html, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${esc(url)}">`);
-  html = trocar(html, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${esc(url)}">`);
+  html = metas(html, { titulo, descricao, url });
   // Um só H1 por página: o do departamento (o título da página inicial vira texto comum e fica escondido)
   html = trocar(html, /<div id="tituloInicio">\s*<h1([^>]*)>([\s\S]*?)<\/h1>/, '<div id="tituloInicio" class="hidden">\n        <p$1>$2</p>');
   html = trocar(html, /<h2 id="tituloResultados"([^>]*)>[\s\S]*?<\/h2>/, `<h1 id="tituloResultados"$1>${esc(h1)}</h1>`);
@@ -65,6 +122,7 @@ module.exports = async (req, res) => {
     const nOpcoes = qtd;
     html = html.replace('aria-live="polite"></span>', `aria-live="polite">${grupos.length} ${grupos.length === 1 ? "modelo" : "modelos"} • ${nOpcoes} ${nOpcoes === 1 ? "opção" : "opções"}</span>`);
   }
+  if (grupos) html = await marcarAssinatura(html);
   html = trocar(html, /<p id="introDepartamento" class="hidden ([^"]*)"><\/p>/, `<p id="introDepartamento" class="$1">${esc(intro)}</p>`);
 
   // Trilha de navegação para o Google

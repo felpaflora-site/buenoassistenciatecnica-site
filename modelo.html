@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <!-- Aviso de cookies + Google Tag Manager + Meta Pixel (só medem depois do "Aceitar") -->
-  <script src="/js/rastreamento.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#ffaa5a">
@@ -23,13 +21,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
   
-  <!-- Estilos compilados (Tailwind) — gerados por "npm run css" -->
-  <link rel="stylesheet" href="/css/estilos.css">
-
-  <!-- Fonte Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Estilos compilados (Tailwind) — gerados por "npm run css"; o ?v= muda sozinho (npm run versao) -->
+  <link rel="stylesheet" href="/css/estilos.css?v=c61a4a48">
+  <!-- Fonte Inter no próprio site -->
+  <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- O navegador já abre a conexão com o banco (ofertas do dia e formulário) -->
+  <link rel="preconnect" href="https://qfsrexipmzuyoszusruf.supabase.co" crossorigin>
+  <!-- Aviso de cookies + Google Tag Manager + Meta Pixel (só carregam depois do "Aceitar"); defer = não segura a página -->
+  <script src="/js/rastreamento.js?v=4934d9b0" defer></script>
   
   <!-- Dados Estruturados (Schema.org) para SEO Local -->
   <script type="application/ld+json">
@@ -212,7 +211,7 @@
   </nav>
 
   <!-- Faixa de avisos (os avisos se revezam devagar; a data é a de hoje em Goiânia) -->
-  <div id="faixaAvisos" class="bg-[#fff4e8] text-[#003a73] text-xs text-center px-3 py-2 border-b border-[#ffd9b3] min-h-[33px]">
+  <div id="faixaAvisos" role="region" aria-label="Avisos da loja" class="bg-[#fff4e8] text-[#003a73] text-xs text-center px-3 py-2 border-b border-[#ffd9b3] min-h-[33px]">
     <p data-aviso>📅 <strong>Preços de hoje, <span id="dataPrecos">hoje</span></strong> • produtos novos e lacrados</p>
     <p data-aviso class="hidden">💳 <strong>Pix ou cartão parcelado</strong> • atendimento direto no WhatsApp</p>
     <p data-aviso class="hidden">🚚 <strong>Entrega em Goiânia e região</strong> • após a confirmação do pagamento</p>
@@ -224,7 +223,7 @@
 
     <!-- Faixa de selos de confiança -->
     <section aria-label="Por que comprar na Bueno" class="bg-white border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 md:py-3 flex lg:grid lg:grid-cols-5 gap-5 lg:gap-3 overflow-x-auto no-scrollbar snap-x" data-esmaecer>
+      <div tabindex="0" class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 md:py-3 flex lg:grid lg:grid-cols-5 gap-5 lg:gap-3 overflow-x-auto no-scrollbar snap-x" data-esmaecer>
         <div class="flex items-center gap-2.5 shrink-0 snap-start">
           <span class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#e8f0fa] text-[#0055a5] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg></span>
           <span class="leading-tight"><strong class="block text-xs sm:text-sm">Produtos novos</strong><span class="text-[11px] text-slate-500">Lacrados de fábrica</span></span>
@@ -340,7 +339,7 @@
             </div>
             <label class="flex items-start gap-3 text-xs text-slate-600 cursor-pointer py-1">
               <input id="contatoConsentimento" type="checkbox" required class="mt-0.5 w-5 h-5 shrink-0 accent-[#0055a5]">
-              <span>Autorizo a Bueno a guardar meu nome e WhatsApp para entrar em contato sobre este pedido, conforme a <a href="/#privacidade" data-ir="privacidade" class="underline">Política de Privacidade</a>.</span>
+              <span>Autorizo a Bueno a guardar meu nome e WhatsApp para entrar em contato sobre este pedido, conforme a <a href="/privacidade" class="underline">Política de Privacidade</a>.</span>
             </label>
             <button type="submit" class="w-full sm:w-auto px-6 min-h-[48px] rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#003a73] ring-1 ring-inset ring-[#e8893a] text-base font-extrabold cursor-pointer">Quero ser chamado</button>
             <p id="contatoStatus" role="status" class="text-sm font-semibold hidden"></p>
@@ -355,7 +354,7 @@
     <div class="max-w-3xl mx-auto bg-white rounded-lg shadow-sm p-6 sm:p-8 space-y-5 text-sm leading-relaxed">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <h2 class="text-2xl font-bold tracking-tight">Política de Privacidade</h2>
-        <button data-ir="catalogo" class="w-fit px-5 min-h-[44px] rounded-full bg-[#ffaa5a] text-[#0055a5] font-bold text-sm hover:bg-[#ff9a3c] transition cursor-pointer">← Voltar à vitrine</button>
+        <a href="/" class="w-fit inline-flex items-center px-5 min-h-[44px] rounded-full bg-[#ffaa5a] text-[#003a73] font-bold text-sm hover:bg-[#ff9a3c] transition">← Voltar à vitrine</a>
       </div>
       <p class="text-slate-500 text-xs">Última atualização: 2026 — Em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).</p>
 
@@ -388,7 +387,7 @@
     <div class="max-w-3xl mx-auto bg-white rounded-lg shadow-sm p-6 sm:p-8 space-y-5 text-sm leading-relaxed">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <h2 class="text-2xl font-bold tracking-tight">Termos de Uso</h2>
-        <button data-ir="catalogo" class="w-fit px-5 min-h-[44px] rounded-full bg-[#ffaa5a] text-[#0055a5] font-bold text-sm hover:bg-[#ff9a3c] transition cursor-pointer">← Voltar à vitrine</button>
+        <a href="/" class="w-fit inline-flex items-center px-5 min-h-[44px] rounded-full bg-[#ffaa5a] text-[#003a73] font-bold text-sm hover:bg-[#ff9a3c] transition">← Voltar à vitrine</a>
       </div>
       <div class="space-y-2">
         <h3 class="text-lg font-bold text-[#0055a5]">1. Preços</h3>
@@ -426,11 +425,11 @@
           <p class="text-[#003a73] leading-relaxed">Smartphones, notebooks, smartwatches e eletrônicos em Goiânia, com atendimento de quem entende de assistência técnica.</p>
         </div>
         <nav aria-label="Produtos no rodapé">
-          <h4 class="font-extrabold text-[#0055a5] mb-3">Produtos</h4>
+          <h3 class="font-extrabold text-[#003a73] mb-3">Produtos</h3>
           <ul id="rodapeDepartamentos" class="text-[#003a73]"><li><a href="/celulares" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Celulares</a></li><li><a href="/tablets" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Tablets</a></li><li><a href="/notebooks" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Notebooks</a></li><li><a href="/caixas-de-som" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Caixas de som</a></li><li><a href="/smartwatches" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Smartwatches</a></li><li></li></ul>
         </nav>
         <div>
-          <h4 class="font-extrabold text-[#0055a5] mb-3">Contato</h4>
+          <h3 class="font-extrabold text-[#003a73] mb-3">Contato</h3>
           <ul class="space-y-2 text-[#003a73]">
             <li><a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-[44px] hover:underline hover:text-[#0055a5]"><svg class="w-5 h-5 shrink-0 fill-[#25D366]" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp: (62) 98470-2051</span></a></li>
             <li><a href="mailto:bueno.assistencia2@gmail.com" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">✉️ bueno.assistencia2@gmail.com</a></li>
@@ -440,7 +439,7 @@
           </ul>
         </div>
         <div>
-          <h4 class="font-extrabold text-[#0055a5] mb-3">Atendimento</h4>
+          <h3 class="font-extrabold text-[#003a73] mb-3">Atendimento</h3>
           <ul class="space-y-2 text-[#003a73]">
             <li>Segunda a sexta: 08h às 17h</li>
             <li>Sábado: 08h às 14h</li>
@@ -448,14 +447,14 @@
             <li class="pt-2">📦 Entrega somente após a confirmação do pagamento.</li>
             <li class="pt-1">🛡️ Garantia legal de 90 dias. Garantia estendida opcional: mais 3 meses (6 meses no total), pagando 30% a mais no ato da compra.</li>
             <li>↩️ Arrependimento: até 7 dias após receber.</li>
-            <li class="pt-1"><a href="/#privacidade" data-ir="privacidade" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Política de Privacidade</a></li>
-            <li><a href="/#termos" data-ir="termos" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Termos de Uso</a></li>
+            <li class="pt-1"><a href="/privacidade" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Política de Privacidade</a></li>
+            <li><a href="/termos" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Termos de Uso</a></li>
             <li><a href="#" data-preferencias-cookies class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">Preferências de cookies</a></li>
           </ul>
         </div>
       </div>
       <div class="max-w-6xl mx-auto px-4 pb-8 text-sm">
-        <h4 class="font-extrabold text-[#0055a5] mb-2">Entrega em Goiânia</h4>
+        <h3 class="font-extrabold text-[#003a73] mb-2">Entrega em Goiânia</h3>
         <p class="text-[#003a73] leading-relaxed">Jardim Fonte Nova, Setor Bueno, Setor Marista, Setor Oeste, Setor Sul, Jardim Goiás, Jardim América, Nova Suíça, Setor Pedro Ludovico, Parque Amazônia, Alphaville Flamboyant, Park Lozandes e demais bairros de Goiânia e região.</p>
       </div>
     </div>
@@ -465,24 +464,27 @@
   </footer>
 
   <!-- Botão Flutuante do WhatsApp -->
+  <aside aria-label="Atalho para o WhatsApp">
   <a 
     href="https://wa.me/5562984702051?text=Ol%C3%A1!%20Vim%20pela%20vitrine%20online%20da%20Bueno%20Assist%C3%AAncia%20T%C3%A9cnica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." 
     target="_blank" 
     rel="noopener noreferrer" 
     aria-label="Falar conosco no WhatsApp"
-    class="fixed flutuante-seguro z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 rounded-full shadow-2xl transition-transform duration-200 hover:scale-110 flex items-center justify-center"
+    id="botaoFlutuante"
+    class="fixed flutuante-seguro z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3 sm:p-3.5 rounded-full shadow-2xl transition duration-200 hover:scale-110 flex items-center justify-center"
   >
-    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+    <svg class="w-6 h-6 sm:w-8 sm:h-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
     </svg>
   </a>
+  </aside>
   <!--RODAPE-FIM-->
 
   <!-- Regras do catálogo (departamentos, marcas, variações, endereços) -->
-  <script src="/js/catalogo.js"></script>
+  <script src="/js/catalogo.js?v=d2ca602e"></script>
   <!-- Vitrine: busca, filtros, cartões, formulário de contato -->
-  <script src="/js/cartoes.js"></script>
-  <script src="/js/vitrine.js"></script>
+  <script src="/js/cartoes.js?v=661db5c4"></script>
+  <script src="/js/vitrine.js?v=d37dfed6"></script>
 
 </body>
 </html>

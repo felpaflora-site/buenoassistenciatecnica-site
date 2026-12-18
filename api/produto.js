@@ -5,12 +5,20 @@ const K = require("../js/cartoes.js");
 
 const WA_SVG = `<svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
 
+// Foto principal: no celular ocupa quase a tela toda; no computador, metade da área de 6xl
+const TAMANHOS_PRINCIPAL = "(min-width: 768px) 520px, 92vw";
+function srcsetAttr(u, tamanhos) {
+  const ss = C.srcsetFoto(u);
+  return ss ? ` srcset="${esc(ss)}" sizes="${tamanhos}"` : "";
+}
+
 function precoGrande(v) {
   const [inteiro, centavos] = Number(v).toFixed(2).split(".");
   return `<span class="inline-flex items-start leading-none"><span class="text-sm font-semibold mt-1.5 mr-0.5">R$</span><span class="text-4xl font-extrabold">${Number(inteiro).toLocaleString("pt-BR")}</span><span class="text-sm font-semibold mt-1.5">,${centavos}</span></span>`;
 }
 
-function pagina({ titulo, descricao, canonica, imagem, ldJson, corpo, status, dep }) {
+function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo, status, dep }) {
+  const srcsetPrincipal = C.srcsetFoto(fotoLocal);
   const { topo, rodape } = partesDoSite(dep);
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -34,12 +42,10 @@ function pagina({ titulo, descricao, canonica, imagem, ldJson, corpo, status, de
   <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
-  <script src="/js/rastreamento.js"></script>
-  <link rel="stylesheet" href="/css/estilos.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  ${imagem ? `<link rel="preload" as="image" href="${esc(imagem)}" fetchpriority="high" referrerpolicy="no-referrer">` : ""}
+  <link rel="stylesheet" href="/css/estilos.css?v=c61a4a48">
+  <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/rastreamento.js?v=4934d9b0" defer></script>
+  ${fotoLocal ? `<link rel="preload" as="image" href="${esc(fotoLocal)}"${srcsetPrincipal ? ` imagesrcset="${esc(srcsetPrincipal)}" imagesizes="${TAMANHOS_PRINCIPAL}"` : ""} fetchpriority="high" referrerpolicy="no-referrer">` : ""}
   ${(ldJson || []).map(o => `<script type="application/ld+json">${jsonSeguro(o)}</script>`).join("\n  ")}
   <style>
     html { -webkit-text-size-adjust: 100%; }
@@ -67,9 +73,9 @@ ${topo}
 ${corpo}
   </main>
 ${rodape}
-  <script src="/js/catalogo.js"></script>
-  <script src="/js/cartoes.js"></script>
-  <script src="/js/pagina-produto.js"></script>
+  <script src="/js/catalogo.js?v=d2ca602e"></script>
+  <script src="/js/cartoes.js?v=661db5c4"></script>
+  <script src="/js/pagina-produto.js?v=4ddb0b21"></script>
 </body>
 </html>`;
 }
@@ -173,7 +179,7 @@ module.exports = async (req, res) => {
   const wa = C.linkWhatsApp(p);
   const corpo = `
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-4 space-y-4">
-      <nav aria-label="Você está em" class="text-xs text-slate-500 flex flex-wrap items-center gap-x-1.5">
+      <nav aria-label="Você está em" class="text-xs text-slate-600 flex flex-wrap items-center gap-x-1.5">
         ${trilha.map((t, i) => i < trilha.length - 1 ? `<a href="${esc(t.url.replace(C.SITE, ""))}" class="underline hover:text-[#0055a5] inline-flex items-center min-h-[32px]">${esc(t.nome)}</a><span aria-hidden="true">›</span>` : `<span aria-current="page" class="text-slate-700">${esc(t.nome)}</span>`).join("")}
       </nav>
       <a id="voltarResultados" href="${esc(C.urlDepartamento(dep.id))}" class="inline-flex items-center min-h-[44px] text-sm font-semibold text-[#0055a5] hover:underline">← Voltar aos resultados</a>
@@ -181,12 +187,12 @@ module.exports = async (req, res) => {
       <article class="bg-white rounded-lg shadow-sm p-4 sm:p-6 grid md:grid-cols-2 gap-6">
         <div>
           <div class="relative bg-[#f7f8fa] rounded-lg aspect-square flex items-center justify-center isolate">
-            <img id="fotoPrincipal" src="${esc(p.foto || "")}" alt="${esc(p.nome)}" width="600" height="600" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"
+            <img id="fotoPrincipal" src="${esc(p.foto || "")}"${srcsetAttr(p.foto, TAMANHOS_PRINCIPAL)} alt="${esc(p.nome)}" width="600" height="600" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"
               class="w-full h-full object-contain p-6 mix-blend-multiply ${esgotado ? "grayscale opacity-60" : ""}">
             ${esgotado ? `<span class="absolute top-3 left-3 bg-slate-700 text-white text-xs font-extrabold px-2 py-1 rounded">Esgotado</span>` : ""}
           </div>
-          ${fotos.length > 1 ? `<ul class="mt-3 flex gap-2 overflow-x-auto no-scrollbar" aria-label="Mais fotos">${fotos.map((u, i) => `<li class="shrink-0"><button type="button" data-foto="${esc(u)}" aria-label="Foto ${i + 1} de ${fotos.length}" ${i === 0 ? 'aria-current="true"' : ""}
-              class="w-16 h-16 sm:w-20 sm:h-20 rounded-md border-2 ${i === 0 ? "border-[#0055a5]" : "border-slate-200"} bg-white p-1 cursor-pointer hover:border-[#0055a5]"><img src="${esc(u)}" alt="" width="80" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-full h-full object-contain"></button></li>`).join("")}</ul>` : ""}
+          ${fotos.length > 1 ? `<ul class="mt-3 flex gap-2 overflow-x-auto no-scrollbar" aria-label="Mais fotos">${fotos.map((u, i) => `<li class="shrink-0"><button type="button" data-foto="${esc(u)}" data-srcset="${esc(C.srcsetFoto(u))}" aria-label="Foto ${i + 1} de ${fotos.length}" ${i === 0 ? 'aria-current="true"' : ""}
+              class="w-16 h-16 sm:w-20 sm:h-20 rounded-md border-2 ${i === 0 ? "border-[#0055a5]" : "border-slate-200"} bg-white p-1 cursor-pointer hover:border-[#0055a5]"><img src="${esc(C.foto400(u))}" alt="" width="80" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-full h-full object-contain"></button></li>`).join("")}</ul>` : ""}
         </div>
         <div class="flex flex-col gap-3">
           <a href="${esc(C.urlDepartamento(dep.id, dep.id === "celulares" ? p.marca : ""))}" class="inline-flex items-center min-h-[44px] text-xs font-bold uppercase tracking-wide text-[#0055a5] hover:underline w-fit">${esc(nomeMarca)}</a>
@@ -274,7 +280,7 @@ module.exports = async (req, res) => {
       ${relacionados.length ? `<section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
         <h2 class="text-lg font-extrabold mb-3">Veja também</h2>
         <ul class="grid grid-cols-2 md:grid-cols-4 gap-3">${relacionados.map(r => `<li><a href="${esc(C.urlProduto(r))}" class="group flex flex-col gap-1.5">
-          <span class="relative block aspect-square bg-white border border-slate-100 rounded-md isolate overflow-hidden"><img src="${esc(r.foto || "")}" alt="${esc(r.nome)}" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-contain p-3 mix-blend-multiply"></span>
+          <span class="relative block aspect-square bg-white border border-slate-100 rounded-md isolate overflow-hidden"><img src="${esc(r.foto || "")}"${srcsetAttr(r.foto, "(min-width: 768px) 260px, 46vw")} alt="${esc(r.nome)}" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-contain p-3 mix-blend-multiply"></span>
           <span class="linha-2 h-10 text-sm font-semibold leading-5 group-hover:text-[#0055a5] group-hover:underline">${esc(r.nome)}</span>
           <span class="text-sm font-bold">${r.preco ? moeda(r.preco) : "Consulte o valor"}</span></a></li>`).join("")}</ul>
       </section>` : ""}
@@ -295,5 +301,5 @@ module.exports = async (req, res) => {
   res.statusCode = 200;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   cacheCurto(res);
-  res.end(pagina({ titulo, descricao, canonica: url, imagem: urlAbsoluta(p.foto), ldJson: [produtoLD, trilhaLD], corpo, dep: dep.id }));
+  res.end(pagina({ titulo, descricao, canonica: url, imagem: urlAbsoluta(p.foto), fotoLocal: p.foto, ldJson: produtoLD.offers ? [produtoLD, trilhaLD] : [trilhaLD], corpo, dep: dep.id }));
 };

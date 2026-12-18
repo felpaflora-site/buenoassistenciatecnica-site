@@ -8,10 +8,11 @@ smartwatches novos e lacrados, com pedidos pelo WhatsApp.
 ## Estrutura
 
 ```
-├── index.html               Vitrine (página inicial e departamentos)
+├── modelo.html              Modelo da vitrine (o servidor gera a inicial, departamentos, privacidade e termos)
 ├── api/                     Vercel Functions (páginas geradas no servidor)
 │   ├── produto.js           /produto/<nome>-<id>  — página de cada produto
-│   ├── pagina.js            /celulares, /celulares/xiaomi, /notebooks…
+│   ├── pagina.js            /, /celulares, /celulares/xiaomi, /notebooks…, /privacidade, /termos
+│   ├── produtos.js          /api/produtos — lista da vitrine com cache (2 min)
 │   ├── sitemap.js           /sitemap.xml sempre atualizado
 │   └── _comum.js            leitura do banco e utilidades
 ├── js/
@@ -24,7 +25,9 @@ smartwatches novos e lacrados, com pedidos pelo WhatsApp.
 │   └── estilos.css          CSS compilado (gerado — não editar à mão)
 ├── imagens/
 │   ├── marca/               logo, ícones e favicon nas cores da marca
-│   └── produtos/            imagens ilustrativas de produtos sem foto oficial
+│   └── produtos/            fotos WebP (até 800 px); 400/ = cópias de 400 px para o celular
+├── fontes/                 fonte Inter (só letras latinas), hospedada no site
+├── scripts/                versao.mjs (?v= dos CSS/JS) e fotos-400.mjs (cópias de 400 px)
 ├── supabase/migrations/     histórico do banco (tabelas, permissões, gatilhos)
 ├── .github/                 Dependabot, CodeQL e verificações automáticas dos PRs
 ├── .well-known/security.txt contato para relatos de segurança
@@ -37,7 +40,7 @@ smartwatches novos e lacrados, com pedidos pelo WhatsApp.
 ## Como alterar
 
 1. Crie um branch e edite os arquivos.
-2. Se mexer em classes do Tailwind (HTML ou JS), rode `npm install` (uma vez) e `npm run css`.
+2. Se mexer em classes do Tailwind (HTML ou JS) ou em qualquer arquivo de `css/` e `js/`, rode `npm install` (uma vez) e `npm run css` (atualiza também os `?v=`). Foto nova: `npm install --no-save sharp && npm run fotos`.
 3. Não coloque JavaScript dentro do HTML (`<script>…</script>` ou `onclick=`): a política de segurança bloqueia. Use os arquivos em `js/`.
 4. Abra um Pull Request — as verificações rodam sozinhas — e publique com o merge em `main` (a Vercel atualiza o site).
 

@@ -20,6 +20,12 @@
   let produtos = [];
   let situacao = "carregando"; // carregando | pronto | falhou
 
+  // Vitrine que já veio pronta do servidor (página inicial e departamentos). Se os produtos baixados forem
+  // os mesmos (mesma "impressão digital"), o que está na tela fica como está: nada pisca nem pula.
+  const assinaturaServidor = document.body.dataset.assinatura || "";
+  let dadosIguaisAoServidor = false;
+  let enderecoGradeServidor = "";
+
   // ---------- Estado da vitrine (fica no endereço, para compartilhar e voltar) ----------
   const FAIXAS = [
     { id: "0-1000", nome: "Até R$ 1.000", min: 0, max: 1000 },
@@ -82,7 +88,7 @@
   }
   function renderizarMenu() {
     barraCategorias.innerHTML = itensMenu().map(i =>
-      `<a href="${i.url}" data-rota ${i.ativo ? 'aria-current="page"' : ""} class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition ${i.ativo ? "text-[#ffaa5a] font-bold border-b-2 border-b-[#ffaa5a]" : "hover:border-white/60"}">${esc(i.nome)}</a>`).join("");
+      `<a href="${i.url}" data-rota ${i.ativo ? 'aria-current="page"' : ""} class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition ${i.ativo ? "text-white font-bold border-b-4 border-b-[#ffaa5a]" : "hover:border-white/60"}">${esc(i.nome)}</a>`).join("");
     selectBuscaCategoria.innerHTML = `<option value="">Todas as categorias</option>` + departamentosVisiveis().map(d => `<option value="${d.id}" ${d.id === estado.dep ? "selected" : ""}>${esc(d.nome)}</option>`).join("");
     $("rodapeDepartamentos").innerHTML = departamentosVisiveis().map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">${esc(d.nome)}</a></li>`).join("");
   }
@@ -100,7 +106,7 @@
     filtroMarcas.classList.toggle("hidden", !mostrarMarcas);
     if (mostrarMarcas) {
       filtroMarcas.innerHTML = `<button type="button" data-marca="" aria-pressed="${!estado.marca}" class="${chipClasse(!estado.marca)}">Todas</button>` +
-        marcas.map(([m, n]) => `<button type="button" data-marca="${esc(m)}" aria-pressed="${estado.marca === m}" class="${chipClasse(estado.marca === m)}">${esc(C.nomeMarca(m))} <span class="opacity-70 text-xs">${n}</span></button>`).join("");
+        marcas.map(([m, n]) => `<button type="button" data-marca="${esc(m)}" aria-pressed="${estado.marca === m}" class="${chipClasse(estado.marca === m)}">${esc(C.nomeMarca(m))} <span class="opacity-90 text-xs">${n}</span></button>`).join("");
     }
     // Memória (celulares e tablets)
     const memorias = [...new Set(base.filter(p => p.dep === "celulares" || p.dep === "tablets").map(p => p.memoria).filter(Boolean))].sort((a, b) => a - b);
@@ -161,23 +167,30 @@
   // ---------- Renderização ----------
   function renderizarProdutos() {
     renderizarMenu();
+    if ($("viewCatalogo").classList.contains("hidden")) return; // em /privacidade e /termos a vitrine fica escondida
     const naInicial = !estado.dep && !estado.marca && !estado.q && !estado.memoria && !estado.preco && !estado.estoque;
     secoesInicio.classList.toggle("hidden", !naInicial);
     secaoResultados.classList.toggle("hidden", naInicial);
     tituloInicio.classList.toggle("hidden", !naInicial);
     renderizarOfertas(naInicial);
+    const gradeDoServidorValida = !!vitrineGrid.dataset.ssr && montarEndereco() === enderecoGradeServidor;
     if (situacao !== "pronto") {
       definirCabecalho(false);
+      if (naInicial && secoesInicio.dataset.ssr) { K.iniciarCarrosseis(secoesInicio); return; } // a do servidor vale enquanto isso
+      if (!naInicial && gradeDoServidorValida) return;
       if (situacao === "falhou") {
         if (naInicial) secoesInicio.innerHTML = K.avisoFalha(); else vitrineGrid.innerHTML = K.avisoFalha();
         contadorProdutos.textContent = "";
       } else if (naInicial) secoesInicio.innerHTML = K.secoesEsqueleto();
-      else if (!vitrineGrid.dataset.ssr) { vitrineGrid.innerHTML = K.gradeEsqueleto(); contadorProdutos.textContent = "Carregando produtos…"; }
+      else { vitrineGrid.innerHTML = K.gradeEsqueleto(); delete vitrineGrid.dataset.ssr; contadorProdutos.textContent = "Carregando produtos…"; }
       return;
     }
     if (naInicial) {
-      secoesInicio.innerHTML = C.DEPARTAMENTOS.map(d => ({ d, grupos: K.ordenar(agrupar(produtos.filter(p => C.noDepartamento(p, d.id))), "destaques") }))
-        .filter(x => x.grupos.length).map((x, i) => K.secaoDepartamento(x.d, x.grupos, i)).join("");
+      if (!(secoesInicio.dataset.ssr && dadosIguaisAoServidor)) {
+        delete secoesInicio.dataset.ssr;
+        secoesInicio.innerHTML = C.DEPARTAMENTOS.map(d => ({ d, grupos: K.ordenar(agrupar(produtos.filter(p => C.noDepartamento(p, d.id))), "destaques") }))
+          .filter(x => x.grupos.length).map((x, i) => K.secaoDepartamento(x.d, x.grupos, i)).join("");
+      }
       definirCabecalho(false);
       K.iniciarCarrosseis(secoesInicio);
       return;
@@ -197,6 +210,7 @@
 
     definirCabecalho(parecidos);
     contadorProdutos.textContent = `${grupos.length} ${grupos.length === 1 ? "modelo" : "modelos"} • ${filtrados.length} ${filtrados.length === 1 ? "opção" : "opções"}`;
+    if (gradeDoServidorValida && dadosIguaisAoServidor && grupos.length) return; // mesma lista do servidor: não redesenha
     delete vitrineGrid.dataset.ssr;
 
     if (!grupos.length) {
@@ -226,14 +240,28 @@
   }
 
 
-  // ---------- Banco de dados (Supabase, via REST) ----------
+  // ---------- Produtos: rota do próprio site (/api/produtos, com cache); se ela falhar, direto do banco ----------
+  // Cada tentativa espera no máximo 8 s: depois disso a página mostra o aviso com o WhatsApp.
+  async function lerLista(url, opcoes, ms) {
+    const r = await C.buscarComLimite(url, opcoes, ms);
+    if (!r.ok) throw new Error(String(r.status));
+    const data = await r.json();
+    if (!Array.isArray(data) || !data.length) throw new Error("vazio");
+    return data;
+  }
   async function carregarProdutosDoBanco() {
     try {
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=id,categoria,tipo,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,fotos,ordem&ativo=eq.true&order=ordem.asc`, { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
-      if (!r.ok) throw new Error(String(r.status));
-      const data = await r.json();
-      if (!Array.isArray(data) || !data.length) throw new Error("vazio");
-      produtos = data.filter(C.temFoto).map(K.preparar).filter(p => p.dep); // celulares de botão e produtos sem foto ficam fora
+      let data;
+      const inicio = Date.now();
+      try { data = await lerLista("/api/produtos", {}, 8000); }
+      catch (e) {
+        const resta = 8000 - (Date.now() - inicio); // no total, no máximo ~8 s de espera
+        if (resta < 1500) throw e;
+        data = await lerLista(`${SUPABASE_URL}/rest/v1/produtos?select=${C.CAMPOS_VITRINE}&ativo=eq.true&order=ordem.asc`, { headers: { apikey: SUPABASE_CHAVE_PUBLICA } }, resta);
+      }
+      const visiveis = data.filter(p => C.temFoto(p) && C.departamentoDe(p)); // celulares de botão e produtos sem foto ficam fora
+      dadosIguaisAoServidor = !!assinaturaServidor && C.assinaturaProdutos(visiveis) === assinaturaServidor;
+      produtos = visiveis.map(K.preparar).filter(p => p.dep);
       situacao = "pronto";
     } catch (e) {
       situacao = "falhou";
@@ -286,7 +314,7 @@
   }
   async function carregarOfertas() {
     try {
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/ofertas_dia?select=id,ordem,titulo,detalhes,preco,selo,foto_url&order=ordem.asc`, { headers: { apikey: SUPABASE_CHAVE_PUBLICA } });
+      const r = await C.buscarComLimite(`${SUPABASE_URL}/rest/v1/ofertas_dia?select=id,ordem,titulo,detalhes,preco,selo,foto_url&order=ordem.asc`, { headers: { apikey: SUPABASE_CHAVE_PUBLICA } }, 8000);
       if (!r.ok) return;
       const data = await r.json();
       ofertas = Array.isArray(data) ? data : [];
@@ -358,7 +386,7 @@
     botao.disabled = true;
     let erro = null;
     try {
-      const r = await fetch(`${SUPABASE_URL}/rest/v1/interesses`, { method: "POST", headers: { ...cabecalhosBanco, Prefer: "return=minimal" }, body: JSON.stringify({ tipo: "contato", nome, telefone, mensagem: mensagem || null }) });
+      const r = await C.buscarComLimite(`${SUPABASE_URL}/rest/v1/interesses`, { method: "POST", headers: { ...cabecalhosBanco, Prefer: "return=minimal" }, body: JSON.stringify({ tipo: "contato", nome, telefone, mensagem: mensagem || null }) });
       if (!r.ok) erro = (await r.json().catch(() => ({}))).message || "erro";
     } catch (err) { erro = "erro"; }
     botao.disabled = false;
@@ -426,7 +454,7 @@
     painelFiltros.classList.toggle("flex", abrir);
     botaoFiltros.setAttribute("aria-expanded", String(abrir));
   });
-  window.addEventListener("popstate", () => { lerEndereco(); inputBusca.value = estado.q; navegarPara(location.hash === "#privacidade" ? "privacidade" : location.hash === "#termos" ? "termos" : "catalogo", null, false); renderizarProdutos(); });
+  window.addEventListener("popstate", () => { lerEndereco(); inputBusca.value = estado.q; navegarPara(paginaLegalDoEndereco() || "catalogo", null, false); renderizarProdutos(); });
 
   // ---------- Navegação entre Vitrine, Política de Privacidade e Termos ----------
   const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -441,30 +469,61 @@
   const medirTopo = () => document.documentElement.style.setProperty("--altura-topo", (topoFixo.offsetHeight + 8) + "px");
   medirTopo(); window.addEventListener("resize", medirTopo);
 
-  // Botões e links com data-ir="privacidade|termos|catalogo|topo"
+  // Botões com data-ir="topo" (rodapé) ou "catalogo"
   document.addEventListener("click", e => {
     const alvo = e.target.closest("[data-ir]");
     if (!alvo) return;
     if (alvo.dataset.ir === "topo") rolarParaTopo(); else navegarPara(alvo.dataset.ir, e);
   });
 
+  // Privacidade e Termos agora são páginas próprias (/privacidade e /termos, geradas no servidor).
+  // Aqui só se mostra a parte certa quando a pessoa volta ou avança no histórico sem recarregar.
+  function paginaLegalDoEndereco() {
+    const caminho = location.pathname.replace(/\/+$/, "");
+    return caminho === "/privacidade" ? "privacidade" : caminho === "/termos" ? "termos" : "";
+  }
   function navegarPara(pagina, e, rolar = true) {
     if (e) e.preventDefault();
     $("viewCatalogo").classList.toggle("hidden", pagina === "privacidade" || pagina === "termos");
     $("viewPrivacidade").classList.toggle("hidden", pagina !== "privacidade");
     $("viewTermos").classList.toggle("hidden", pagina !== "termos");
-    if (pagina === "privacidade" || pagina === "termos") { if (location.hash !== "#" + pagina) history.pushState(null, "", "#" + pagina); }
-    else if (location.hash === "#privacidade" || location.hash === "#termos") history.pushState(null, "", location.pathname + location.search);
     if (rolar) rolarParaTopo();
   }
 
+  // ---------- Botão flutuante do WhatsApp: some quando estiver em cima de um botão "Pedir" ----------
+  // No celular, ao rolar a vitrine, o círculo verde passava por cima do "Pedir" dos cartões da direita.
+  function iniciarBotaoFlutuante() {
+    const flutuante = $("botaoFlutuante");
+    if (!flutuante || !document.elementsFromPoint) return;
+    let pedido = false;
+    const conferir = () => {
+      pedido = false;
+      const r = flutuante.getBoundingClientRect();
+      if (!r.width) return;
+      const pontos = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.top + 4], [r.right - 4, r.top + 4], [r.left + 4, r.bottom - 4], [r.right - 4, r.bottom - 4]];
+      const cobre = pontos.some(([x, y]) => document.elementsFromPoint(x, y).some(el => el !== flutuante && !flutuante.contains(el) && el.closest("a[data-pid], a[data-oferta], #secaoContato button, #avisoCookies")));
+      flutuante.classList.toggle("opacity-0", cobre);
+      flutuante.classList.toggle("pointer-events-none", cobre);
+      if (cobre) flutuante.setAttribute("tabindex", "-1"); else flutuante.removeAttribute("tabindex");
+    };
+    const agendar = () => { if (!pedido) { pedido = true; requestAnimationFrame(conferir); } };
+    window.addEventListener("scroll", agendar, { passive: true });
+    window.addEventListener("resize", agendar);
+    document.addEventListener("scroll", agendar, { passive: true, capture: true }); // carrosséis que rolam para o lado
+    setTimeout(agendar, 1500);
+  }
+
   // ---------- Início ----------
+  // Links antigos (/#privacidade, /#termos) vão para as páginas novas
+  if (location.hash === "#privacidade" || location.hash === "#termos") { location.replace("/" + location.hash.slice(1)); return; }
   lerEndereco();
+  enderecoGradeServidor = C.urlDepartamento(estado.dep, estado.marca);
   inputBusca.value = estado.q;
   K.iniciarFaixaAvisos();
   K.iniciarEsmaecer();
-  renderizarProdutos();
-  if (location.hash === "#privacidade" || location.hash === "#termos") navegarPara(location.hash.slice(1));
+  if (paginaLegalDoEndereco()) navegarPara(paginaLegalDoEndereco(), null, false);
+  else renderizarProdutos();
+  iniciarBotaoFlutuante();
   carregarProdutosDoBanco();
   carregarOfertas();
 })();
