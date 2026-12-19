@@ -42,9 +42,9 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
-  <link rel="stylesheet" href="/css/estilos.css?v=ae9d8db1">
+  <link rel="stylesheet" href="/css/estilos.css?v=a56b8347">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/js/rastreamento.js?v=3849c46d" defer></script>
+  <script src="/js/rastreamento.js?v=b25bed55" defer></script>
   ${fotoLocal ? `<link rel="preload" as="image" href="${esc(fotoLocal)}"${srcsetPrincipal ? ` imagesrcset="${esc(srcsetPrincipal)}" imagesizes="${TAMANHOS_PRINCIPAL}"` : ""} fetchpriority="high" referrerpolicy="no-referrer">` : ""}
   ${(ldJson || []).map(o => `<script type="application/ld+json">${jsonSeguro(o)}</script>`).join("\n  ")}
   <style>
@@ -73,8 +73,8 @@ ${topo}
 ${corpo}
   </main>
 ${rodape}
-  <script src="/js/catalogo.js?v=f21847d1"></script>
-  <script src="/js/cartoes.js?v=682662f0"></script>
+  <script src="/js/catalogo.js?v=18f2b731"></script>
+  <script src="/js/cartoes.js?v=620299b4"></script>
   <script src="/js/pagina-produto.js?v=4ddb0b21"></script>
 </body>
 </html>`;
@@ -140,18 +140,14 @@ module.exports = async (req, res) => {
     .sort((a, b) => a.pontos - b.pontos).slice(0, 4).map(o => o.x);
 
   const precoTexto = p.preco ? moeda(p.preco) : "valor a confirmar";
-  // Acessórios genéricos não são "originais lacrados de fábrica": dizemos só "novo"
   const acessorio = p.dep === "acessorios";
-  // iPhone CPO: recondicionado certificado pela Apple, lacrado (não dizemos "novo")
+  // Regra do dono (19/12/2026): não prometer produto "novo" nem "lacrado" (a condição é confirmada no WhatsApp).
+  // Só o iPhone CPO mostra a condição: recondicionado certificado.
   const cpo = C.ehCPO(p);
-  const condicao = acessorio ? "novo" : cpo ? "recondicionado certificado e lacrado" : "novo e lacrado";
-  const condicaoCurta = acessorio ? "Produto novo" : cpo ? "CPO lacrado" : "Novo e lacrado";
   const promocao = C.emPromocao(p);
   const precoAntes = promocao ? moeda(p.preco_anterior) : "";
-  // Como as pessoas procuram esse tipo de produto pensando em preço (ex.: "celular bom e barato")
-  const termo = /^apple iphone/i.test(p.nome) ? "iPhone com bom preço" : (dep.termo || "");
-  const titulo = `${p.nome}${promocao ? " em promoção" : ""} em Goiânia${p.preco ? " por " + precoTexto : ""} | Bueno`;
-  const descricao = `${p.nome} ${condicao} em Goiânia${p.preco ? (promocao ? ` de ${precoAntes} por ${precoTexto}` : ` por ${precoTexto}`) : esgotado ? " (esgotado no momento)" : ", consulte o valor"}${caracteristicas.length ? ": " + caracteristicas.slice(0, 2).join(", ") : ""}. Pix ou cartão parcelado e entrega no Setor Bueno, Setor Marista e Jardim Goiás.`;
+  const titulo = `${p.nome} em Goiânia${p.preco ? " por " + precoTexto : ""} | Bueno`;
+  const descricao = `${p.nome}${cpo ? " (CPO, recondicionado certificado)" : ""} em Goiânia${p.preco ? (promocao ? `: baixou de ${precoAntes} para ${precoTexto}` : ` por ${precoTexto}`) : esgotado ? " (esgotado no momento)" : ", consulte o valor"}${caracteristicas.length ? ". " + caracteristicas.slice(0, 2).join(", ") : ""}. Entrega grátis em Goiânia e região em até 1 dia útil após o pagamento. Pix ou cartão em até ${C.MAX_PARCELAS}x.`;
 
   const trilha = [{ nome: "Início", url: C.SITE + "/" }, { nome: dep.nome, url: C.SITE + C.urlDepartamento(dep.id) }];
   if (dep.id === "celulares") trilha.push({ nome: nomeMarca, url: C.SITE + C.urlDepartamento(dep.id, p.marca) });
@@ -160,11 +156,11 @@ module.exports = async (req, res) => {
   const produtoLD = {
     "@context": "https://schema.org", "@type": "Product",
     name: p.nome, sku: String(p.id), image: fotos.length ? fotos.map(urlAbsoluta) : undefined,
-    description: `${p.nome}${caracteristicas.length ? " — " + caracteristicas.join(", ") : ""}. Produto ${condicao}.`,
+    description: `${p.nome}${caracteristicas.length ? " — " + caracteristicas.join(", ") : ""}.${cpo ? " iPhone CPO, recondicionado certificado." : ""}`,
     brand: { "@type": "Brand", name: nomeMarca }, category: dep.nome,
     offers: p.preco ? {
       "@type": "Offer", url, priceCurrency: "BRL", price: Number(p.preco).toFixed(2),
-      itemCondition: cpo ? "https://schema.org/RefurbishedCondition" : "https://schema.org/NewCondition",
+      itemCondition: cpo ? "https://schema.org/RefurbishedCondition" : undefined, // sem promessa de "novo" (dono, 19/12/2026)
       availability: p.em_estoque === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
       priceValidUntil: new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10),
       areaServed: [{ "@type": "City", name: "Goiânia" }, ...C.BAIRROS.map(b => ({ "@type": "Place", name: b + ", Goiânia - GO" }))],
@@ -200,7 +196,7 @@ module.exports = async (req, res) => {
           ${p.mais_vendido && !esgotado ? `<span class="w-fit bg-[#ffaa5a] text-[#003a73] text-xs font-extrabold px-2 py-1 rounded">🔥 Mais procurado</span>` : ""}
 
           <div class="border-y border-slate-200 py-3">
-            ${promocao ? `<p class="flex flex-wrap items-center gap-2 mb-1"><span class="bg-[#0055a5] text-white text-xs font-extrabold px-2 py-1 rounded">Promoção do dia</span><span class="text-sm text-slate-500">De <s>${esc(precoAntes)}</s> por</span></p>` : ""}
+            ${promocao ? `<p class="flex flex-wrap items-center gap-2 mb-1"><span class="bg-[#0055a5] text-white text-xs font-extrabold px-2 py-1 rounded">Baixou de preço</span><span class="text-sm text-slate-500">De <s>${esc(precoAntes)}</s> por</span></p>` : ""}
             ${esgotado ? `<p class="text-2xl font-extrabold text-slate-700">Esgotado</p><p class="text-sm text-slate-600 mt-1">Toque em <strong>Avise-me</strong> e a gente te chama no WhatsApp quando chegar.</p>`
               : p.preco ? `${precoGrande(p.preco)}<p class="text-sm text-slate-700 mt-1">${acessorio ? "Preço fixo." : parcelas
                   ? `ou <strong>${parcelas.n}x de ${esc(moeda(parcelas.parcela))}</strong> no cartão (total ${esc(moeda(parcelas.total))}, com ${String(parcelas.taxa).replace(".", ",")}% de juros da maquininha).`
@@ -231,8 +227,8 @@ module.exports = async (req, res) => {
           </ul>
 
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-            <li class="flex gap-2"><span aria-hidden="true">✔</span><span>${acessorio ? "<strong>Produto novo</strong>" : cpo ? "<strong>CPO</strong>: recondicionado certificado, lacrado" : "<strong>Novo e lacrado</strong> de fábrica"}</span></li>
-            <li class="flex gap-2"><span aria-hidden="true">✔</span><span><strong>Pix</strong> ou <strong>cartão parcelado</strong></span></li>
+            ${cpo ? `<li class="flex gap-2"><span aria-hidden="true">✔</span><span><strong>CPO</strong>: recondicionado certificado</span></li>` : ""}
+            <li class="flex gap-2"><span aria-hidden="true">✔</span><span><strong>Pix</strong> ou <strong>cartão</strong> em até ${C.MAX_PARCELAS}x</span></li>
             <li class="flex gap-2"><span aria-hidden="true">✔</span><span>Entrega <strong>sem taxa</strong> em até 1 dia útil</span></li>
             <li class="flex gap-2"><span aria-hidden="true">✔</span><span>Atendimento de quem faz <strong>assistência técnica</strong></span></li>
           </ul>
@@ -246,7 +242,7 @@ module.exports = async (req, res) => {
             <div class="flex justify-between gap-4 py-2"><dt class="text-slate-500">Marca</dt><dd class="font-semibold text-right">${esc(nomeMarca)}</dd></div>
             <div class="flex justify-between gap-4 py-2"><dt class="text-slate-500">Categoria</dt><dd class="font-semibold text-right">${esc(dep.nome)}</dd></div>
             ${p.variacao ? `<div class="flex justify-between gap-4 py-2"><dt class="text-slate-500">Versão</dt><dd class="font-semibold text-right">${esc(p.variacao)}</dd></div>` : ""}
-            <div class="flex justify-between gap-4 py-2"><dt class="text-slate-500">Condição</dt><dd class="font-semibold text-right">${esc(condicaoCurta)}</dd></div>
+            ${cpo ? `<div class="flex justify-between gap-4 py-2"><dt class="text-slate-500">Condição</dt><dd class="font-semibold text-right">CPO, recondicionado certificado</dd></div>` : ""}
           </dl>
           ${caracteristicas.length ? `<ul class="mt-3 flex flex-wrap gap-2">${caracteristicas.map(c => `<li class="bg-slate-100 rounded-full px-3 py-1 text-xs font-semibold">${esc(c)}</li>`).join("")}</ul>` : ""}
         </section>
@@ -264,11 +260,13 @@ module.exports = async (req, res) => {
 
       <section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
         <h2 class="text-lg font-extrabold mb-3">${esc(p.nome)} em Goiânia</h2>
-        <p class="text-sm text-slate-700 leading-relaxed">O <strong>${esc(p.nome)}</strong>${caracteristicas.length ? " (" + esc(caracteristicas.join(", ")) + ")" : ""} está na vitrine da <strong>Bueno Assistência Técnica</strong>, no Jardim Fonte Nova, ${condicao}. ${esgotado ? "No momento ele está esgotado: toque em Avise-me para saber quando chegar." : "O preço de hoje é <strong>" + esc(precoTexto) + "</strong>" + (acessorio ? " (preço fixo)." : ".")} ${termo && p.preco && !acessorio ? `Para quem procura ${esc(termo)} em Goiânia, ${promocao ? `ele está na Promoção do dia (antes ${esc(precoAntes)}) e ` : ""}sai por ${esc(precoTexto)} no Pix ou no cartão parcelado. ` : ""}Fazemos entrega em ${esc(C.BAIRROS.slice(0, -1).join(", "))} e ${esc(C.BAIRROS[C.BAIRROS.length - 1])}, além dos demais bairros de Goiânia e região.</p>
+        <p class="text-sm text-slate-700 leading-relaxed">${esgotado
+          ? `O <strong>${esc(p.nome)}</strong> está esgotado no momento. Toque em Avise-me para saber quando chegar.`
+          : `O <strong>${esc(p.nome)}</strong> custa <strong>${esc(precoTexto)}</strong> hoje${acessorio ? " (preço fixo)" : ""}, no Pix ou no cartão em até ${C.MAX_PARCELAS}x. A Bueno entrega grátis em Goiânia e região em até 1 dia útil após o pagamento.`}${cpo ? " É um iPhone CPO, recondicionado certificado." : ""}</p>
         <h3 class="text-base font-extrabold mt-5 mb-2">Perguntas frequentes</h3>
         <dl class="space-y-3 text-sm">
-          ${acessorio ? "" : `          <div><dt class="font-semibold">O ${esc(p.nome)} é original e lacrado?</dt><dd class="text-slate-600">${cpo ? "É original Apple e vem lacrado, mas não é novo: é CPO, recondicionado e certificado. Os demais aparelhos da vitrine são novos e lacrados de fábrica." : "Sim. Todos os produtos da vitrine são novos e lacrados de fábrica."}</dd></div>`}
-          <div><dt class="font-semibold">Vocês entregam no Setor Bueno, Setor Marista e Jardim Goiás?</dt><dd class="text-slate-600">Sim. Fazemos entrega em esses e outros bairros de Goiânia, como Jardim Fonte Nova, Setor Oeste, Setor Sul, Jardim América, Nova Suíça e Alphaville Flamboyant.</dd></div>
+          ${cpo ? `          <div><dt class="font-semibold">O ${esc(p.nome)} é novo?</dt><dd class="text-slate-600">Não. É um iPhone CPO, original Apple, recondicionado e certificado. A condição de cada aparelho é confirmada no WhatsApp antes do pagamento.</dd></div>` : ""}
+          <div><dt class="font-semibold">Vocês entregam no Setor Bueno, Setor Marista e Jardim Goiás?</dt><dd class="text-slate-600">Sim. Entregamos nesses e em outros bairros de Goiânia, como ${esc(C.juntarE(C.BAIRROS.filter(b => !["Setor Bueno", "Setor Marista", "Jardim Goiás"].includes(b))))}, além dos demais bairros de Goiânia e região.</dd></div>
           <div><dt class="font-semibold">Quais as formas de pagamento?</dt><dd class="text-slate-600">Pix ou cartão de crédito em até ${C.MAX_PARCELAS}x, com os juros da maquininha. O valor de cada parcela e o total são informados antes de fechar.</dd></div>
           <div><dt class="font-semibold">Quando o aparelho é entregue?</dt><dd class="text-slate-600">Em até 1 dia útil após a confirmação do pagamento, sem taxa de entrega. O endereço e o horário você combina pelo WhatsApp.</dd></div>
           <div><dt class="font-semibold">O aparelho tem garantia?</dt><dd class="text-slate-600">Sim: 90 dias de garantia legal contra defeitos, prevista no Código de Defesa do Consumidor. Se aparecer um defeito nesse prazo, é só chamar no WhatsApp.</dd></div>

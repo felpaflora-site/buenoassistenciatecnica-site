@@ -38,6 +38,8 @@ function chamar(arquivo, query = {}) {
   r = await chamar("../api/pagina.js", { d: "tablets" });
   assert.strictEqual(r.status, 200);
   assert.ok(r.corpo.includes("Xiaomi Pad 2"), "departamento vem da coluna do banco");
+  assert.ok(r.corpo.includes("No momento os tablets estão esgotados"), "departamento todo esgotado avisa na abertura");
+  assert.ok(!/lacrad/i.test(r.corpo), "nenhuma página promete produto lacrado");
 
   r = await chamar("../api/pagina.js", { d: "nao-existe" });
   assert.strictEqual(r.status, 404);
@@ -62,6 +64,15 @@ function chamar(arquivo, query = {}) {
   // Banco fora do ar: nada de página vazia guardada no cache, sitemap 503
   bancoFora = true;
   const erro = console.error; console.error = () => {};
+  // Nomes no formato novo e no antigo agrupam e rotulam igual
+  const Cat = require("../js/catalogo.js");
+  assert.strictEqual(Cat.modeloBase("Redmi 15C 128GB + 4GB RAM"), "Redmi 15C");
+  assert.strictEqual(Cat.modeloBase("Redmi 15C (128/4)"), "Redmi 15C");
+  assert.strictEqual(Cat.modeloBase("Xiaomi 15T 5G 512GB + 12GB RAM"), "Xiaomi 15T 5G");
+  assert.strictEqual(Cat.rotuloVariacao("Redmi 15C 128GB + 4GB RAM"), "128GB • 4GB RAM");
+  assert.strictEqual(Cat.rotuloVariacao("Redmi 15C (128/4)"), "128GB • 4GB RAM");
+  assert.strictEqual(Cat.armazenamentoDe({ nome: "Xiaomi 15T Pro 1TB + 16GB RAM" }), 1024);
+
   r = await chamar("../api/pagina.js");
   assert.strictEqual(r.cab["cache-control"], "no-store");
   r = await chamar("../api/pagina.js", { d: "celulares" });

@@ -81,7 +81,7 @@
   const chipClasse = ativo => `${CHIP} ${ativo ? "bg-[#0055a5] border-[#0055a5] text-white" : "bg-white border-slate-300 text-slate-700 hover:border-[#0055a5]"}`;
 
   // ---------- Menu de departamentos ----------
-  // "Promoção do dia" só aparece no menu quando há produto em promoção
+  // "Baixou de preço" só aparece no menu quando há produto que baixou de preço
   const departamentosVisiveis = () => C.DEPARTAMENTOS.filter(d => !d.promocao || produtos.some(p => p.promocao));
   function itensMenu() {
     return departamentosVisiveis().map(d => ({ nome: d.nome, url: C.urlDepartamento(d.id), ativo: estado.dep === d.id }));
@@ -145,7 +145,11 @@
     else if (dep) titulo = marca ? `${dep.nome} ${marca}` : dep.nome;
     else if (marca) titulo = `Produtos ${marca}`;
     tituloResultados.textContent = titulo;
-    introDepartamento.textContent = dep && !estado.q ? dep.intro : "";
+    // Abertura conforme os produtos de agora (departamento todo esgotado, marcas com preço); enquanto carrega, vale a do servidor
+    if (dep && !estado.q) {
+      if (situacao === "pronto") introDepartamento.textContent = C.introDepartamento(dep, produtos.filter(p => C.noDepartamento(p, dep.id) && (!estado.marca || p.marca === estado.marca)), estado.marca);
+      else if (!introDepartamento.textContent) introDepartamento.textContent = C.introDepartamento(dep, null, estado.marca);
+    } else introDepartamento.textContent = "";
     introDepartamento.classList.toggle("hidden", !(dep && !estado.q));
 
     const passos = [`<a href="/" data-rota class="underline hover:text-[#0055a5]">Início</a>`];
@@ -170,6 +174,7 @@
     if ($("viewCatalogo").classList.contains("hidden")) return; // em /privacidade e /termos a vitrine fica escondida
     const naInicial = !estado.dep && !estado.marca && !estado.q && !estado.memoria && !estado.preco && !estado.estoque;
     secoesInicio.classList.toggle("hidden", !naInicial);
+    if ($("secaoServicos")) $("secaoServicos").classList.toggle("hidden", !naInicial);
     secaoResultados.classList.toggle("hidden", naInicial);
     tituloInicio.classList.toggle("hidden", !naInicial);
     renderizarOfertas(naInicial);
@@ -375,7 +380,7 @@
   });
   campoTelefone.addEventListener("blur", () => {
     const d = soDigitos(campoTelefone.value);
-    if (d && !telefoneValido(d)) mostrarErroTelefone(d.length < 10 ? "Confira o número: coloque o DDD e o número, ex.: (62) 98470-2051." : "Número com dígitos demais.");
+    if (d && !telefoneValido(d)) mostrarErroTelefone(d.length < 10 ? "Confira o número: coloque o DDD e o número, ex.: (62) 98470-2051." : "Esse número tem dígitos a mais. Use o DDD e o número, ex.: (62) 98470-2051.");
   });
 
   document.getElementById("formContato").addEventListener("submit", async e => {
@@ -400,7 +405,7 @@
     if (erro) { mostrar(/Muitos envios/.test(erro) ? "Você já enviou alguns pedidos agora. Aguarde um pouco ou chame no WhatsApp (62) 98470-2051." : "Não foi possível enviar agora. Seus dados continuam no formulário; tente de novo ou chame no WhatsApp (62) 98470-2051.", false); return; }
     e.target.reset();
     mostrarErroTelefone("");
-    mostrar("Recebemos seu contato! Vamos te chamar no WhatsApp em breve.", true);
+    mostrar("Recebemos seu pedido! Respondemos pelo WhatsApp no horário de atendimento: segunda a sexta, das 8h às 17h, e sábado, das 8h às 14h.", true);
     if (window.fbq) fbq("track", "Lead");
   });
 

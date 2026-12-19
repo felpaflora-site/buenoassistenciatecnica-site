@@ -8,31 +8,62 @@
   // Bairros onde a Bueno atende e entrega (a loja fica no Jardim Fonte Nova)
   const BAIRROS = ["Jardim Fonte Nova", "Setor Bueno", "Setor Marista", "Setor Oeste", "Setor Sul", "Jardim Goiás",
     "Jardim América", "Nova Suíça", "Setor Pedro Ludovico", "Parque Amazônia", "Alphaville Flamboyant", "Park Lozandes"];
-  const BAIRROS_TEXTO = "Jardim Fonte Nova, Setor Bueno, Setor Marista, Setor Oeste, Jardim Goiás e toda Goiânia";
 
-  // "Promoção do dia" é um departamento especial: mostra os produtos cujo preço baixou na última lista (preco_anterior).
+  // "Baixou de preço" é um departamento especial: mostra os produtos cujo preço baixou na última lista (preco_anterior).
+  // O endereço continua /promocao-do-dia (links antigos e Google).
   // termo = como as pessoas procuram esse tipo de produto pensando em preço (usado em textos de SEO, sem exagero)
+  // esgotados = abertura quando o departamento inteiro está esgotado
+  // Regra do dono (19/12/2026): nenhum texto promete produto "novo" ou "lacrado"; a condição é confirmada no WhatsApp.
+  const BENEFICIO = "Pix ou cartão em até 12x e entrega grátis em Goiânia e região em até 1 dia útil após o pagamento";
   const DEPARTAMENTOS = [
-    { id: "promocao-do-dia", nome: "Promoção do dia", promocao: true, titulo: "Promoção do dia: celulares e eletrônicos com preço baixo em Goiânia",
-      busca: "promocao promocoes oferta ofertas desconto barato barata preco baixo",
-      termo: "produto em promoção",
-      intro: "Produtos que baixaram de preço na última atualização da nossa tabela. O valor antigo aparece riscado ao lado do novo. Pix ou cartão parcelado e entrega em Goiânia." },
-    { id: "celulares", nome: "Celulares", titulo: "Celular bom e barato em Goiânia: novos e lacrados", busca: "celular celulares smartphone telefone barato custo beneficio preco",
-      termo: "celular bom e barato",
-      intro: "Celular bom e barato, com custo-benefício de verdade: Xiaomi, POCO, Realme, Samsung, Motorola, iPhone e outras marcas, novos e lacrados, com Pix ou cartão parcelado e entrega no Jardim Fonte Nova, Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
-    { id: "tablets", nome: "Tablets", titulo: "Tablet bom e barato em Goiânia: novos e lacrados", busca: "tablet tablets pad barato custo beneficio preco",
-      termo: "tablet bom e barato",
-      intro: "Tablets Samsung e Xiaomi novos e lacrados, com bom custo-benefício para estudo, trabalho e lazer, Pix ou cartão parcelado e entrega no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
-    { id: "notebooks", nome: "Notebooks", titulo: "Notebook bom e barato em Goiânia: novos", busca: "notebook notebooks laptop computador pc barato custo beneficio preco",
-      termo: "notebook com bom custo-benefício",
-      intro: "Notebooks ASUS novos com bom custo-benefício para estudo, trabalho e jogos, com atendimento de quem faz assistência técnica e entrega no Jardim Fonte Nova, Setor Bueno e toda Goiânia." },
+    { id: "promocao-do-dia", nome: "Baixou de preço", promocao: true, titulo: "Baixou de preço: celulares e eletrônicos em Goiânia",
+      busca: "promocao promocoes oferta ofertas desconto barato barata preco baixo baixou",
+      termo: "produto que baixou de preço",
+      intro: `Produtos que baixaram de preço na última atualização da nossa tabela. O valor antigo aparece riscado ao lado do novo. ${BENEFICIO}.` },
+    { id: "celulares", nome: "Celulares", titulo: "Celular bom e barato em Goiânia com entrega grátis", busca: "celular celulares smartphone telefone barato custo beneficio preco",
+      termo: "celular bom e barato", esgotados: "os celulares estão esgotados",
+      intro: `Celular bom e barato, com custo-benefício de verdade: Xiaomi, POCO, Realme, Samsung, Motorola, iPhone e outras marcas. ${BENEFICIO}.` },
+    { id: "tablets", nome: "Tablets", titulo: "Tablet bom e barato em Goiânia com entrega grátis", busca: "tablet tablets pad barato custo beneficio preco",
+      termo: "tablet bom e barato", esgotados: "os tablets estão esgotados",
+      intro: `Tablets Samsung e Xiaomi com bom custo-benefício para estudo, trabalho e lazer. ${BENEFICIO}.` },
+    { id: "notebooks", nome: "Notebooks", titulo: "Notebook bom e barato em Goiânia com entrega grátis", busca: "notebook notebooks laptop computador pc barato custo beneficio preco",
+      termo: "notebook com bom custo-benefício", esgotados: "os notebooks estão esgotados",
+      intro: `Notebooks ASUS com bom custo-benefício para estudo, trabalho e jogos, com atendimento de quem faz assistência técnica. ${BENEFICIO}.` },
     { id: "caixas-de-som", nome: "Caixas de som", titulo: "Caixa de som JBL em Goiânia: Boombox e PartyBox com bom preço", busca: "caixa caixas som boombox bombox partybox jbl audio barata preco",
-      termo: "caixa de som JBL com bom preço",
-      intro: "Caixas de som JBL Boombox e PartyBox novas e lacradas, com bom preço, Pix ou cartão parcelado e entrega no Setor Bueno, Setor Marista, Jardim Goiás e toda Goiânia." },
-    { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatch barato em Goiânia: Apple Watch, Amazfit e mais", busca: "smartwatch smartwatches relogio relogios watch pulseira band barato preco",
-      termo: "smartwatch bom e barato",
-      intro: "Smartwatch bom e barato ou top de linha: Apple Watch, Amazfit, Garmin, Huawei e Xiaomi novos e lacrados, com Pix ou cartão parcelado e entrega no Jardim Fonte Nova, Setor Bueno, Setor Marista e toda Goiânia." }
+      termo: "caixa de som JBL com bom preço", esgotados: "as caixas de som estão esgotadas",
+      intro: `Caixas de som JBL Boombox e PartyBox com bom preço. ${BENEFICIO}.` },
+    { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatch bom e barato em Goiânia com entrega grátis", busca: "smartwatch smartwatches relogio relogios watch pulseira band barato preco",
+      termo: "smartwatch bom e barato", esgotados: "os smartwatches estão esgotados", marcasComPreco: true,
+      intro: `Smartwatch bom e barato ou top de linha: Apple Watch, Amazfit, Garmin, Huawei e Xiaomi. ${BENEFICIO}.` }
   ];
+
+  // Abertura do departamento conforme os produtos de agora (itens = produtos do departamento, já filtrados pela marca):
+  // - tudo esgotado: diz isso e sugere o Avise-me;
+  // - smartwatches: cita só as marcas que têm produto com preço.
+  function semPrecoOuEsgotado(p) {
+    return p.emEstoque === false || p.em_estoque === false || precoVenda(p) === null;
+  }
+  function juntarE(lista) {
+    return lista.length > 1 ? lista.slice(0, -1).join(", ") + " e " + lista[lista.length - 1] : lista.join("");
+  }
+  function introDepartamento(dep, itens, marca) {
+    if (!dep) return "";
+    const lista = Array.isArray(itens) ? itens : null;
+    const nomeM = marca ? nomeMarca(marca) : "";
+    if (lista && lista.length && dep.esgotados && lista.every(semPrecoOuEsgotado)) {
+      const quem = marca ? dep.esgotados.replace(/^(os|as) (\S+(?: de som)?)/, `$1 $2 ${nomeM}`) : dep.esgotados;
+      return `No momento ${quem}. Toque em Avise-me no modelo que você quer e a gente te chama quando chegar.`;
+    }
+    if (marca) return `${dep.nome} ${nomeM} com ${BENEFICIO}.`;
+    if (dep.marcasComPreco && lista) {
+      const ordem = ["apple", "amazfit", "garmin", "huawei", "xiaomi"];
+      const marcas = [...new Set(lista.filter(p => !semPrecoOuEsgotado(p)).map(p => p.marca || marcaDe(p)))]
+        .sort((a, b) => ((ordem.indexOf(a) + 1) || 99) - ((ordem.indexOf(b) + 1) || 99) || a.localeCompare(b))
+        .map(m => m === "apple" ? "Apple Watch" : nomeMarca(m));
+      if (marcas.length) return `Smartwatch bom e barato ou top de linha: ${juntarE(marcas)}. ${BENEFICIO}.`;
+    }
+    return dep.intro;
+  }
 
   // Marcas de celular com página própria (/celulares/xiaomi...); no menu ficam só os departamentos
   const MARCAS_MENU = ["xiaomi", "poco", "realme", "samsung"];
@@ -78,21 +109,23 @@
     return NOME_MARCA[id] || (id ? id.charAt(0).toUpperCase() + id.slice(1) : "");
   }
 
-  // Modelo sem a parte de memória: "Redmi 15C (128/4)" -> "Redmi 15C"
+  // Modelo sem a parte de memória: "Redmi 15C (128/4)" ou "Redmi 15C 128GB + 4GB RAM" -> "Redmi 15C"
   function modeloBase(nome) {
     return String(nome)
       .replace(/\([^)]*\)/g, " ")
+      .replace(/\+?\s*\b\d+\s?GB\s+RAM\b/gi, " ")
       .replace(/\b\d+\s?\/\s?\d+\b/g, " ")
       .replace(/\b\d+\s?(GB|TB)\b/gi, " ")
+      .replace(/(^|\s)\+(?=\s|$)/g, " ")
       .replace(/\s+/g, " ").trim();
   }
 
-  // Texto da variação: "(128/4)" -> "128GB • 4GB RAM"
+  // Texto da variação: "(128/4)" ou "128GB + 4GB RAM" -> "128GB • 4GB RAM"
   function rotuloVariacao(nome) {
     const partes = [];
     String(nome).replace(/\(([^)]*)\)/g, (_, d) => { partes.push(d.trim()); return ""; });
     const fora = String(nome).replace(/\([^)]*\)/g, " ");
-    (fora.match(/\b\d+\s?\/\s?\d+\b|\b\d+\s?(GB|TB)\b/gi) || []).forEach(m => partes.push(m.trim()));
+    (fora.match(/\b\d+\s?\/\s?\d+\b|\b\d+\s?(?:GB|TB)(?:\s+RAM)?\b/gi) || []).forEach(m => partes.push(m.trim()));
     if (!partes.length) return "";
     return partes.map(t => {
       const m = t.match(/^(\d+)\s?\/\s?(\d+)$/);
@@ -107,7 +140,7 @@
     if (tb) return Number(tb[1]) * 1024;
     const barra = String(p.nome).match(/\b(\d{2,4})\s?\/\s?\d+\b/);
     if (barra) return Number(barra[1]);
-    const gbs = (texto.match(/\b(\d+)\s?GB\b/gi) || []).map(g => parseInt(g, 10)).filter(n => n >= 32);
+    const gbs = (texto.replace(/\b\d+\s?GB\s+RAM\b/gi, " ").match(/\b(\d+)\s?GB\b/gi) || []).map(g => parseInt(g, 10)).filter(n => n >= 32);
     return gbs.length ? Math.max(...gbs) : null;
   }
 
@@ -145,12 +178,12 @@
     return antes > 0 && agora !== null && antes > agora && ate > Date.now();
   }
 
-  // O produto entra na página deste departamento? ("Promoção do dia" junta produtos de todos)
+  // O produto entra na página deste departamento? ("Baixou de preço" junta produtos de todos)
   function noDepartamento(p, depId) {
     return depId === "promocao-do-dia" ? emPromocao(p) : p.dep === depId;
   }
 
-  // iPhone "CPO" = recondicionado certificado pela Apple, vendido lacrado (não é novo)
+  // iPhone "CPO" = recondicionado certificado (não é novo)
   function ehCPO(p) {
     return /\bCPO\b/i.test(`${p.nome} ${p.info || ""}`);
   }
@@ -253,7 +286,7 @@
 
   const api = {
     srcsetFoto, foto400, assinaturaProdutos, CAMPOS_VITRINE, buscarComLimite,
-    SITE, WHATSAPP, BAIRROS, BAIRROS_TEXTO, DEPARTAMENTOS, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
+    SITE, WHATSAPP, BAIRROS, BENEFICIO, DEPARTAMENTOS, introDepartamento, juntarE, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
     precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, linkWhatsApp, linkAviseMe, MAX_PARCELAS, parcelamento, textoBusca, palavrasBusca, bate, imagemReserva
   };

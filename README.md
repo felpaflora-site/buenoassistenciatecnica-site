@@ -1,7 +1,7 @@
 # Bueno Assistência Técnica — site e vitrine
 
 Site da **Bueno Assistência Técnica** (Goiânia - GO): vitrine de celulares, tablets, notebooks, caixas de som e
-smartwatches novos e lacrados, com pedidos pelo WhatsApp.
+smartwatches, com pedidos pelo WhatsApp.
 
 🌐 **https://buenoassistenciatecnica.com.br** · hospedado na **Vercel** · produtos no **Supabase**
 
