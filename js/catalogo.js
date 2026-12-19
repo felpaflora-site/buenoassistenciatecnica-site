@@ -92,7 +92,7 @@
     if (p.categoria === "notebooks" || p.tipo === "notebook") return "notebooks";
     if (p.categoria === "smartwatch" || p.tipo === "relogio") return "smartwatches";
     if (p.categoria === "audio" || p.tipo === "boombox") return "caixas-de-som";
-    if (/^tablet\b/i.test(p.nome)) return "tablets";
+    if (p.categoria === "tablets" || /^tablet\b/i.test(p.nome)) return "tablets";
     return "celulares";
   }
 
