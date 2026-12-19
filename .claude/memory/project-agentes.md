@@ -1,0 +1,14 @@
+---
+name: project-agentes
+description: Agentes do site (UX, Frontend, Backend, Copy, Jurídico, Administrador): quem audita e quem aplica (19/12/2026)
+type: project
+---
+
+- Definições em `/mnt/project-files/agente-*/agente-*.md` (pasta do projeto, fora do repositório).
+- **Agente Administrador** é o gestor: decide qual agente faz cada pedido, mantém as definições e a memória em dia e junta as auditorias diárias numa mensagem só ao dono.
+- Quem aplica (sempre depois do OK do dono): UX + Frontend = código do site; Backend = banco, `api/`, rotinas e Actions. Copy e Jurídico só escrevem textos e pareceres.
+- Auditorias diárias (Brasília): 07h00 Backend, 08h30 Frontend, 11h00 UX, 14h00 Copy, 16h00 Jurídico, 17h30 Administrador. Só relatam.
+- Quando duas regras se contradizem, vale a decisão mais recente do dono; sem data clara, perguntar.
+
+**Why:** regras antigas ficavam escritas em um agente depois que o dono mudava de ideia (ex.: "lacrado", desconto no Pix, garantia estendida).
+**How to apply:** ao mudar uma regra, atualizar todos os agentes e as tarefas agendadas que a repetem.
