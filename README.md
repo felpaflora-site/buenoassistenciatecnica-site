@@ -48,4 +48,4 @@ smartwatches novos e lacrados, com pedidos pelo WhatsApp.
 
 O banco calcula o preço de venda sozinho a partir do valor de atacado: **+R$ 200** celular/tablet/notebook,
 **+R$ 150** caixa de som, **+R$ 100** smartwatch, **+R$ 80** celular de teclado (não aparece na vitrine).
-Produtos sem preço ficam como "Valor a confirmar" e vão para o fim de cada departamento.
+Produtos sem preço aparecem como "Esgotado" (com "Avise-me") e vão para o fim de cada departamento (decisão do dono em 19/12/2026).

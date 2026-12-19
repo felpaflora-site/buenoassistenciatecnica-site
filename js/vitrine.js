@@ -285,9 +285,11 @@
           <h3 class="text-sm font-bold leading-snug">${esc(o.titulo)}</h3>
           <p class="text-[11px] text-slate-600 leading-snug">${esc(item.info)}</p>
           <div class="mt-auto pt-1">
-            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span><span class="block text-[10px] text-slate-600">Pix ou cartão parcelado</span>` : `<span class="block text-base font-bold text-slate-700">Confirmar no WhatsApp</span>`}
+            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span><span class="block text-[10px] text-slate-600">Pix ou cartão parcelado</span>` : `<span class="block text-base font-bold text-slate-600">Esgotado</span>`}
           </div>
-          <a href="${esc(C.linkWhatsApp(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="block pt-1"><span class="${K.BOTAO_PEDIR}">${WA_SVG}<span>Pedir</span></span></a>
+          ${preco !== null
+            ? `<a href="${esc(C.linkWhatsApp(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="block pt-1"><span class="${K.BOTAO_PEDIR}">${WA_SVG}<span>Pedir</span></span></a>`
+            : `<a href="${esc(C.linkAviseMe(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="block pt-1"><span class="${K.BOTAO_AVISE}">Avise-me</span></a>`}
         </div>
       </article>`;
   }
@@ -345,6 +347,9 @@
 
 
   // ---------- Formulário "Não achou o que procura?" ----------
+  // Versão do texto de autorização (caixinha do formulário em modelo.html). Mudou o texto? Troque a versão:
+  // o banco guarda a versão, a data e a hora do consentimento junto com o contato (LGPD, art. 8º).
+  const VERSAO_CONSENTIMENTO = "contato-v1";
   // WhatsApp: formata enquanto digita, aceita com ou sem traço e avisa perto do campo quando falta o DDD
   const campoTelefone = $("contatoTelefone"), erroTelefone = $("contatoTelefoneErro");
   function soDigitos(v) { let d = String(v).replace(/\D/g, ""); if (d.startsWith("55") && d.length > 11) d = d.slice(2); return d.slice(0, 11); }
@@ -386,7 +391,7 @@
     botao.disabled = true;
     let erro = null;
     try {
-      const r = await C.buscarComLimite(`${SUPABASE_URL}/rest/v1/interesses`, { method: "POST", headers: { ...cabecalhosBanco, Prefer: "return=minimal" }, body: JSON.stringify({ tipo: "contato", nome, telefone, mensagem: mensagem || null }) });
+      const r = await C.buscarComLimite(`${SUPABASE_URL}/rest/v1/interesses`, { method: "POST", headers: { ...cabecalhosBanco, Prefer: "return=minimal" }, body: JSON.stringify({ tipo: "contato", nome, telefone, mensagem: mensagem || null, consentimento_versao: VERSAO_CONSENTIMENTO }) });
       if (!r.ok) erro = (await r.json().catch(() => ({}))).message || "erro";
     } catch (err) { erro = "erro"; }
     botao.disabled = false;

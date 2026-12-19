@@ -11,6 +11,7 @@ Dono aprovou os 13 itens da análise do Agente Frontend em 18/12/2026.
 - Inicial, departamentos, /privacidade e /termos gerados no servidor a partir de `modelo.html`; a vitrine não redesenha se os produtos não mudaram.
 - CSS/JS/fontes com cache de 1 ano e `?v=` (rodar `npm run versao`).
 - Tecno Spark Go 1s (id 107) tirado do site (ativo=false) a pedido do dono.
+- 19/12/2026 (itens aprovados da auditoria jurídica): sem garantia estendida (só a legal de 90 dias, sem garantia de fabricante); responsável exibido "Vitor Hugo Bueno da Conceição" (só o nome, nunca CNPJ/CPF); produto sem preço = "Esgotado" até a lista nova; valor da parcela só na página do produto (com total e juros); entrega em até 1 dia útil após o pagamento, sem taxa; cookies com Aceitar/Rejeitar iguais, apagar cookies ao revogar, perguntar de novo a cada 12 meses; fotos novas de preferência oficiais do fabricante ou próprias.
 
 **Why:** velocidade no celular (4G), LGPD e confiança (foto nítida).
 **How to apply:** ao mexer em scripts de rastreamento, fotos ou arquivos de css/js, seguir estas regras.

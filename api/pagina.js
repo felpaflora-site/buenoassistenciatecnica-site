@@ -14,8 +14,8 @@ function trocar(html, regex, novo) {
 }
 
 const LEGAIS = {
-  privacidade: { view: "viewPrivacidade", titulo: "Política de Privacidade | Bueno Assistência Técnica", descricao: "Como a Bueno Assistência Técnica trata os seus dados (LGPD): formulário de contato, cliques anônimos, cookies de estatísticas e anúncios só com o seu aceite." },
-  termos: { view: "viewTermos", titulo: "Termos de Uso | Bueno Assistência Técnica", descricao: "Preços, pagamento por Pix ou cartão, entrega em Goiânia, direito de arrependimento de 7 dias e garantia na Bueno Assistência Técnica." }
+  privacidade: { view: "viewPrivacidade", titulo: "Política de Privacidade | Bueno Assistência Técnica", descricao: "Política de Privacidade da Bueno Assistência Técnica (LGPD): quais dados usamos, para quê, base legal, por quanto tempo, quem recebe, cookies só com o seu aceite e como pedir os seus direitos." },
+  termos: { view: "viewTermos", titulo: "Termos de Uso | Bueno Assistência Técnica", descricao: "Termos de Uso da Bueno Assistência Técnica: compra pelo WhatsApp, Pix ou cartão em até 12x, entrega grátis em até 1 dia útil em Goiânia, arrependimento de 7 dias, garantia legal de 90 dias e trocas." }
 };
 
 // Troca título, descrição e endereço canônico do modelo

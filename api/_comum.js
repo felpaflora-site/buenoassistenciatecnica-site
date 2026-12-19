@@ -48,14 +48,20 @@ async function produtosBrutos() {
 async function produtosAtivos() {
   const brutos = await produtosBrutos();
   if (cache.dados && cache.brutos === brutos) return cache.dados;
-  const dados = brutos.map(p => ({
-    ...p,
-    preco: p.em_estoque === false ? null : C.precoVenda(p), // esgotado: o preço antigo não vale mais
-    dep: C.departamentoDe(p),
-    marca: C.marcaDe(p),
-    modelo: C.modeloBase(p.nome),
-    variacao: C.rotuloVariacao(p.nome)
-  }));
+  const dados = brutos.map(p => {
+    // Produto sem preço aparece como "Esgotado" até a lista nova trazer o valor (decisão do dono em 19/12/2026)
+    const preco = p.em_estoque === false ? null : C.precoVenda(p);
+    const temValor = preco !== null && preco !== undefined && preco > 0;
+    return {
+      ...p,
+      em_estoque: temValor,
+      preco: temValor ? preco : null, // esgotado: o preço antigo não vale mais
+      dep: C.departamentoDe(p),
+      marca: C.marcaDe(p),
+      modelo: C.modeloBase(p.nome),
+      variacao: C.rotuloVariacao(p.nome)
+    };
+  });
   cache.dados = dados;
   return dados;
 }

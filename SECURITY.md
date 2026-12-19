@@ -17,5 +17,6 @@ Encontrou uma falha de segurança no site da Bueno Assistência Técnica?
 | Fotos (Storage) | Leitura pública; envio e alteração só pelo servidor; apenas JPEG/PNG/WebP até 5 MB |
 | Administração | Não há painel no site: as alterações são feitas direto no banco, sem página de login exposta |
 | Repositório | Varredura de segredos com bloqueio de push, Dependabot e CodeQL |
-| Privacidade | Aviso de cookies (LGPD/ANPD) — estatísticas e anúncios só após o aceite |
+| Privacidade | Aviso de cookies (LGPD/ANPD) — estatísticas e anúncios só após o aceite, "Aceitar" e "Rejeitar" com o mesmo destaque, cookies do Google/Meta apagados ao revogar e nova pergunta a cada 12 meses |
+| Guarda de dados | Tarefa diária no banco apaga contatos com mais de 6 meses e cliques com mais de 12 meses; cada contato guarda data, hora e versão do texto de autorização |
 | Pagamentos | O site não recebe dados de cartão: a venda é fechada pelo WhatsApp |
