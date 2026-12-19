@@ -227,8 +227,69 @@
   }
 
   // Data de hoje em Goiânia (dd/mm), para "Preços de hoje"
-  function hojeCurto() {
-    return new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" });
+  function hojeCurto(agora = new Date()) {
+    return agora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" });
+  }
+
+  // ---------- Horário da loja (fuso de Goiânia) ----------
+  // Segunda a sexta 08h–17h, sábado 08h–14h, domingo fechado (mesmo horário do rodapé).
+  // Do sábado 14h até a segunda 08h os preços não são atualizados: valem os de sábado até a lista de segunda.
+  const HORARIO = { 1: [8, 17], 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17], 6: [8, 14] };
+  const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  function situacaoLoja(agora = new Date()) {
+    const partes = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23", weekday: "short" })
+      .formatToParts(agora).forEach(p => { partes[p.type] = p.value; });
+    const dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(partes.weekday);
+    const hora = Number(partes.hour) + Number(partes.minute) / 60;
+    const h = HORARIO[dia];
+    const aberta = !!h && hora >= h[0] && hora < h[1];
+    // Próxima abertura: hoje (antes das 08h), amanhã, ou segunda (de sábado à tarde e domingo)
+    let abre = null;
+    if (!aberta) {
+      if (h && hora < h[0]) abre = "hoje às 08h";
+      else abre = dia === 6 || dia === 0 ? "segunda às 08h" : "amanhã às 08h";
+    }
+    const semAtualizacao = (dia === 6 && hora >= 14) || dia === 0 || (dia === 1 && hora < 8);
+    // Data do sábado cujos preços continuam valendo
+    const voltar = dia === 6 ? 0 : dia === 0 ? 1 : 2;
+    const sabado = new Date(Date.UTC(Number(partes.year), Number(partes.month) - 1, Number(partes.day) - voltar));
+    const dataSabado = String(sabado.getUTCDate()).padStart(2, "0") + "/" + String(sabado.getUTCMonth() + 1).padStart(2, "0");
+    return { aberta, abre, semAtualizacao, dataSabado, hoje: hojeCurto(agora), dia: DIAS[dia] };
+  }
+  // Faixa "Loja fechada" (vazia quando a loja está aberta)
+  function avisoLojaHTML(s) {
+    if (s.aberta) return "";
+    return `🔒 <strong>Loja fechada agora</strong> • abrimos ${s.abre}. Pode deixar sua mensagem no WhatsApp.`;
+  }
+  // Aviso dos preços na faixa do topo e na página do produto
+  function avisoPrecosHTML(s) {
+    return s.semAtualizacao
+      ? `📅 <strong>Preços de sábado, ${s.dataSabado}</strong> • os valores serão atualizados na segunda`
+      : `📅 <strong>Preços de hoje, ${s.hoje}</strong> • atendimento pelo WhatsApp`;
+  }
+  function precoDoDiaTexto(s) {
+    return s.semAtualizacao
+      ? `Preço de sábado, ${s.dataSabado}. Os valores serão atualizados na segunda.`
+      : `Preço de hoje, ${s.hoje}.`;
+  }
+  // No navegador: confere o horário ao abrir e a cada minuto (a página pode ter vindo do CDN ou ficar aberta)
+  function iniciarHorarioLoja() {
+    if (typeof document === "undefined") return;
+    const aplicar = () => {
+      const s = situacaoLoja();
+      const faixa = document.getElementById("avisoLoja");
+      if (faixa) {
+        const html = avisoLojaHTML(s);
+        if (faixa.innerHTML !== html) faixa.innerHTML = html;
+        faixa.classList.toggle("hidden", s.aberta);
+      }
+      const precos = document.getElementById("avisoPrecos");
+      if (precos) { const html = avisoPrecosHTML(s); if (precos.innerHTML !== html) precos.innerHTML = html; }
+      document.querySelectorAll("[data-hoje]").forEach(el => { const t = precoDoDiaTexto(s); if (el.textContent !== t) el.textContent = t; });
+    };
+    aplicar();
+    setInterval(aplicar, 60000);
   }
 
 
@@ -261,11 +322,10 @@
     });
   }
 
-  // Faixa do topo com avisos que se revezam (Preços de hoje / pagamento / entrega)
+  // Faixa do topo com avisos que se revezam (Preços de hoje / pagamento / entrega); confere também o horário da loja
   function iniciarFaixaAvisos() {
     if (typeof document === "undefined") return;
-    const data = document.getElementById("dataPrecos");
-    if (data) data.textContent = hojeCurto();
+    iniciarHorarioLoja();
     const itens = [...document.querySelectorAll("#faixaAvisos [data-aviso]")];
     if (itens.length < 2 || reduzir()) return;
     // Para quando a pessoa passa o mouse, toca ou navega pelo teclado na faixa (WCAG 2.2.2)
@@ -300,7 +360,7 @@
 
   const api = {
     esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_AVISE, temPreco, esgotado, estaDisponivel,
-    preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secaoDepartamento, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer
+    preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secaoDepartamento, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Cartoes = api;
