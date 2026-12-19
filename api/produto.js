@@ -42,7 +42,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
-  <link rel="stylesheet" href="/css/estilos.css?v=c61a4a48">
+  <link rel="stylesheet" href="/css/estilos.css?v=ae9d8db1">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/rastreamento.js?v=3849c46d" defer></script>
   ${fotoLocal ? `<link rel="preload" as="image" href="${esc(fotoLocal)}"${srcsetPrincipal ? ` imagesrcset="${esc(srcsetPrincipal)}" imagesizes="${TAMANHOS_PRINCIPAL}"` : ""} fetchpriority="high" referrerpolicy="no-referrer">` : ""}
@@ -258,7 +258,7 @@ module.exports = async (req, res) => {
             <li>Pagamento por <strong>Pix</strong> ou <strong>cartão parcelado</strong> em até ${C.MAX_PARCELAS}x (com os juros da maquininha).</li>
             <li>Entrega em <strong>Goiânia e região</strong> em até <strong>1 dia útil após a confirmação do pagamento</strong>, sem taxa de entrega (não temos retirada no local).</li>
           </ol>
-          <p class="text-xs text-slate-500 mt-3"><strong>Garantia:</strong> 90 dias de garantia legal contra defeitos. Você pode desistir em até 7 dias após receber. Veja os <a href="/#termos" class="underline">Termos de Uso</a>.</p>
+          <p class="text-xs text-slate-500 mt-3"><strong>Garantia:</strong> 90 dias de garantia legal contra defeitos. Você pode desistir em até 7 dias após receber. Veja os <a href="/termos" class="underline">Termos de Uso</a>.</p>
         </section>
       </div>
 
