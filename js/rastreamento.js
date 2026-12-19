@@ -1,14 +1,23 @@
 /* Aviso de cookies (LGPD / guia da ANPD) + Google Tag Manager + Meta Pixel.
    Modo mais seguro (decisão do dono em 18/12/2026): nenhum arquivo do Google ou da Meta é baixado antes do aceite.
    O GTM só carrega se a pessoa aceitar estatísticas ou anúncios; o Pixel, só se aceitar anúncios.
-   Carregado com "defer": não segura o desenho da página. */
+   Carregado com "defer": não segura o desenho da página.
+   LGPD/ANPD (19/12/2026): "Aceitar" e "Rejeitar" com o mesmo destaque; ao revogar, os cookies do Google/Meta são apagados;
+   a escolha vale 12 meses e depois o aviso aparece de novo. */
 (function () {
   var CHAVE = "bueno-cookies-v1";
   var GTM_ID = "GTM-NQ73JDNP";
   var PIXEL_ID = "1714929703403078";
 
+  var VALIDADE_MS = 365 * 24 * 60 * 60 * 1000; // pergunta de novo a cada 12 meses
+
   function lerEscolha() {
-    try { return JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (e) { return null; }
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (e) { return null; }
+    if (!c) return null;
+    var quando = Date.parse(c.data || "");
+    if (!quando || Date.now() - quando > VALIDADE_MS) return null; // escolha vencida (ou sem data): perguntar de novo
+    return c;
   }
   function salvarEscolha(c) {
     try { localStorage.setItem(CHAVE, JSON.stringify(c)); } catch (e) { /* navegador sem armazenamento */ }
@@ -63,8 +72,32 @@
     else if (pixelCarregado) fbq("consent", "revoke");
   }
 
+  // Apaga os cookies (e marcas no navegador) do Google e da Meta das categorias que a pessoa não aceitou
+  var COOKIES_ESTATISTICAS = /^(_ga|_gid|_gat|FPID|FPLC)/;
+  var COOKIES_ANUNCIOS = /^(_gcl|_fbp|_fbc|_uet)/;
+  function apagarCookies(c) {
+    var alvo = function (nome) {
+      return (!c.estatisticas && COOKIES_ESTATISTICAS.test(nome)) || (!c.anuncios && COOKIES_ANUNCIOS.test(nome));
+    };
+    var partes = location.hostname.split(".");
+    var dominios = [""];
+    for (var i = 0; i < partes.length - 1; i++) dominios.push("; domain=." + partes.slice(i).join("."));
+    document.cookie.split(";").forEach(function (item) {
+      var nome = item.split("=")[0].trim();
+      if (!nome || !alvo(nome)) return;
+      dominios.forEach(function (d) { document.cookie = nome + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d; });
+    });
+    try {
+      for (var k = localStorage.length - 1; k >= 0; k--) {
+        var chave = localStorage.key(k);
+        if (chave && alvo(chave)) localStorage.removeItem(chave);
+      }
+    } catch (e) { /* navegador sem armazenamento */ }
+  }
+
   var escolha = lerEscolha();
   if (escolha) aplicar(escolha);
+  apagarCookies(escolha || { estatisticas: false, anuncios: false });
 
 
   // ---------- Aviso na tela ----------
@@ -88,7 +121,8 @@
         '</div>' +
         '<div class="mt-2 grid grid-cols-3 gap-2">' +
           '<button type="button" data-ck="' + (abrirPreferencias ? "salvar" : "personalizar") + '" class="min-h-[44px] px-1 text-sm font-semibold text-[#0055a5] underline cursor-pointer">' + (abrirPreferencias ? "Salvar" : "Personalizar") + '</button>' +
-          '<button type="button" data-ck="rejeitar" class="' + BTN + ' border border-slate-300 text-[#0055a5] hover:bg-slate-100">Rejeitar</button>' +
+          // Rejeitar e Aceitar com o mesmo destaque (mesma cor, tamanho e peso), como pede o guia de cookies da ANPD
+          '<button type="button" data-ck="rejeitar" class="' + BTN + ' bg-[#0055a5] text-white hover:bg-[#004284]">Rejeitar</button>' +
           '<button type="button" data-ck="aceitar" class="' + BTN + ' bg-[#0055a5] text-white hover:bg-[#004284]">Aceitar</button>' +
         '</div>' +
       '</div>';
@@ -101,7 +135,12 @@
         : acao === "rejeitar" ? { estatisticas: false, anuncios: false }
         : { estatisticas: document.getElementById("ckEstatisticas").checked, anuncios: document.getElementById("ckAnuncios").checked };
       c.data = new Date().toISOString();
+      var antes = lerEscolha();
+      var revogou = !!antes && ((antes.estatisticas && !c.estatisticas) || (antes.anuncios && !c.anuncios));
       salvarEscolha(c);
+      apagarCookies(c);
+      // Se o Google/Meta já estavam rodando nesta página, recarrega para tirá-los da memória de vez
+      if (revogou && (gtmCarregado || pixelCarregado)) { location.reload(); return; }
       aplicar(c);
       el.remove();
       document.documentElement.style.setProperty("--aviso-altura", "0px");

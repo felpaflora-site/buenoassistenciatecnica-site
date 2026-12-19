@@ -5,7 +5,7 @@ type: feedback
 ---
 
 - Quando duas listas de fornecedores divergem, usar o **menor preço**.
-- Produto da lista sem valor, ou que não aparece na lista, fica no site **sem valor e com "estoque a confirmar"**.
+- Produto da lista sem valor, ou que não aparece na lista, fica no site como **"Esgotado"** (com "Avise-me"), sem valor. Decisão do dono em 19/12/2026 (substitui o antigo "estoque a confirmar"/"Confirmar no WhatsApp"). Quando a lista nova chegar, todo produto com preço volta a aparecer à venda.
 - **Não** colocar no site celulares de teclado "1ª linha" (não originais), como Samsung E1272 e Nokia NK110.
 - Fotos de produtos novos o dono envia depois; até lá, usar a imagem ilustrativa. Nos acessórios ele quer fotos reais.
 - Não é preciso pedir a regra de preço a cada lista: ela está no `CLAUDE.md`.

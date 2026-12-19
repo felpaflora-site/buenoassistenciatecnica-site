@@ -183,10 +183,6 @@
     const acrescimo = Math.round((total / preco - 1) * 10000) / 100;
     return { n, parcela, total, taxa: acrescimo };
   }
-  function textoParcela(preco) {
-    const pr = parcelamento(preco);
-    return pr ? `ou ${pr.n}x de ${pr.parcela.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} no cartão` : "";
-  }
 
   // Texto onde a busca procura: nome, detalhes, marca e palavras do departamento
   function textoBusca(p) {
@@ -256,7 +252,7 @@
     srcsetFoto, foto400, assinaturaProdutos, CAMPOS_VITRINE, buscarComLimite,
     SITE, WHATSAPP, BAIRROS, BAIRROS_TEXTO, DEPARTAMENTOS, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
-    precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, linkWhatsApp, linkAviseMe, MAX_PARCELAS, parcelamento, textoParcela, textoBusca, palavrasBusca, bate, imagemReserva
+    precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, linkWhatsApp, linkAviseMe, MAX_PARCELAS, parcelamento, textoBusca, palavrasBusca, bate, imagemReserva
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Catalogo = api;

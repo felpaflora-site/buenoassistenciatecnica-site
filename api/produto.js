@@ -44,7 +44,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
   <link rel="stylesheet" href="/css/estilos.css?v=c61a4a48">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/js/rastreamento.js?v=4934d9b0" defer></script>
+  <script src="/js/rastreamento.js?v=3849c46d" defer></script>
   ${fotoLocal ? `<link rel="preload" as="image" href="${esc(fotoLocal)}"${srcsetPrincipal ? ` imagesrcset="${esc(srcsetPrincipal)}" imagesizes="${TAMANHOS_PRINCIPAL}"` : ""} fetchpriority="high" referrerpolicy="no-referrer">` : ""}
   ${(ldJson || []).map(o => `<script type="application/ld+json">${jsonSeguro(o)}</script>`).join("\n  ")}
   <style>
@@ -73,8 +73,8 @@ ${topo}
 ${corpo}
   </main>
 ${rodape}
-  <script src="/js/catalogo.js?v=f734ce94"></script>
-  <script src="/js/cartoes.js?v=2849fcbf"></script>
+  <script src="/js/catalogo.js?v=02824b8e"></script>
+  <script src="/js/cartoes.js?v=682662f0"></script>
   <script src="/js/pagina-produto.js?v=4ddb0b21"></script>
 </body>
 </html>`;
@@ -128,7 +128,7 @@ module.exports = async (req, res) => {
   const dep = C.DEPARTAMENTOS.find(d => d.id === p.dep);
   const nomeMarca = C.nomeMarca(p.marca);
   const url = C.SITE + C.urlProduto(p);
-  const esgotado = p.em_estoque === false;
+  const esgotado = p.em_estoque === false || !p.preco; // sem preço = "Esgotado" até a lista nova
   const disponivel = !esgotado;
   const fotos = [p.foto, ...(Array.isArray(p.fotos) ? p.fotos : [])].filter((u, i, a) => u && a.indexOf(u) === i).slice(0, 6);
   const parcelas = !acessorioDep(p) && p.preco ? C.parcelamento(p.preco) : null;
@@ -206,7 +206,7 @@ module.exports = async (req, res) => {
                   ? `ou <strong>${parcelas.n}x de ${esc(moeda(parcelas.parcela))}</strong> no cartão (total ${esc(moeda(parcelas.total))}, com ${String(parcelas.taxa).replace(".", ",")}% de juros da maquininha).`
                   : `Pix ou cartão em até ${C.MAX_PARCELAS}x, com os juros da maquininha (valor da parcela e total informados antes de fechar).`}</p>
                 <p class="text-xs text-slate-600 mt-1">Preço de hoje, <span data-hoje>${esc(K.hojeCurto())}</span>.</p>`
-              : `<p class="text-2xl font-extrabold text-slate-700">Confirmar no WhatsApp</p><p class="text-xs text-slate-600 mt-1">Valor e estoque confirmados pelo WhatsApp.</p>`}
+              : `<p class="text-2xl font-extrabold text-slate-700">Esgotado</p>`}
             <p class="mt-2 text-sm font-bold ${esgotado ? "text-slate-600" : disponivel ? "text-[#007600]" : "text-[#9a4a00]"}">${esgotado ? "Sem estoque no momento" : disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
           </div>
 
@@ -215,7 +215,7 @@ module.exports = async (req, res) => {
             <ul class="flex flex-wrap gap-2">${variantes.map(v => {
               const atual = v.id === p.id;
               return `<li><a href="${esc(C.urlProduto(v))}" ${atual ? 'aria-current="page"' : ""} class="flex flex-col justify-center min-h-[52px] px-3 py-1.5 rounded-lg border-2 text-sm ${atual ? "border-[#0055a5] bg-[#e8f0fa]" : "border-slate-300 hover:border-[#0055a5]"}">
-                <span class="font-semibold">${esc(v.variacao || v.nome)}</span><span class="text-xs text-slate-600">${v.em_estoque === false ? "Esgotado" : v.preco ? moeda(v.preco) : "Confirmar no WhatsApp"}</span></a></li>`;
+                <span class="font-semibold">${esc(v.variacao || v.nome)}</span><span class="text-xs text-slate-600">${v.em_estoque !== false && v.preco ? moeda(v.preco) : "Esgotado"}</span></a></li>`;
             }).join("")}</ul>
           </div>` : ""}
 
@@ -224,16 +224,16 @@ module.exports = async (req, res) => {
 
           <!-- Confiança logo abaixo do botão: entrega, arrependimento, garantia e avaliações -->
           <ul class="rounded-lg bg-[#f5f9fd] border border-[#d6e4f5] p-3 space-y-1.5 text-sm text-slate-700">
-            <li class="flex gap-2"><span aria-hidden="true">🚚</span><span><strong>Entrega em Goiânia e região</strong>, após a confirmação do pagamento.</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">🚚</span><span><strong>Entrega em até 1 dia útil</strong> após a confirmação do pagamento, em Goiânia e região, sem taxa de entrega.</span></li>
             <li class="flex gap-2"><span aria-hidden="true">↩️</span><span><strong>7 dias para desistir</strong> depois de receber (compra pelo WhatsApp).</span></li>
-            <li class="flex gap-2"><span aria-hidden="true">🛡️</span><span><strong>Garantia de 90 dias</strong> contra defeitos. Garantia estendida opcional: mais 3 meses (6 meses no total), pagando 30% a mais no ato da compra.</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">🛡️</span><span><strong>Garantia de 90 dias</strong> contra defeitos (garantia legal do Código de Defesa do Consumidor).</span></li>
             <li class="flex flex-wrap gap-x-3"><a href="https://maps.app.goo.gl/jAVfUB8HrH359zQ89" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] font-semibold text-[#0055a5] underline">⭐ Veja nossas avaliações no Google</a><a href="https://www.instagram.com/bueno.assistenciatecnica" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#0055a5] underline"><svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a></li>
           </ul>
 
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             <li class="flex gap-2"><span aria-hidden="true">✔</span><span>${acessorio ? "<strong>Produto novo</strong>" : cpo ? "<strong>CPO</strong>: recondicionado certificado, lacrado" : "<strong>Novo e lacrado</strong> de fábrica"}</span></li>
             <li class="flex gap-2"><span aria-hidden="true">✔</span><span><strong>Pix</strong> ou <strong>cartão parcelado</strong></span></li>
-            <li class="flex gap-2"><span aria-hidden="true">✔</span><span>Entrega em <strong>Goiânia e região</strong> após o pagamento</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✔</span><span>Entrega <strong>sem taxa</strong> em até 1 dia útil</span></li>
             <li class="flex gap-2"><span aria-hidden="true">✔</span><span>Atendimento de quem faz <strong>assistência técnica</strong></span></li>
           </ul>
         </div>
@@ -256,22 +256,22 @@ module.exports = async (req, res) => {
             <li>Toque em <strong>Pedir no WhatsApp</strong>: a mensagem já vai com o produto.</li>
             <li>${acessorio ? "A gente confirma o <strong>modelo do seu celular</strong> e a disponibilidade." : "A gente confirma a <strong>disponibilidade</strong> e combina a entrega."}</li>
             <li>Pagamento por <strong>Pix</strong> ou <strong>cartão parcelado</strong> em até ${C.MAX_PARCELAS}x (com os juros da maquininha).</li>
-            <li>Entrega em <strong>Goiânia e região</strong>, <strong>somente após a confirmação do pagamento</strong> (não temos retirada no local).</li>
+            <li>Entrega em <strong>Goiânia e região</strong> em até <strong>1 dia útil após a confirmação do pagamento</strong>, sem taxa de entrega (não temos retirada no local).</li>
           </ol>
-          <p class="text-xs text-slate-500 mt-3"><strong>Garantia:</strong> 90 dias de garantia legal contra defeitos. Garantia estendida opcional: mais 3 meses (6 meses no total), pagando 30% a mais no ato da compra (não cobre estragos). Você pode desistir em até 7 dias após receber. Veja os <a href="/#termos" class="underline">Termos de Uso</a>.</p>
+          <p class="text-xs text-slate-500 mt-3"><strong>Garantia:</strong> 90 dias de garantia legal contra defeitos. Você pode desistir em até 7 dias após receber. Veja os <a href="/#termos" class="underline">Termos de Uso</a>.</p>
         </section>
       </div>
 
       <section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
         <h2 class="text-lg font-extrabold mb-3">${esc(p.nome)} em Goiânia</h2>
-        <p class="text-sm text-slate-700 leading-relaxed">O <strong>${esc(p.nome)}</strong>${caracteristicas.length ? " (" + esc(caracteristicas.join(", ")) + ")" : ""} está na vitrine da <strong>Bueno Assistência Técnica</strong>, no Jardim Fonte Nova, ${condicao}. ${esgotado ? "No momento ele está esgotado: toque em Avise-me para saber quando chegar." : p.preco ? "O preço de hoje é <strong>" + esc(precoTexto) + "</strong>" + (acessorio ? " (preço fixo)." : ".") : "Valor e estoque confirmados pelo WhatsApp."} ${termo && p.preco && !acessorio ? `Para quem procura ${esc(termo)} em Goiânia, ${promocao ? `ele está na Promoção do dia (antes ${esc(precoAntes)}) e ` : ""}sai por ${esc(precoTexto)} no Pix ou no cartão parcelado. ` : ""}Fazemos entrega em ${esc(C.BAIRROS.slice(0, -1).join(", "))} e ${esc(C.BAIRROS[C.BAIRROS.length - 1])}, além dos demais bairros de Goiânia e região.</p>
+        <p class="text-sm text-slate-700 leading-relaxed">O <strong>${esc(p.nome)}</strong>${caracteristicas.length ? " (" + esc(caracteristicas.join(", ")) + ")" : ""} está na vitrine da <strong>Bueno Assistência Técnica</strong>, no Jardim Fonte Nova, ${condicao}. ${esgotado ? "No momento ele está esgotado: toque em Avise-me para saber quando chegar." : "O preço de hoje é <strong>" + esc(precoTexto) + "</strong>" + (acessorio ? " (preço fixo)." : ".")} ${termo && p.preco && !acessorio ? `Para quem procura ${esc(termo)} em Goiânia, ${promocao ? `ele está na Promoção do dia (antes ${esc(precoAntes)}) e ` : ""}sai por ${esc(precoTexto)} no Pix ou no cartão parcelado. ` : ""}Fazemos entrega em ${esc(C.BAIRROS.slice(0, -1).join(", "))} e ${esc(C.BAIRROS[C.BAIRROS.length - 1])}, além dos demais bairros de Goiânia e região.</p>
         <h3 class="text-base font-extrabold mt-5 mb-2">Perguntas frequentes</h3>
         <dl class="space-y-3 text-sm">
           ${acessorio ? "" : `          <div><dt class="font-semibold">O ${esc(p.nome)} é original e lacrado?</dt><dd class="text-slate-600">${cpo ? "É original Apple e vem lacrado, mas não é novo: é CPO, recondicionado e certificado. Os demais aparelhos da vitrine são novos e lacrados de fábrica." : "Sim. Todos os produtos da vitrine são novos e lacrados de fábrica."}</dd></div>`}
           <div><dt class="font-semibold">Vocês entregam no Setor Bueno, Setor Marista e Jardim Goiás?</dt><dd class="text-slate-600">Sim. Fazemos entrega em esses e outros bairros de Goiânia, como Jardim Fonte Nova, Setor Oeste, Setor Sul, Jardim América, Nova Suíça e Alphaville Flamboyant.</dd></div>
           <div><dt class="font-semibold">Quais as formas de pagamento?</dt><dd class="text-slate-600">Pix ou cartão de crédito em até ${C.MAX_PARCELAS}x, com os juros da maquininha. O valor de cada parcela e o total são informados antes de fechar.</dd></div>
-          <div><dt class="font-semibold">Quando o aparelho é entregue?</dt><dd class="text-slate-600">Somente após a confirmação do pagamento. O endereço e o horário você combina pelo WhatsApp.</dd></div>
-          <div><dt class="font-semibold">O aparelho tem garantia?</dt><dd class="text-slate-600">Sim: 90 dias de garantia legal contra defeitos. Se quiser mais proteção, a garantia estendida da Bueno soma mais 3 meses (6 meses no total) e custa 30% a mais sobre o valor do aparelho, pago no ato da compra; ela não cobre produtos com qualquer tipo de estrago.</dd></div>
+          <div><dt class="font-semibold">Quando o aparelho é entregue?</dt><dd class="text-slate-600">Em até 1 dia útil após a confirmação do pagamento, sem taxa de entrega. O endereço e o horário você combina pelo WhatsApp.</dd></div>
+          <div><dt class="font-semibold">O aparelho tem garantia?</dt><dd class="text-slate-600">Sim: 90 dias de garantia legal contra defeitos, prevista no Código de Defesa do Consumidor. Se aparecer um defeito nesse prazo, é só chamar no WhatsApp.</dd></div>
           <div><dt class="font-semibold">Posso desistir da compra?</dt><dd class="text-slate-600">Sim. Você pode desistir em até 7 dias depois de receber o produto, como garante o Código de Defesa do Consumidor. É só chamar no WhatsApp.</dd></div>
           ${acessorio ? "" : `          <div><dt class="font-semibold">Por que o preço pode mudar?</dt><dd class="text-slate-600">Os aparelhos acompanham a cotação do dólar, então a nossa tabela pode ser atualizada de um dia para o outro. Vale o preço mostrado no site no dia do seu pedido.</dd></div>`}
         </dl>
@@ -282,7 +282,7 @@ module.exports = async (req, res) => {
         <ul class="grid grid-cols-2 md:grid-cols-4 gap-3">${relacionados.map(r => `<li><a href="${esc(C.urlProduto(r))}" class="group flex flex-col gap-1.5">
           <span class="relative block aspect-square bg-white border border-slate-100 rounded-md isolate overflow-hidden"><img src="${esc(r.foto || "")}"${srcsetAttr(r.foto, "(min-width: 768px) 260px, 46vw")} alt="${esc(r.nome)}" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-contain p-3 mix-blend-multiply"></span>
           <span class="linha-2 h-10 text-sm font-semibold leading-5 group-hover:text-[#0055a5] group-hover:underline">${esc(r.nome)}</span>
-          <span class="text-sm font-bold">${r.preco ? moeda(r.preco) : "Confirmar no WhatsApp"}</span></a></li>`).join("")}</ul>
+          <span class="text-sm font-bold">${r.preco ? moeda(r.preco) : "Esgotado"}</span></a></li>`).join("")}</ul>
       </section>` : ""}
     </div>
 
@@ -291,7 +291,7 @@ module.exports = async (req, res) => {
       <div class="flex items-center gap-3">
         <div class="min-w-0 flex-1 leading-tight">
           <span class="block text-xs text-slate-600 truncate">${esc(p.nome)}</span>
-          <span class="block text-lg font-extrabold">${esgotado ? "Esgotado" : p.preco ? esc(precoTexto) : "Confirmar valor"}</span>
+          <span class="block text-lg font-extrabold">${!esgotado && p.preco ? esc(precoTexto) : "Esgotado"}</span>
         </div>
         <a href="${esc(esgotado ? C.linkAviseMe(p) : wa)}" data-pid="${p.id}" data-nome="${esc(p.nome)}" target="_blank" rel="noopener noreferrer"
           class="shrink-0 inline-flex items-center gap-1.5 min-h-[48px] px-5 rounded-full ${esgotado ? "bg-white text-[#0055a5] border-2 border-[#0055a5]" : "bg-[#ffaa5a] text-[#003a73] ring-1 ring-inset ring-[#e8893a]"} text-sm font-extrabold">${WA_SVG} ${esgotado ? "Avise-me" : "Pedir"}</a>
