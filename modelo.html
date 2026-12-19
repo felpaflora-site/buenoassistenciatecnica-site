@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
   
   <!-- Estilos compilados (Tailwind) — gerados por "npm run css"; o ?v= muda sozinho (npm run versao) -->
-  <link rel="stylesheet" href="/css/estilos.css?v=a56b8347">
+  <link rel="stylesheet" href="/css/estilos.css?v=3578ca82">
   <!-- Fonte Inter no próprio site -->
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
   <!-- O navegador já abre a conexão com o banco (ofertas do dia e formulário) -->
@@ -210,9 +210,12 @@
     <div id="barraCategorias" data-esmaecer class="max-w-7xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar text-sm"><a href="/celulares" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Celulares</a><a href="/tablets" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Tablets</a><a href="/notebooks" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Notebooks</a><a href="/caixas-de-som" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Caixas de som</a><a href="/smartwatches" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Smartwatches</a></div>
   </nav>
 
-  <!-- Faixa de avisos (os avisos se revezam devagar; a data é a de hoje em Goiânia) -->
+  <!-- Aviso de loja fechada (horário de Goiânia; o servidor preenche e o navegador confere a cada minuto) -->
+  <div id="avisoLoja" class="hidden bg-[#003a73] text-white text-xs sm:text-sm text-center px-3 py-2"></div>
+
+  <!-- Faixa de avisos (os avisos se revezam devagar; a data é a de hoje em Goiânia, ou a de sábado no fim de semana) -->
   <div id="faixaAvisos" role="region" aria-label="Avisos da loja" class="bg-[#fff4e8] text-[#003a73] text-xs text-center px-3 py-2 border-b border-[#ffd9b3] min-h-[33px]">
-    <p data-aviso>📅 <strong>Preços de hoje, <span id="dataPrecos">hoje</span></strong> • atendimento pelo WhatsApp</p>
+    <p data-aviso id="avisoPrecos">📅 <strong>Preços de hoje</strong> • atendimento pelo WhatsApp</p>
     <p data-aviso class="hidden">💳 <strong>Pix ou cartão em até 12x</strong> • com os juros da maquininha</p>
     <p data-aviso class="hidden">🚚 <strong>Entrega em até 1 dia útil</strong> • após o pagamento, sem taxa</p>
   </div>
@@ -579,7 +582,7 @@
   <!-- Regras do catálogo (departamentos, marcas, variações, endereços) -->
   <script src="/js/catalogo.js?v=c2f5ff6a"></script>
   <!-- Vitrine: busca, filtros, cartões, formulário de contato -->
-  <script src="/js/cartoes.js?v=620299b4"></script>
+  <script src="/js/cartoes.js?v=ec33d922"></script>
   <script src="/js/vitrine.js?v=d7844835"></script>
 
 </body>

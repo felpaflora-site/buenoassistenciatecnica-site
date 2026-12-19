@@ -42,7 +42,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
-  <link rel="stylesheet" href="/css/estilos.css?v=a56b8347">
+  <link rel="stylesheet" href="/css/estilos.css?v=3578ca82">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/rastreamento.js?v=b25bed55" defer></script>
   ${fotoLocal ? `<link rel="preload" as="image" href="${esc(fotoLocal)}"${srcsetPrincipal ? ` imagesrcset="${esc(srcsetPrincipal)}" imagesizes="${TAMANHOS_PRINCIPAL}"` : ""} fetchpriority="high" referrerpolicy="no-referrer">` : ""}
@@ -74,8 +74,8 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/catalogo.js?v=c2f5ff6a"></script>
-  <script src="/js/cartoes.js?v=620299b4"></script>
-  <script src="/js/pagina-produto.js?v=4ddb0b21"></script>
+  <script src="/js/cartoes.js?v=ec33d922"></script>
+  <script src="/js/pagina-produto.js?v=cd1b37fe"></script>
 </body>
 </html>`;
 }
@@ -201,7 +201,7 @@ module.exports = async (req, res) => {
               : p.preco ? `${precoGrande(p.preco)}<p class="text-sm text-slate-700 mt-1">${acessorio ? "Preço fixo." : parcelas
                   ? `ou <strong>${parcelas.n}x de ${esc(moeda(parcelas.parcela))}</strong> no cartão (total ${esc(moeda(parcelas.total))}, com ${String(parcelas.taxa).replace(".", ",")}% de juros da maquininha).`
                   : `Pix ou cartão em até ${C.MAX_PARCELAS}x, com os juros da maquininha (valor da parcela e total informados antes de fechar).`}</p>
-                <p class="text-xs text-slate-600 mt-1">Preço de hoje, <span data-hoje>${esc(K.hojeCurto())}</span>.</p>`
+                <p class="text-xs text-slate-600 mt-1" data-hoje>${esc(K.precoDoDiaTexto(K.situacaoLoja()))}</p>`
               : `<p class="text-2xl font-extrabold text-slate-700">Esgotado</p>`}
             <p class="mt-2 text-sm font-bold ${esgotado ? "text-slate-600" : disponivel ? "text-[#007600]" : "text-[#9a4a00]"}">${esgotado ? "Sem estoque no momento" : disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
           </div>

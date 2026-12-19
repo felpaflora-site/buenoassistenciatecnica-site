@@ -66,10 +66,15 @@ async function produtosAtivos() {
   return dados;
 }
 
-// Data de hoje em Goiânia na faixa "Preços de hoje" (o navegador confirma ao abrir a página)
+// Faixa "Preços de hoje" (ou "de sábado", no fim de semana) e aviso de loja fechada, no fuso de Goiânia.
+// O navegador confere de novo ao abrir a página (ela pode ter vindo do CDN) e a cada minuto.
 function comDataDeHoje(html) {
-  const hoje = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" });
-  return html.replace('<span id="dataPrecos">hoje</span>', `<span id="dataPrecos">${hoje}</span>`);
+  const K = require("../js/cartoes.js");
+  const s = K.situacaoLoja();
+  html = html.replace('<p data-aviso id="avisoPrecos">📅 <strong>Preços de hoje</strong> • atendimento pelo WhatsApp</p>',
+    `<p data-aviso id="avisoPrecos">${K.avisoPrecosHTML(s)}</p>`);
+  if (!s.aberta) html = html.replace('<div id="avisoLoja" class="hidden ', `<div id="avisoLoja" class="`).replace('text-center px-3 py-2"></div>', `text-center px-3 py-2">${K.avisoLojaHTML(s)}</div>`);
+  return html;
 }
 
 // Foto guardada no próprio site ("/imagens/...") vira endereço completo para o Google e redes sociais

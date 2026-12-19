@@ -92,5 +92,21 @@ function chamar(arquivo, query = {}) {
     assert.strictEqual(C.departamentoDe(semColuna), departamento, `departamento de ${p.nome}`);
   }
 
+  // Horário da loja (fuso de Goiânia): seg–sex 08h–17h, sáb 08h–14h; do sábado 14h à segunda 08h valem os preços de sábado
+  const K = require("../js/cartoes.js");
+  const loja = iso => K.situacaoLoja(new Date(iso));
+  assert.strictEqual(loja("2026-12-18T10:59:00Z").aberta, false, "sexta 07h59 fechada");
+  assert.strictEqual(loja("2026-12-18T11:00:00Z").aberta, true, "sexta 08h aberta");
+  assert.strictEqual(loja("2026-12-18T20:00:00Z").abre, "amanhã às 08h", "sexta 17h fecha");
+  assert.strictEqual(loja("2026-12-19T16:59:00Z").aberta, true, "sábado 13h59 aberta");
+  const sab = loja("2026-12-19T17:00:00Z");
+  assert.ok(!sab.aberta && sab.semAtualizacao && sab.abre === "segunda às 08h", "sábado 14h fecha até segunda");
+  assert.ok(K.avisoPrecosHTML(sab).includes("Preços de sábado, 19/12"), "fim de semana mostra preços de sábado");
+  const dom = loja("2026-12-20T15:00:00Z");
+  assert.ok(!dom.aberta && dom.semAtualizacao && dom.dataSabado === "19/12", "domingo fechado, preços de sábado");
+  assert.ok(loja("2026-12-21T10:30:00Z").semAtualizacao, "segunda antes das 08h ainda com preços de sábado");
+  assert.ok(!loja("2026-12-21T11:00:00Z").semAtualizacao, "segunda 08h volta a 'Preços de hoje'");
+  assert.strictEqual(K.avisoLojaHTML(loja("2026-12-21T11:00:00Z")), "", "aberta: sem aviso de fechada");
+
   console.log("api: todos os testes passaram");
 })().catch(e => { console.error(e); process.exit(1); });

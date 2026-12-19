@@ -60,7 +60,6 @@
   if (!K || !C) return;
   K.iniciarFaixaAvisos();
   K.iniciarEsmaecer();
-  document.querySelectorAll("[data-hoje]").forEach(function (el) { el.textContent = K.hojeCurto(); });
 
   // Busca do topo com sugestões (foto, nome e preço), igual à vitrine. Os produtos só são lidos quando a pessoa usa a busca.
   var input = document.getElementById("buscaProduto"), caixa = document.getElementById("sugestoesBusca");
