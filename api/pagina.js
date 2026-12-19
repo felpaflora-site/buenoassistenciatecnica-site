@@ -81,10 +81,10 @@ module.exports = async (req, res) => {
   let html = comDataDeHoje(lerModelo());
 
   let existe = !!dep;
-  let qtd = 0, grupos = null;
+  let qtd = 0, grupos = null, lista = null;
   if (dep) {
     try {
-      const lista = (await produtosAtivos()).filter(p => C.noDepartamento(p, dep.id) && (!marca || p.marca === marca));
+      lista = (await produtosAtivos()).filter(p => C.noDepartamento(p, dep.id) && (!marca || p.marca === marca));
       qtd = lista.length;
       grupos = K.ordenar(K.agrupar(lista.map(K.preparar)), "destaques");
       if ((marca || dep.promocao) && !qtd) existe = false;
@@ -108,9 +108,10 @@ module.exports = async (req, res) => {
   const titulo = `${marca ? `${dep.nome} ${nomeMarca} em Goiânia` : dep.titulo} | Bueno Assistência Técnica`;
   const termo = dep.termo ? dep.termo.charAt(0).toUpperCase() + dep.termo.slice(1) : "";
   const descricao = dep.promocao
-    ? `Promoção do dia na Bueno: ${qtd === 1 ? "1 produto que baixou" : qtd ? `${qtd} produtos que baixaram` : "produtos que baixaram"} de preço, com o valor antigo riscado. Pix ou cartão parcelado e entrega em Goiânia.`
-    : `${termo && !marca ? `${termo} em Goiânia: ${h1.toLowerCase()}` : h1} novos e lacrados${qtd ? ` (${qtd} opções)` : ""}, com fotos, versões e valores. Pix ou cartão parcelado, entrega no Setor Bueno, Setor Marista, Jardim Goiás e região.`;
-  const intro = marca ? `${dep.nome} ${nomeMarca} novos e lacrados, com entrega no ${C.BAIRROS_TEXTO}.` : dep.intro;
+    ? `Baixou de preço na Bueno: ${qtd === 1 ? "1 produto que baixou" : qtd ? `${qtd} produtos que baixaram` : "produtos que baixaram"} de preço, com o valor antigo riscado. Pix ou cartão em até 12x e entrega grátis em Goiânia e região.`
+    : `${termo && !marca ? `${termo} em Goiânia: ${h1.toLowerCase()}` : `${h1} em Goiânia`}${qtd ? ` (${qtd} ${qtd === 1 ? "opção" : "opções"})` : ""}, com fotos, versões e valores. Entrega grátis em até 1 dia útil após o pagamento. Pix ou cartão em até 12x.`;
+  // Abertura conforme os produtos de agora: departamento todo esgotado ou, nos smartwatches, só as marcas com preço
+  const intro = C.introDepartamento(dep, lista ? lista.map(K.preparar) : null, marca);
   const url = C.SITE + C.urlDepartamento(dep.id, marca);
 
   html = metas(html, { titulo, descricao, url });
@@ -118,6 +119,7 @@ module.exports = async (req, res) => {
   html = trocar(html, /<div id="tituloInicio">\s*<h1([^>]*)>([\s\S]*?)<\/h1>/, '<div id="tituloInicio" class="hidden">\n        <p$1>$2</p>');
   html = trocar(html, /<h2 id="tituloResultados"([^>]*)>[\s\S]*?<\/h2>/, `<h1 id="tituloResultados"$1>${esc(h1)}</h1>`);
   html = html.replace('<div id="secoesInicio" class="space-y-5">', '<div id="secoesInicio" class="hidden space-y-5">');
+  html = html.replace('<section id="secaoServicos" aria-labelledby="tituloServicos" class="', '<section id="secaoServicos" aria-labelledby="tituloServicos" class="hidden '); // serviços só na inicial
   // Produtos já no HTML (o Google lê a lista sem precisar rodar o JavaScript)
   if (grupos && grupos.length) {
     html = html.replace(/<div id="vitrineGrid" class="([^"]*)"><\/div>/, (_, cls) => `<div id="vitrineGrid" data-ssr="1" class="${cls}">${grupos.map((g, i) => K.cardGrupo(g, i)).join("")}</div>`);

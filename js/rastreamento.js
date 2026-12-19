@@ -113,7 +113,7 @@
     el.className = "fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4 aviso-seguro";
     el.innerHTML =
       '<div class="max-w-3xl mx-auto bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 p-3 sm:p-4 text-sm">' +
-        '<p class="text-slate-700 leading-snug">Usamos cookies para medir visitas e anúncios, só se você aceitar. Veja a <a href="/privacidade" class="underline">Política de Privacidade</a>.</p>' +
+        '<p class="text-slate-700 leading-snug">Com a sua permissão, usamos cookies para contar visitas e medir nossos anúncios. Veja a <a href="/privacidade" class="underline">Política de Privacidade</a>.</p>' +
         '<div id="cookiesPreferencias" class="' + (abrirPreferencias ? "" : "hidden ") + 'mt-2 space-y-1 border-t border-slate-200 pt-2">' +
           '<label class="flex items-center gap-3 min-h-[44px]"><input type="checkbox" checked disabled class="w-5 h-5"><span><strong>Necessários</strong> — sempre ativos</span></label>' +
           '<label class="flex items-center gap-3 min-h-[44px] cursor-pointer"><input id="ckEstatisticas" type="checkbox" class="w-5 h-5 accent-[#0055a5]"' + (atual.estatisticas ? " checked" : "") + '><span><strong>Estatísticas</strong> — quantas pessoas visitam e o que procuram</span></label>' +

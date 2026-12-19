@@ -9,6 +9,7 @@ Manter abaixo de 200 linhas. Regras técnicas e de preço ficam no `CLAUDE.md`; 
 ## Feedback
 - [feedback-produtos-catalogo.md](feedback-produtos-catalogo.md) — O que entra ou não na vitrine e como tratar listas de fornecedores
 - [feedback-boas-praticas.md](feedback-boas-praticas.md) — Toda mudança segue boas práticas de e-commerce (UX, SEO, segurança, LGPD)
+- [feedback-textos.md](feedback-textos.md) — Sem "novo e lacrado", "Baixou de preço", esgotados, bairros, serviços (19/12/2026)
 
 ## Project
 - [project-vitrine.md](project-vitrine.md) — Organização da vitrine e do menu (decidida em 07/12/2026)

@@ -77,7 +77,7 @@
       case "maior": comparar = (a, b) => b.menorPreco - a.menorPreco; break;
       case "novidades": comparar = (a, b) => b.novidade - a.novidade; break;
       default: comparar = (a, b) => {
-        // Promoção do dia primeiro (mais barata primeiro); depois os mais procurados; depois a ordem da vitrine
+        // "Baixou de preço" primeiro (mais barata primeiro); depois os mais procurados; depois a ordem da vitrine
         if (a.promocao !== b.promocao) return a.promocao ? -1 : 1;
         if (a.promocao && b.promocao) return a.menorPreco - b.menorPreco;
         const va = a.maisVendido < 99, vb = b.maisVendido < 99;
@@ -118,10 +118,10 @@
       : `<span class="block h-4 text-[11px] text-slate-600 ${g.variosPrecos ? "" : "invisible"}">a partir de</span>`;
     // Valor da parcela só na página do produto, onde aparece junto com o total e os juros (Decreto 5.903/2006)
     const preco = g.esgotado
-      ? `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span><span class="block h-4 text-[10px] text-slate-600 truncate">Avisamos quando chegar</span>`
+      ? `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span><span class="block min-h-4 text-[10px] leading-tight text-slate-600">Toque em Avise-me para saber quando chegar</span>`
       : g.menorPreco !== null
-        ? `${linhaAntes}<span class="block h-7">${precoHTML(g.menorPreco)}</span><span class="block h-4 text-[10px] text-slate-600 truncate">${p.dep === "acessorios" ? "Preço fixo" : "Pix ou cartão parcelado"}</span>`
-        : `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span><span class="block h-4 text-[10px] text-slate-600 truncate">Avisamos quando chegar</span>`;
+        ? `${linhaAntes}<span class="block h-7">${precoHTML(g.menorPreco)}</span><span class="block h-4 text-[10px] text-slate-600 truncate">${p.dep === "acessorios" ? "Preço fixo" : "Pix ou cartão em até 12x"}</span>`
+        : `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span><span class="block min-h-4 text-[10px] leading-tight text-slate-600">Toque em Avise-me para saber quando chegar</span>`;
     const acao = g.esgotado
       ? `<a href="${esc(C.linkAviseMe(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_AVISE}">Avise-me</span></a>`
       : varias && p.id
@@ -137,7 +137,7 @@
           ${fotoHTML(p, `absolute inset-0 w-full h-full p-4 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : "group-hover:scale-105"}`, primeira ? "alta" : indice < 2 ? "normal" : "")}
           ${segunda}
           ${g.esgotado ? `<span class="absolute top-0 right-0 bg-slate-700 text-white text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-bl-lg">Esgotado</span>`
-            : promo ? `<span class="absolute top-0 right-0 bg-[#0055a5] text-white text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-bl-lg">Promoção</span>` : ""}
+            : promo ? `<span class="absolute bottom-0 left-0 bg-[#0055a5] text-white text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-tr-lg">Baixou de preço</span>` : ""}
           ${g.maisVendido < 99 && !g.esgotado ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#003a73] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais procurado</span>` : ""}
         </a>
         <div class="flex flex-col flex-grow p-3 gap-1.5">
@@ -146,7 +146,7 @@
           ${meio}
           <div>${preco}</div>
           <p class="h-4 text-[11px] font-semibold truncate ${g.esgotado ? "text-slate-600" : disponivel ? "text-[#007600]" : "text-[#9a4a00]"}">${g.esgotado ? "Sem estoque no momento" : disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
-          <p class="h-4 text-[11px] text-slate-600 truncate">${p.dep === "acessorios" ? "✔ Produto novo" : C.ehCPO(p) ? "✔ CPO lacrado" : "✔ Novo e lacrado"}</p>
+          <p class="h-4 text-[11px] text-slate-600 truncate">${C.ehCPO(p) ? "Recondicionado (CPO)" : g.esgotado ? "" : "✔ Entrega grátis"}</p>
           ${acao}
         </div>
       </article>`;
@@ -173,7 +173,7 @@
         <div id="${id}" data-auto class="flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-smooth pb-1">
           ${mostrar.map((g, i) => `<div class="snap-start shrink-0 w-40 sm:w-48 flex">${cardGrupo(g, posicao === 0 ? i : 99, posicao === 0 && i === 0, "h3")}</div>`).join("")}
           <a href="${C.urlDepartamento(dep.id)}" data-rota class="snap-start shrink-0 w-40 sm:w-48 min-h-[44px] flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-300 text-[#0055a5] font-bold hover:border-[#0055a5] hover:bg-[#f5f9fd]">
-            <span class="text-3xl" aria-hidden="true">→</span><span>Ver todos os ${grupos.length}<br>${esc(dep.nome.toLowerCase())}</span>
+            <span class="text-3xl" aria-hidden="true">→</span><span>${grupos.length > 1 ? `Ver todos os ${grupos.length}<br>${esc(dep.promocao ? "que baixaram de preço" : dep.nome.toLowerCase())}` : "Ver página<br>completa"}</span>
           </a>
         </div>
       </section>`;
