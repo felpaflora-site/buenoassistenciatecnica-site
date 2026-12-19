@@ -13,6 +13,7 @@ smartwatches novos e lacrados, com pedidos pelo WhatsApp.
 │   ├── produto.js           /produto/<nome>-<id>  — página de cada produto
 │   ├── pagina.js            /, /celulares, /celulares/xiaomi, /notebooks…, /privacidade, /termos
 │   ├── produtos.js          /api/produtos — lista da vitrine com cache (2 min)
+│   ├── ofertas.js           /api/ofertas — ofertas do dia com cache (2 min)
 │   ├── sitemap.js           /sitemap.xml sempre atualizado
 │   └── _comum.js            leitura do banco e utilidades
 ├── js/
@@ -27,9 +28,10 @@ smartwatches novos e lacrados, com pedidos pelo WhatsApp.
 │   ├── marca/               logo, ícones e favicon nas cores da marca
 │   └── produtos/            fotos WebP (até 800 px); 400/ = cópias de 400 px para o celular
 ├── fontes/                 fonte Inter (só letras latinas), hospedada no site
+├── testes/                 api.test.js — rotas do servidor com banco simulado (roda em todo PR)
 ├── scripts/                versao.mjs (?v= dos CSS/JS) e fotos-400.mjs (cópias de 400 px)
 ├── supabase/migrations/     histórico do banco (tabelas, permissões, gatilhos)
-├── .github/                 Dependabot, CodeQL e verificações automáticas dos PRs
+├── .github/                 Dependabot, CodeQL, verificações dos PRs, monitor de hora em hora e backup semanal do banco
 ├── .well-known/security.txt contato para relatos de segurança
 ├── vercel.json              rotas e cabeçalhos de segurança (CSP, HSTS…)
 ├── robots.txt · favicon.ico · google…html (verificação do Search Console)

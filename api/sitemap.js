@@ -8,7 +8,16 @@ const maisRecente = lista => lista.reduce((m, p) => (p.alterado_em && p.alterado
 
 module.exports = async (req, res) => {
   let produtos = [];
-  try { produtos = await produtosAtivos(); } catch (e) { /* sitemap só com as páginas fixas */ }
+  try { produtos = await produtosAtivos(); }
+  catch (e) {
+    // Banco fora do ar: 503 sem cache (o Google tenta de novo depois, sem achar que os produtos sumiram)
+    console.error("sitemap: falha ao ler o banco", e);
+    res.statusCode = 503;
+    res.setHeader("Retry-After", "600");
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    return res.end("Sitemap temporariamente indisponível.");
+  }
   const urls = [{ loc: "/", prioridade: "1.0", lastmod: maisRecente(produtos) }];
   C.DEPARTAMENTOS.forEach(d => {
     if (d.promocao && !produtos.length) return;

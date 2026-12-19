@@ -316,7 +316,9 @@
   }
   async function carregarOfertas() {
     try {
-      const r = await C.buscarComLimite(`${SUPABASE_URL}/rest/v1/ofertas_dia?select=id,ordem,titulo,detalhes,preco,selo,foto_url&order=ordem.asc`, { headers: { apikey: SUPABASE_CHAVE_PUBLICA } }, 8000);
+      // Pelo cache do site (/api/ofertas, 2 min); se falhar, direto do banco
+      let r = await C.buscarComLimite("/api/ofertas", {}, 5000).catch(() => null);
+      if (!r || !r.ok) r = await C.buscarComLimite(`${SUPABASE_URL}/rest/v1/ofertas_dia?select=id,ordem,titulo,detalhes,preco,selo,foto_url&order=ordem.asc`, { headers: { apikey: SUPABASE_CHAVE_PUBLICA } }, 8000);
       if (!r.ok) return;
       const data = await r.json();
       ofertas = Array.isArray(data) ? data : [];

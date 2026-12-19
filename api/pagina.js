@@ -4,7 +4,7 @@
 // - /privacidade e /termos: páginas de verdade (antes eram só partes escondidas da inicial).
 const fs = require("fs");
 const path = require("path");
-const { C, produtosAtivos, produtosBrutos, esc, cacheCurto, lerIndex, comDataDeHoje } = require("./_comum.js");
+const { C, produtosAtivos, produtosBrutos, esc, cacheCurto, semCache, lerIndex, comDataDeHoje } = require("./_comum.js");
 const K = require("../js/cartoes.js");
 
 const lerModelo = lerIndex;
@@ -38,18 +38,20 @@ async function marcarAssinatura(html) {
 
 async function paginaInicial(res) {
   let html = comDataDeHoje(lerModelo());
+  let ok = false;
   try {
     const todos = (await produtosAtivos()).map(K.preparar);
     const secoes = C.DEPARTAMENTOS.map(d => ({ d, grupos: K.ordenar(K.agrupar(todos.filter(p => C.noDepartamento(p, d.id))), "destaques") }))
       .filter(x => x.grupos.length).map((x, i) => K.secaoDepartamento(x.d, x.grupos, i)).join("");
     if (secoes) html = html.replace('<div id="secoesInicio" class="space-y-5"></div>', `<div id="secoesInicio" data-ssr="1" class="space-y-5">${secoes}</div>`);
     html = await marcarAssinatura(html);
+    ok = true;
   } catch (e) {
     console.error("pagina inicial: falha ao ler o banco", e); // a página vai sem produtos e o navegador tenta de novo
   }
   res.statusCode = 200;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
-  cacheCurto(res);
+  if (ok) cacheCurto(res); else semCache(res);
   res.end(html);
 }
 
@@ -136,6 +138,6 @@ module.exports = async (req, res) => {
 
   res.statusCode = 200;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
-  cacheCurto(res);
+  if (grupos) cacheCurto(res); else semCache(res); // sem grupos = banco falhou
   res.end(html);
 };

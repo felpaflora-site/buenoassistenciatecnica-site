@@ -52,7 +52,10 @@
     return semAcento(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   }
 
+  // O departamento vem pronto do banco (coluna produtos.departamento, regra única desde 19/12/2026).
+  // A regra abaixo só vale para dados sem essa coluna (ex.: cópia antiga em cache) e é a mesma da função privado.departamento_de.
   function departamentoDe(p) {
+    if (p.departamento !== undefined) return p.departamento || null;
     if (p.tipo === "teclado" || p.categoria === "teclado") return null; // celulares de botão não aparecem na vitrine
     if (p.categoria === "acessorios" || p.tipo === "acessorio") return null; // acessórios saíram do site (18/12/2026)
     if (p.categoria === "notebooks" || p.tipo === "notebook") return "notebooks";
@@ -239,7 +242,7 @@
   }
 
   // Campos que a vitrine usa (a rota /api/produtos e o banco pedem só estes)
-  const CAMPOS_VITRINE = "id,categoria,tipo,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,fotos,ordem";
+  const CAMPOS_VITRINE = "id,categoria,tipo,departamento,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,fotos,ordem";
 
   // fetch com tempo-limite: se o banco não responder em "ms", desiste (a página mostra aviso e WhatsApp)
   function buscarComLimite(url, opcoes = {}, ms = 8000) {

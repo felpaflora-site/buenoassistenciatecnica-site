@@ -1,0 +1,55 @@
+# Cópia de segurança semanal do banco (Agente Backend, 19/12/2026).
+# O Supabase no plano gratuito não oferece backup para baixar. Esta tarefa exporta os esquemas
+# public e privado (produtos, preços guardados, fichas, contatos, ofertas), CRIPTOGRAFA com a senha
+# BACKUP_SENHA e guarda o arquivo por 90 dias nos "Artifacts" da execução (aba Actions).
+# Segredos necessários (Settings > Secrets and variables > Actions), cadastrados pelo dono:
+#   SUPABASE_DB_URL  - texto de conexão do banco (Supabase > Connect > Session pooler)
+#   BACKUP_SENHA     - senha para abrir a cópia (guarde em lugar seguro)
+# Para abrir: gpg -d backup-AAAA-MM-DD.sql.gz.gpg | gunzip > backup.sql
+name: Backup semanal do banco
+on:
+  schedule: [{ cron: "0 6 * * 1" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: backup-banco
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Conferir segredos
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_SENHA: ${{ secrets.BACKUP_SENHA }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$BACKUP_SENHA" ]; then
+            echo "::error::Cadastre os segredos SUPABASE_DB_URL e BACKUP_SENHA no repositório"; exit 1
+          fi
+      - name: Instalar pg_dump 17
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsS -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17
+      - name: Exportar e criptografar
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_SENHA: ${{ secrets.BACKUP_SENHA }}
+        run: |
+          set -o pipefail
+          arq="backup-$(date -u +%F).sql.gz.gpg"
+          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" --schema=public --schema=privado --no-owner --no-privileges \
+            | gzip -9 \
+            | gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase-fd 3 -o "$arq" 3<<<"$BACKUP_SENHA"
+          test -s "$arq"
+          echo "ARQ=$arq" >> "$GITHUB_ENV"
+          ls -lh "$arq"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARQ }}
+          path: ${{ env.ARQ }}
+          retention-days: 90
+          if-no-files-found: error

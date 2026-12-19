@@ -1,0 +1,85 @@
+// Teste rápido das rotas do servidor (api/) sem internet: o banco é simulado.
+// Roda na verificação do PR: node testes/api.test.js
+const assert = require("assert");
+const path = require("path");
+process.chdir(path.join(__dirname, ".."));
+
+const PRODUTOS = [
+  { id: 1, categoria: "xiaomi", tipo: "celular", departamento: "celulares", nome: "Redmi Note 17 (256/8)", info: "256 GB • Tela 6,7\"", preco_venda: 1500, preco_anterior: null, promocao_ate: null, em_estoque: true, mais_vendido: 1, foto: "/imagens/produtos/aaaaaaaaaaaa.webp", fotos: [], ordem: 10, alterado_em: "2026-12-18T12:00:00Z" },
+  { id: 2, categoria: "tablets", tipo: "celular", departamento: "tablets", nome: "Tablet Xiaomi Pad 2 128GB", info: "128 GB", preco_venda: null, preco_anterior: null, promocao_ate: null, em_estoque: false, mais_vendido: null, foto: "/imagens/produtos/bbbbbbbbbbbb.webp", fotos: [], ordem: 20, alterado_em: "2026-12-18T12:00:00Z" },
+  { id: 3, categoria: "teclado", tipo: "teclado", departamento: null, nome: "LG B220 3G", info: "", preco_venda: 200, preco_anterior: null, promocao_ate: null, em_estoque: true, mais_vendido: null, foto: "/imagens/produtos/cccccccccccc.webp", fotos: [], ordem: 30, alterado_em: "2026-12-18T12:00:00Z" }
+];
+
+let bancoFora = false;
+global.fetch = async (url) => {
+  if (bancoFora) throw new Error("banco fora do ar (simulado)");
+  const corpo = String(url).includes("ofertas_dia") ? [] : PRODUTOS;
+  return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(corpo)), text: async () => JSON.stringify(corpo) };
+};
+
+function chamar(arquivo, query = {}) {
+  delete require.cache[require.resolve("../api/_comum.js")]; // zera o cache de 60 s da função
+  delete require.cache[require.resolve(arquivo)];
+  const h = require(arquivo);
+  return new Promise((ok) => {
+    const cab = {};
+    const res = { statusCode: 200, setHeader: (k, v) => { cab[k.toLowerCase()] = v; }, end: (b = "") => ok({ status: res.statusCode, cab, corpo: String(b) }) };
+    h({ query }, res);
+  });
+}
+
+(async () => {
+  let r = await chamar("../api/pagina.js");
+  assert.strictEqual(r.status, 200);
+  assert.ok(r.corpo.includes("Redmi Note 17"), "inicial mostra o produto");
+  assert.ok(!r.corpo.includes("LG B220"), "celular de teclado fica fora");
+  assert.match(r.cab["cache-control"], /s-maxage=300/);
+
+  r = await chamar("../api/pagina.js", { d: "tablets" });
+  assert.strictEqual(r.status, 200);
+  assert.ok(r.corpo.includes("Xiaomi Pad 2"), "departamento vem da coluna do banco");
+
+  r = await chamar("../api/pagina.js", { d: "nao-existe" });
+  assert.strictEqual(r.status, 404);
+
+  r = await chamar("../api/pagina.js", { d: "privacidade" });
+  assert.strictEqual(r.status, 200);
+
+  r = await chamar("../api/produto.js", { slug: "redmi-note-17-256-8-1" });
+  assert.ok([200, 301].includes(r.status), "página de produto responde");
+
+  r = await chamar("../api/produtos.js");
+  assert.strictEqual(r.status, 200);
+  assert.strictEqual(JSON.parse(r.corpo).length, 2, "lista da vitrine sem o teclado");
+
+  r = await chamar("../api/ofertas.js");
+  assert.strictEqual(r.status, 200);
+
+  r = await chamar("../api/sitemap.js");
+  assert.strictEqual(r.status, 200);
+  assert.ok(r.corpo.includes("/produto/"), "sitemap com produtos");
+
+  // Banco fora do ar: nada de página vazia guardada no cache, sitemap 503
+  bancoFora = true;
+  const erro = console.error; console.error = () => {};
+  r = await chamar("../api/pagina.js");
+  assert.strictEqual(r.cab["cache-control"], "no-store");
+  r = await chamar("../api/pagina.js", { d: "celulares" });
+  assert.strictEqual(r.cab["cache-control"], "no-store");
+  r = await chamar("../api/sitemap.js");
+  assert.strictEqual(r.status, 503);
+  r = await chamar("../api/produto.js", { slug: "redmi-note-17-256-8-1" });
+  assert.strictEqual(r.status, 503);
+  r = await chamar("../api/ofertas.js");
+  assert.strictEqual(r.status, 503);
+  console.error = erro;
+
+  // Regra de departamento: a cópia do navegador bate com a do banco (privado.departamento_de)
+  const C = require("../js/catalogo.js");
+  for (const p of PRODUTOS) {
+    const { departamento, ...semColuna } = p;
+    assert.strictEqual(C.departamentoDe(semColuna), departamento, `departamento de ${p.nome}`);
+  }
+
+  console.log("api: todos os testes passaram");
+})().catch(e => { console.error(e); process.exit(1); });
