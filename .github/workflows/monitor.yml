@@ -1,0 +1,25 @@
+# Monitor do site (Agente Backend, 19/12/2026): a cada hora confere se a loja está no ar.
+# Se falhar duas vezes seguidas, a execução fica vermelha e o GitHub avisa por e-mail.
+name: Monitor do site
+on:
+  schedule: [{ cron: "17 * * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Página inicial, lista de produtos e sitemap
+        run: |
+          SITE=https://buenoassistenciatecnica.com.br
+          conferir() {
+            curl -fsS -m 20 "$SITE/" | grep -q "Bueno" || return 1
+            curl -fsS -m 20 "$SITE/api/produtos" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const l=JSON.parse(s);if(!Array.isArray(l)||l.length<1)process.exit(1)})' || return 1
+            curl -fsS -m 20 -o /dev/null "$SITE/sitemap.xml" || return 1
+          }
+          conferir && exit 0
+          echo "Primeira tentativa falhou; tentando de novo em 60 s"
+          sleep 60
+          conferir || { echo "::error::O site ou a lista de produtos não respondeu"; exit 1; }

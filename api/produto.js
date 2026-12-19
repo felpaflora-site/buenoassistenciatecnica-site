@@ -73,7 +73,7 @@ ${topo}
 ${corpo}
   </main>
 ${rodape}
-  <script src="/js/catalogo.js?v=02824b8e"></script>
+  <script src="/js/catalogo.js?v=f21847d1"></script>
   <script src="/js/cartoes.js?v=682662f0"></script>
   <script src="/js/pagina-produto.js?v=4ddb0b21"></script>
 </body>

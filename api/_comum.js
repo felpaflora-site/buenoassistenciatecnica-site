@@ -95,4 +95,9 @@ function cacheCurto(res) {
   res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300, stale-while-revalidate=86400");
 }
 
-module.exports = { C, partesDoSite, lerIndex, comDataDeHoje, urlAbsoluta, produtosAtivos, produtosBrutos, esc, jsonSeguro, moeda, cacheCurto, SUPABASE_URL, SUPABASE_CHAVE_PUBLICA };
+// Página montada sem os produtos (banco fora do ar): não guardar no CDN, para a próxima visita já tentar de novo
+function semCache(res) {
+  res.setHeader("Cache-Control", "no-store");
+}
+
+module.exports = { semCache, C, partesDoSite, lerIndex, comDataDeHoje, urlAbsoluta, produtosAtivos, produtosBrutos, esc, jsonSeguro, moeda, cacheCurto, SUPABASE_URL, SUPABASE_CHAVE_PUBLICA };

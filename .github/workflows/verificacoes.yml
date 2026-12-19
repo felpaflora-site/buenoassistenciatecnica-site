@@ -14,6 +14,8 @@ jobs:
       - run: npm ci
       - name: Sintaxe dos scripts
         run: for f in js/*.js api/*.js; do node --check "$f"; done
+      - name: Rotas do servidor (api/) com banco simulado
+        run: node testes/api.test.js
       - name: Versões (?v=) dos CSS/JS em dia (eles ficam 1 ano no cache do navegador)
         run: node scripts/versao.mjs --verificar
       - name: CSS compilado atualizado
