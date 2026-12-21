@@ -1,7 +1,11 @@
 {
  "65": {
-  "de": "https://static2.realme.net/images/realme-c75-5g-global/1749634946939b699f3e5240c4cdca00375d3c10a4d05.webp",
-  "foto": null,
-  "galeria": []
+  "de": "https://fdn2.gsmarena.com/vv/bigpic/realme-c75-5g.jpg",
+  "foto": "/imagens/produtos/bad85a228063.webp",
+  "galeria": [
+   "/imagens/produtos/galeria/realme-c75-5g-1.webp",
+   "/imagens/produtos/galeria/realme-c75-5g-2.webp",
+   "/imagens/produtos/galeria/realme-c75-5g-3.webp"
+  ]
  }
 }
