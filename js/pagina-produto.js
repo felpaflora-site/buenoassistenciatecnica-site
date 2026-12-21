@@ -79,7 +79,7 @@
     carregar().then(function () {
       if (input.value.trim() !== termo) return;
       var deps = C.DEPARTAMENTOS.filter(function (d) { return C.palavrasBusca(termo).every(function (w) { return C.bate(C.semAcento(d.nome + " " + d.busca), w); }); });
-      var grupos = K.agrupar(K.buscar(produtos, termo).itens).slice(0, 6);
+      var grupos = K.agrupar(K.buscar(produtos, termo).itens).sort(function (a, b) { return a.esgotado - b.esgotado; }).slice(0, 6); // esgotados no fim
       if (!grupos.length && !deps.length) { caixa.classList.add("hidden"); return; }
       caixa.innerHTML = K.sugestoesHTML(termo, deps, grupos);
       caixa.classList.remove("hidden");

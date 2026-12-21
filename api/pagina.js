@@ -106,10 +106,15 @@ module.exports = async (req, res) => {
   const nomeMarca = marca ? C.nomeMarca(marca) : "";
   const h1 = marca ? `${dep.nome} ${nomeMarca}` : dep.nome;
   const titulo = `${marca ? `${dep.nome} ${nomeMarca} em Goiânia` : dep.titulo} | Bueno Assistência Técnica`;
+  // Modelos à venda (com preço e em estoque) para o texto do Google
+  const disponiveis = grupos ? grupos.filter(g => !g.esgotado).length : 0;
   const termo = dep.termo ? dep.termo.charAt(0).toUpperCase() + dep.termo.slice(1) : "";
   const descricao = dep.promocao
     ? `Baixou de preço na Bueno: ${qtd === 1 ? "1 produto que baixou" : qtd ? `${qtd} produtos que baixaram` : "produtos que baixaram"} de preço, com o valor antigo riscado. Pix ou cartão em até 12x e entrega grátis em Goiânia e região.`
-    : `${termo && !marca ? `${termo} em Goiânia: ${h1.toLowerCase()}` : `${h1} em Goiânia`}${qtd ? ` (${qtd} ${qtd === 1 ? "opção" : "opções"})` : ""}, com fotos, versões e valores. Entrega grátis em até 1 dia útil após o pagamento. Pix ou cartão em até 12x.`;
+    : !disponiveis && qtd
+      // Tudo esgotado: não promete preço nem valores (Google corta perto de 160 caracteres)
+      ? `${h1} em Goiânia: no momento estão esgotados. Toque em Avise-me e a gente te chama no WhatsApp quando chegar.`
+      : `${termo && !marca ? termo : h1} em Goiânia${disponiveis ? `: ${disponiveis} ${disponiveis === 1 ? "opção" : "opções"} com fotos e preço` : ""}. Entrega grátis em até 1 dia útil após o pagamento e Pix ou cartão em 12x.`;
   // Abertura conforme os produtos de agora: departamento todo esgotado ou, nos smartwatches, só as marcas com preço
   const intro = C.introDepartamento(dep, lista ? lista.map(K.preparar) : null, marca);
   const url = C.SITE + C.urlDepartamento(dep.id, marca);

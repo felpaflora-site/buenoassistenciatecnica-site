@@ -16,23 +16,23 @@
   // Regra do dono (19/12/2026): nenhum texto promete produto "novo" ou "lacrado"; a condição é confirmada no WhatsApp.
   const BENEFICIO = "Pix ou cartão em até 12x e entrega grátis em Goiânia e região em até 1 dia útil após o pagamento";
   const DEPARTAMENTOS = [
-    { id: "promocao-do-dia", nome: "Baixou de preço", promocao: true, titulo: "Baixou de preço: celulares e eletrônicos em Goiânia",
+    { id: "promocao-do-dia", nome: "Baixou de preço", promocao: true, titulo: "Baixou de preço em Goiânia",
       busca: "promocao promocoes oferta ofertas desconto barato barata preco baixo baixou",
       termo: "produto que baixou de preço",
       intro: `Produtos que baixaram de preço na última atualização da nossa tabela. O valor antigo aparece riscado ao lado do novo. ${BENEFICIO}.` },
-    { id: "celulares", nome: "Celulares", titulo: "Celular bom e barato em Goiânia com entrega grátis", busca: "celular celulares smartphone telefone barato custo beneficio preco",
+    { id: "celulares", nome: "Celulares", titulo: "Celular bom e barato em Goiânia", busca: "celular celulares smartphone telefone barato custo beneficio preco",
       termo: "celular bom e barato", esgotados: "os celulares estão esgotados",
       intro: `Celular bom e barato, com custo-benefício de verdade: Xiaomi, POCO, Realme, Samsung, Motorola, iPhone e outras marcas. ${BENEFICIO}.` },
-    { id: "tablets", nome: "Tablets", titulo: "Tablet bom e barato em Goiânia com entrega grátis", busca: "tablet tablets pad barato custo beneficio preco",
+    { id: "tablets", nome: "Tablets", titulo: "Tablet bom e barato em Goiânia", busca: "tablet tablets pad barato custo beneficio preco",
       termo: "tablet bom e barato", esgotados: "os tablets estão esgotados",
       intro: `Tablets Samsung e Xiaomi com bom custo-benefício para estudo, trabalho e lazer. ${BENEFICIO}.` },
-    { id: "notebooks", nome: "Notebooks", titulo: "Notebook bom e barato em Goiânia com entrega grátis", busca: "notebook notebooks laptop computador pc barato custo beneficio preco",
+    { id: "notebooks", nome: "Notebooks", titulo: "Notebook ASUS em Goiânia", busca: "notebook notebooks laptop computador pc barato custo beneficio preco",
       termo: "notebook com bom custo-benefício", esgotados: "os notebooks estão esgotados",
       intro: `Notebooks ASUS com bom custo-benefício para estudo, trabalho e jogos, com atendimento de quem faz assistência técnica. ${BENEFICIO}.` },
-    { id: "caixas-de-som", nome: "Caixas de som", titulo: "Caixa de som JBL em Goiânia: Boombox e PartyBox com bom preço", busca: "caixa caixas som boombox bombox partybox jbl audio barata preco",
+    { id: "caixas-de-som", nome: "Caixas de som", titulo: "Caixa de som JBL em Goiânia", busca: "caixa caixas som boombox bombox partybox jbl audio barata preco",
       termo: "caixa de som JBL com bom preço", esgotados: "as caixas de som estão esgotadas",
       intro: `Caixas de som JBL Boombox e PartyBox com bom preço. ${BENEFICIO}.` },
-    { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatch bom e barato em Goiânia com entrega grátis", busca: "smartwatch smartwatches relogio relogios watch pulseira band barato preco",
+    { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatch barato em Goiânia", busca: "smartwatch smartwatches relogio relogios watch pulseira band barato preco",
       termo: "smartwatch bom e barato", esgotados: "os smartwatches estão esgotados", marcasComPreco: true,
       intro: `Smartwatch bom e barato ou top de linha: Apple Watch, Amazfit, Garmin, Huawei e Xiaomi. ${BENEFICIO}.` }
   ];

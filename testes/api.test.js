@@ -7,6 +7,7 @@ process.chdir(path.join(__dirname, ".."));
 const PRODUTOS = [
   { id: 1, categoria: "xiaomi", tipo: "celular", departamento: "celulares", nome: "Redmi Note 17 (256/8)", info: "256 GB • Tela 6,7\"", preco_venda: 1500, preco_anterior: null, promocao_ate: null, em_estoque: true, mais_vendido: 1, foto: "/imagens/produtos/aaaaaaaaaaaa.webp", fotos: [], ordem: 10, alterado_em: "2026-12-18T12:00:00Z" },
   { id: 2, categoria: "tablets", tipo: "celular", departamento: "tablets", nome: "Tablet Xiaomi Pad 2 128GB", info: "128 GB", preco_venda: null, preco_anterior: null, promocao_ate: null, em_estoque: false, mais_vendido: null, foto: "/imagens/produtos/bbbbbbbbbbbb.webp", fotos: [], ordem: 20, alterado_em: "2026-12-18T12:00:00Z" },
+  { id: 4, categoria: "xiaomi", tipo: "celular", departamento: "celulares", nome: "Redmi 15C 128GB + 4GB RAM", info: "128GB", preco_venda: null, preco_anterior: null, promocao_ate: null, em_estoque: false, mais_vendido: null, foto: "/imagens/produtos/dddddddddddd.webp", fotos: [], ordem: 40, alterado_em: "2026-12-18T12:00:00Z" },
   { id: 3, categoria: "teclado", tipo: "teclado", departamento: null, nome: "LG B220 3G", info: "", preco_venda: 200, preco_anterior: null, promocao_ate: null, em_estoque: true, mais_vendido: null, foto: "/imagens/produtos/cccccccccccc.webp", fotos: [], ordem: 30, alterado_em: "2026-12-18T12:00:00Z" }
 ];
 
@@ -49,10 +50,13 @@ function chamar(arquivo, query = {}) {
 
   r = await chamar("../api/produto.js", { slug: "redmi-note-17-256-8-1" });
   assert.ok([200, 301].includes(r.status), "página de produto responde");
+  r = await chamar("../api/produto.js", { slug: r.cab.location ? r.cab.location.replace("/produto/", "") : "redmi-note-17-256-8-1" });
+  assert.strictEqual(r.status, 200);
+  assert.ok(!r.corpo.includes("Redmi 15C"), "página de produto não indica produto esgotado (dono, 21/12/2026)");
 
   r = await chamar("../api/produtos.js");
   assert.strictEqual(r.status, 200);
-  assert.strictEqual(JSON.parse(r.corpo).length, 2, "lista da vitrine sem o teclado");
+  assert.strictEqual(JSON.parse(r.corpo).length, 3, "lista da vitrine sem o teclado");
 
   r = await chamar("../api/ofertas.js");
   assert.strictEqual(r.status, 200);
