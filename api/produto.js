@@ -42,7 +42,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
-  <link rel="stylesheet" href="/css/estilos.css?v=3578ca82">
+  <link rel="stylesheet" href="/css/estilos.css?v=947ba93a">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/rastreamento.js?v=b25bed55" defer></script>
   ${fotoLocal ? `<link rel="preload" as="image" href="${esc(fotoLocal)}"${srcsetPrincipal ? ` imagesrcset="${esc(srcsetPrincipal)}" imagesizes="${TAMANHOS_PRINCIPAL}"` : ""} fetchpriority="high" referrerpolicy="no-referrer">` : ""}
@@ -55,6 +55,8 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
     .flutuante-seguro { bottom: calc(1.25rem + env(safe-area-inset-bottom) + var(--aviso-altura, 0px)); right: calc(1.25rem + env(safe-area-inset-right)); }
     .rodape-seguro { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
     .barra-seguro { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+    /* Enquanto o aviso de cookies está aberto, a barra "Pedir" sobe e fica acima dele (não some no celular) */
+    div.barra-seguro { bottom: var(--aviso-altura, 0px); }
     /* Na página de produto, no celular, a barra fixa já tem o botão do WhatsApp */
     @media (max-width: 639px) { .flutuante-seguro { display: none; } }
     [data-esmaecer].tem-mais { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
@@ -73,9 +75,9 @@ ${topo}
 ${corpo}
   </main>
 ${rodape}
-  <script src="/js/catalogo.js?v=c2f5ff6a"></script>
-  <script src="/js/cartoes.js?v=ec33d922"></script>
-  <script src="/js/pagina-produto.js?v=cd1b37fe"></script>
+  <script src="/js/catalogo.js?v=e67e6cb5"></script>
+  <script src="/js/cartoes.js?v=0a557f54"></script>
+  <script src="/js/pagina-produto.js?v=1913f65a"></script>
 </body>
 </html>`;
 }
@@ -132,10 +134,12 @@ module.exports = async (req, res) => {
   const disponivel = !esgotado;
   const fotos = [p.foto, ...(Array.isArray(p.fotos) ? p.fotos : [])].filter((u, i, a) => u && a.indexOf(u) === i).slice(0, 6);
   const parcelas = !acessorioDep(p) && p.preco ? C.parcelamento(p.preco) : null;
-  const variantes = todos.filter(x => x.dep === p.dep && C.semAcento(x.modelo) === C.semAcento(p.modelo))
+  // Dono (21/12/2026): a página de produto não indica produtos esgotados (nem em "Veja também", nem nas versões).
+  const vende = x => x.em_estoque !== false && !!x.preco;
+  const variantes = todos.filter(x => x.dep === p.dep && C.semAcento(x.modelo) === C.semAcento(p.modelo) && (x.id === p.id || vende(x)))
     .sort((a, b) => (a.preco === null) - (b.preco === null) || (a.preco || 0) - (b.preco || 0));
   const caracteristicas = String(p.info || "").split("•").map(t => t.trim()).filter(Boolean);
-  const relacionados = todos.filter(x => x.dep === p.dep && C.semAcento(x.modelo) !== C.semAcento(p.modelo))
+  const relacionados = todos.filter(x => x.dep === p.dep && vende(x) && C.semAcento(x.modelo) !== C.semAcento(p.modelo))
     .map(x => ({ x, pontos: (x.marca === p.marca ? 0 : 1) * 100000 + (p.preco && x.preco ? Math.abs(x.preco - p.preco) : 50000) }))
     .sort((a, b) => a.pontos - b.pontos).slice(0, 4).map(o => o.x);
 
@@ -176,7 +180,7 @@ module.exports = async (req, res) => {
   const corpo = `
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-4 space-y-4">
       <nav aria-label="Você está em" class="text-xs text-slate-600 flex flex-wrap items-center gap-x-1.5">
-        ${trilha.map((t, i) => i < trilha.length - 1 ? `<a href="${esc(t.url.replace(C.SITE, ""))}" class="underline hover:text-[#0055a5] inline-flex items-center min-h-[32px]">${esc(t.nome)}</a><span aria-hidden="true">›</span>` : `<span aria-current="page" class="text-slate-700">${esc(t.nome)}</span>`).join("")}
+        ${trilha.map((t, i) => i < trilha.length - 1 ? `<a href="${esc(t.url.replace(C.SITE, ""))}" class="underline hover:text-[#0055a5] inline-flex items-center min-h-[44px]">${esc(t.nome)}</a><span aria-hidden="true">›</span>` : `<span aria-current="page" class="text-slate-700">${esc(t.nome)}</span>`).join("")}
       </nav>
       <a id="voltarResultados" href="${esc(C.urlDepartamento(dep.id))}" class="inline-flex items-center min-h-[44px] text-sm font-semibold text-[#0055a5] hover:underline">← Voltar aos resultados</a>
 
@@ -199,7 +203,7 @@ module.exports = async (req, res) => {
             ${promocao ? `<p class="flex flex-wrap items-center gap-2 mb-1"><span class="bg-[#0055a5] text-white text-xs font-extrabold px-2 py-1 rounded">Baixou de preço</span><span class="text-sm text-slate-500">De <s>${esc(precoAntes)}</s> por</span></p>` : ""}
             ${esgotado ? `<p class="text-2xl font-extrabold text-slate-700">Esgotado</p><p class="text-sm text-slate-600 mt-1">Toque em <strong>Avise-me</strong> e a gente te chama no WhatsApp quando chegar.</p>`
               : p.preco ? `${precoGrande(p.preco)}<p class="text-sm text-slate-700 mt-1">${acessorio ? "Preço fixo." : parcelas
-                  ? `ou <strong>${parcelas.n}x de ${esc(moeda(parcelas.parcela))}</strong> no cartão (total ${esc(moeda(parcelas.total))}, com ${String(parcelas.taxa).replace(".", ",")}% de juros da maquininha).`
+                  ? `ou <strong>${parcelas.n}x de ${esc(moeda(parcelas.parcela))}</strong> no cartão (total ${esc(moeda(parcelas.total))}, : acréscimo de ${String(parcelas.taxa).replace(".", ",")}% da maquininha no parcelamento).`
                   : `Pix ou cartão em até ${C.MAX_PARCELAS}x, com os juros da maquininha (valor da parcela e total informados antes de fechar).`}</p>
                 <p class="text-xs text-slate-600 mt-1" data-hoje>${esc(K.precoDoDiaTexto(K.situacaoLoja()))}</p>`
               : `<p class="text-2xl font-extrabold text-slate-700">Esgotado</p>`}
@@ -262,7 +266,7 @@ module.exports = async (req, res) => {
         <h2 class="text-lg font-extrabold mb-3">${esc(p.nome)} em Goiânia</h2>
         <p class="text-sm text-slate-700 leading-relaxed">${esgotado
           ? `O <strong>${esc(p.nome)}</strong> está esgotado no momento. Toque em Avise-me para saber quando chegar.`
-          : `O <strong>${esc(p.nome)}</strong> custa <strong>${esc(precoTexto)}</strong> hoje${acessorio ? " (preço fixo)" : ""}, no Pix ou no cartão em até ${C.MAX_PARCELAS}x. A Bueno entrega grátis em Goiânia e região em até 1 dia útil após o pagamento.`}${cpo ? " É um iPhone CPO, recondicionado certificado." : ""}</p>
+          : `O <strong>${esc(p.nome)}</strong> custa <strong>${esc(precoTexto)}</strong> ${K.situacaoLoja().semAtualizacao ? "no preço de sábado" : "hoje"}${acessorio ? " (preço fixo)" : ""}, no Pix ou no cartão em até ${C.MAX_PARCELAS}x. A Bueno entrega grátis em Goiânia e região em até 1 dia útil após o pagamento.`}${cpo ? " É um iPhone CPO, recondicionado certificado." : ""}</p>
         <h3 class="text-base font-extrabold mt-5 mb-2">Perguntas frequentes</h3>
         <dl class="space-y-3 text-sm">
           ${cpo ? `          <div><dt class="font-semibold">O ${esc(p.nome)} é novo?</dt><dd class="text-slate-600">Não. É um iPhone CPO, original Apple, recondicionado e certificado. A condição de cada aparelho é confirmada no WhatsApp antes do pagamento.</dd></div>` : ""}

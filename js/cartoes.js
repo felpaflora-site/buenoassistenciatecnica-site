@@ -118,10 +118,10 @@
       : `<span class="block h-4 text-[11px] text-slate-600 ${g.variosPrecos ? "" : "invisible"}">a partir de</span>`;
     // Valor da parcela só na página do produto, onde aparece junto com o total e os juros (Decreto 5.903/2006)
     const preco = g.esgotado
-      ? `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span><span class="block min-h-4 text-[10px] leading-tight text-slate-600">Toque em Avise-me para saber quando chegar</span>`
+      ? `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span><span class="block min-h-4 text-xs leading-tight text-slate-600">Avise-me quando chegar</span>`
       : g.menorPreco !== null
-        ? `${linhaAntes}<span class="block h-7">${precoHTML(g.menorPreco)}</span><span class="block h-4 text-[10px] text-slate-600 truncate">${p.dep === "acessorios" ? "Preço fixo" : "Pix ou cartão em até 12x"}</span>`
-        : `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span><span class="block min-h-4 text-[10px] leading-tight text-slate-600">Toque em Avise-me para saber quando chegar</span>`;
+        ? `${linhaAntes}<span class="block h-7">${precoHTML(g.menorPreco)}</span><span class="block h-4 text-xs leading-4 text-slate-600 truncate">${p.dep === "acessorios" ? "Preço fixo" : "Pix ou cartão em até 12x"}</span>`
+        : `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span><span class="block min-h-4 text-xs leading-tight text-slate-600">Avise-me quando chegar</span>`;
     const acao = g.esgotado
       ? `<a href="${esc(C.linkAviseMe(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_AVISE}">Avise-me</span></a>`
       : varias && p.id
@@ -136,9 +136,9 @@
         <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true" class="relative block w-full aspect-square shrink-0 bg-white border-b border-slate-100 isolate overflow-hidden">
           ${fotoHTML(p, `absolute inset-0 w-full h-full p-4 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : "group-hover:scale-105"}`, primeira ? "alta" : indice < 2 ? "normal" : "")}
           ${segunda}
-          ${g.esgotado ? `<span class="absolute top-0 right-0 bg-slate-700 text-white text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-bl-lg">Esgotado</span>`
-            : promo ? `<span class="absolute bottom-0 left-0 bg-[#0055a5] text-white text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-tr-lg">Baixou de preço</span>` : ""}
-          ${g.maisVendido < 99 && !g.esgotado ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#003a73] text-[10px] sm:text-[11px] font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais procurado</span>` : ""}
+          ${g.esgotado ? `<span class="absolute top-0 right-0 bg-slate-700 text-white text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-bl-lg">Esgotado</span>`
+            : promo ? `<span class="absolute bottom-0 left-0 bg-[#0055a5] text-white text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-tr-lg">Baixou de preço</span>` : ""}
+          ${g.maisVendido < 99 && !g.esgotado ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#003a73] text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais procurado</span>` : ""}
         </a>
         <div class="flex flex-col flex-grow p-3 gap-1.5">
           <span class="block h-4 text-[11px] font-semibold uppercase tracking-wide text-slate-600 truncate">${esc(C.nomeMarca(p.marca))}</span>
@@ -166,6 +166,7 @@
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <a href="${C.urlDepartamento(dep.id)}" data-rota class="hidden sm:inline-flex items-center min-h-[44px] px-3 text-sm font-bold text-[#0055a5] hover:underline">Ver todos</a>
+            <button type="button" data-pausar="${id}" aria-pressed="false" aria-label="Pausar o carrossel de ${esc(dep.nome)}" class="hidden w-11 h-11 rounded-full border border-slate-300 bg-white text-base font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer"><span aria-hidden="true">⏸</span></button>
             <button type="button" data-rolar="${id}" data-dir="-1" aria-label="Ver ${esc(dep.nome)} anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">‹</button>
             <button type="button" data-rolar="${id}" data-dir="1" aria-label="Ver mais ${esc(dep.nome)}" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">›</button>
           </div>
@@ -265,12 +266,12 @@
   // Aviso dos preços na faixa do topo e na página do produto
   function avisoPrecosHTML(s) {
     return s.semAtualizacao
-      ? `📅 <strong>Preços de sábado, ${s.dataSabado}</strong> • os valores serão atualizados na segunda`
+      ? `📅 <strong>Preços de sábado, ${s.dataSabado}</strong> • vale para pedidos feitos até a atualização de segunda`
       : `📅 <strong>Preços de hoje, ${s.hoje}</strong> • atendimento pelo WhatsApp`;
   }
   function precoDoDiaTexto(s) {
     return s.semAtualizacao
-      ? `Preço de sábado, ${s.dataSabado}. Os valores serão atualizados na segunda.`
+      ? `Preço de sábado, ${s.dataSabado}. Vale para pedidos feitos até a atualização de segunda.`
       : `Preço de hoje, ${s.hoje}.`;
   }
   // No navegador: confere o horário ao abrir e a cada minuto (a página pode ter vindo do CDN ou ficar aberta)
@@ -303,16 +304,29 @@
     (raizEl || document).querySelectorAll("[data-auto]").forEach(faixa => {
       if (faixa.dataset.autoAtivo) return;
       faixa.dataset.autoAtivo = "1";
-      let pausadoAte = 0, visivel = false;
+      let pausadoAte = 0, visivel = false, parado = false;
       const pausar = ms => { pausadoAte = Date.now() + ms; };
-      ["pointerenter", "touchstart", "focusin", "wheel"].forEach(ev => faixa.addEventListener(ev, () => pausar(8000), { passive: true }));
-      faixa.addEventListener("pointerleave", () => pausar(2500));
+      // Botão Pausar/Continuar (WCAG 2.2.2): tocar numa seta ou num cartão também para até a pessoa tocar em "Continuar"
       const secao = faixa.closest("section");
-      if (secao) secao.addEventListener("click", e => { if (e.target.closest("[data-rolar]")) pausar(10000); });
+      const botao = secao && secao.querySelector(`[data-pausar="${faixa.id}"]`);
+      const nomeDep = botao ? botao.getAttribute("aria-label").replace("Pausar o carrossel de ", "") : "";
+      const marcar = v => {
+        parado = v;
+        if (!botao) return;
+        botao.setAttribute("aria-pressed", v ? "true" : "false");
+        botao.setAttribute("aria-label", `${v ? "Continuar" : "Pausar"} o carrossel de ${nomeDep}`);
+        botao.firstElementChild.textContent = v ? "▶" : "⏸";
+      };
+      if (botao) { botao.classList.remove("hidden"); botao.addEventListener("click", () => marcar(!parado)); }
+      ["pointerenter", "focusin", "wheel"].forEach(ev => faixa.addEventListener(ev, () => pausar(8000), { passive: true }));
+      faixa.addEventListener("touchstart", () => pausar(8000), { passive: true });
+      faixa.addEventListener("click", () => marcar(true)); // toque num cartão (rolar a página não conta)
+      faixa.addEventListener("pointerleave", () => pausar(2500));
+      if (secao) secao.addEventListener("click", e => { if (e.target.closest("[data-rolar]")) marcar(true); });
       if ("IntersectionObserver" in window) new IntersectionObserver(es => { visivel = es[0].isIntersecting; }, { threshold: 0.4 }).observe(faixa);
       const passo = () => {
         if (!document.body.contains(faixa)) { clearInterval(timer); return; }
-        if (!visivel || document.hidden || Date.now() < pausadoAte) return;
+        if (parado || !visivel || document.hidden || Date.now() < pausadoAte) return;
         const cartao = faixa.firstElementChild;
         const largura = cartao ? cartao.getBoundingClientRect().width + 12 : faixa.clientWidth * 0.5;
         const fim = faixa.scrollLeft + faixa.clientWidth >= faixa.scrollWidth - 8;

@@ -152,8 +152,8 @@
     } else introDepartamento.textContent = "";
     introDepartamento.classList.toggle("hidden", !(dep && !estado.q));
 
-    const passos = [`<a href="/" data-rota class="underline hover:text-[#0055a5]">Início</a>`];
-    if (dep) passos.push(marca ? `<a href="${C.urlDepartamento(dep.id)}" data-rota class="underline hover:text-[#0055a5]">${esc(dep.nome)}</a>` : `<span aria-current="page">${esc(dep.nome)}</span>`);
+    const passos = [`<a href="/" data-rota class="underline hover:text-[#0055a5] inline-flex items-center min-h-[44px]">Início</a>`];
+    if (dep) passos.push(marca ? `<a href="${C.urlDepartamento(dep.id)}" data-rota class="underline hover:text-[#0055a5] inline-flex items-center min-h-[44px]">${esc(dep.nome)}</a>` : `<span aria-current="page">${esc(dep.nome)}</span>`);
     if (dep && marca) passos.push(`<span aria-current="page">${esc(marca)}</span>`);
     trilha.innerHTML = passos.join(` <span aria-hidden="true">›</span> `);
     trilha.classList.toggle("hidden", !dep);
@@ -290,7 +290,7 @@
           <h3 class="text-sm font-bold leading-snug">${esc(o.titulo)}</h3>
           <p class="text-[11px] text-slate-600 leading-snug">${esc(item.info)}</p>
           <div class="mt-auto pt-1">
-            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span><span class="block text-[10px] text-slate-600">Pix ou cartão parcelado</span>` : `<span class="block text-base font-bold text-slate-600">Esgotado</span>`}
+            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span><span class="block text-xs text-slate-600">Pix ou cartão parcelado</span>` : `<span class="block text-base font-bold text-slate-600">Esgotado</span>`}
           </div>
           ${preco !== null
             ? `<a href="${esc(C.linkWhatsApp(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="block pt-1"><span class="${K.BOTAO_PEDIR}">${WA_SVG}<span>Pedir</span></span></a>`
@@ -310,6 +310,7 @@
           <span class="block text-xs text-slate-500">Só hoje, ${hoje} • ${ofertas.length} ${ofertas.length === 1 ? "oferta" : "ofertas"}</span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
+          <button type="button" data-pausar="carrossel-ofertas" aria-pressed="false" aria-label="Pausar o carrossel de ofertas" class="hidden w-11 h-11 rounded-full border border-slate-300 bg-white text-base font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer"><span aria-hidden="true">⏸</span></button>
           <button type="button" data-rolar="carrossel-ofertas" data-dir="-1" aria-label="Ofertas anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">‹</button>
           <button type="button" data-rolar="carrossel-ofertas" data-dir="1" aria-label="Mais ofertas" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">›</button>
         </div>
@@ -356,7 +357,7 @@
   // ---------- Formulário "Não achou o que procura?" ----------
   // Versão do texto de autorização (caixinha do formulário em modelo.html). Mudou o texto? Troque a versão:
   // o banco guarda a versão, a data e a hora do consentimento junto com o contato (LGPD, art. 8º).
-  const VERSAO_CONSENTIMENTO = "contato-v1";
+  const VERSAO_CONSENTIMENTO = "contato-v2"; // v2 (21/12/2026): a caixa passou a citar "nome, WhatsApp e mensagem"
   // WhatsApp: formata enquanto digita, aceita com ou sem traço e avisa perto do campo quando falta o DDD
   const campoTelefone = $("contatoTelefone"), erroTelefone = $("contatoTelefoneErro");
   function soDigitos(v) { let d = String(v).replace(/\D/g, ""); if (d.startsWith("55") && d.length > 11) d = d.slice(2); return d.slice(0, 11); }
@@ -383,17 +384,29 @@
     if (d && !telefoneValido(d)) mostrarErroTelefone(d.length < 10 ? "Confira o número: coloque o DDD e o número, ex.: (62) 98470-2051." : "Esse número tem dígitos a mais. Use o DDD e o número, ex.: (62) 98470-2051.");
   });
 
+  $("contatoNome").addEventListener("input", e => { if (e.target.value.trim()) { $("contatoNomeErro").classList.add("hidden"); e.target.setAttribute("aria-invalid", "false"); e.target.classList.remove("border-red-600"); } });
+  $("contatoConsentimento").addEventListener("change", e => { if (e.target.checked) { $("contatoConsentimentoErro").classList.add("hidden"); e.target.setAttribute("aria-invalid", "false"); } });
+
   document.getElementById("formContato").addEventListener("submit", async e => {
     e.preventDefault();
     const status = $("contatoStatus");
     const botao = e.target.querySelector("button[type=submit]");
     const nome = $("contatoNome").value.trim(), digitos = soDigitos(campoTelefone.value), mensagem = $("contatoMensagem").value.trim();
     const mostrar = (txt, ok) => { status.textContent = txt; status.className = "text-sm font-semibold " + (ok ? "text-[#007600]" : "text-red-700"); };
-    if (!telefoneValido(digitos)) {
-      mostrarErroTelefone("Confira o número: coloque o DDD e o número, ex.: (62) 98470-2051.");
-      campoTelefone.focus();
-      return;
-    }
+    // Avisos em português perto do campo (o balão do navegador some sozinho e muda de aparelho para aparelho)
+    const campoNome = $("contatoNome"), erroNome = $("contatoNomeErro");
+    const caixa = $("contatoConsentimento"), erroCaixa = $("contatoConsentimentoErro");
+    const avisar = (campo, erroEl, msg) => {
+      erroEl.textContent = msg || ""; erroEl.classList.toggle("hidden", !msg);
+      campo.setAttribute("aria-invalid", msg ? "true" : "false");
+    };
+    avisar(campoNome, erroNome, nome ? "" : "Escreva seu nome.");
+    if (!nome) campoNome.classList.add("border-red-600"); else campoNome.classList.remove("border-red-600");
+    if (!telefoneValido(digitos)) mostrarErroTelefone("Confira o número: coloque o DDD e o número, ex.: (62) 98470-2051.");
+    avisar(caixa, erroCaixa, caixa.checked ? "" : "Marque a autorização para podermos te chamar.");
+    if (!nome) { campoNome.focus(); return; }
+    if (!telefoneValido(digitos)) { campoTelefone.focus(); return; }
+    if (!caixa.checked) { caixa.focus(); return; }
     const telefone = formatarTelefone(digitos);
     botao.disabled = true;
     let erro = null;
@@ -416,7 +429,7 @@
     const termo = inputBusca.value.trim();
     if (termo.length < 2) { sugestoes.classList.add("hidden"); return; }
     const deps = C.DEPARTAMENTOS.filter(d => C.palavrasBusca(termo).every(w => C.bate(C.semAcento(d.nome + " " + d.busca), w)));
-    const grupos = agrupar(buscar(produtos, termo).itens).slice(0, 6);
+    const grupos = agrupar(buscar(produtos, termo).itens).sort((a, b) => a.esgotado - b.esgotado).slice(0, 6); // esgotados no fim (dono, 21/12/2026)
     if (!grupos.length && !deps.length) { sugestoes.classList.add("hidden"); return; }
     sugestoes.innerHTML = K.sugestoesHTML(termo, deps, grupos);
     sugestoes.classList.remove("hidden");
