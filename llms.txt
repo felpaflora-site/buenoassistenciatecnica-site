@@ -1,0 +1,27 @@
+# Bueno Assistência Técnica
+
+> Loja e assistência técnica em Goiânia (GO). Vende celulares, tablets, notebooks, caixas de som e smartwatches, e faz conserto de celulares, notebooks e computadores. Entrega grátis em Goiânia e região em até 1 dia útil após o pagamento. Não há retirada na loja.
+
+## Páginas principais
+
+- [Início](https://buenoassistenciatecnica.com.br/): produtos organizados por categoria, com preços de hoje.
+- [Celulares](https://buenoassistenciatecnica.com.br/celulares): celulares à venda, com preço e fotos.
+- [Tablets](https://buenoassistenciatecnica.com.br/tablets)
+- [Notebooks](https://buenoassistenciatecnica.com.br/notebooks)
+- [Caixas de som](https://buenoassistenciatecnica.com.br/caixas-de-som)
+- [Smartwatches](https://buenoassistenciatecnica.com.br/smartwatches)
+- [Mapa do site](https://buenoassistenciatecnica.com.br/sitemap.xml): lista de todas as páginas de produtos.
+
+## Políticas
+
+- [Política de Privacidade](https://buenoassistenciatecnica.com.br/privacidade): dados pessoais, cookies e direitos (LGPD).
+- [Termos de Uso](https://buenoassistenciatecnica.com.br/termos): compra, pagamento, entrega, arrependimento de 7 dias, garantia legal de 90 dias e trocas.
+
+## Compra e contato
+
+- A compra é feita pelo WhatsApp: https://wa.me/5562984702051
+- Pagamento: Pix ou cartão de crédito em até 12x, com juros da maquininha.
+- Entrega: grátis em Goiânia e região, em até 1 dia útil após a confirmação do pagamento.
+- Atendimento: segunda a sexta, das 08h às 17h; sábado, das 08h às 14h.
+- Endereço: https://maps.app.goo.gl/jAVfUB8HrH359zQ89
+- Responsável pelo site: Vitor Hugo Bueno da Conceição.
