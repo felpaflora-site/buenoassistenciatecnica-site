@@ -495,8 +495,12 @@
     faixa.scrollBy({ left: Number(b.dataset.dir) * faixa.clientWidth * 0.85, behavior: reduzirMovimento.matches ? "auto" : "smooth" });
   });
   const topoFixo = $("inicio");
-  const medirTopo = () => document.documentElement.style.setProperty("--altura-topo", (topoFixo.offsetHeight + 8) + "px");
-  medirTopo(); window.addEventListener("resize", medirTopo);
+  const gravarTopo = altura => document.documentElement.style.setProperty("--altura-topo", (altura + 8) + "px");
+  const medirTopo = () => gravarTopo(topoFixo.offsetHeight);
+  // O ResizeObserver mede com o layout já pronto (sem reflow forçado na abertura) e sempre que o topo muda de altura;
+  // a gravação fica para o quadro seguinte, para não invalidar o layout no meio das outras medições
+  if ("ResizeObserver" in window) new ResizeObserver(() => { const altura = topoFixo.offsetHeight; requestAnimationFrame(() => gravarTopo(altura)); }).observe(topoFixo);
+  else { medirTopo(); window.addEventListener("resize", medirTopo); }
 
   // Botões com data-ir="topo" (rodapé) ou "catalogo"
   document.addEventListener("click", e => {

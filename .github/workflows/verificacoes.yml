@@ -16,16 +16,20 @@ jobs:
         run: for f in js/*.js api/*.js; do node --check "$f"; done
       - name: Rotas do servidor (api/) com banco simulado
         run: node testes/api.test.js
-      - name: Versões (?v=) dos CSS/JS em dia (eles ficam 1 ano no cache do navegador)
-        run: node scripts/versao.mjs --verificar
+      - name: js/min e versões (?v=) dos CSS/JS em dia (eles ficam 1 ano no cache do navegador)
+        run: |
+          npm run versao
+          [ -z "$(git status --porcelain js/min modelo.html api)" ] || (echo "Rode 'npm run versao' e inclua js/min, modelo.html e api/ no commit" && exit 1)
       - name: CSS compilado atualizado
         run: npm run css && git diff --exit-code css/estilos.css || (echo "Rode 'npm run css' e inclua css/estilos.css no commit" && exit 1)
-      - name: Toda foto WebP tem a versão de 400 px
+      - name: Toda foto WebP tem as versões de 260 e 400 px
         run: |
           falta=0
           for f in imagens/produtos/*.webp imagens/produtos/galeria/*.webp; do
             [ -e "$f" ] || continue
-            [ -e "imagens/produtos/400/${f#imagens/produtos/}" ] || { echo "Falta 400 px: $f"; falta=1; }
+            for t in 260 400; do
+              [ -e "imagens/produtos/$t/${f#imagens/produtos/}" ] || { echo "Falta $t px: $f"; falta=1; }
+            done
           done
           [ $falta = 0 ] || (echo "Rode 'npm install --no-save sharp && npm run fotos'" && exit 1)
       - name: Sem JavaScript dentro do HTML (a CSP bloqueia)

@@ -89,22 +89,24 @@
     return grupos.sort((a, b) => (a.esgotado - b.esgotado) || ((a.menorPreco === null) - (b.menorPreco === null)) || comparar(a, b));
   }
 
-  // srcset: o celular baixa a foto de 400 px; tela grande ou de alta densidade, a de 800 px
+  // srcset: o navegador escolhe entre 260, 400 e 800 px pelo tamanho da foto na tela e pela densidade
   const TAMANHOS_CARTAO = "(min-width: 1280px) 240px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw";
-  function tamanhos(u) {
+  // Carrosséis da inicial: cartão w-40 / sm:w-48 menos borda e p-4 da foto
+  const TAMANHOS_CARROSSEL = "(min-width: 640px) 158px, 126px";
+  function tamanhos(u, carrossel) {
     const ss = C.srcsetFoto(u);
-    return ss ? ` srcset="${esc(ss)}" sizes="${TAMANHOS_CARTAO}"` : "";
+    return ss ? ` srcset="${esc(ss)}" sizes="${carrossel ? TAMANHOS_CARROSSEL : TAMANHOS_CARTAO}"` : "";
   }
 
-  function fotoHTML(item, classes, prioridade) {
+  function fotoHTML(item, classes, prioridade, carrossel) {
     const carga = prioridade === "alta" ? 'loading="eager" fetchpriority="high"' : prioridade === "normal" ? 'loading="eager"' : 'loading="lazy"';
-    return `<img src="${esc(item.foto)}"${tamanhos(item.foto)} alt="${esc(item.nome)}" width="400" height="400" decoding="async" ${carga} referrerpolicy="no-referrer"
+    return `<img src="${esc(item.foto)}"${tamanhos(item.foto, carrossel)} alt="${esc(item.nome)}" width="400" height="400" decoding="async" ${carga} referrerpolicy="no-referrer"
       class="${classes} object-contain mix-blend-multiply transition duration-300">`;
   }
 
   // Cartão com tamanho padrão: cada parte tem altura fixa, então foto, nome, preço e botão
   // ficam sempre na mesma posição, em qualquer cartão e em qualquer tela.
-  function cardGrupo(g, indice, primeira, nivel = "h2") {
+  function cardGrupo(g, indice, primeira, nivel = "h2", carrossel = false) {
     const p = g.principal;
     const disponivel = g.variantes.some(estaDisponivel);
     const varias = g.variantes.length > 1;
@@ -125,16 +127,16 @@
     const acao = g.esgotado
       ? `<a href="${esc(C.linkAviseMe(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_AVISE}">Avise-me</span></a>`
       : varias && p.id
-        ? `<a href="${esc(p.url)}" class="block mt-auto pt-2"><span class="${BOTAO_PEDIR}">Ver ${g.variantes.length} versões</span></a>`
+        ? `<a href="${esc(p.url)}" class="block mt-auto pt-2"><span class="${BOTAO_PEDIR}">Ver ${g.variantes.length} versões<span class="sr-only"> de ${esc(g.modelo)}</span></span></a>`
         : `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_PEDIR}">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span></a>`;
     // Segunda foto aparece ao passar o mouse (computador), quando o produto tem galeria
     const segunda = p.fotos && p.fotos[1] && !g.esgotado
-      ? `<img src="${esc(p.fotos[1])}"${tamanhos(p.fotos[1])} alt="" width="400" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full p-4 object-contain mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-300">`
+      ? `<img src="${esc(p.fotos[1])}"${tamanhos(p.fotos[1], carrossel)} alt="" width="400" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full p-4 object-contain mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-300">`
       : "";
     return `
       <article class="group relative w-full h-full flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
         <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true" class="relative block w-full aspect-square shrink-0 bg-white border-b border-slate-100 isolate overflow-hidden">
-          ${fotoHTML(p, `absolute inset-0 w-full h-full p-4 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : "group-hover:scale-105"}`, primeira ? "alta" : indice < 2 ? "normal" : "")}
+          ${fotoHTML(p, `absolute inset-0 w-full h-full p-4 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : "group-hover:scale-105"}`, primeira ? "alta" : indice < 2 ? "normal" : "", carrossel)}
           ${segunda}
           ${g.esgotado ? `<span class="absolute top-0 right-0 bg-slate-700 text-white text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-bl-lg">Esgotado</span>`
             : promo ? `<span class="absolute bottom-0 left-0 bg-[#0055a5] text-white text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-tr-lg">Baixou de preço</span>` : ""}
@@ -172,7 +174,7 @@
           </div>
         </div>
         <div id="${id}" data-auto class="flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-smooth pb-1">
-          ${mostrar.map((g, i) => `<div class="snap-start shrink-0 w-40 sm:w-48 flex">${cardGrupo(g, posicao === 0 ? i : 99, posicao === 0 && i === 0, "h3")}</div>`).join("")}
+          ${mostrar.map((g, i) => `<div class="snap-start shrink-0 w-40 sm:w-48 flex">${cardGrupo(g, posicao === 0 ? i : 99, posicao === 0 && i === 0, "h3", true)}</div>`).join("")}
           <a href="${C.urlDepartamento(dep.id)}" data-rota class="snap-start shrink-0 w-40 sm:w-48 min-h-[44px] flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-300 text-[#0055a5] font-bold hover:border-[#0055a5] hover:bg-[#f5f9fd]">
             <span class="text-3xl" aria-hidden="true">→</span><span>${grupos.length > 1 ? `Ver todos os ${grupos.length}<br>${esc(dep.promocao ? "que baixaram de preço" : dep.nome.toLowerCase())}` : "Ver página<br>completa"}</span>
           </a>
@@ -376,12 +378,14 @@
   // Menus que rolam para o lado: borda direita esmaecida enquanto houver mais itens
   function iniciarEsmaecer() {
     if (typeof document === "undefined") return;
-    document.querySelectorAll("[data-esmaecer]").forEach(el => {
-      const atualizar = () => el.classList.toggle("tem-mais", el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-      el.addEventListener("scroll", atualizar, { passive: true });
-      window.addEventListener("resize", atualizar);
-      atualizar();
-    });
+    const menus = [...document.querySelectorAll("[data-esmaecer]")];
+    // Primeiro mede todos, depois muda as classes: alternar os dois obrigaria o navegador a refazer o layout
+    const atualizar = () => menus.map(el => el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+      .forEach((temMais, i) => menus[i].classList.toggle("tem-mais", temMais));
+    menus.forEach(el => el.addEventListener("scroll", atualizar, { passive: true }));
+    // O ResizeObserver chama logo no início e quando a largura muda, com o layout já pronto (sem reflow forçado)
+    if ("ResizeObserver" in window) { const ro = new ResizeObserver(atualizar); menus.forEach(el => ro.observe(el)); }
+    else { window.addEventListener("resize", atualizar); atualizar(); }
   }
 
   const api = {
