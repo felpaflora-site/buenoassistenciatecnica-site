@@ -44,7 +44,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
   <link rel="stylesheet" href="/css/estilos.css?v=b7ec8a27">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/js/min/rastreamento.js?v=0a2d145b" defer></script>
+  <script src="/js/min/rastreamento.js?v=aaed6571" defer></script>
   ${fotoLocal ? `<link rel="preload" as="image" href="${esc(fotoLocal)}"${srcsetPrincipal ? ` imagesrcset="${esc(srcsetPrincipal)}" imagesizes="${TAMANHOS_PRINCIPAL}"` : ""} fetchpriority="high" referrerpolicy="no-referrer">` : ""}
   ${(ldJson || []).map(o => `<script type="application/ld+json">${jsonSeguro(o)}</script>`).join("\n  ")}
   <style>
@@ -62,6 +62,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
     [data-esmaecer].tem-mais { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
     @media (min-width: 640px) { .rodape-seguro { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); } }
     .aviso-seguro { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+    #velaCookies { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: rgba(15, 23, 42, .08); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
     :focus-visible { outline: 3px solid #003a73; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
