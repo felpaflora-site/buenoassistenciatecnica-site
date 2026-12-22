@@ -32,9 +32,9 @@
     { id: "caixas-de-som", nome: "Caixas de som", titulo: "Caixa de som JBL em Goiânia", busca: "caixa caixas som boombox bombox partybox jbl audio barata preco",
       termo: "caixa de som JBL com bom preço", esgotados: "as caixas de som estão esgotadas",
       intro: `Caixas de som JBL Boombox e PartyBox com bom preço. ${BENEFICIO}.` },
-    { id: "smartwatches", nome: "Smartwatches", titulo: "Smartwatch barato em Goiânia", busca: "smartwatch smartwatches relogio relogios watch pulseira band barato preco",
+    { id: "smartwatches", nome: "Smartwatches", titulo: "Apple Watch e smartwatches em Goiânia", busca: "smartwatch smartwatches relogio relogios watch pulseira band barato preco",
       termo: "smartwatch bom e barato", esgotados: "os smartwatches estão esgotados", marcasComPreco: true,
-      intro: `Smartwatch bom e barato ou top de linha: Apple Watch, Amazfit, Garmin, Huawei e Xiaomi. ${BENEFICIO}.` }
+      intro: `Apple Watch, Amazfit, Garmin, Huawei e Xiaomi, com ${BENEFICIO}.` }
   ];
 
   // Abertura do departamento conforme os produtos de agora (itens = produtos do departamento, já filtrados pela marca):
@@ -60,7 +60,7 @@
       const marcas = [...new Set(lista.filter(p => !semPrecoOuEsgotado(p)).map(p => p.marca || marcaDe(p)))]
         .sort((a, b) => ((ordem.indexOf(a) + 1) || 99) - ((ordem.indexOf(b) + 1) || 99) || a.localeCompare(b))
         .map(m => m === "apple" ? "Apple Watch" : nomeMarca(m));
-      if (marcas.length) return `Smartwatch bom e barato ou top de linha: ${juntarE(marcas)}. ${BENEFICIO}.`;
+      if (marcas.length) return `À venda hoje: ${juntarE(marcas)}. ${BENEFICIO}.`;
     }
     return dep.intro;
   }

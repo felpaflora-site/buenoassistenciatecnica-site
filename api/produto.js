@@ -42,7 +42,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
-  <link rel="stylesheet" href="/css/estilos.css?v=947ba93a">
+  <link rel="stylesheet" href="/css/estilos.css?v=540a22ad">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/rastreamento.js?v=b25bed55" defer></script>
   ${fotoLocal ? `<link rel="preload" as="image" href="${esc(fotoLocal)}"${srcsetPrincipal ? ` imagesrcset="${esc(srcsetPrincipal)}" imagesizes="${TAMANHOS_PRINCIPAL}"` : ""} fetchpriority="high" referrerpolicy="no-referrer">` : ""}
@@ -75,7 +75,7 @@ ${topo}
 ${corpo}
   </main>
 ${rodape}
-  <script src="/js/catalogo.js?v=e67e6cb5"></script>
+  <script src="/js/catalogo.js?v=4204da4c"></script>
   <script src="/js/cartoes.js?v=0a557f54"></script>
   <script src="/js/pagina-produto.js?v=1913f65a"></script>
 </body>
@@ -139,8 +139,10 @@ module.exports = async (req, res) => {
   const variantes = todos.filter(x => x.dep === p.dep && C.semAcento(x.modelo) === C.semAcento(p.modelo) && (x.id === p.id || vende(x)))
     .sort((a, b) => (a.preco === null) - (b.preco === null) || (a.preco || 0) - (b.preco || 0));
   const caracteristicas = String(p.info || "").split("•").map(t => t.trim()).filter(Boolean);
+  // Esgotado não tem preço: a referência para "Veja também" é o preço da versão à venda do mesmo modelo (ou o do próprio produto).
+  const precoRef = p.preco || ((variantes.find(x => x.preco) || {}).preco || null);
   const relacionados = todos.filter(x => x.dep === p.dep && vende(x) && C.semAcento(x.modelo) !== C.semAcento(p.modelo))
-    .map(x => ({ x, pontos: (x.marca === p.marca ? 0 : 1) * 100000 + (p.preco && x.preco ? Math.abs(x.preco - p.preco) : 50000) }))
+    .map(x => ({ x, pontos: (x.marca === p.marca ? 0 : 1) * 100000 + (precoRef && x.preco ? Math.abs(x.preco - precoRef) : 50000) }))
     .sort((a, b) => a.pontos - b.pontos).slice(0, 4).map(o => o.x);
 
   const precoTexto = p.preco ? moeda(p.preco) : "valor a confirmar";
@@ -203,7 +205,7 @@ module.exports = async (req, res) => {
             ${promocao ? `<p class="flex flex-wrap items-center gap-2 mb-1"><span class="bg-[#0055a5] text-white text-xs font-extrabold px-2 py-1 rounded">Baixou de preço</span><span class="text-sm text-slate-500">De <s>${esc(precoAntes)}</s> por</span></p>` : ""}
             ${esgotado ? `<p class="text-2xl font-extrabold text-slate-700">Esgotado</p><p class="text-sm text-slate-600 mt-1">Toque em <strong>Avise-me</strong> e a gente te chama no WhatsApp quando chegar.</p>`
               : p.preco ? `${precoGrande(p.preco)}<p class="text-sm text-slate-700 mt-1">${acessorio ? "Preço fixo." : parcelas
-                  ? `ou <strong>${parcelas.n}x de ${esc(moeda(parcelas.parcela))}</strong> no cartão (total ${esc(moeda(parcelas.total))}, : acréscimo de ${String(parcelas.taxa).replace(".", ",")}% da maquininha no parcelamento).`
+                  ? `ou <strong>${parcelas.n}x de ${esc(moeda(parcelas.parcela))}</strong> no cartão (total ${esc(moeda(parcelas.total))}, com acréscimo de ${String(parcelas.taxa).replace(".", ",")}% da maquininha no parcelamento).`
                   : `Pix ou cartão em até ${C.MAX_PARCELAS}x, com os juros da maquininha (valor da parcela e total informados antes de fechar).`}</p>
                 <p class="text-xs text-slate-600 mt-1" data-hoje>${esc(K.precoDoDiaTexto(K.situacaoLoja()))}</p>`
               : `<p class="text-2xl font-extrabold text-slate-700">Esgotado</p>`}
