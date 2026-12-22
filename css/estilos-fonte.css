@@ -12,3 +12,8 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Com o aviso de cookies aberto, o botão do WhatsApp sai do caminho das setas dos carrosséis */
+body:has(#avisoCookies) #botaoFlutuante {
+  display: none;
+}
