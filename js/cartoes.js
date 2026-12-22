@@ -207,12 +207,46 @@
     </div>`;
   }
 
-  // Busca: todas as palavras; se nada bater, os que têm mais palavras em comum
+  // Distância entre duas palavras (letra trocada, faltando, sobrando ou invertida conta 1)
+  function distancia(a, b) {
+    const d = [];
+    for (let i = 0; i <= a.length; i++) d[i] = [i];
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+
+  // Erro de digitação ("ihpone", "samsumg"): troca a palavra que não acha nada pela mais parecida do catálogo.
+  // Só corrige palavras de 4 letras ou mais, sem números (modelo e memória não se adivinham).
+  function corrigirPalavra(lista, palavra) {
+    if (!/^[a-z]{4,}$/.test(palavra) || lista.some(p => C.bate(p.busca, palavra))) return palavra;
+    const vezes = new Map();
+    lista.forEach(p => p.busca.split(/\s+/).forEach(w => { if (/^[a-z]{3,}$/.test(w)) vezes.set(w, (vezes.get(w) || 0) + 1); }));
+    const limite = palavra.length >= 7 ? 2 : 1;
+    let melhor = palavra, menor = limite + 1, peso = 0;
+    vezes.forEach((n, w) => {
+      if (Math.abs(w.length - palavra.length) > limite) return;
+      const d = distancia(palavra, w);
+      if (d < menor || (d === menor && n > peso)) { melhor = w; menor = d; peso = n; }
+    });
+    return melhor;
+  }
+
+  // Busca: todas as palavras; se nada bater, corrige erro de digitação; por fim, os que têm mais palavras em comum
   function buscar(lista, termo) {
-    const palavras = C.palavrasBusca(termo);
+    let palavras = C.palavrasBusca(termo);
     if (!palavras.length) return { itens: lista, parecidos: false };
     const todas = lista.filter(p => palavras.every(w => C.bate(p.busca, w)));
     if (todas.length) return { itens: todas, parecidos: false };
+    const corrigidas = palavras.map(w => corrigirPalavra(lista, w));
+    if (corrigidas.join(" ") !== palavras.join(" ")) {
+      palavras = corrigidas;
+      const achados = lista.filter(p => palavras.every(w => C.bate(p.busca, w)));
+      if (achados.length) return { itens: achados, parecidos: false, correcao: palavras.join(" ") };
+    }
     // Nada com todas as palavras: mostra os que têm mais palavras em comum
     const pontuados = lista.map(p => ({ p, n: palavras.filter(w => w.length > 1 && C.bate(p.busca, w)).length })).filter(x => x.n > 0);
     const melhor = Math.max(0, ...pontuados.map(x => x.n));
