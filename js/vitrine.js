@@ -225,7 +225,7 @@
           <p class="text-sm text-slate-600 mb-4">Tire algum filtro ou veja um destes departamentos. Se não achar, chame no WhatsApp que a gente procura para você.</p>
           <div class="flex flex-wrap justify-center gap-2">
             ${estado.memoria || estado.preco || estado.estoque || estado.marca ? `<button type="button" data-tirar="tudo" class="${chipClasse(true)}">Limpar filtros</button>` : ""}
-            ${C.DEPARTAMENTOS.map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="${chipClasse(false)}">${esc(d.nome)}</a>`).join("")}
+            ${departamentosVisiveis().map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="${chipClasse(false)}">${esc(d.nome)}</a>`).join("")}
             <a href="#secaoContato" class="${chipClasse(false)}">Pedir um modelo</a>
           </div>
         </div>`;
@@ -520,6 +520,8 @@
     $("viewCatalogo").classList.toggle("hidden", pagina === "privacidade" || pagina === "termos");
     $("viewPrivacidade").classList.toggle("hidden", pagina !== "privacidade");
     $("viewTermos").classList.toggle("hidden", pagina !== "termos");
+    // Nas políticas o véu dos cookies sai: a pessoa precisa ler antes de escolher
+    document.body.classList.toggle("lendo-politica", pagina === "privacidade" || pagina === "termos");
     if (rolar) rolarParaTopo();
   }
 
