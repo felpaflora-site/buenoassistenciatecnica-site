@@ -102,6 +102,17 @@
 
   // ---------- Aviso na tela ----------
   var BTN = "min-h-[44px] px-4 rounded-full text-sm font-bold cursor-pointer";
+  // Véu leve sobre o site enquanto a pessoa não escolhe (não bloqueia: os cliques passam direto)
+  function velar(ligar) {
+    var v = document.getElementById("velaCookies");
+    if (ligar && !v) {
+      v = document.createElement("div");
+      v.id = "velaCookies";
+      v.setAttribute("aria-hidden", "true");
+      document.body.appendChild(v);
+    } else if (!ligar && v) v.remove();
+  }
+
   function montarAviso(abrirPreferencias) {
     var antigo = document.getElementById("avisoCookies");
     if (antigo) antigo.remove();
@@ -143,6 +154,7 @@
       if (revogou && (gtmCarregado || pixelCarregado)) { location.reload(); return; }
       aplicar(c);
       el.remove();
+      velar(false);
       document.documentElement.style.setProperty("--aviso-altura", "0px");
     });
     document.body.appendChild(el);
@@ -154,7 +166,7 @@
 
   window.abrirPreferenciasCookies = function (e) { if (e) e.preventDefault(); montarAviso(true); };
   function iniciar() {
-    if (!lerEscolha()) montarAviso(false);
+    if (!lerEscolha()) { montarAviso(false); velar(true); }
     document.addEventListener("click", function (e) {
       if (e.target.closest("[data-preferencias-cookies]")) window.abrirPreferenciasCookies(e);
     });
