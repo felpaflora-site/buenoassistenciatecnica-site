@@ -7,7 +7,7 @@ import crypto from "node:crypto";
 
 const verificar = process.argv.includes("--verificar");
 const ALVOS = ["modelo.html", ...fs.readdirSync("api").filter(f => f.endsWith(".js")).map(f => "api/" + f)];
-const RE = /\/(css\/[\w-]+\.css|js\/[\w-]+\.js)\?v=[\w]+/g;
+const RE = /\/(css\/[\w-]+\.css|js\/(?:min\/)?[\w-]+\.js)\?v=[\w]+/g;
 const cache = new Map();
 function impressao(arq) {
   if (!cache.has(arq)) cache.set(arq, crypto.createHash("sha1").update(fs.readFileSync(arq)).digest("hex").slice(0, 8));

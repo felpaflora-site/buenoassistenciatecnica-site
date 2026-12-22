@@ -205,7 +205,7 @@
       ]
     },
     {
-      "source": "/imagens/produtos/400/:f([0-9a-f]{12}\\.webp)",
+      "source": "/imagens/produtos/:t(260|400)/:f([0-9a-f]{12}\\.webp)",
       "headers": [
         {
           "key": "Cache-Control",

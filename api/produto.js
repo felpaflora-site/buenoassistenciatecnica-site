@@ -44,7 +44,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
   <link rel="stylesheet" href="/css/estilos.css?v=b7ec8a27">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/js/rastreamento.js?v=b25bed55" defer></script>
+  <script src="/js/min/rastreamento.js?v=0a2d145b" defer></script>
   ${fotoLocal ? `<link rel="preload" as="image" href="${esc(fotoLocal)}"${srcsetPrincipal ? ` imagesrcset="${esc(srcsetPrincipal)}" imagesizes="${TAMANHOS_PRINCIPAL}"` : ""} fetchpriority="high" referrerpolicy="no-referrer">` : ""}
   ${(ldJson || []).map(o => `<script type="application/ld+json">${jsonSeguro(o)}</script>`).join("\n  ")}
   <style>
@@ -75,9 +75,9 @@ ${topo}
 ${corpo}
   </main>
 ${rodape}
-  <script src="/js/catalogo.js?v=4204da4c"></script>
-  <script src="/js/cartoes.js?v=e0ddf384"></script>
-  <script src="/js/pagina-produto.js?v=1913f65a"></script>
+  <script src="/js/min/catalogo.js?v=ff0175be"></script>
+  <script src="/js/min/cartoes.js?v=ce737d14"></script>
+  <script src="/js/min/pagina-produto.js?v=94c10483"></script>
 </body>
 </html>`;
 }

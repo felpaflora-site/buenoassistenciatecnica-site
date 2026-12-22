@@ -252,11 +252,11 @@
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
-  // Fotos do próprio site têm uma cópia de 400 px em imagens/produtos/400/ (npm run fotos).
+  // Fotos do próprio site têm cópias de 260 e 400 px em imagens/produtos/260/ e 400/ (npm run fotos).
   // Devolve o srcset para o navegador escolher o tamanho certo; "" para fotos de fora ou PNG.
   function srcsetFoto(u) {
     const m = /^\/imagens\/produtos\/((?:galeria\/)?[\w.-]+\.webp)$/.exec(String(u || ""));
-    return m ? `/imagens/produtos/400/${m[1]} 400w, ${u} 800w` : "";
+    return m ? `/imagens/produtos/260/${m[1]} 260w, /imagens/produtos/400/${m[1]} 400w, ${u} 800w` : "";
   }
 
   function foto400(u) {
