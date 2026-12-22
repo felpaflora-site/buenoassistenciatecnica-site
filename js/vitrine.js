@@ -137,11 +137,11 @@
 
   // ---------- Títulos, trilha e dados da página ----------
   const introDepartamento = document.getElementById("introDepartamento");
-  function definirCabecalho(parecidos) {
+  function definirCabecalho(parecidos, correcao) {
     const dep = C.DEPARTAMENTOS.find(d => d.id === estado.dep);
     const marca = estado.marca ? C.nomeMarca(estado.marca) : "";
     let titulo = "Celulares, notebooks e eletrônicos em Goiânia";
-    if (estado.q) titulo = parecidos ? `Nada exato para "${estado.q}" — veja parecidos` : `Resultados para "${estado.q}"`;
+    if (estado.q) titulo = correcao ? `Mostrando resultados para "${correcao}"` : parecidos ? `Nada exato para "${estado.q}" — veja parecidos` : `Resultados para "${estado.q}"`;
     else if (dep) titulo = marca ? `${dep.nome} ${marca}` : dep.nome;
     else if (marca) titulo = `Produtos ${marca}`;
     tituloResultados.textContent = titulo;
@@ -203,7 +203,7 @@
 
     // 1) departamento  2) busca  3) marca, memória, preço, estoque
     let base = produtos.filter(p => !estado.dep || C.noDepartamento(p, estado.dep));
-    const { itens, parecidos } = buscar(base, estado.q);
+    const { itens, parecidos, correcao } = buscar(base, estado.q);
     chipsFiltros(itens);
     const faixa = FAIXAS.find(f => f.id === estado.preco);
     const filtrados = itens.filter(p =>
@@ -213,7 +213,7 @@
       (!estado.estoque || estaDisponivel(p)));
     const grupos = ordenar(agrupar(filtrados));
 
-    definirCabecalho(parecidos);
+    definirCabecalho(parecidos, correcao);
     contadorProdutos.textContent = `${grupos.length} ${grupos.length === 1 ? "modelo" : "modelos"} • ${filtrados.length} ${filtrados.length === 1 ? "opção" : "opções"}`;
     if (gradeDoServidorValida && dadosIguaisAoServidor && grupos.length) return; // mesma lista do servidor: não redesenha
     delete vitrineGrid.dataset.ssr;
