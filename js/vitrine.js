@@ -357,7 +357,7 @@
   // ---------- Formulário "Não achou o que procura?" ----------
   // Versão do texto de autorização (caixinha do formulário em modelo.html). Mudou o texto? Troque a versão:
   // o banco guarda a versão, a data e a hora do consentimento junto com o contato (LGPD, art. 8º).
-  const VERSAO_CONSENTIMENTO = "contato-v2"; // v2 (21/12/2026): a caixa passou a citar "nome, WhatsApp e mensagem"
+  const VERSAO_CONSENTIMENTO = "contato-v3;termos-2026-12-19"; // v3 (22/12/2026): caixa separada de aceite dos Termos (versão de 19/12) e idade
   // WhatsApp: formata enquanto digita, aceita com ou sem traço e avisa perto do campo quando falta o DDD
   const campoTelefone = $("contatoTelefone"), erroTelefone = $("contatoTelefoneErro");
   function soDigitos(v) { let d = String(v).replace(/\D/g, ""); if (d.startsWith("55") && d.length > 11) d = d.slice(2); return d.slice(0, 11); }
@@ -386,6 +386,7 @@
 
   $("contatoNome").addEventListener("input", e => { if (e.target.value.trim()) { $("contatoNomeErro").classList.add("hidden"); e.target.setAttribute("aria-invalid", "false"); e.target.classList.remove("border-red-600"); } });
   $("contatoConsentimento").addEventListener("change", e => { if (e.target.checked) { $("contatoConsentimentoErro").classList.add("hidden"); e.target.setAttribute("aria-invalid", "false"); } });
+  $("contatoTermos").addEventListener("change", e => { if (e.target.checked) { $("contatoTermosErro").classList.add("hidden"); e.target.setAttribute("aria-invalid", "false"); } });
 
   document.getElementById("formContato").addEventListener("submit", async e => {
     e.preventDefault();
@@ -404,9 +405,12 @@
     if (!nome) campoNome.classList.add("border-red-600"); else campoNome.classList.remove("border-red-600");
     if (!telefoneValido(digitos)) mostrarErroTelefone("Confira o número: coloque o DDD e o número, ex.: (62) 98470-2051.");
     avisar(caixa, erroCaixa, caixa.checked ? "" : "Marque a autorização para podermos te chamar.");
+    const termos = $("contatoTermos");
+    avisar(termos, $("contatoTermosErro"), termos.checked ? "" : "Marque que você aceita os Termos de Uso.");
     if (!nome) { campoNome.focus(); return; }
     if (!telefoneValido(digitos)) { campoTelefone.focus(); return; }
     if (!caixa.checked) { caixa.focus(); return; }
+    if (!termos.checked) { termos.focus(); return; }
     const telefone = formatarTelefone(digitos);
     botao.disabled = true;
     let erro = null;

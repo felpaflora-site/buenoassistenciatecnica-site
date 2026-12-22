@@ -353,8 +353,20 @@
       faixa.addEventListener("touchstart", () => { paradoAte = Date.now() + 15000; }, { passive: true });
     }
     let i = 0;
+    // Botão Pausar/Continuar: fica parado até a pessoa tocar de novo
+    const botao = document.getElementById("faixaPausar");
+    let pausado = false;
+    if (botao) {
+      botao.classList.remove("hidden");
+      botao.addEventListener("click", () => {
+        pausado = !pausado;
+        botao.setAttribute("aria-pressed", String(pausado));
+        botao.setAttribute("aria-label", pausado ? "Continuar os avisos" : "Pausar os avisos");
+        botao.firstElementChild.textContent = pausado ? "▶" : "⏸";
+      });
+    }
     setInterval(() => {
-      if (document.hidden || parado || Date.now() < paradoAte) return;
+      if (pausado || document.hidden || parado || Date.now() < paradoAte) return;
       itens[i].classList.add("hidden");
       i = (i + 1) % itens.length;
       itens[i].classList.remove("hidden");
