@@ -62,7 +62,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
     [data-esmaecer].tem-mais { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
     @media (min-width: 640px) { .rodape-seguro { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); } }
     .aviso-seguro { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
-    #velaCookies { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: rgba(15, 23, 42, .08); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+    #velaCookies { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: rgba(15, 23, 42, .08); -webkit-backdrop-filter: blur(.5px); backdrop-filter: blur(.5px); }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
     :focus-visible { outline: 3px solid #003a73; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -76,7 +76,7 @@ ${topo}
 ${corpo}
   </main>
 ${rodape}
-  <script src="/js/min/catalogo.js?v=ff0175be"></script>
+  <script src="/js/min/catalogo.js?v=18ed749e"></script>
   <script src="/js/min/cartoes.js?v=ce737d14"></script>
   <script src="/js/min/pagina-produto.js?v=94c10483"></script>
 </body>
@@ -154,7 +154,8 @@ module.exports = async (req, res) => {
   const promocao = C.emPromocao(p);
   const precoAntes = promocao ? moeda(p.preco_anterior) : "";
   const titulo = `${p.nome} em Goiânia${p.preco ? " por " + precoTexto : ""} | Bueno`;
-  const descricao = `${p.nome}${cpo ? " (CPO, recondicionado certificado)" : ""} em Goiânia${p.preco ? (promocao ? `: baixou de ${precoAntes} para ${precoTexto}` : ` por ${precoTexto}`) : esgotado ? " (esgotado no momento)" : ", consulte o valor"}${caracteristicas.length ? ". " + caracteristicas.slice(0, 2).join(", ") : ""}. Entrega grátis em Goiânia e região em até 1 dia útil após o pagamento. Pix ou cartão em até ${C.MAX_PARCELAS}x.`;
+  // Curta (o Google corta perto de 160 caracteres) e sem dar a entender que o cartão custa o mesmo que o Pix
+  const descricao = `${p.nome}${cpo ? " (CPO, recondicionado certificado)" : ""} em Goiânia${p.preco ? (promocao ? `: baixou de ${precoAntes} para ${precoTexto}` : ` por ${precoTexto}`) : esgotado ? " (esgotado no momento)" : ", consulte o valor"}. Entrega grátis em até 1 dia útil após o pagamento. Pix ou cartão em até ${C.MAX_PARCELAS}x${p.preco ? " com acréscimo" : ""}.`;
 
   const trilha = [{ nome: "Início", url: C.SITE + "/" }, { nome: dep.nome, url: C.SITE + C.urlDepartamento(dep.id) }];
   if (dep.id === "celulares") trilha.push({ nome: nomeMarca, url: C.SITE + C.urlDepartamento(dep.id, p.marca) });
@@ -256,8 +257,9 @@ module.exports = async (req, res) => {
         <section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
           <h2 class="text-lg font-extrabold mb-3">Como comprar</h2>
           <ol class="space-y-2 text-sm list-decimal pl-5">
-            <li>Toque em <strong>Pedir no WhatsApp</strong>: a mensagem já vai com o produto.</li>
-            <li>${acessorio ? "A gente confirma o <strong>modelo do seu celular</strong> e a disponibilidade." : "A gente confirma a <strong>disponibilidade</strong> e combina a entrega."}</li>
+            ${esgotado ? `<li>Toque em <strong>Avise-me quando chegar</strong>: a mensagem já vai com o produto.</li>
+            <li>Quando chegar, a gente te chama no WhatsApp com o <strong>valor do dia</strong> e combina a entrega.</li>` : `<li>Toque em <strong>Pedir no WhatsApp</strong>: a mensagem já vai com o produto.</li>
+            <li>${acessorio ? "A gente confirma o <strong>modelo do seu celular</strong> e a disponibilidade." : "A gente confirma a <strong>disponibilidade</strong> e combina a entrega."}</li>`}
             <li>Pagamento por <strong>Pix</strong> ou <strong>cartão parcelado</strong> em até ${C.MAX_PARCELAS}x (com os juros da maquininha).</li>
             <li>Entrega em <strong>Goiânia e região</strong> em até <strong>1 dia útil após a confirmação do pagamento</strong>, sem taxa de entrega (não temos retirada no local).</li>
           </ol>
@@ -269,7 +271,7 @@ module.exports = async (req, res) => {
         <h2 class="text-lg font-extrabold mb-3">${esc(p.nome)} em Goiânia</h2>
         <p class="text-sm text-slate-700 leading-relaxed">${esgotado
           ? `O <strong>${esc(p.nome)}</strong> está esgotado no momento. Toque em Avise-me para saber quando chegar.`
-          : `O <strong>${esc(p.nome)}</strong> custa <strong>${esc(precoTexto)}</strong> ${K.situacaoLoja().semAtualizacao ? "no preço de sábado" : "hoje"}${acessorio ? " (preço fixo)" : ""}, no Pix ou no cartão em até ${C.MAX_PARCELAS}x. A Bueno entrega grátis em Goiânia e região em até 1 dia útil após o pagamento.`}${cpo ? " É um iPhone CPO, recondicionado certificado." : ""}</p>
+          : `O <strong>${esc(p.nome)}</strong> custa <strong>${esc(precoTexto)}</strong> ${K.situacaoLoja().semAtualizacao ? "no preço de sábado" : "hoje"}${acessorio ? " (preço fixo)" : ""} no Pix. No cartão, em até ${C.MAX_PARCELAS}x, há o acréscimo da maquininha${parcelas ? ": a parcela e o total estão no topo desta página" : ""}. A Bueno entrega grátis em Goiânia e região em até 1 dia útil após o pagamento.`}${cpo ? " É um iPhone CPO, recondicionado certificado." : ""}</p>
         <h3 class="text-base font-extrabold mt-5 mb-2">Perguntas frequentes</h3>
         <dl class="space-y-3 text-sm">
           ${cpo ? `          <div><dt class="font-semibold">O ${esc(p.nome)} é novo?</dt><dd class="text-slate-600">Não. É um iPhone CPO, original Apple, recondicionado e certificado. A condição de cada aparelho é confirmada no WhatsApp antes do pagamento.</dd></div>` : ""}

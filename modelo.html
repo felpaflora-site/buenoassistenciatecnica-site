@@ -163,7 +163,8 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .aviso-seguro { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
-    #velaCookies { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: rgba(15, 23, 42, .08); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+    #velaCookies { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: rgba(15, 23, 42, .08); -webkit-backdrop-filter: blur(.5px); backdrop-filter: blur(.5px); }
+    .lendo-politica #velaCookies { display: none; }
     [data-esmaecer].tem-mais { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
     .linha-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
@@ -596,10 +597,10 @@
   <!--RODAPE-FIM-->
 
   <!-- Regras do catálogo (departamentos, marcas, variações, endereços) -->
-  <script src="/js/min/catalogo.js?v=ff0175be"></script>
+  <script src="/js/min/catalogo.js?v=18ed749e"></script>
   <!-- Vitrine: busca, filtros, cartões, formulário de contato -->
   <script src="/js/min/cartoes.js?v=ce737d14"></script>
-  <script src="/js/min/vitrine.js?v=aa8f0453"></script>
+  <script src="/js/min/vitrine.js?v=6c627bfb"></script>
 
 </body>
 </html>

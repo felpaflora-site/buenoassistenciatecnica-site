@@ -33,7 +33,7 @@
       termo: "caixa de som JBL com bom preço", esgotados: "as caixas de som estão esgotadas",
       intro: `Caixas de som JBL Boombox e PartyBox com bom preço. ${BENEFICIO}.` },
     { id: "smartwatches", nome: "Smartwatches", titulo: "Apple Watch e smartwatches em Goiânia", busca: "smartwatch smartwatches relogio relogios watch pulseira band barato preco",
-      termo: "smartwatch bom e barato", esgotados: "os smartwatches estão esgotados", marcasComPreco: true,
+      termo: "smartwatch", esgotados: "os smartwatches estão esgotados", marcasComPreco: true,
       intro: `Apple Watch, Amazfit, Garmin, Huawei e Xiaomi, com ${BENEFICIO}.` }
   ];
 
@@ -46,6 +46,13 @@
   function juntarE(lista) {
     return lista.length > 1 ? lista.slice(0, -1).join(", ") + " e " + lista[lista.length - 1] : lista.join("");
   }
+  // Marcas que têm ao menos um produto com preço, na ordem em que aparecem nos textos
+  function marcasAVenda(lista) {
+    const ordem = ["apple", "amazfit", "garmin", "huawei", "xiaomi"];
+    return [...new Set(lista.filter(p => !semPrecoOuEsgotado(p)).map(p => p.marca || marcaDe(p)))]
+      .sort((a, b) => ((ordem.indexOf(a) + 1) || 99) - ((ordem.indexOf(b) + 1) || 99) || a.localeCompare(b))
+      .map(m => m === "apple" ? "Apple Watch" : nomeMarca(m));
+  }
   function introDepartamento(dep, itens, marca) {
     if (!dep) return "";
     const lista = Array.isArray(itens) ? itens : null;
@@ -56,10 +63,7 @@
     }
     if (marca) return `${dep.nome} ${nomeM} com ${BENEFICIO}.`;
     if (dep.marcasComPreco && lista) {
-      const ordem = ["apple", "amazfit", "garmin", "huawei", "xiaomi"];
-      const marcas = [...new Set(lista.filter(p => !semPrecoOuEsgotado(p)).map(p => p.marca || marcaDe(p)))]
-        .sort((a, b) => ((ordem.indexOf(a) + 1) || 99) - ((ordem.indexOf(b) + 1) || 99) || a.localeCompare(b))
-        .map(m => m === "apple" ? "Apple Watch" : nomeMarca(m));
+      const marcas = marcasAVenda(lista);
       if (marcas.length) return `À venda hoje: ${juntarE(marcas)}. ${BENEFICIO}.`;
     }
     return dep.intro;
@@ -286,7 +290,7 @@
 
   const api = {
     srcsetFoto, foto400, assinaturaProdutos, CAMPOS_VITRINE, buscarComLimite,
-    SITE, WHATSAPP, BAIRROS, BENEFICIO, DEPARTAMENTOS, introDepartamento, juntarE, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
+    SITE, WHATSAPP, BAIRROS, BENEFICIO, DEPARTAMENTOS, introDepartamento, marcasAVenda, juntarE, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
     precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, linkWhatsApp, linkAviseMe, MAX_PARCELAS, parcelamento, textoBusca, palavrasBusca, bate, imagemReserva
   };
