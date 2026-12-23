@@ -22,10 +22,12 @@
       intro: `Produtos que baixaram de preço na última atualização da nossa tabela. O valor antigo aparece riscado ao lado do novo. ${BENEFICIO}.` },
     { id: "celulares", nome: "Celulares", titulo: "Celular bom e barato em Goiânia", busca: "celular celulares smartphone telefone barato custo beneficio preco",
       termo: "celular bom e barato", esgotados: "os celulares estão esgotados",
-      intro: `Celular bom e barato, com custo-benefício de verdade: Xiaomi, POCO, Realme, Samsung, Motorola, iPhone e outras marcas. ${BENEFICIO}.` },
+      introMarcas: marcas => `Celular bom e barato, com custo-benefício de verdade: ${marcas}. ${BENEFICIO}.`,
+      intro: `Celular bom e barato, com custo-benefício de verdade. ${BENEFICIO}.` },
     { id: "tablets", nome: "Tablets", titulo: "Tablet bom e barato em Goiânia", busca: "tablet tablets pad barato custo beneficio preco",
       termo: "tablet bom e barato", esgotados: "os tablets estão esgotados",
-      intro: `Tablets Samsung e Xiaomi com bom custo-benefício para estudo, trabalho e lazer. ${BENEFICIO}.` },
+      introMarcas: marcas => `Tablets ${marcas} com bom custo-benefício para estudo, trabalho e lazer. ${BENEFICIO}.`,
+      intro: `Tablets com bom custo-benefício para estudo, trabalho e lazer. ${BENEFICIO}.` },
     { id: "notebooks", nome: "Notebooks", titulo: "Notebook ASUS em Goiânia", busca: "notebook notebooks laptop computador pc barato custo beneficio preco",
       termo: "notebook com bom custo-benefício", esgotados: "os notebooks estão esgotados",
       intro: `Notebooks ASUS com bom custo-benefício para estudo, trabalho e jogos, com atendimento de quem faz assistência técnica. ${BENEFICIO}.` },
@@ -39,7 +41,7 @@
 
   // Abertura do departamento conforme os produtos de agora (itens = produtos do departamento, já filtrados pela marca):
   // - tudo esgotado: diz isso e sugere o Avise-me;
-  // - smartwatches: cita só as marcas que têm produto com preço.
+  // - celulares, tablets (dono, 23/12/2026) e smartwatches: cita só as marcas que têm produto com preço.
   function semPrecoOuEsgotado(p) {
     return p.emEstoque === false || p.em_estoque === false || precoVenda(p) === null;
   }
@@ -48,10 +50,11 @@
   }
   // Marcas que têm ao menos um produto com preço, na ordem em que aparecem nos textos
   function marcasAVenda(lista) {
-    const ordem = ["apple", "amazfit", "garmin", "huawei", "xiaomi"];
+    const relogios = lista.some(p => departamentoDe(p) === "smartwatches");
+    const ordem = relogios ? ["apple", "amazfit", "garmin", "huawei", "xiaomi"] : ["samsung", "xiaomi", "poco", "realme", "motorola", "apple"];
     return [...new Set(lista.filter(p => !semPrecoOuEsgotado(p)).map(p => p.marca || marcaDe(p)))]
       .sort((a, b) => ((ordem.indexOf(a) + 1) || 99) - ((ordem.indexOf(b) + 1) || 99) || a.localeCompare(b))
-      .map(m => m === "apple" ? "Apple Watch" : nomeMarca(m));
+      .map(m => m === "apple" && relogios ? "Apple Watch" : m === "apple" && lista.some(p => departamentoDe(p) === "celulares") ? "iPhone" : nomeMarca(m));
   }
   function introDepartamento(dep, itens, marca) {
     if (!dep) return "";
@@ -62,8 +65,9 @@
       return `No momento ${quem}. Toque em Avise-me no modelo que você quer e a gente te chama quando chegar.`;
     }
     if (marca) return `${dep.nome} ${nomeM} com ${BENEFICIO}.`;
-    if (dep.marcasComPreco && lista) {
+    if ((dep.marcasComPreco || dep.introMarcas) && lista) {
       const marcas = marcasAVenda(lista);
+      if (marcas.length && dep.introMarcas) return dep.introMarcas(juntarE(marcas));
       if (marcas.length) return `À venda hoje: ${juntarE(marcas)}. ${BENEFICIO}.`;
     }
     return dep.intro;
