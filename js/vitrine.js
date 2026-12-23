@@ -92,7 +92,7 @@
 
   // ---------- Elementos ----------
   const $ = id => document.getElementById(id);
-  const barraCategorias = $("barraCategorias"), vitrineGrid = $("vitrineGrid");
+  const vitrineGrid = $("vitrineGrid");
   const palco = $("palco"), mosaico = $("mosaico");
   const secoesInicio = $("secoesInicio"), secaoResultados = $("secaoResultados"), tituloInicio = $("tituloInicio"), tituloResultados = $("tituloResultados"), contadorProdutos = $("contadorProdutos");
   const inputBusca = $("buscaProduto"), selectBuscaCategoria = $("buscaCategoria"), checkEstoque = $("apenasEstoque");
@@ -106,15 +106,9 @@
   // ---------- Menu de departamentos ----------
   // "Baixou de preço" só aparece no menu quando há produto que baixou de preço
   const departamentosVisiveis = () => C.DEPARTAMENTOS.filter(d => !d.promocao || produtos.some(p => p.promocao));
-  function itensMenu() {
-    return departamentosVisiveis().map(d => ({ nome: d.nome, url: C.urlDepartamento(d.id), ativo: estado.dep === d.id }));
-  }
-  const LINK_ASSISTENCIA = `<a href="/assistencia" class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Assistência técnica</a>`;
   function renderizarMenu() {
-    barraCategorias.innerHTML = itensMenu().map(i =>
-      `<a href="${i.url}" data-rota ${i.ativo ? 'aria-current="page"' : ""} class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition ${i.ativo ? "text-white font-bold border-b-4 border-b-[#ffaa5a]" : "hover:border-white/60"}">${esc(i.nome)}</a>`).join("") + LINK_ASSISTENCIA;
     selectBuscaCategoria.innerHTML = `<option value="">Todas as categorias</option>` + departamentosVisiveis().map(d => `<option value="${d.id}" ${d.id === estado.dep ? "selected" : ""}>${esc(d.nome)}</option>`).join("");
-    $("rodapeDepartamentos").innerHTML = departamentosVisiveis().map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#ffaa5a]">${esc(d.nome)}</a></li>`).join("");
+    $("rodapeDepartamentos").innerHTML = departamentosVisiveis().map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#ffaa5a]">${esc(d.nome)}</a></li>`).join("") + `<li><a href="/assistencia" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#ffaa5a]">Assistência técnica</a></li>`;
   }
 
   const buscar = K.buscar;
@@ -501,7 +495,7 @@
       inputBusca.value = estado.q;
       navegarPara("catalogo", null, false);
       renderizarProdutos();
-      if (rota.closest("#barraCategorias, #trilha, #vitrineGrid, #sugestoesBusca, #secoesInicio, footer") && !secaoResultados.classList.contains("hidden")) tituloResultados.scrollIntoView({ block: "start" });
+      if (rota.closest("#trilha, #vitrineGrid, #sugestoesBusca, #secoesInicio, footer") && !secaoResultados.classList.contains("hidden")) tituloResultados.scrollIntoView({ block: "start" });
       else rolarParaTopo();
       return;
     }
