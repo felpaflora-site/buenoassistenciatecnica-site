@@ -127,6 +127,14 @@ function chamar(arquivo, query = {}) {
   assert.ok(K.avisoLojaHTML(loja("2026-12-30T15:00:00Z")).includes("31/12 e 01/01</strong> • voltamos sábado, 02/01, às 08h"), "véspera do Ano-Novo avisa");
   assert.ok(K.avisoPrecosHTML(loja("2027-01-01T13:00:00Z")).includes("Preços de quarta, 30/12"), "Ano-Novo: preços de quarta");
 
+  // Aberturas de Celulares e Tablets citam só as marcas à venda (dono, 23/12/2026)
+  const abertura = (dep, produtos) => C.introDepartamento(C.DEPARTAMENTOS.find(d => d.id === dep), produtos.map(([nome, preco]) => ({ nome, departamento: dep, preco_venda: preco, em_estoque: preco !== null })));
+  const cel = abertura("celulares", [["Hotwav A17", 950], ["Apple iPhone 15", 4030], ["Redmi 15C", 1130], ["Samsung Galaxy A07", null]]);
+  assert.ok(cel.includes("de verdade: Xiaomi, iPhone e Hotwav. Pix"), "celulares: " + cel);
+  assert.ok(abertura("tablets", [["Redmi Pad 2", 1500], ["Samsung Galaxy Tab A11+", null]]).startsWith("Tablets Xiaomi com"), "tablets sem Samsung esgotado");
+  assert.ok(abertura("tablets", [["Redmi Pad 2", 1500], ["Samsung Galaxy Tab A11+", 1450]]).startsWith("Tablets Samsung e Xiaomi com"), "tablets com as duas marcas");
+  assert.ok(abertura("smartwatches", [["Apple Watch SE 3", 1850]]).startsWith("À venda hoje: Apple Watch."), "smartwatches sem mudança");
+
   // Ordem da página inicial (dono, 23/12/2026); departamento sem nada à venda vai para o fim
   const item = (id, departamento, categoria, preco_venda) => K.preparar({ id, departamento, categoria, tipo: "celular", nome: `Modelo ${id}`, preco_venda, em_estoque: preco_venda !== null });
   const vitrine = { celulares: "xiaomi", tablets: "tablets", notebooks: "notebooks", "caixas-de-som": "som", smartwatches: "relogios" };
