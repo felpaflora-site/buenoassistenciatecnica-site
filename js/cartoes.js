@@ -581,10 +581,12 @@
   function alertaDoDia(agora = new Date()) { return ALERTA_DIAS.includes(situacaoLoja(agora).dia); }
   // Linha de Natal e Ano Novo no alerta (vazia quando não há data sem atendimento perto)
   function avisoNatalHTML(s) {
-    return s.fechados ? `${icone("calendario")} <strong>Natal e Ano Novo:</strong> não atendemos em ${s.fechados} • voltamos ${s.volta}. Entrega em até 1 dia útil após a volta.` : "";
+    return s.fechados ? `${icone("calendario")} <strong>Natal e Ano Novo:</strong> fechado em ${s.fechados}. Voltamos ${s.volta}.` : "";
   }
   // Faixa "Loja fechada". Com a loja aberta, só aparece na véspera de data sem atendimento.
   function avisoLojaHTML(s) {
+    // Nos dias do alerta de Natal, a linha fica só no alerta do topo (sem repetir na faixa escura)
+    if (s.fechados && ALERTA_DIAS.includes(s.dia)) return "";
     if (s.fechados) {
       const entrega = "Entrega em até 1 dia útil após a volta.";
       return s.aberta
