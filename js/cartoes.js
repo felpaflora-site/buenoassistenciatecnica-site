@@ -327,9 +327,7 @@
         v.style.transform = `translate3d(${(s * raio).toFixed(1)}px,0,${((c - 1) * fundo).toFixed(1)}px) rotateY(${(s * -30).toFixed(1)}deg)`;
         v.style.zIndex = Math.round(c * 100 + 100);
         v.firstElementChild.style.transform = `translateX(-50%) rotateY(${giro[i].toFixed(1)}deg)`;
-        // Só um aparelho aparece por vez (dono, 23/12/2026): os vizinhos ficam escondidos
-        const d = Math.abs((((i - pos) % n) + n + n / 2) % n - n / 2);
-        v.style.visibility = d < 0.5 ? "visible" : "hidden";
+
       });
     };
     const mostrar = k => {
