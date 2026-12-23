@@ -194,7 +194,7 @@
     const secoes = secoesIniciais(produtos);
     const vazios = secoes.filter(x => x.vazio);
     return secoes.filter(x => !x.vazio).map((x, i) => secaoDepartamento(x.d, x.grupos, i)).join("") + (vazios.length ? `
-      <section aria-labelledby="tit-sem-estoque" class="rounded-3xl bg-slate-300 text-slate-700 p-4 sm:p-6">
+      <section id="sem-estoque" aria-labelledby="tit-sem-estoque" class="scroll-mt-4 rounded-3xl bg-slate-300 text-slate-700 p-4 sm:p-6">
         <h2 id="tit-sem-estoque" class="titulo text-lg sm:text-2xl font-extrabold">Sem estoque no momento</h2>
         <ul class="mt-4 flex flex-wrap gap-2">${vazios.map(x => `<li><a href="${C.urlDepartamento(x.d.id)}" data-rota class="bt bg-white text-slate-700">${esc(x.d.nome)}</a></li>`).join("")}</ul>
       </section>` : "");
@@ -208,7 +208,7 @@
     const id = "carrossel-" + dep.id;
     const seta = vazio ? "w-12 h-12 rounded-full bg-white text-slate-700 text-xl font-bold hover:bg-slate-100 cursor-pointer" : "bt-redondo";
     return `
-      <section aria-labelledby="tit-${dep.id}" class="${vazio ? "rounded-3xl bg-slate-300 text-slate-700 p-3 sm:p-5" : "text-white"}">
+      <section id="dep-${dep.id}" aria-labelledby="tit-${dep.id}" class="scroll-mt-4 ${vazio ? "rounded-3xl bg-slate-300 text-slate-700 p-3 sm:p-5" : "text-white"}">
         <div class="flex items-center justify-between gap-3 mb-4">
           <div class="min-w-0">
             <h2 id="tit-${dep.id}" class="titulo text-lg sm:text-3xl font-extrabold"><a href="${C.urlDepartamento(dep.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline">${esc(dep.nome)}</a></h2>
@@ -402,7 +402,10 @@
     return `<nav aria-label="Ver por departamento"><ul class="grid grid-cols-5 gap-1.5 sm:gap-4">${deps.map(x => {
       const fora = x.vazio || !x.grupos.some(y => !y.esgotado);
       const curto = x.d.id === "caixas-de-som" ? "Som" : x.d.id === "smartwatches" ? "Relógios" : x.d.nome;
-      return `<li><a href="${C.urlDepartamento(x.d.id)}" data-rota aria-label="${esc(curto === "Relógios" ? "Relógios (smartwatches)" : x.d.nome)}${fora ? ", esgotado" : ""}" class="depto ${fora ? "depto-fora" : ""}"><span class="depto-icone">${icone(icones[x.d.id] || "caixa")}</span><span class="depto-nome">${esc(curto)}</span>${fora ? '<span class="depto-obs">esgotado</span>' : ""}</a></li>`;
+      // Na página inicial o ícone rola até a seção do departamento; sem seção (nada na lista), vai à página do departamento
+      const destino = x.grupos.length ? (fora ? "#sem-estoque" : `#dep-${x.d.id}`) : C.urlDepartamento(x.d.id);
+      const rota = x.grupos.length ? "" : " data-rota";
+      return `<li><a href="${destino}"${rota} aria-label="${esc(curto === "Relógios" ? "Relógios (smartwatches)" : x.d.nome)}${fora ? ", esgotado" : ""}" class="depto ${fora ? "depto-fora" : ""}"><span class="depto-icone">${icone(icones[x.d.id] || "caixa")}</span><span class="depto-nome">${esc(curto)}</span>${fora ? '<span class="depto-obs">esgotado</span>' : ""}</a></li>`;
     }).join("")}</ul></nav>`;
   }
 
