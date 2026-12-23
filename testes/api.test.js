@@ -161,5 +161,11 @@ function chamar(arquivo, query = {}) {
   assert.strictEqual(ordemInicial(Object.keys(vitrine)), "celulares,tablets,smartwatches,notebooks,caixas-de-som", "tudo à venda: ordem do dono");
   assert.strictEqual(ordemInicial(["celulares", "notebooks"]), "celulares,notebooks,tablets,smartwatches,caixas-de-som", "com estoque vem antes");
 
+  // Cada script entra uma vez só no modelo e não sobra marca de conflito do git (23/12/2026: a vitrine rodou em dobro)
+  const modelo = require("fs").readFileSync(require("path").join(__dirname, "../modelo.html"), "utf8");
+  const scripts = [...modelo.matchAll(/<script src="([^"?]+)/g)].map(m => m[1]);
+  assert.strictEqual(new Set(scripts).size, scripts.length, "script repetido em modelo.html");
+  assert.ok(!/^(<{7}|>{7}|={7}$)/m.test(modelo), "marca de conflito do git em modelo.html");
+
   console.log("api: todos os testes passaram");
 })().catch(e => { console.error(e); process.exit(1); });
