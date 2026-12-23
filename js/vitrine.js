@@ -22,6 +22,11 @@
 
   // Vitrine que já veio pronta do servidor (página inicial e departamentos). Se os produtos baixados forem
   // os mesmos (mesma "impressão digital"), o que está na tela fica como está: nada pisca nem pula.
+  // O formulário fica recolhido; um link para ele (ou o endereço com #secaoContato) abre
+  const abrirContato = () => { const d = document.getElementById("detalhesContato"); if (d) d.open = true; };
+  document.addEventListener("click", e => { if (e.target.closest('a[href$="#secaoContato"]')) abrirContato(); });
+  if (location.hash === "#secaoContato") abrirContato();
+
   const assinaturaServidor = document.body.dataset.assinatura || "";
   let dadosIguaisAoServidor = false;
   let enderecoGradeServidor = "";
