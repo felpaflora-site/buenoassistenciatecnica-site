@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#ffaa5a">
+  <meta name="theme-color" content="#0055a5">
   <meta name="description" content="Celulares, tablets, notebooks e smartwatches em Goiânia. Entrega grátis em até 1 dia útil após o pagamento. Pix ou cartão em até 12x.">
   <meta name="google-site-verification" content="fNAVzwwEb54KgLtXEGjyAe1NsbSb7ryt3ZjdYsg45u8" />
   <meta property="og:type" content="website">
@@ -22,9 +22,10 @@
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
   
   <!-- Estilos compilados (Tailwind) — gerados por "npm run css"; o ?v= muda sozinho (npm run versao) -->
-  <link rel="stylesheet" href="/css/estilos.css?v=0a43f641">
+  <link rel="stylesheet" href="/css/estilos.css?v=176ab085">
   <!-- Fonte Inter no próprio site -->
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fontes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Aviso de cookies + Google Tag Manager + Meta Pixel (só carregam depois do "Aceitar"); defer = não segura a página -->
   <script src="/js/min/rastreamento.js?v=aaed6571" defer></script>
   
@@ -151,7 +152,7 @@
 
   <style>
     html { scroll-padding-top: var(--altura-topo, 120px); -webkit-text-size-adjust: 100%; }
-    body { font-family: 'Inter', sans-serif; background-color: #eef1f5; }
+    body { font-family: 'Inter', sans-serif; background-color: #0055a5; }
     /* Campos com 16px: evita o zoom automático do iPhone ao tocar */
     input, select, textarea { font-size: 16px; }
     /* Áreas seguras (entalhe da câmera e barra de gestos) */
@@ -177,28 +178,29 @@
 
   <!--TOPO-INICIO-->
   <!-- Cabeçalho estilo marketplace: logo + busca grande + atalhos -->
-  <header id="inicio" class="w-full sticky top-0 z-40 shadow-md bg-[#ffaa5a] topo-seguro">
+  <header id="inicio" class="w-full sticky top-0 z-40 shadow-md bg-[#0055a5] topo-seguro">
     <div>
       <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap md:flex-nowrap items-center gap-x-3 lg:gap-x-4 gap-y-2">
-        <a href="/" data-rota aria-label="Bueno Assistência Técnica — página inicial" class="flex items-center shrink-0 min-h-[44px] rounded border border-transparent hover:border-[#0055a5]/40">
-          <img src="/imagens/marca/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" decoding="async" class="h-10 sm:h-11 w-auto">
+        <a id="botaoVoltar" href="/" aria-label="Voltar" class="hidden bt-redondo"><span aria-hidden="true">←</span></a>
+        <a href="/" data-rota aria-label="Bueno Assistência Técnica — página inicial" class="flex items-center shrink-0 min-h-[48px] px-3 rounded-2xl bg-[#ffaa5a]">
+          <img src="/imagens/marca/logo-cabecalho.png" alt="Bueno Assistência Técnica" width="212" height="77" decoding="async" class="h-9 sm:h-11 w-auto">
         </a>
 
-        <div class="hidden xl:flex flex-col leading-tight text-[#003a73] shrink-0 px-1">
+        <div class="hidden xl:flex flex-col leading-tight text-white shrink-0 px-1">
           <span class="text-[11px]">Atendimento em</span>
           <span class="text-sm font-bold">📍 Goiânia e região</span>
         </div>
 
-        <form id="formBusca" role="search" action="/" method="get" class="relative order-last md:order-none w-full md:flex-1 min-w-0 flex rounded-lg ring-2 ring-transparent focus-within:ring-[#0055a5] shadow-sm">
-          <select id="buscaCategoria" aria-label="Categoria da busca" class="hidden lg:block max-w-[11rem] rounded-l-lg bg-slate-100 text-slate-700 text-base font-medium px-2 border-r border-slate-300 focus:outline-none cursor-pointer"><option value="">Todas as categorias</option><option value="celulares">Celulares</option><option value="tablets">Tablets</option><option value="notebooks">Notebooks</option><option value="caixas-de-som">Caixas de som</option><option value="smartwatches">Smartwatches</option></select>
-          <input type="search" id="buscaProduto" name="q" aria-label="Buscar produtos" aria-controls="sugestoesBusca" aria-autocomplete="list" placeholder="Buscar modelo, memória, cor ou marca" enterkeyhint="search" autocomplete="off" class="flex-1 min-w-0 rounded-l-lg lg:rounded-none px-3 min-h-[44px] text-base text-slate-900 placeholder-slate-500 bg-white focus:outline-none">
-          <button type="submit" aria-label="Buscar" class="rounded-r-lg bg-[#0055a5] hover:bg-[#004284] min-w-[48px] min-h-[44px] px-3 flex items-center justify-center text-white">
+        <form id="formBusca" role="search" action="/" method="get" class="relative order-last md:order-none w-full md:flex-1 min-w-0 flex rounded-full ring-2 ring-transparent focus-within:ring-[#ffaa5a] shadow-sm">
+          <select id="buscaCategoria" aria-label="Categoria da busca" class="hidden lg:block max-w-[11rem] rounded-l-full bg-slate-100 text-slate-700 text-base font-medium px-2 border-r border-slate-300 focus:outline-none cursor-pointer"><option value="">Todas as categorias</option><option value="celulares">Celulares</option><option value="tablets">Tablets</option><option value="notebooks">Notebooks</option><option value="caixas-de-som">Caixas de som</option><option value="smartwatches">Smartwatches</option></select>
+          <input type="search" id="buscaProduto" name="q" aria-label="Buscar produtos" aria-controls="sugestoesBusca" aria-autocomplete="list" placeholder="Buscar modelo, memória, cor ou marca" enterkeyhint="search" autocomplete="off" class="flex-1 min-w-0 rounded-l-full lg:rounded-none px-4 min-h-[48px] text-base text-slate-900 placeholder-slate-500 bg-white focus:outline-none">
+          <button type="submit" aria-label="Buscar" class="rounded-r-full bg-[#ffaa5a] hover:bg-[#ffbd7d] min-w-[56px] min-h-[48px] px-4 flex items-center justify-center text-[#003a73]">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
           </button>
           <div id="sugestoesBusca" aria-label="Sugestões de busca" class="hidden absolute left-0 right-0 top-full mt-1 z-50 bg-white text-slate-900 rounded-lg shadow-xl border border-slate-200 overflow-hidden"></div>
         </form>
 
-        <a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" aria-label="Fale com a gente pelo WhatsApp" class="ml-auto md:ml-0 flex items-center gap-2 text-[#003a73] shrink-0 px-1 min-h-[44px] min-w-[44px] justify-center rounded border border-transparent hover:border-[#0055a5]/40">
+        <a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" aria-label="Fale com a gente pelo WhatsApp" class="ml-auto md:ml-0 flex items-center gap-2 text-white shrink-0 px-1 min-h-[44px] min-w-[44px] justify-center rounded-full border border-transparent hover:border-white/50">
           <span class="hidden lg:flex flex-col leading-tight text-right">
             <span class="text-[11px]">Fale com a gente</span>
             <span class="text-sm font-bold">WhatsApp</span>
@@ -210,7 +212,7 @@
   </header>
 
   <!-- Faixa de categorias (rola junto com a página para liberar espaço no celular) -->
-  <nav aria-label="Departamentos" class="bg-[#0055a5] text-white">
+  <nav aria-label="Departamentos" class="bg-[#003a73] text-white">
     <div id="barraCategorias" data-esmaecer class="max-w-7xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar text-sm"><a href="/celulares" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Celulares</a><a href="/tablets" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Tablets</a><a href="/notebooks" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Notebooks</a><a href="/caixas-de-som" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Caixas de som</a><a href="/smartwatches" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Smartwatches</a></div>
   </nav>
 
@@ -228,6 +230,9 @@
 
   <!-- Conteúdo Principal: Vitrine -->
   <main id="viewCatalogo" class="w-full flex-grow">
+
+    <!-- Palco 3D (só na página inicial): o servidor preenche e o navegador confere -->
+    <div id="palco"></div>
 
     <!-- Faixa de selos de confiança -->
     <section aria-label="Por que comprar na Bueno" class="bg-white border-b border-slate-200">
@@ -255,24 +260,26 @@
       </div>
     </section>
 
-    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-5 space-y-5">
-      <div id="tituloInicio">
-        <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">Celulares com entrega grátis em Goiânia</h1>
-        <p class="mt-1 text-sm text-slate-600">Também tablets, notebooks e smartwatches, com Pix ou cartão em até 12x e entrega grátis em Goiânia e região em até 1 dia útil após o pagamento.</p>
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-8 sm:py-12 space-y-10 sm:space-y-14">
+      <div id="tituloInicio" class="text-white">
+        <h1 class="titulo text-xl sm:text-4xl font-extrabold">Celulares com entrega grátis em Goiânia</h1>
+        <p class="mt-3 text-base text-blue-100 max-w-2xl">Também tablets, notebooks e smartwatches, com Pix ou cartão em até 12x e entrega grátis em Goiânia e região em até 1 dia útil após o pagamento.</p>
       </div>
 
       <!-- Ofertas do dia: vêm da tabela ofertas_dia (só as de hoje); ficam acima de todas as vitrines -->
       <section id="ofertasDia" aria-labelledby="tituloOfertas" class="hidden bg-white rounded-lg shadow-sm p-4 border-2 border-[#ffaa5a]"></section>
 
       <!-- Página inicial: uma vitrine por departamento (mais procurados primeiro, sem preço no fim) -->
-      <div id="secoesInicio" class="space-y-5"></div>
+      <div id="mosaico"></div>
+
+      <div id="secoesInicio" class="space-y-10 sm:space-y-14"></div>
 
       <!-- Resultados -->
-      <section id="secaoResultados" aria-labelledby="tituloResultados" class="bg-white rounded-lg shadow-sm p-4">
+      <section id="secaoResultados" aria-labelledby="tituloResultados" class="bg-white rounded-3xl shadow-sm p-3 sm:p-6">
         <nav id="trilha" aria-label="Você está em" class="hidden text-xs text-slate-500 mb-1"></nav>
         <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div class="min-w-0">
-            <h2 id="tituloResultados" class="text-lg sm:text-2xl font-extrabold leading-tight">Resultados</h2>
+            <h2 id="tituloResultados" class="titulo text-lg sm:text-2xl font-extrabold text-[#003a73]">Resultados</h2>
             <p id="introDepartamento" class="hidden mt-1 text-sm text-slate-600 max-w-3xl"></p>
             <span id="contadorProdutos" class="text-xs text-slate-500" aria-live="polite"></span>
           </div>
@@ -319,24 +326,24 @@
       </section>
 
       <!-- Assistência técnica (só na página inicial): serviços informados pelo dono em 19/12/2026; sem prazo, preço ou garantia de conserto -->
-      <section id="secaoServicos" aria-labelledby="tituloServicos" class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
-        <h2 id="tituloServicos" class="text-lg sm:text-xl font-extrabold">Assistência técnica em Goiânia</h2>
-        <p class="text-sm text-slate-600 mt-1">Além de vender, a Bueno conserta. Mande o modelo do aparelho e o problema pelo WhatsApp e a gente passa o orçamento.</p>
-        <ul class="mt-3 flex flex-wrap gap-2 text-sm">
-          <li class="bg-[#e8f0fa] text-[#003a73] rounded-full px-3 py-1.5 font-semibold">Troca de tela de celular</li>
-          <li class="bg-[#e8f0fa] text-[#003a73] rounded-full px-3 py-1.5 font-semibold">Troca de bateria</li>
-          <li class="bg-[#e8f0fa] text-[#003a73] rounded-full px-3 py-1.5 font-semibold">Conector de carga</li>
-          <li class="bg-[#e8f0fa] text-[#003a73] rounded-full px-3 py-1.5 font-semibold">Conserto de notebook</li>
-          <li class="bg-[#e8f0fa] text-[#003a73] rounded-full px-3 py-1.5 font-semibold">Formatação de computador</li>
+      <section id="secaoServicos" aria-labelledby="tituloServicos" class="rounded-3xl bg-[#003a73] text-white p-5 sm:p-8">
+        <h2 id="tituloServicos" class="titulo text-lg sm:text-3xl font-extrabold text-[#ffaa5a]">Assistência técnica em Goiânia</h2>
+        <p class="text-base text-blue-100 mt-3 max-w-2xl">Também consertamos. Mande o modelo do aparelho e o problema pelo WhatsApp e a gente passa o orçamento.</p>
+        <ul class="mt-5 flex flex-wrap gap-2 text-sm">
+          <li class="bg-white/10 rounded-full px-4 py-2 font-semibold">Troca de tela de celular</li>
+          <li class="bg-white/10 rounded-full px-4 py-2 font-semibold">Troca de bateria</li>
+          <li class="bg-white/10 rounded-full px-4 py-2 font-semibold">Conector de carga</li>
+          <li class="bg-white/10 rounded-full px-4 py-2 font-semibold">Conserto de notebook</li>
+          <li class="bg-white/10 rounded-full px-4 py-2 font-semibold">Formatação de computador</li>
         </ul>
-        <a href="https://wa.me/5562984702051?text=Ol%C3%A1%2C%20Bueno%20Assist%C3%AAncia%20T%C3%A9cnica!%20Quero%20um%20or%C3%A7amento%20de%20conserto.%0A%0AAparelho%3A%20%0AProblema%3A%20" target="_blank" rel="noopener noreferrer" class="mt-4 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-full bg-[#0055a5] hover:bg-[#004284] text-white text-base font-extrabold">Pedir orçamento no WhatsApp</a>
+        <a href="https://wa.me/5562984702051?text=Ol%C3%A1%2C%20Bueno%20Assist%C3%AAncia%20T%C3%A9cnica!%20Quero%20um%20or%C3%A7amento%20de%20conserto.%0A%0AAparelho%3A%20%0AProblema%3A%20" target="_blank" rel="noopener noreferrer" class="bt bt-laranja mt-6 w-full sm:w-auto">Pedir orçamento no WhatsApp</a>
       </section>
 
       <!-- Deixe seu contato -->
-      <section id="secaoContato" class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
+      <section id="secaoContato" class="bg-white rounded-3xl shadow-sm p-5 sm:p-8">
         <div class="grid md:grid-cols-2 gap-6 items-start">
           <div>
-            <h2 class="text-lg sm:text-xl font-extrabold">Não achou o que procura?</h2>
+            <h2 class="titulo text-lg sm:text-2xl font-extrabold text-[#003a73]">Não achou o que procura?</h2>
             <p class="text-sm text-slate-600 mt-1">Deixe seu nome e WhatsApp com o modelo que você quer. A gente procura e te chama com o valor.</p>
             <ul class="text-xs text-slate-500 mt-3 space-y-1">
               <li>✔ Usamos seus dados só para responder ao seu pedido</li>
@@ -370,7 +377,7 @@
               <span>Li e aceito os <a href="/termos" class="underline">Termos de Uso</a>. Tenho 18 anos ou mais (se for menor, quem preenche é o pai, a mãe ou o responsável).</span>
             </label>
             <p id="contatoTermosErro" role="alert" class="hidden text-sm font-semibold text-red-700"></p>
-            <button type="submit" class="w-full sm:w-auto px-6 min-h-[48px] rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#003a73] ring-1 ring-inset ring-[#e8893a] text-base font-extrabold cursor-pointer">Quero ser chamado</button>
+            <button type="submit" class="bt bt-laranja w-full">Quero ser chamado</button>
             <p id="contatoStatus" role="status" class="text-sm font-semibold hidden"></p>
           </form>
         </div>
@@ -603,8 +610,8 @@
   <!-- Regras do catálogo (departamentos, marcas, variações, endereços) -->
   <script src="/js/min/catalogo.js?v=58142dd9"></script>
   <!-- Vitrine: busca, filtros, cartões, formulário de contato -->
-  <script src="/js/min/cartoes.js?v=3d984b1d"></script>
-  <script src="/js/min/vitrine.js?v=e88fa0ee"></script>
+  <script src="/js/min/cartoes.js?v=db16000f"></script>
+  <script src="/js/min/vitrine.js?v=f0179b27"></script>
 
 </body>
 </html>

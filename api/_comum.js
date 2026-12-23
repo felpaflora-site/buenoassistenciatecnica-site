@@ -18,6 +18,8 @@ function partesDoSite(depAtivo) {
   const html = lerIndex();
   let topo = comDataDeHoje(trecho(html, "<!--TOPO-INICIO-->", "<!--TOPO-FIM-->"));
   const rodape = trecho(html, "<!--RODAPE-INICIO-->", "<!--RODAPE-FIM-->");
+  // Fora da página inicial o botão "Voltar" já vem visível
+  topo = topo.replace('class="hidden bt-redondo"', 'class="bt-redondo"');
   if (depAtivo) {
     // Destaca o departamento atual no menu
     topo = topo.replace(`<a href="/${depAtivo}" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">`,

@@ -17,8 +17,8 @@
   const WA_SVG = `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
 
   // Botão de ação principal ("Pedir"): uma cor só em todo o site — laranja da marca com texto azul-escuro (contraste 6:1)
-  const BOTAO_PEDIR = "w-full h-11 flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#003a73] text-sm font-extrabold shadow-sm ring-1 ring-inset ring-[#e8893a] transition";
-  const BOTAO_AVISE = "w-full h-11 flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#f5f9fd] text-[#0055a5] text-sm font-bold border-2 border-[#0055a5] transition";
+  const BOTAO_PEDIR = "w-full h-12 flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ffbd7d] text-[#003a73] text-sm font-extrabold shadow-md hover:shadow-lg hover:-translate-y-0.5 motion-reduce:transform-none transition";
+  const BOTAO_AVISE = "w-full h-12 flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 text-sm font-bold border-2 border-slate-500 transition";
 
   const temPreco = p => p.preco !== null && p.preco > 0;
   const esgotado = p => p.emEstoque === false;
@@ -134,8 +134,8 @@
       ? `<img src="${esc(p.fotos[1])}"${tamanhos(p.fotos[1], carrossel)} alt="" width="400" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full p-4 object-contain mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-300">`
       : "";
     return `
-      <article class="group relative w-full h-full flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
-        <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true" class="relative block w-full aspect-square shrink-0 bg-white border-b border-slate-100 isolate overflow-hidden">
+      <article class="group relative w-full h-full flex flex-col ${g.esgotado ? "bg-slate-200 border-slate-300" : "bg-white border-slate-200"} border rounded-2xl overflow-hidden text-slate-900 hover:shadow-xl hover:-translate-y-1 motion-reduce:transform-none transition">
+        <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true" class="relative block w-full aspect-square shrink-0 ${g.esgotado ? "bg-slate-200 border-slate-300" : "bg-white border-slate-100"} border-b isolate overflow-hidden">
           ${fotoHTML(p, `absolute inset-0 w-full h-full p-4 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : "group-hover:scale-105"}`, primeira ? "alta" : indice < 2 ? "normal" : "", carrossel)}
           ${segunda}
           ${g.esgotado ? `<span class="absolute top-0 right-0 bg-slate-700 text-white text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-bl-lg">Esgotado</span>`
@@ -166,35 +166,166 @@
       .sort((a, b) => (a.vazio - b.vazio) || (posicao(a.d.id) - posicao(b.d.id)));
   }
   function secoesIniciaisHTML(produtos) {
-    return secoesIniciais(produtos).map((x, i) => secaoDepartamento(x.d, x.grupos, i)).join("");
+    return secoesIniciais(produtos).map((x, i) => secaoDepartamento(x.d, x.grupos, i, x.vazio)).join("");
   }
 
-  // Vitrine de um departamento na página inicial (carrossel que anda sozinho devagar)
-  function secaoDepartamento(dep, grupos, posicao) {
+  // Vitrine de um departamento na página inicial (carrossel que anda sozinho devagar).
+  // Departamento sem nada à venda fica num painel cinza, com cara de "sem estoque".
+  function secaoDepartamento(dep, grupos, posicao, vazio) {
     const LIMITE = 12;
     const mostrar = grupos.slice(0, LIMITE);
     const id = "carrossel-" + dep.id;
+    const seta = vazio ? "w-12 h-12 rounded-full bg-white text-slate-700 text-xl font-bold hover:bg-slate-100 cursor-pointer" : "bt-redondo";
     return `
-      <section aria-labelledby="tit-${dep.id}" class="bg-white rounded-lg shadow-sm p-4">
-        <div class="flex items-center justify-between gap-3 mb-3">
+      <section aria-labelledby="tit-${dep.id}" class="${vazio ? "rounded-3xl bg-slate-300 text-slate-700 p-3 sm:p-5" : "text-white"}">
+        <div class="flex items-center justify-between gap-3 mb-4">
           <div class="min-w-0">
-            <h2 id="tit-${dep.id}" class="text-lg sm:text-xl font-extrabold"><a href="${C.urlDepartamento(dep.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline">${esc(dep.nome)}</a></h2>
-            <span class="block text-xs text-slate-600">${grupos.length} ${grupos.length === 1 ? "modelo" : "modelos"}</span>
+            <h2 id="tit-${dep.id}" class="titulo text-lg sm:text-3xl font-extrabold"><a href="${C.urlDepartamento(dep.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline">${esc(dep.nome)}</a></h2>
+            <span class="block text-sm ${vazio ? "font-semibold" : "text-blue-100"}">${vazio ? "Sem estoque no momento • " : ""}${grupos.length} ${grupos.length === 1 ? "modelo" : "modelos"}</span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <a href="${C.urlDepartamento(dep.id)}" data-rota class="hidden sm:inline-flex items-center min-h-[44px] px-3 text-sm font-bold text-[#0055a5] hover:underline">Ver todos</a>
-            <button type="button" data-pausar="${id}" aria-pressed="false" aria-label="Pausar o carrossel de ${esc(dep.nome)}" class="hidden w-11 h-11 rounded-full border border-slate-300 bg-white text-base font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer"><span aria-hidden="true">⏸</span></button>
-            <button type="button" data-rolar="${id}" data-dir="-1" aria-label="Ver ${esc(dep.nome)} anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">‹</button>
-            <button type="button" data-rolar="${id}" data-dir="1" aria-label="Ver mais ${esc(dep.nome)}" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">›</button>
+            <a href="${C.urlDepartamento(dep.id)}" data-rota class="hidden sm:inline-flex items-center min-h-[44px] px-3 text-sm font-bold underline">Ver todos</a>
+            <button type="button" data-pausar="${id}" aria-pressed="false" aria-label="Pausar o carrossel de ${esc(dep.nome)}" class="hidden ${seta}"><span aria-hidden="true">⏸</span></button>
+            <button type="button" data-rolar="${id}" data-dir="-1" aria-label="Ver ${esc(dep.nome)} anteriores" class="${seta}">‹</button>
+            <button type="button" data-rolar="${id}" data-dir="1" aria-label="Ver mais ${esc(dep.nome)}" class="${seta}">›</button>
           </div>
         </div>
-        <div id="${id}" data-auto class="flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-smooth pb-1">
-          ${mostrar.map((g, i) => `<div class="snap-start shrink-0 w-40 sm:w-48 flex">${cardGrupo(g, posicao === 0 ? i : 99, posicao === 0 && i === 0, "h3", true)}</div>`).join("")}
-          <a href="${C.urlDepartamento(dep.id)}" data-rota class="snap-start shrink-0 w-40 sm:w-48 min-h-[44px] flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-300 text-[#0055a5] font-bold hover:border-[#0055a5] hover:bg-[#f5f9fd]">
+        <div id="${id}" data-auto class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar snap-x scroll-smooth py-1">
+          ${mostrar.map((g, i) => `<div class="snap-start shrink-0 w-44 sm:w-56 flex">${cardGrupo(g, posicao === 0 ? i : 99, false, "h3", true)}</div>`).join("")}
+          <a href="${C.urlDepartamento(dep.id)}" data-rota class="snap-start shrink-0 w-44 sm:w-56 min-h-[44px] flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-center font-bold ${vazio ? "border-slate-500 hover:bg-white" : "border-white/60 hover:bg-white/10"}">
             <span class="text-3xl" aria-hidden="true">→</span><span>${grupos.length > 1 ? `Ver todos os ${grupos.length}<br>${esc(dep.promocao ? "que baixaram de preço" : dep.nome.toLowerCase())}` : "Ver página<br>completa"}</span>
           </a>
         </div>
       </section>`;
+  }
+
+  // ---------- Palco (página inicial): só aparelhos com fotos separadas de frente e verso (imagens/palco/) ----------
+  // Número = id do produto; valor = cor da lateral. Aparelho sem essas duas fotos não entra no giro.
+  const PALCO = { 3: "#9daa92", 4: "#c5a588", 6: "#aba9bf", 7: "#82999e", 12: "#6e635f", 13: "#7f7f7d", 14: "#392a1f", 16: "#8b8380", 17: "#7d8e98", 20: "#8f9893", 21: "#688492", 24: "#1f2522", 25: "#9895a9", 29: "#23417d", 30: "#98a283", 33: "#858583", 35: "#a3b6be", 38: "#95b0b0", 40: "#292929", 43: "#1d1f21", 45: "#2c2d2e", 47: "#445347", 61: "#25395b" };
+  function aparelhosDoPalco(produtos) {
+    const vistos = new Set();
+    return ordenar(agrupar(produtos.filter(p => p.dep === "celulares" && PALCO[p.id] && !esgotado(p) && temPreco(p))), "destaques")
+      .map(g => g.principal).filter(p => !vistos.has(p.modelo) && vistos.add(p.modelo)).slice(0, 8);
+  }
+  function palcoHTML(produtos) {
+    const lista = aparelhosDoPalco(produtos);
+    if (lista.length < 3) return "";
+    const corpo = (p, i) => `<div class="palco-vaga" data-nome="${esc(p.modelo)}"><div class="palco-ap" style="--k:${PALCO[p.id]}">${[-8, -4, 0, 4, 8].map(z => `<i style="transform:translateZ(${z}px)"></i>`).join("")}<img src="/imagens/palco/${p.id}-a.webp" alt="${esc(p.nome)}, frente" width="304" height="640" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false" style="transform:translateZ(9px)"><img src="/imagens/palco/${p.id}-b.webp" alt="" width="304" height="640" loading="lazy" decoding="async" draggable="false" style="transform:rotateY(180deg) translateZ(9px)"></div></div>`;
+    const info = (p, i) => `<div data-info class="${i ? "hidden" : ""}">
+          <p class="text-sm sm:text-base font-semibold">${esc(p.nome)}</p>
+          ${p.promocao ? `<p class="text-sm text-blue-100">Baixou de <s>${esc(formatarMoeda(Number(p.preco_anterior)))}</s></p>` : ""}
+          <p class="titulo text-2xl sm:text-4xl font-extrabold">${esc(formatarMoeda(p.preco))}</p>
+          <div class="palco-botoes"><a href="${esc(C.linkWhatsApp(p))}" data-pid="${p.id}" target="_blank" rel="noopener noreferrer" class="bt bt-laranja">${WA_SVG} Pedir no WhatsApp</a><a href="${esc(p.url)}" class="bt bt-contorno">Ver aparelho</a></div>
+        </div>`;
+    return `<section class="palco" aria-roledescription="carrossel" aria-label="Aparelhos em destaque">
+      <p class="titulo palco-nome" data-palco-nome aria-hidden="true">${esc(lista[0].modelo)}</p>
+      <div class="palco-roda" data-roda>${lista.map(corpo).join("")}</div>
+      <div class="palco-doca">
+        <div>${lista.map(info).join("")}</div>
+        <div class="palco-controles">
+          <button type="button" class="bt-redondo" data-palco="-1" aria-label="Aparelho anterior">←</button>
+          <button type="button" class="bt-redondo" data-palco="pausa" aria-label="Pausar o giro"><span aria-hidden="true">⏸</span></button>
+          <button type="button" class="bt-redondo" data-palco="1" aria-label="Próximo aparelho">→</button>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  // Movimento do palco: gira devagar, arrasta com o dedo, para com o botão e respeita "menos movimento"
+  function iniciarPalco(raizEl) {
+    if (typeof window === "undefined" || !raizEl) return;
+    const sec = raizEl.querySelector(".palco");
+    if (!sec || sec.dataset.ativo) return;
+    sec.dataset.ativo = "1";
+    const roda = sec.querySelector("[data-roda]"), nome = sec.querySelector("[data-palco-nome]");
+    const vagas = [...roda.children], infos = [...sec.querySelectorAll("[data-info]")], n = vagas.length;
+    const botao = sec.querySelector('[data-palco="pausa"]'), calmo = reduzir();
+    let pos = calmo ? 0 : -1, alvo = 0, atual = 0, auto = !calmo, prox = 0, pega = null, largura = roda.clientWidth, visivel = true, quadro = 0;
+    const giro = vagas.map(() => 0), meta = vagas.map(() => 0);
+    const mod = x => ((x % n) + n) % n;
+    const desenhar = () => {
+      const estreito = largura < 640, raio = estreito ? largura * .6 : Math.min(largura * .42, 620), fundo = estreito ? 420 : 700;
+      vagas.forEach((v, i) => {
+        const a = (i - pos) / n * 2 * Math.PI, s = Math.sin(a), c = Math.cos(a);
+        v.style.transform = `translate3d(${(s * raio).toFixed(1)}px,0,${((c - 1) * fundo).toFixed(1)}px) rotateY(${(s * -30).toFixed(1)}deg)`;
+        v.style.zIndex = Math.round(c * 100 + 100);
+        v.firstElementChild.style.transform = `translateX(-50%) rotateY(${giro[i].toFixed(1)}deg)`;
+      });
+    };
+    const mostrar = k => {
+      infos.forEach((el, i) => el.classList.toggle("hidden", i !== k));
+      nome.textContent = vagas[k].dataset.nome;
+      if (!calmo) meta[k] += 360;
+    };
+    const passo = t => {
+      quadro = 0;
+      if (!document.body.contains(sec) || !visivel || document.hidden) return;
+      if (auto && !pega) { if (!prox) prox = t + 5000; if (t > prox) { alvo++; prox = t + 5000; } } else prox = 0;
+      pos += calmo ? alvo - pos : (alvo - pos) * .075;
+      giro.forEach((g, i) => { giro[i] += (meta[i] - g) * .045; });
+      const k = mod(Math.round(alvo));
+      if (k !== atual) { atual = k; mostrar(k); }
+      desenhar();
+      const mexendo = Math.abs(alvo - pos) > .001 || giro.some((g, i) => Math.abs(meta[i] - g) > .2);
+      if (auto || mexendo || pega) quadro = requestAnimationFrame(passo);
+    };
+    const acordar = () => { if (!quadro) quadro = requestAnimationFrame(passo); };
+    const marcar = v => {
+      auto = v;
+      botao.setAttribute("aria-label", v ? "Pausar o giro" : "Girar sozinho");
+      botao.firstElementChild.textContent = v ? "⏸" : "▶";
+    };
+    marcar(auto);
+    sec.addEventListener("click", e => {
+      const b = e.target.closest("[data-palco]");
+      if (!b) return;
+      if (b.dataset.palco === "pausa") marcar(!auto);
+      else { marcar(false); alvo = Math.round(alvo) + Number(b.dataset.palco); }
+      acordar();
+    });
+    sec.querySelector(".palco-doca").addEventListener("focusin", e => { if (!e.target.closest("[data-palco]")) marcar(false); });
+    roda.addEventListener("pointerdown", e => { pega = { x: e.clientX, a: alvo }; });
+    window.addEventListener("pointermove", e => {
+      if (!pega || Math.abs(e.clientX - pega.x) < 8) return;
+      marcar(false); alvo = pega.a - (e.clientX - pega.x) / (largura * .22); acordar();
+    }, { passive: true });
+    const soltar = () => { if (!pega) return; pega = null; alvo = Math.round(alvo); acordar(); };
+    window.addEventListener("pointerup", soltar);
+    window.addEventListener("pointercancel", soltar);
+    document.addEventListener("visibilitychange", acordar);
+    if ("ResizeObserver" in window) new ResizeObserver(es => { largura = es[0].contentRect.width; if (largura) { desenhar(); acordar(); } }).observe(roda);
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { visivel = es[0].isIntersecting; if (visivel) acordar(); }).observe(sec);
+    desenhar();
+    acordar();
+  }
+
+  // Quadro de departamentos da página inicial: foto de um produto; sem estoque fica cinza
+  function mosaicoHTML(produtos) {
+    const deps = secoesIniciais(produtos).filter(x => !x.d.promocao);
+    const vistos = new Set(deps.map(x => x.d.id));
+    C.DEPARTAMENTOS.filter(d => !d.promocao && !vistos.has(d.id)).forEach(d => deps.push({ d, grupos: [], vazio: true }));
+    return `<nav aria-label="Ver por departamento"><h2 class="titulo text-lg sm:text-3xl font-extrabold text-white mb-4">Departamentos</h2>
+      <ul class="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4">${deps.map((x, i) => {
+        const g = x.grupos[0], disponiveis = x.grupos.filter(y => !y.esgotado).length;
+        return `<li class="${i === 0 ? "col-span-2 md:col-span-1" : ""}"><a href="${C.urlDepartamento(x.d.id)}" data-rota class="flex flex-col h-full rounded-2xl overflow-hidden ${x.vazio ? "bg-slate-300 text-slate-700" : "bg-white text-[#003a73]"} hover:shadow-xl hover:-translate-y-1 motion-reduce:transform-none transition">
+          <span class="relative block h-32 sm:h-40 isolate">${g ? `<img src="${esc(C.foto400(g.principal.foto))}" alt="" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-contain p-3 mix-blend-multiply ${x.vazio ? "grayscale opacity-60" : ""}">` : ""}</span>
+          <span class="block p-3 pt-1 leading-tight"><strong class="block text-sm sm:text-base">${esc(x.d.nome)}</strong><span class="text-xs sm:text-sm">${x.vazio ? "Esgotado • avise-me" : `${disponiveis} à venda`}</span></span></a></li>`;
+      }).join("")}</ul></nav>`;
+  }
+
+  // Botão "Voltar" do topo (volta à tela anterior do site; sem tela anterior, vai à página inicial) e "Fechar" da busca
+  function iniciarVoltar() {
+    if (typeof document === "undefined") return;
+    document.addEventListener("click", e => {
+      if (e.target.closest("[data-fechar-busca]")) {
+        document.getElementById("sugestoesBusca").classList.add("hidden");
+        return;
+      }
+      if (!e.target.closest("#botaoVoltar")) return;
+      let doSite = false;
+      try { doSite = new URL(document.referrer).origin === location.origin; } catch (x) { /* sem página anterior */ }
+      if (history.length > 1 && ((history.state && history.state.bueno) || doSite)) { e.preventDefault(); history.back(); }
+    });
   }
 
   // Cartões cinza enquanto o banco responde (em vez de tela branca ou de produtos antigos)
@@ -271,6 +402,7 @@
   // Lista de sugestões da busca do topo (departamentos + até 6 modelos com foto e preço)
   function sugestoesHTML(termo, deps, grupos) {
     return (
+      `<button type="button" data-fechar-busca class="w-full flex items-center gap-2 min-h-[48px] px-3 text-sm font-bold text-[#003a73] bg-slate-100 border-b border-slate-200 cursor-pointer">← Voltar (fechar a busca)</button>` +
       deps.map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="flex items-center min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 border-b border-slate-100">Ver ${esc(d.nome)}</a>`).join("") +
       grupos.map(g => `<a href="${esc(g.principal.url)}" class="flex items-center gap-3 min-h-[52px] px-3 py-1.5 text-sm hover:bg-slate-100 border-b border-slate-100">
         <img src="${esc(C.foto400(g.principal.foto))}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" class="w-10 h-10 object-contain shrink-0">
@@ -468,7 +600,8 @@
 
   const api = {
     esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_AVISE, temPreco, esgotado, estaDisponivel,
-    preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secoesIniciais, secoesIniciaisHTML, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer
+    preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secoesIniciais, secoesIniciaisHTML, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer,
+    palcoHTML, iniciarPalco, mosaicoHTML, aparelhosDoPalco, iniciarVoltar
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Cartoes = api;

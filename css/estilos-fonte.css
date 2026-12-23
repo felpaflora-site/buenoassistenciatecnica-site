@@ -9,6 +9,15 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Fonte dos títulos (Palco 3D). Licença: fontes/LICENCA-Unbounded-OFL.txt */
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(/fontes/unbounded-latin.woff2) format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -17,3 +26,38 @@
 body:has(#avisoCookies) #botaoFlutuante {
   display: none;
 }
+
+/* ---------- Visual "Palco 3D": 60% azul, 30% azul escuro, 10% laranja ---------- */
+.titulo { font-family: 'Unbounded', 'Inter', sans-serif; letter-spacing: -.03em; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+
+/* Botões */
+.bt { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; padding: 0 1.5rem; border-radius: 999px; font-weight: 800; text-align: center; cursor: pointer; transition: transform .15s, box-shadow .15s, background-color .15s, color .15s; }
+.bt:hover { transform: translateY(-2px); }
+.bt-laranja { background: #ffaa5a; color: #003a73; box-shadow: 0 8px 20px -8px rgba(0, 15, 35, .7); }
+.bt-laranja:hover { background: #ffbd7d; }
+.bt-contorno { color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .75); }
+.bt-contorno:hover { background: #fff; color: #003a73; }
+.bt-redondo { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; border-radius: 999px; font-size: 1.25rem; font-weight: 700; cursor: pointer; background: rgba(255, 255, 255, .14); color: #fff; transition: background-color .15s, color .15s; }
+.bt-redondo:hover { background: #fff; color: #003a73; }
+
+/* Palco: aparelhos com frente e verso girando */
+.palco { position: relative; display: flex; flex-direction: column; overflow: hidden; color: #fff; background: radial-gradient(120% 75% at 50% 45%, #0a6cc4 0%, #0055a5 45%, #003a73 100%); }
+.palco-nome { min-height: 2.2em; display: flex; align-items: center; justify-content: center; padding: .5rem 1rem 0; text-align: center; color: #ffaa5a; font-weight: 900; font-size: clamp(1.35rem, 3.4vw, 2.75rem); }
+.palco-roda { position: relative; height: clamp(230px, calc(100vh - 500px), 460px); height: clamp(230px, calc(100svh - 500px), 460px); perspective: 1500px; perspective-origin: 50% 35%; touch-action: pan-y; cursor: grab; user-select: none; }
+.palco-vaga { position: absolute; left: 50%; bottom: 14px; width: 0; height: 92%; transform-style: preserve-3d; }
+.palco-vaga:not(:first-child):not([style]) { display: none; }
+.palco-ap { position: absolute; bottom: 0; left: 0; height: 100%; aspect-ratio: 304 / 640; transform-style: preserve-3d; transform: translateX(-50%); }
+.palco-ap > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; border-radius: 10.6% / 5%; -webkit-user-drag: none; }
+.palco-ap img { backface-visibility: hidden; }
+.palco-ap i { inset: .4%; width: 99.2%; height: 99.2%; background: linear-gradient(90deg, #0a1626 2%, var(--k) 20% 80%, #0a1626 98%); }
+.palco-doca { display: flex; flex-direction: column; align-items: center; gap: .75rem; padding: .25rem 1rem 1rem; text-align: center; }
+.palco-botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: .75rem; }
+.palco-botoes .bt { padding: 0 1.25rem; font-size: .95rem; }
+.palco-controles { display: flex; gap: .75rem; }
+@media (min-width: 900px) {
+  .palco-doca { flex-direction: row; justify-content: space-between; text-align: left; max-width: 80rem; width: 100%; margin: 0 auto; }
+  .palco-botoes { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .bt:hover { transform: none; } }
+/* "hidden" continua escondendo os botões redondos e de ação (ex.: "Voltar" na página inicial) */
+.bt.hidden, .bt-redondo.hidden { display: none; }

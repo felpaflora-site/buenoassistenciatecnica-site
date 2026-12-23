@@ -65,12 +65,13 @@
   function atualizarEndereco(novo) {
     const url = montarEndereco();
     if (url === location.pathname + location.search) return;
-    if (novo) history.pushState(null, "", url); else history.replaceState(null, "", url);
+    if (novo) history.pushState({ bueno: 1 }, "", url); else history.replaceState(history.state, "", url);
   }
 
   // ---------- Elementos ----------
   const $ = id => document.getElementById(id);
   const barraCategorias = $("barraCategorias"), vitrineGrid = $("vitrineGrid");
+  const palco = $("palco"), mosaico = $("mosaico");
   const secoesInicio = $("secoesInicio"), secaoResultados = $("secaoResultados"), tituloInicio = $("tituloInicio"), tituloResultados = $("tituloResultados"), contadorProdutos = $("contadorProdutos");
   const inputBusca = $("buscaProduto"), selectBuscaCategoria = $("buscaCategoria"), checkEstoque = $("apenasEstoque");
   const selectOrdenacao = $("ordenacao"), trilha = $("trilha"), filtroMarcas = $("filtroMarcas"), painelFiltros = $("painelFiltros");
@@ -177,6 +178,10 @@
     if ($("secaoServicos")) $("secaoServicos").classList.toggle("hidden", !naInicial);
     secaoResultados.classList.toggle("hidden", naInicial);
     tituloInicio.classList.toggle("hidden", !naInicial);
+    palco.classList.toggle("hidden", !naInicial);
+    mosaico.classList.toggle("hidden", !naInicial);
+    $("botaoVoltar").classList.toggle("hidden", naInicial);
+    if (naInicial) desenharPalco();
     renderizarOfertas(naInicial);
     const gradeDoServidorValida = !!vitrineGrid.dataset.ssr && montarEndereco() === enderecoGradeServidor;
     if (situacao !== "pronto") {
@@ -233,6 +238,16 @@
     vitrineGrid.innerHTML = grupos.map((g, i) => K.cardGrupo(g, i)).join("");
   }
 
+
+  // Palco e departamentos: vêm prontos do servidor; só redesenha se os produtos mudaram
+  function desenharPalco() {
+    if (situacao === "pronto" && !(palco.dataset.ssr && dadosIguaisAoServidor)) {
+      delete palco.dataset.ssr;
+      palco.innerHTML = K.palcoHTML(produtos);
+      mosaico.innerHTML = K.mosaicoHTML(produtos);
+    }
+    K.iniciarPalco(palco);
+  }
 
   function mudar(alteracoes, { novo = false, rolar = false } = {}) {
     Object.assign(estado, alteracoes);
@@ -456,7 +471,7 @@
     if (rota && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
       e.preventDefault();
       sugestoes.classList.add("hidden");
-      history.pushState(null, "", rota.getAttribute("href"));
+      history.pushState({ bueno: 1 }, "", rota.getAttribute("href"));
       lerEndereco();
       inputBusca.value = estado.q;
       navegarPara("catalogo", null, false);
@@ -520,6 +535,7 @@
     $("viewCatalogo").classList.toggle("hidden", pagina === "privacidade" || pagina === "termos");
     $("viewPrivacidade").classList.toggle("hidden", pagina !== "privacidade");
     $("viewTermos").classList.toggle("hidden", pagina !== "termos");
+    if (pagina !== "catalogo") $("botaoVoltar").classList.remove("hidden");
     // Nas políticas o véu dos cookies sai: a pessoa precisa ler antes de escolher
     document.body.classList.toggle("lendo-politica", pagina === "privacidade" || pagina === "termos");
     if (rolar) rolarParaTopo();
@@ -557,6 +573,7 @@
   inputBusca.value = estado.q;
   K.iniciarFaixaAvisos();
   K.iniciarEsmaecer();
+  K.iniciarVoltar();
   if (paginaLegalDoEndereco()) navegarPara(paginaLegalDoEndereco(), null, false);
   else renderizarProdutos();
   iniciarBotaoFlutuante();

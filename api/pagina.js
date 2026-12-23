@@ -42,7 +42,9 @@ async function paginaInicial(res) {
   try {
     const todos = (await produtosAtivos()).map(K.preparar);
     const secoes = K.secoesIniciaisHTML(todos);
-    if (secoes) html = html.replace('<div id="secoesInicio" class="space-y-5"></div>', `<div id="secoesInicio" data-ssr="1" class="space-y-5">${secoes}</div>`);
+    if (secoes) html = html.replace('<div id="secoesInicio" class="space-y-10 sm:space-y-14"></div>', () => `<div id="secoesInicio" data-ssr="1" class="space-y-10 sm:space-y-14">${secoes}</div>`)
+      .replace('<div id="palco"></div>', () => `<div id="palco" data-ssr="1">${K.palcoHTML(todos)}</div>`)
+      .replace('<div id="mosaico"></div>', () => `<div id="mosaico">${K.mosaicoHTML(todos)}</div>`);
     html = await marcarAssinatura(html);
     ok = true;
   } catch (e) {
@@ -59,6 +61,7 @@ function paginaLegal(res, id) {
   let html = metas(comDataDeHoje(lerModelo()), { titulo: L.titulo, descricao: L.descricao, url: C.SITE + "/" + id });
   html = html.replace('<main id="viewCatalogo" class="w-full flex-grow">', '<main id="viewCatalogo" class="hidden w-full flex-grow">');
   html = trocar(html, /<div id="tituloInicio">\s*<h1([^>]*)>([\s\S]*?)<\/h1>/, '<div id="tituloInicio">\n        <p$1>$2</p>');
+  html = html.replace('class="hidden bt-redondo"', 'class="bt-redondo"');
   html = html.replace(`<section id="${L.view}" class="hidden `, `<section id="${L.view}" role="main" class="`);
   // Títulos das partes viram H2 (logo abaixo do H1)
   html = html.replace(new RegExp(`(<section id="${L.view}"[\\s\\S]*?</section>)`), parte => parte.replace(/<h3 class="text-lg font-bold text-\[#0055a5\]">([^<]*)<\/h3>/g, '<h2 class="text-lg font-bold text-[#0055a5]">$1</h2>'));
@@ -126,7 +129,8 @@ module.exports = async (req, res) => {
   // Um só H1 por página: o do departamento (o título da página inicial vira texto comum e fica escondido)
   html = trocar(html, /<div id="tituloInicio">\s*<h1([^>]*)>([\s\S]*?)<\/h1>/, '<div id="tituloInicio" class="hidden">\n        <p$1>$2</p>');
   html = trocar(html, /<h2 id="tituloResultados"([^>]*)>[\s\S]*?<\/h2>/, `<h1 id="tituloResultados"$1>${esc(h1)}</h1>`);
-  html = html.replace('<div id="secoesInicio" class="space-y-5">', '<div id="secoesInicio" class="hidden space-y-5">');
+  html = html.replace('<div id="secoesInicio" class="space-y-10 sm:space-y-14">', '<div id="secoesInicio" class="hidden space-y-10 sm:space-y-14">');
+  html = html.replace('class="hidden bt-redondo"', 'class="bt-redondo"');
   html = html.replace('<section id="secaoServicos" aria-labelledby="tituloServicos" class="', '<section id="secaoServicos" aria-labelledby="tituloServicos" class="hidden '); // serviços só na inicial
   // Produtos já no HTML (o Google lê a lista sem precisar rodar o JavaScript)
   if (grupos && grupos.length) {
