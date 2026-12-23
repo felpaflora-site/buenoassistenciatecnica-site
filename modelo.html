@@ -219,7 +219,8 @@
   <div id="avisoLoja" class="hidden bg-[#003a73] text-white text-xs sm:text-sm text-center px-3 py-2"></div>
 
   <!-- Faixa de avisos (os avisos se revezam devagar; a data é a de hoje em Goiânia, ou a de sábado no fim de semana) -->
-  <div id="faixaAvisos" role="region" aria-label="Alerta da loja" class="relative bg-[#fff4e8] text-[#003a73] text-xs text-center pl-3 pr-12 py-2 border-b border-[#ffd9b3]">
+  <div id="faixaAvisos" role="region" aria-label="Alerta da loja" class="hidden relative bg-[#fff4e8] text-[#003a73] text-xs text-center pl-3 pr-12 py-2 border-b border-[#ffd9b3]">
+    <p id="avisoNatal" class="hidden"></p>
     <p data-aviso id="avisoPrecos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect><path d="M8 3v4M16 3v4M3.5 10h17"></path></svg> <strong>Preços de hoje</strong> • atendimento pelo WhatsApp</p>
     <button type="button" id="alertaFechar" aria-label="Fechar alerta" class="absolute right-0 top-0 w-11 h-11 text-lg font-bold text-[#003a73] cursor-pointer">×</button>
     </div>
@@ -229,9 +230,6 @@
   <main id="viewCatalogo" class="w-full flex-grow">
 
     <!-- Palco 3D (só na página inicial): o servidor preenche e o navegador confere -->
-    <!-- Categorias logo abaixo da busca: o clique rola até a seção, sem trocar de página -->
-    <div id="mosaico"></div>
-
     <div id="palco"></div>
 
 
@@ -244,6 +242,8 @@
       <section id="ofertasDia" aria-labelledby="tituloOfertas" class="hidden bg-white rounded-lg shadow-sm p-4 border-2 border-[#ffaa5a]"></section>
 
       <!-- Página inicial: uma vitrine por departamento (mais procurados primeiro, sem preço no fim) -->
+      <div id="mosaico"></div>
+
       <div id="secoesInicio" class="space-y-10 sm:space-y-14"></div>
 
       <!-- Resultados -->
@@ -576,11 +576,11 @@
   <script src="/js/min/catalogo.js?v=f0299ccf"></script>
   <!-- Vitrine: busca, filtros, cartões, formulário de contato -->
 <<<<<<< HEAD
-  <script src="/js/min/cartoes.js?v=fc08a822"></script>
-  <script src="/js/min/vitrine.js?v=1dc3cbce"></script>
+  <script src="/js/min/cartoes.js?v=a839273e"></script>
+  <script src="/js/min/vitrine.js?v=d798fe8b"></script>
 =======
-  <script src="/js/min/cartoes.js?v=fc08a822"></script>
-  <script src="/js/min/vitrine.js?v=1dc3cbce"></script>
+  <script src="/js/min/cartoes.js?v=a839273e"></script>
+  <script src="/js/min/vitrine.js?v=d798fe8b"></script>
 >>>>>>> b52e1de (Botões Ver frente e Ver verso giram em tempo fixo; palco volta a mostrar vários aparelhos)
 
 </body>

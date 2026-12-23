@@ -572,9 +572,16 @@
     // Último dia aberto, cujos preços continuam valendo
     const ultimo = h && !antesDeAbrir ? data : diaAberto(data, -1);
     return {
-      aberta, abre, semAtualizacao, fechados, volta: `${diaProximo}, ${diaMes(proximo)}, às 08h`,
+      dia: iso(data), aberta, abre, semAtualizacao, fechados, volta: `${diaProximo}, ${diaMes(proximo)}, às 08h`,
       dataPreco: diaMes(ultimo), diaPreco: DIAS[ultimo.getUTCDay()], diaAtualizacao: diaProximo, hoje: hojeCurto(agora)
     };
+  }
+  // Alerta do topo: só aparece nestes dias (dono, 23/12/2026), depois da escolha dos cookies
+  const ALERTA_DIAS = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-30", "2026-12-31", "2027-01-01"];
+  function alertaDoDia(agora = new Date()) { return ALERTA_DIAS.includes(situacaoLoja(agora).dia); }
+  // Linha de Natal e Ano Novo no alerta (vazia quando não há data sem atendimento perto)
+  function avisoNatalHTML(s) {
+    return s.fechados ? `${icone("calendario")} <strong>Natal e Ano Novo:</strong> não atendemos em ${s.fechados} • voltamos ${s.volta}. Entrega em até 1 dia útil após a volta.` : "";
   }
   // Faixa "Loja fechada". Com a loja aberta, só aparece na véspera de data sem atendimento.
   function avisoLojaHTML(s) {
@@ -609,6 +616,8 @@
         if (faixa.innerHTML !== html) faixa.innerHTML = html;
         faixa.classList.toggle("hidden", !html);
       }
+      const natal = document.getElementById("avisoNatal");
+      if (natal) { const html = avisoNatalHTML(s); if (natal.innerHTML !== html) natal.innerHTML = html; natal.classList.toggle("hidden", !html); }
       const precos = document.getElementById("avisoPrecos");
       if (precos) { const html = avisoPrecosHTML(s); if (precos.innerHTML !== html) precos.innerHTML = html; }
       document.querySelectorAll("[data-hoje]").forEach(el => { const t = precoDoDiaTexto(s); if (el.textContent !== t) el.textContent = t; });
@@ -712,7 +721,7 @@
 
   const api = {
     icone, atalhosBuscaHTML, esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_AVISE, temPreco, esgotado, estaDisponivel,
-    preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secoesIniciais, secoesIniciaisHTML, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer,
+    alertaDoDia, avisoNatalHTML, preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secoesIniciais, secoesIniciaisHTML, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer,
     palcoHTML, iniciarPalco, ilustrativa, lados, fotosProduto, mosaicoHTML, aparelhosDoPalco, iniciarVoltar, giroDe, aparelho3D, iniciarGiro, contagemTexto
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

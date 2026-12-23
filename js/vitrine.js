@@ -24,7 +24,7 @@
   // os mesmos (mesma "impressão digital"), o que está na tela fica como está: nada pisca nem pula.
   // O formulário fica recolhido; um link para ele (ou o endereço com #secaoContato) abre
   // Alerta de Natal e preços: aparece em cada visita, depois que a pessoa escolhe os cookies (dono, 23/12/2026)
-  const mostrarAlerta = () => { const f = document.getElementById("faixaAvisos"); if (f) f.classList.remove("hidden"); };
+  const mostrarAlerta = () => { const f = document.getElementById("faixaAvisos"); if (f && K.alertaDoDia()) f.classList.remove("hidden"); };
   const fechar = document.getElementById("alertaFechar");
   if (fechar) fechar.addEventListener("click", () => document.getElementById("faixaAvisos").classList.add("hidden"));
   document.addEventListener("cookies-escolhidos", mostrarAlerta);
