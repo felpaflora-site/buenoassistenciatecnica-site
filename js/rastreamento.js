@@ -155,6 +155,8 @@
       aplicar(c);
       el.remove();
       velar(false);
+      // Depois da escolha, o alerta da loja (Natal e preços do dia) aparece na página
+      document.dispatchEvent(new Event("cookies-escolhidos"));
       document.documentElement.style.setProperty("--aviso-altura", "0px");
     });
     document.body.appendChild(el);
