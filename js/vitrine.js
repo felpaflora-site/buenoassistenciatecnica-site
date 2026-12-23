@@ -193,8 +193,7 @@
     if (naInicial) {
       if (!(secoesInicio.dataset.ssr && dadosIguaisAoServidor)) {
         delete secoesInicio.dataset.ssr;
-        secoesInicio.innerHTML = C.DEPARTAMENTOS.map(d => ({ d, grupos: K.ordenar(agrupar(produtos.filter(p => C.noDepartamento(p, d.id))), "destaques") }))
-          .filter(x => x.grupos.length).map((x, i) => K.secaoDepartamento(x.d, x.grupos, i)).join("");
+        secoesInicio.innerHTML = K.secoesIniciaisHTML(produtos);
       }
       definirCabecalho(false);
       K.iniciarCarrosseis(secoesInicio);

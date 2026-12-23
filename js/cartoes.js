@@ -154,6 +154,21 @@
       </article>`;
   }
 
+  // Vitrines da página inicial na ordem do dono (23/12/2026); departamento sem nada à venda vai para o fim.
+  // O menu segue a ordem de C.DEPARTAMENTOS.
+  const ORDEM_INICIAL = ["promocao-do-dia", "celulares", "tablets", "smartwatches", "notebooks", "caixas-de-som"];
+  function secoesIniciais(produtos) {
+    const posicao = id => (ORDEM_INICIAL.indexOf(id) + 1) || 99;
+    return C.DEPARTAMENTOS
+      .map(d => ({ d, grupos: ordenar(agrupar(produtos.filter(p => C.noDepartamento(p, d.id))), "destaques") }))
+      .filter(x => x.grupos.length)
+      .map(x => ({ ...x, vazio: x.grupos.every(g => g.esgotado) }))
+      .sort((a, b) => (a.vazio - b.vazio) || (posicao(a.d.id) - posicao(b.d.id)));
+  }
+  function secoesIniciaisHTML(produtos) {
+    return secoesIniciais(produtos).map((x, i) => secaoDepartamento(x.d, x.grupos, i)).join("");
+  }
+
   // Vitrine de um departamento na página inicial (carrossel que anda sozinho devagar)
   function secaoDepartamento(dep, grupos, posicao) {
     const LIMITE = 12;
@@ -453,7 +468,7 @@
 
   const api = {
     esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_AVISE, temPreco, esgotado, estaDisponivel,
-    preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secaoDepartamento, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer
+    preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secoesIniciais, secoesIniciaisHTML, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Cartoes = api;

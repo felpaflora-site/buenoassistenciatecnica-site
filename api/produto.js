@@ -77,7 +77,7 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/min/catalogo.js?v=18ed749e"></script>
-  <script src="/js/min/cartoes.js?v=142b98ea"></script>
+  <script src="/js/min/cartoes.js?v=3d984b1d"></script>
   <script src="/js/min/pagina-produto.js?v=94c10483"></script>
 </body>
 </html>`;
