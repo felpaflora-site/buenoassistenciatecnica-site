@@ -42,7 +42,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
-  <link rel="stylesheet" href="/css/estilos.css?v=176ab085">
+  <link rel="stylesheet" href="/css/estilos.css?v=d27c0646">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/min/rastreamento.js?v=aaed6571" defer></script>
@@ -78,8 +78,8 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/min/catalogo.js?v=58142dd9"></script>
-  <script src="/js/min/cartoes.js?v=db16000f"></script>
-  <script src="/js/min/pagina-produto.js?v=779a8fbb"></script>
+  <script src="/js/min/cartoes.js?v=4e7416e1"></script>
+  <script src="/js/min/pagina-produto.js?v=f3457c4c"></script>
 </body>
 </html>`;
 }
@@ -183,6 +183,7 @@ module.exports = async (req, res) => {
   };
 
   const wa = C.linkWhatsApp(p);
+  const g = K.giroDe(p.foto);
   const corpo = `
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-6 space-y-6">
       <nav aria-label="Você está em" class="text-xs text-blue-100 flex flex-wrap items-center gap-x-1.5">
@@ -192,13 +193,18 @@ module.exports = async (req, res) => {
 
       <article class="bg-white rounded-3xl shadow-sm p-4 sm:p-8 grid md:grid-cols-2 gap-6">
         <div>
-          <div class="relative ${esgotado ? "bg-slate-200" : "bg-white"} rounded-2xl aspect-square flex items-center justify-center isolate">
-            <img id="fotoPrincipal" src="${esc(p.foto || "")}"${srcsetAttr(p.foto, TAMANHOS_PRINCIPAL)} alt="${esc(p.nome)}" width="600" height="600" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"
-              class="w-full h-full object-contain p-6 mix-blend-multiply ${esgotado ? "grayscale opacity-60" : ""}">
+          <div class="relative ${esgotado ? "bg-slate-200" : "bg-white"} rounded-2xl aspect-square isolate">
+            ${g
+              ? `<div data-giro="360" class="giro ${esgotado ? "giro-cinza" : ""}" tabindex="0" role="group" aria-label="${esc(p.nome)} em 360°: arraste ou use as setas para girar">${K.aparelho3D(g, p.nome, 'fetchpriority="high"')}</div>
+            <img id="fotoPrincipal" src="${esc(p.foto || "")}"${srcsetAttr(p.foto, TAMANHOS_PRINCIPAL)} alt="${esc(p.nome)}" width="600" height="600" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+              class="hidden w-full h-full object-contain p-6 mix-blend-multiply ${esgotado ? "grayscale opacity-60" : ""}">`
+              : `<div data-giro="inclina" class="giro giro-foto"><img data-gira draggable="false" id="fotoPrincipal" src="${esc(p.foto || "")}"${srcsetAttr(p.foto, TAMANHOS_PRINCIPAL)} alt="${esc(p.nome)}" width="600" height="600" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"
+              class="w-full h-full object-contain p-6 mix-blend-multiply ${esgotado ? "grayscale opacity-60" : ""}"></div>`}
             ${esgotado ? `<span class="absolute top-3 left-3 bg-slate-700 text-white text-xs font-extrabold px-2 py-1 rounded">Esgotado</span>` : ""}
           </div>
-          ${fotos.length > 1 ? `<ul class="mt-3 flex gap-2 overflow-x-auto no-scrollbar" aria-label="Mais fotos">${fotos.map((u, i) => `<li class="shrink-0"><button type="button" data-foto="${esc(u)}" data-srcset="${esc(C.srcsetFoto(u))}" aria-label="Foto ${i + 1} de ${fotos.length}" ${i === 0 ? 'aria-current="true"' : ""}
-              class="w-16 h-16 sm:w-20 sm:h-20 rounded-md border-2 ${i === 0 ? "border-[#0055a5]" : "border-slate-200"} bg-white p-1 cursor-pointer hover:border-[#0055a5]"><img src="${esc(C.foto400(u))}" alt="" width="80" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-full h-full object-contain"></button></li>`).join("")}</ul>` : ""}
+          ${g ? `<p class="mt-3 flex items-center justify-center gap-3 text-sm text-slate-600">Arraste para girar <button type="button" data-virar class="bt min-h-[44px] bg-[#003a73] text-white text-sm">Ver o outro lado</button></p>` : ""}
+          ${fotos.length > 1 || g ? `<ul class="mt-3 flex gap-2 overflow-x-auto no-scrollbar" aria-label="Mais fotos">${g ? `<li class="shrink-0"><button type="button" data-360 aria-label="Girar em 360 graus" class="w-16 h-16 sm:w-20 sm:h-20 rounded-md border-2 border-[#0055a5] bg-white text-sm font-extrabold text-[#003a73] cursor-pointer">360°</button></li>` : ""}${fotos.map((u, i) => `<li class="shrink-0"><button type="button" data-foto="${esc(u)}" data-srcset="${esc(C.srcsetFoto(u))}" aria-label="Foto ${i + 1} de ${fotos.length}" ${i === 0 && !g ? 'aria-current="true"' : ""}
+              class="w-16 h-16 sm:w-20 sm:h-20 rounded-md border-2 ${i === 0 && !g ? "border-[#0055a5]" : "border-slate-200"} bg-white p-1 cursor-pointer hover:border-[#0055a5]"><img src="${esc(C.foto400(u))}" alt="" width="80" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-full h-full object-contain"></button></li>`).join("")}</ul>` : ""}
         </div>
         <div class="flex flex-col gap-3">
           <a href="${esc(C.urlDepartamento(dep.id, dep.id === "celulares" ? p.marca : ""))}" class="inline-flex items-center min-h-[44px] text-xs font-bold uppercase tracking-wide text-[#0055a5] hover:underline w-fit">${esc(nomeMarca)}</a>
@@ -235,6 +241,8 @@ module.exports = async (req, res) => {
             <li class="flex gap-2"><span aria-hidden="true">🛡️</span><span><strong>Garantia de 90 dias</strong> contra defeitos (garantia legal do Código de Defesa do Consumidor).</span></li>
             <li class="flex flex-wrap gap-x-3"><a href="https://maps.app.goo.gl/jAVfUB8HrH359zQ89" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] font-semibold text-[#0055a5] underline">⭐ Veja nossas avaliações no Google</a><a href="https://www.instagram.com/bueno.assistenciatecnica" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#0055a5] underline"><svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a></li>
           </ul>
+
+          <p class="rounded-lg border border-slate-200 p-3 text-sm text-slate-700"><strong>Evite golpes:</strong> os nossos canais são o WhatsApp (62) 98470-2051 e o Instagram @bueno.assistenciatecnica. Confira antes de pagar.</p>
 
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             ${cpo ? `<li class="flex gap-2"><span aria-hidden="true">✔</span><span><strong>CPO</strong>: recondicionado certificado</span></li>` : ""}
@@ -310,5 +318,5 @@ module.exports = async (req, res) => {
   res.statusCode = 200;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   cacheCurto(res);
-  res.end(pagina({ titulo, descricao, canonica: url, imagem: urlAbsoluta(p.foto), fotoLocal: p.foto, ldJson: produtoLD.offers ? [produtoLD, trilhaLD] : [trilhaLD], corpo, dep: dep.id }));
+  res.end(pagina({ titulo, descricao, canonica: url, imagem: urlAbsoluta(p.foto), fotoLocal: g ? `/imagens/palco/${g[0]}-a.webp` : p.foto, ldJson: produtoLD.offers ? [produtoLD, trilhaLD] : [trilhaLD], corpo, dep: dep.id }));
 };

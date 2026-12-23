@@ -84,7 +84,7 @@
       "destination": "/api/pagina"
     },
     {
-      "source": "/:d(privacidade|termos)",
+      "source": "/:d(privacidade|termos|assistencia)",
       "destination": "/api/pagina?d=:d"
     },
     {

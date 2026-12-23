@@ -154,6 +154,12 @@
       </article>`;
   }
 
+  // Contagem igual em todo o site: modelos à venda (e, à parte, os esgotados)
+  function contagemTexto(grupos) {
+    const v = grupos.filter(g => !g.esgotado).length, e = grupos.length - v;
+    return [v ? `${v} ${v === 1 ? "modelo" : "modelos"} à venda` : "", e ? `${e} ${e === 1 ? "esgotado" : "esgotados"}` : ""].filter(Boolean).join(" • ");
+  }
+
   // Vitrines da página inicial na ordem do dono (23/12/2026); departamento sem nada à venda vai para o fim.
   // O menu segue a ordem de C.DEPARTAMENTOS.
   const ORDEM_INICIAL = ["promocao-do-dia", "celulares", "tablets", "smartwatches", "notebooks", "caixas-de-som"];
@@ -166,12 +172,19 @@
       .sort((a, b) => (a.vazio - b.vazio) || (posicao(a.d.id) - posicao(b.d.id)));
   }
   function secoesIniciaisHTML(produtos) {
-    return secoesIniciais(produtos).map((x, i) => secaoDepartamento(x.d, x.grupos, i, x.vazio)).join("");
+    const secoes = secoesIniciais(produtos);
+    const vazios = secoes.filter(x => x.vazio);
+    return secoes.filter(x => !x.vazio).map((x, i) => secaoDepartamento(x.d, x.grupos, i)).join("") + (vazios.length ? `
+      <section aria-labelledby="tit-sem-estoque" class="rounded-3xl bg-slate-300 text-slate-700 p-4 sm:p-6">
+        <h2 id="tit-sem-estoque" class="titulo text-lg sm:text-2xl font-extrabold">Sem estoque no momento</h2>
+        <p class="text-sm mt-2">Escolha o departamento e toque em Avise-me no modelo que você quer.</p>
+        <ul class="mt-4 flex flex-wrap gap-2">${vazios.map(x => `<li><a href="${C.urlDepartamento(x.d.id)}" data-rota class="bt bg-white text-slate-700">${esc(x.d.nome)}</a></li>`).join("")}</ul>
+      </section>` : "");
   }
 
   // Vitrine de um departamento na página inicial (carrossel que anda sozinho devagar).
-  // Departamento sem nada à venda fica num painel cinza, com cara de "sem estoque".
-  function secaoDepartamento(dep, grupos, posicao, vazio) {
+  function secaoDepartamento(dep, grupos, posicao) {
+    const vazio = false, aVenda = grupos.filter(g => !g.esgotado).length;
     const LIMITE = 12;
     const mostrar = grupos.slice(0, LIMITE);
     const id = "carrossel-" + dep.id;
@@ -181,7 +194,7 @@
         <div class="flex items-center justify-between gap-3 mb-4">
           <div class="min-w-0">
             <h2 id="tit-${dep.id}" class="titulo text-lg sm:text-3xl font-extrabold"><a href="${C.urlDepartamento(dep.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline">${esc(dep.nome)}</a></h2>
-            <span class="block text-sm ${vazio ? "font-semibold" : "text-blue-100"}">${vazio ? "Sem estoque no momento • " : ""}${grupos.length} ${grupos.length === 1 ? "modelo" : "modelos"}</span>
+            <span class="block text-sm ${vazio ? "font-semibold" : "text-blue-100"}">${aVenda} ${aVenda === 1 ? "modelo" : "modelos"} à venda</span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <a href="${C.urlDepartamento(dep.id)}" data-rota class="hidden sm:inline-flex items-center min-h-[44px] px-3 text-sm font-bold underline">Ver todos</a>
@@ -200,17 +213,55 @@
   }
 
   // ---------- Palco (página inicial): só aparelhos com fotos separadas de frente e verso (imagens/palco/) ----------
-  // Número = id do produto; valor = cor da lateral. Aparelho sem essas duas fotos não entra no giro.
-  const PALCO = { 3: "#9daa92", 4: "#c5a588", 6: "#aba9bf", 7: "#82999e", 12: "#6e635f", 13: "#7f7f7d", 14: "#392a1f", 16: "#8b8380", 17: "#7d8e98", 20: "#8f9893", 21: "#688492", 24: "#1f2522", 25: "#9895a9", 29: "#23417d", 30: "#98a283", 33: "#858583", 35: "#a3b6be", 38: "#95b0b0", 40: "#292929", 43: "#1d1f21", 45: "#2c2d2e", 47: "#445347", 61: "#25395b" };
+  // Chave = arquivo da foto principal; valor = [nome dos arquivos em imagens/palco, cor da lateral, altura ÷ largura].
+  // Só entra aparelho com frente e verso. Trocou a foto principal no banco? O aparelho volta a só inclinar até ganhar nova entrada.
+  const GIRO = {"e8af83171d57.webp":[113,"#31333d",2.184],"realme-note-60x-1.webp":[81,"#a8b9ad",2.197],"xiaomi-poco-c71-1.webp":[54,"#786040",2.207],"xiaomi-redmi-a7-pro-1.webp":[30,"#98a283",2.105],"realme-note70-2.webp":[79,"#202327",2.227],"realme-note80-1.webp":[76,"#9dadb8",2.197],"xiaomi-redmi-15c-4g-1.webp":[29,"#23417d",2.105],"xiaomi-poco-c81-pro-1.webp":[51,"#385354",2.181],"xiaomi-poco-c85-1.webp":[49,"#697197",2.204],"d54f17f79aa4.webp":[111,"#8f4458",2.322],"xiaomi-redmi17-4g-1.webp":[24,"#1f2522",2.105],"xiaomi-poco-c95-pro-1.webp":[47,"#445347",2.105],"realme-c100i-1.webp":[62,"#b4a4b6",2.197],"xiaomi-redmi-note-15-4g-global-1.webp":[20,"#8f9893",2.105],"xiaomi-redmi-note-17-1.webp":[7,"#82999e",2.105],"realme-c75-1.webp":[66,"#c9bf9a",2.188],"realme-c75x-1.webp":[67,"#c1a8ad",2.181],"xiaomi-redmi-pad2-1.webp":[96,"#8699a0",1.612],"realme-c100x-1.webp":[61,"#25395b",2.105],"xiaomi-redmi-15-4g-1.webp":[25,"#9895a9",2.105],"bad85a228063.webp":[65,"#293f3d",2.23],"xiaomi-redmi-note-17-4g-1.webp":[6,"#aba9bf",2.105],"realme-c85-1.webp":[63,"#1d2828",2.168],"xiaomi-redmi-note-14s-1.webp":[21,"#688492",2.105],"realme-c85-pro-1.webp":[64,"#a6a1c8",2.145],"xiaomi-poco-m8-1.webp":[45,"#2c2d2e",2.105],"xiaomi-redmi-note-15-pro-4g-global-1.webp":[17,"#7d8e98",2.105],"xiaomi-poco-m8-pro-1.webp":[43,"#1d1f21",2.105],"xiaomi-redmi-note-15-pro-global-1.webp":[16,"#8b8380",2.105],"xiaomi-poco-x8-1.webp":[39,"#a8a8a8",2.125],"realme-p4-power-1.webp":[58,"#994821",2.181],"xiaomi-redmi-note-17-pro-1.webp":[4,"#c5a588",2.105],"xiaomi-poco-x7-pro-1.webp":[40,"#292929",2.105],"xiaomi-redmi-note-15-pro-plus-global-1.webp":[14,"#392a1f",2.105],"xiaomi-poco-x8-pro-1.webp":[38,"#95b0b0",2.105],"xiaomi-redmi-note-17-pro-max-1.webp":[3,"#9daa92",2.105],"xiaomi-15t-1.webp":[13,"#7f7f7d",2.105],"xiaomi-poco-x8-pro-max-1.webp":[35,"#a3b6be",2.105],"apple-iphone-15-1.webp":[220,"#cbb6b6",2.089],"xiaomi-poco-f8-pro-1.webp":[33,"#858583",2.105],"xiaomi-15t-pro-1.webp":[12,"#6e635f",2.105],"xiaomi-15-1.webp":[11,"#a6aabf",2.227],"apple-iphone-16-1.webp":[221,"#7181ba",2.089],"apple-iphone-17-1.webp":[222,"#bdb4c0",2.125],"61835fbd96fe.webp":[287,"#221416",2.105],"dbb2e85cb6bf.webp":[287,"#221416",2.105],"motorola-moto-g06-1.webp":[168,"#55702f",2.211],"samsung-galaxy-a07-2.webp":[91,"#808495",2.158],"a9df715e8aed.webp":[147,"#1a212e",2.273],"samsung-galaxy-a17-4g-1.webp":[157,"#8fa1ac",2.102],"samsung-galaxy-a57-2.webp":[159,"#a8b0b6",2.099],"motorola-edge-60-fusion-1.webp":[175,"#5f9193",2.184],"samsung-galaxy-a37-2.webp":[89,"#2b2a2e",2.086],"samsung-galaxy-s26-fe-1.webp":[165,"#a2b1ad",2.099],"samsung-galaxy-s26-plus-1.webp":[86,"#a8b4bd",2.095],"motorola-signature-1.webp":[176,"#6b6248",2.283],"samsung-galaxy-z-flip8-1.webp":[166,"#c9acb9",2.214],"samsung-galaxy-s25-ultra-sm-s938-1.webp":[87,"#8c919c",2.125],"samsung-galaxy-s26-ultra-1.webp":[84,"#535468",2.299],"apple-iphone-16e-1.webp":[274,"#c5c5c5",2.086],"apple-iphone-17-pro-max-1.webp":[284,"#c66c37",2.069],"dcd0d885d314.webp":[197,"#a0b4b0",2.178],"honor-x5c-plus-1.webp":[99,"#9fb4af",2.174],"motorola-moto-g56-1.webp":[173,"#6b7878",2.174],"motorola-razr-40-ultra-1.webp":[174,"#b13050",2.299],"oukitel-c17-plus-1.webp":[200,"#bc6632",2.069],"oukitel-c26-1.webp":[201,"#cb773f",2.247],"oukitel-c68-1.webp":[202,"#c0b88e",2.125],"bb5a4baebcd2.webp":[203,"#3e3e3e",2.197],"oukitel-c69-1.webp":[204,"#9f90b8",2.128],"oukitel-p1-1.webp":[109,"#cccccc",2.161],"oukitel-p1-pro-1.webp":[108,"#8c705c",2.118],"xiaomi-poco-f6-pro-1.webp":[193,"#101114",2.161],"xiaomi-poco-x8s-1.webp":[191,"#b0bac4",2.128],"realme-c61-1.webp":[75,"#78b099",2.266],"realme-c63-1.webp":[73,"#1e2f40",2.273],"realme-note-50-2.webp":[188,"#86aabc",2.178],"samsung-galaxy-s25-plus-sm-s936-1.webp":[161,"#aab6ae",2.118],"samsung-galaxy-z-fold7-2.webp":[85,"#131f3c",2.227],"tecno-pova-slim-1.webp":[205,"#879cb1",2.204],"tecno-spark-30c-1.webp":[106,"#bcbcbc",2.211],"tecno-spark50-1.webp":[105,"#81a187",2.289],"xiaomi-15-pro-1.webp":[10,"#c4c4c4",2.171]};
+  const giroDe = foto => GIRO[String(foto || "").split("?")[0].split("/").pop()] || null;
+  // Aparelho em 3D: frente, verso e camadas de lateral
+  function aparelho3D(g, alt, carga, classe) {
+    const [k, cor, prop] = g;
+    const alto = Math.round(304 * prop);
+    return `<div class="palco-ap${classe || ""}" data-gira style="--k:${cor};aspect-ratio:304/${alto}">${[-8, -4, 0, 4, 8].map(z => `<i style="transform:translateZ(${z}px)"></i>`).join("")}<img src="/imagens/palco/${k}-a.webp" alt="${esc(alt)}, frente" width="304" height="${alto}" ${carga} decoding="async" draggable="false" style="transform:translateZ(9px)"><img src="/imagens/palco/${k}-b.webp" alt="${esc(alt)}, verso" width="304" height="${alto}" loading="lazy" decoding="async" draggable="false" style="transform:rotateY(180deg) translateZ(9px)"></div>`;
+  }
+
+  // Página do produto: arrastar, setas do teclado ou o botão giram o aparelho. Sem frente e verso, a foto só inclina.
+  function iniciarGiro(caixa) {
+    if (typeof window === "undefined" || !caixa) return;
+    const alvo = caixa.querySelector("[data-gira]");
+    if (!alvo) return;
+    const completo = caixa.dataset.giro === "360", base = completo ? "translateX(-50%) " : "";
+    const limitar = a => completo ? a : Math.max(-35, Math.min(35, a));
+    let angulo = 0, meta = 0, pega = null, quadro = 0;
+    const passo = () => {
+      quadro = 0;
+      angulo += (meta - angulo) * (reduzir() ? 1 : .08);
+      alvo.style.transform = `${base}rotateY(${angulo.toFixed(1)}deg)`;
+      if (Math.abs(meta - angulo) > .2) quadro = requestAnimationFrame(passo);
+    };
+    const ir = a => { meta = limitar(a); if (!quadro) quadro = requestAnimationFrame(passo); };
+    caixa.addEventListener("pointerdown", e => { pega = { x: e.clientX, a: meta }; if (caixa.setPointerCapture) caixa.setPointerCapture(e.pointerId); });
+    caixa.addEventListener("pointermove", e => { if (pega) ir(pega.a + (e.clientX - pega.x) * .7); });
+    ["pointerup", "pointercancel"].forEach(ev => caixa.addEventListener(ev, () => { pega = null; if (!completo) ir(0); }));
+    caixa.addEventListener("keydown", e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      ir(meta + (e.key === "ArrowLeft" ? -45 : 45));
+    });
+    const botao = document.querySelector("[data-virar]");
+    if (botao) botao.addEventListener("click", () => ir(Math.round(meta / 180) * 180 + 180));
+    // Uma volta ao abrir, para mostrar que o aparelho gira
+    if (!reduzir()) setTimeout(() => { if (!pega && meta === 0) { if (completo) ir(360); else { ir(28); setTimeout(() => ir(0), 700); } } }, 500);
+  }
+
   function aparelhosDoPalco(produtos) {
     const vistos = new Set();
-    return ordenar(agrupar(produtos.filter(p => p.dep === "celulares" && PALCO[p.id] && !esgotado(p) && temPreco(p))), "destaques")
-      .map(g => g.principal).filter(p => !vistos.has(p.modelo) && vistos.add(p.modelo)).slice(0, 8);
+    return ordenar(agrupar(produtos.filter(p => p.dep === "celulares" && giroDe(p.foto) && !esgotado(p) && temPreco(p))), "destaques")
+      .map(g => g.principal).filter(p => !vistos.has(p.modelo) && vistos.add(p.modelo)).slice(0, 10);
   }
   function palcoHTML(produtos) {
     const lista = aparelhosDoPalco(produtos);
     if (lista.length < 3) return "";
-    const corpo = (p, i) => `<div class="palco-vaga" data-nome="${esc(p.modelo)}"><div class="palco-ap" style="--k:${PALCO[p.id]}">${[-8, -4, 0, 4, 8].map(z => `<i style="transform:translateZ(${z}px)"></i>`).join("")}<img src="/imagens/palco/${p.id}-a.webp" alt="${esc(p.nome)}, frente" width="304" height="640" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false" style="transform:translateZ(9px)"><img src="/imagens/palco/${p.id}-b.webp" alt="" width="304" height="640" loading="lazy" decoding="async" draggable="false" style="transform:rotateY(180deg) translateZ(9px)"></div></div>`;
+    const corpo = (p, i) => `<div class="palco-vaga" data-nome="${esc(p.modelo)}">${aparelho3D(giroDe(p.foto), p.nome, i === 0 ? 'fetchpriority="high"' : 'loading="lazy"')}</div>`;
     const info = (p, i) => `<div data-info class="${i ? "hidden" : ""}">
           <p class="text-sm sm:text-base font-semibold">${esc(p.nome)}</p>
           ${p.promocao ? `<p class="text-sm text-blue-100">Baixou de <s>${esc(formatarMoeda(Number(p.preco_anterior)))}</s></p>` : ""}
@@ -283,7 +334,10 @@
       else { marcar(false); alvo = Math.round(alvo) + Number(b.dataset.palco); }
       acordar();
     });
-    sec.querySelector(".palco-doca").addEventListener("focusin", e => { if (!e.target.closest("[data-palco]")) marcar(false); });
+    const doca = sec.querySelector(".palco-doca");
+    doca.addEventListener("focusin", e => { if (!e.target.closest("[data-palco]")) marcar(false); });
+    // O preço não pode trocar na hora do toque: mouse em cima ou dedo no preço e nos botões param o giro
+    ["pointerenter", "pointerdown"].forEach(ev => doca.addEventListener(ev, e => { if (!e.target.closest || !e.target.closest("[data-palco]")) marcar(false); }));
     roda.addEventListener("pointerdown", e => { pega = { x: e.clientX, a: alvo }; });
     window.addEventListener("pointermove", e => {
       if (!pega || Math.abs(e.clientX - pega.x) < 8) return;
@@ -310,7 +364,11 @@
         return `<li class="${i === 0 ? "col-span-2 md:col-span-1" : ""}"><a href="${C.urlDepartamento(x.d.id)}" data-rota class="flex flex-col h-full rounded-2xl overflow-hidden ${x.vazio ? "bg-slate-300 text-slate-700" : "bg-white text-[#003a73]"} hover:shadow-xl hover:-translate-y-1 motion-reduce:transform-none transition">
           <span class="relative block h-32 sm:h-40 isolate">${g ? `<img src="${esc(C.foto400(g.principal.foto))}" alt="" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-contain p-3 mix-blend-multiply ${x.vazio ? "grayscale opacity-60" : ""}">` : ""}</span>
           <span class="block p-3 pt-1 leading-tight"><strong class="block text-sm sm:text-base">${esc(x.d.nome)}</strong><span class="text-xs sm:text-sm">${x.vazio ? "Esgotado • avise-me" : `${disponiveis} à venda`}</span></span></a></li>`;
-      }).join("")}</ul></nav>`;
+      }).join("")}</ul>
+      <h3 class="titulo text-base sm:text-xl font-extrabold text-white mt-8 mb-3">Celulares por preço</h3>
+      <ul class="flex flex-wrap gap-2">${[["0-1000", "Até R$ 1.000"], ["1000-2000", "R$ 1.000 a 2.000"], ["2000-3000", "R$ 2.000 a 3.000"], ["3000-", "Acima de R$ 3.000"]]
+        .filter(([id]) => { const [min, max] = id.split("-"); return produtos.some(p => p.dep === "celulares" && !esgotado(p) && temPreco(p) && p.preco >= Number(min) && p.preco < (Number(max) || Infinity)); })
+        .map(([id, nome]) => `<li><a href="/celulares?preco=${id}&estoque=1" data-rota class="bt bt-contorno">${nome}</a></li>`).join("")}</ul></nav>`;
   }
 
   // Botão "Voltar" do topo (volta à tela anterior do site; sem tela anterior, vai à página inicial) e "Fechar" da busca
@@ -601,7 +659,7 @@
   const api = {
     esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_AVISE, temPreco, esgotado, estaDisponivel,
     preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secoesIniciais, secoesIniciaisHTML, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer,
-    palcoHTML, iniciarPalco, mosaicoHTML, aparelhosDoPalco, iniciarVoltar
+    palcoHTML, iniciarPalco, mosaicoHTML, aparelhosDoPalco, iniciarVoltar, giroDe, aparelho3D, iniciarGiro, contagemTexto
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Cartoes = api;

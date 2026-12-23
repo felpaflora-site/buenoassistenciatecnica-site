@@ -87,9 +87,10 @@
   function itensMenu() {
     return departamentosVisiveis().map(d => ({ nome: d.nome, url: C.urlDepartamento(d.id), ativo: estado.dep === d.id }));
   }
+  const LINK_ASSISTENCIA = `<a href="/assistencia" class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">Assistência técnica</a>`;
   function renderizarMenu() {
     barraCategorias.innerHTML = itensMenu().map(i =>
-      `<a href="${i.url}" data-rota ${i.ativo ? 'aria-current="page"' : ""} class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition ${i.ativo ? "text-white font-bold border-b-4 border-b-[#ffaa5a]" : "hover:border-white/60"}">${esc(i.nome)}</a>`).join("");
+      `<a href="${i.url}" data-rota ${i.ativo ? 'aria-current="page"' : ""} class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition ${i.ativo ? "text-white font-bold border-b-4 border-b-[#ffaa5a]" : "hover:border-white/60"}">${esc(i.nome)}</a>`).join("") + LINK_ASSISTENCIA;
     selectBuscaCategoria.innerHTML = `<option value="">Todas as categorias</option>` + departamentosVisiveis().map(d => `<option value="${d.id}" ${d.id === estado.dep ? "selected" : ""}>${esc(d.nome)}</option>`).join("");
     $("rodapeDepartamentos").innerHTML = departamentosVisiveis().map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">${esc(d.nome)}</a></li>`).join("");
   }
@@ -218,7 +219,7 @@
     const grupos = ordenar(agrupar(filtrados));
 
     definirCabecalho(parecidos, correcao);
-    contadorProdutos.textContent = `${grupos.length} ${grupos.length === 1 ? "modelo" : "modelos"} • ${filtrados.length} ${filtrados.length === 1 ? "opção" : "opções"}`;
+    contadorProdutos.textContent = K.contagemTexto(grupos);
     if (gradeDoServidorValida && dadosIguaisAoServidor && grupos.length) return; // mesma lista do servidor: não redesenha
     delete vitrineGrid.dataset.ssr;
 
@@ -528,11 +529,12 @@
   // Aqui só se mostra a parte certa quando a pessoa volta ou avança no histórico sem recarregar.
   function paginaLegalDoEndereco() {
     const caminho = location.pathname.replace(/\/+$/, "");
-    return caminho === "/privacidade" ? "privacidade" : caminho === "/termos" ? "termos" : "";
+    return ["/privacidade", "/termos", "/assistencia"].includes(caminho) ? caminho.slice(1) : "";
   }
   function navegarPara(pagina, e, rolar = true) {
     if (e) e.preventDefault();
-    $("viewCatalogo").classList.toggle("hidden", pagina === "privacidade" || pagina === "termos");
+    $("viewCatalogo").classList.toggle("hidden", pagina !== "catalogo");
+    $("viewAssistencia").classList.toggle("hidden", pagina !== "assistencia");
     $("viewPrivacidade").classList.toggle("hidden", pagina !== "privacidade");
     $("viewTermos").classList.toggle("hidden", pagina !== "termos");
     if (pagina !== "catalogo") $("botaoVoltar").classList.remove("hidden");
@@ -552,7 +554,7 @@
       const r = flutuante.getBoundingClientRect();
       if (!r.width) return;
       const pontos = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.top + 4], [r.right - 4, r.top + 4], [r.left + 4, r.bottom - 4], [r.right - 4, r.bottom - 4]];
-      const cobre = pontos.some(([x, y]) => document.elementsFromPoint(x, y).some(el => el !== flutuante && !flutuante.contains(el) && el.closest("a[data-pid], a[data-oferta], #secaoContato button, #avisoCookies")));
+      const cobre = pontos.some(([x, y]) => document.elementsFromPoint(x, y).some(el => el !== flutuante && !flutuante.contains(el) && el.closest("a[data-pid], a[data-oferta], #secaoContato button, #avisoCookies, .palco-botoes a, .palco-controles button, #viewAssistencia a, [data-virar]")));
       flutuante.classList.toggle("opacity-0", cobre);
       flutuante.classList.toggle("pointer-events-none", cobre);
       if (cobre) flutuante.setAttribute("tabindex", "-1"); else flutuante.removeAttribute("tabindex");

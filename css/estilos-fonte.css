@@ -43,7 +43,7 @@ body:has(#avisoCookies) #botaoFlutuante {
 /* Palco: aparelhos com frente e verso girando */
 .palco { position: relative; display: flex; flex-direction: column; overflow: hidden; color: #fff; background: radial-gradient(120% 75% at 50% 45%, #0a6cc4 0%, #0055a5 45%, #003a73 100%); }
 .palco-nome { min-height: 2.2em; display: flex; align-items: center; justify-content: center; padding: .5rem 1rem 0; text-align: center; color: #ffaa5a; font-weight: 900; font-size: clamp(1.35rem, 3.4vw, 2.75rem); }
-.palco-roda { position: relative; height: clamp(230px, calc(100vh - 500px), 460px); height: clamp(230px, calc(100svh - 500px), 460px); perspective: 1500px; perspective-origin: 50% 35%; touch-action: pan-y; cursor: grab; user-select: none; }
+.palco-roda { position: relative; height: clamp(170px, calc(100vh - 500px), 460px); height: clamp(170px, calc(100svh - 500px), 460px); perspective: 1500px; perspective-origin: 50% 35%; touch-action: pan-y; cursor: grab; user-select: none; }
 .palco-vaga { position: absolute; left: 50%; bottom: 14px; width: 0; height: 92%; transform-style: preserve-3d; }
 .palco-vaga:not(:first-child):not([style]) { display: none; }
 .palco-ap { position: absolute; bottom: 0; left: 0; height: 100%; aspect-ratio: 304 / 640; transform-style: preserve-3d; transform: translateX(-50%); }
@@ -61,3 +61,19 @@ body:has(#avisoCookies) #botaoFlutuante {
 @media (prefers-reduced-motion: reduce) { .bt:hover { transform: none; } }
 /* "hidden" continua escondendo os botões redondos e de ação (ex.: "Voltar" na página inicial) */
 .bt.hidden, .bt-redondo.hidden { display: none; }
+
+/* Página do produto: aparelho que gira (arrastar) */
+.giro { position: absolute; inset: 0; perspective: 1400px; touch-action: pan-y; cursor: grab; user-select: none; }
+.giro:active { cursor: grabbing; }
+.giro > .palco-ap { top: 5%; bottom: 5%; height: 90%; left: 50%; }
+.giro-foto > img { -webkit-user-drag: none; }
+.giro-cinza img, .giro-cinza i { filter: grayscale(1) opacity(.65); }
+.giro.hidden { display: none; }
+/* Telas baixas: o palco encolhe para os botões aparecerem */
+@media (max-height: 760px) and (max-width: 899px) {
+  .palco-nome { min-height: 0; padding-top: .4rem; font-size: 1.15rem; }
+  .palco-doca { gap: .4rem; padding-bottom: .5rem; }
+  .palco-botoes { margin-top: .35rem; }
+  .palco .bt { min-height: 44px; }
+  .palco .bt-redondo { width: 44px; height: 44px; }
+}
