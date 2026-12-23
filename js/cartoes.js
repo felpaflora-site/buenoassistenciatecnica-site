@@ -247,6 +247,15 @@
     return `<div class="palco-ap${classe || ""}" data-gira style="--k:${cor};aspect-ratio:304/${alto}">${[-8, -4, 0, 4, 8].map(z => `<i style="transform:translateZ(${z}px)"></i>`).join("")}<img src="${esc(frente)}" alt="${esc(alt)}, frente" width="304" height="${alto}" ${carga} decoding="async" draggable="false" style="transform:translateZ(9px)"><img src="${esc(verso)}" alt="${esc(alt)}, verso" width="304" height="${alto}" loading="lazy" decoding="async" draggable="false" style="transform:rotateY(180deg) translateZ(9px)"></div>`;
   }
 
+  // Mostra só a face voltada para quem olha (não depende do backface-visibility, que falha em alguns celulares)
+  function mostrarFace(ap, angulo) {
+    const faces = ap.querySelectorAll("img");
+    if (faces.length < 2) return;
+    const atras = Math.cos(angulo * Math.PI / 180) < 0;
+    faces[0].style.visibility = atras ? "hidden" : "";
+    faces[1].style.visibility = atras ? "" : "hidden";
+  }
+
   // Página do produto: arrastar, setas do teclado ou o botão giram o aparelho. Sem frente e verso, a foto só inclina.
   function iniciarGiro(caixa) {
     if (typeof window === "undefined" || !caixa) return;
@@ -259,6 +268,7 @@
       quadro = 0;
       angulo += (meta - angulo) * (reduzir() ? 1 : .08);
       alvo.style.transform = `${base}rotateY(${angulo.toFixed(1)}deg)`;
+      mostrarFace(alvo, angulo);
       if (Math.abs(meta - angulo) > .2) quadro = requestAnimationFrame(passo);
     };
     const ir = a => { meta = limitar(a); if (!quadro) quadro = requestAnimationFrame(passo); };
@@ -282,7 +292,7 @@
         alvo_css();
         if (k < 1) requestAnimationFrame(andar); else { angulo = destino; alvo_css(); }
       };
-      const alvo_css = () => { alvo.style.transform = `${base}rotateY(${angulo.toFixed(1)}deg)`; };
+      const alvo_css = () => { alvo.style.transform = `${base}rotateY(${angulo.toFixed(1)}deg)`; mostrarFace(alvo, angulo); };
       requestAnimationFrame(andar);
     };
     const frente = document.querySelector("[data-frente]"), verso = document.querySelector("[data-verso]");
@@ -340,6 +350,7 @@
         v.style.transform = `translate3d(${(s * raio).toFixed(1)}px,0,${((c - 1) * fundo).toFixed(1)}px) rotateY(${(s * -30).toFixed(1)}deg)`;
         v.style.zIndex = Math.round(c * 100 + 100);
         v.firstElementChild.style.transform = `translateX(-50%) rotateY(${giro[i].toFixed(1)}deg)`;
+        mostrarFace(v.firstElementChild, giro[i] + s * -30);
 
       });
     };
