@@ -73,8 +73,7 @@ async function produtosAtivos() {
 function comDataDeHoje(html) {
   const K = require("../js/cartoes.js");
   const s = K.situacaoLoja();
-  html = html.replace('<p data-aviso id="avisoPrecos">📅 <strong>Preços de hoje</strong> • atendimento pelo WhatsApp</p>',
-    `<p data-aviso id="avisoPrecos">${K.avisoPrecosHTML(s)}</p>`);
+  html = html.replace(/<p data-aviso id="avisoPrecos">[\s\S]*?<\/p>/, () => `<p data-aviso id="avisoPrecos">${K.avisoPrecosHTML(s)}</p>`);
   const aviso = K.avisoLojaHTML(s);
   if (aviso) html = html.replace('<div id="avisoLoja" class="hidden ', `<div id="avisoLoja" class="`).replace('text-center px-3 py-2"></div>', `text-center px-3 py-2">${aviso}</div>`);
   return html;

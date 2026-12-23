@@ -91,6 +91,7 @@
   }
   function mostrar() {
     var termo = input.value.trim();
+    if (!termo) { caixa.innerHTML = K.atalhosBuscaHTML(); caixa.classList.remove("hidden"); return; }
     if (termo.length < 2) { caixa.classList.add("hidden"); return; }
     carregar().then(function () {
       if (input.value.trim() !== termo) return;
@@ -102,7 +103,7 @@
     });
   }
   if (input && caixa) {
-    input.addEventListener("focus", carregar);
+    input.addEventListener("focus", function () { carregar(); mostrar(); });
     input.addEventListener("input", function () { clearTimeout(tempo); tempo = setTimeout(mostrar, 120); });
     input.addEventListener("keydown", function (e) { if (e.key === "Escape") caixa.classList.add("hidden"); });
     document.addEventListener("click", function (e) { if (!e.target.closest("#formBusca")) caixa.classList.add("hidden"); });

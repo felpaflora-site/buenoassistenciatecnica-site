@@ -92,7 +92,7 @@
     barraCategorias.innerHTML = itensMenu().map(i =>
       `<a href="${i.url}" data-rota ${i.ativo ? 'aria-current="page"' : ""} class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition ${i.ativo ? "text-white font-bold border-b-4 border-b-[#ffaa5a]" : "hover:border-white/60"}">${esc(i.nome)}</a>`).join("") + LINK_ASSISTENCIA;
     selectBuscaCategoria.innerHTML = `<option value="">Todas as categorias</option>` + departamentosVisiveis().map(d => `<option value="${d.id}" ${d.id === estado.dep ? "selected" : ""}>${esc(d.nome)}</option>`).join("");
-    $("rodapeDepartamentos").innerHTML = departamentosVisiveis().map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#0055a5]">${esc(d.nome)}</a></li>`).join("");
+    $("rodapeDepartamentos").innerHTML = departamentosVisiveis().map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#ffaa5a]">${esc(d.nome)}</a></li>`).join("");
   }
 
   const buscar = K.buscar;
@@ -321,11 +321,11 @@
     secaoOfertas.innerHTML = `
       <div class="flex items-center justify-between gap-3 mb-3">
         <div class="min-w-0">
-          <h2 id="tituloOfertas" class="text-lg sm:text-xl font-extrabold">🔥 Ofertas do dia</h2>
+          <h2 id="tituloOfertas" class="text-lg sm:text-xl font-extrabold">${K.icone("fogo")} Ofertas do dia</h2>
           <span class="block text-xs text-slate-500">Só hoje, ${hoje} • ${ofertas.length} ${ofertas.length === 1 ? "oferta" : "ofertas"}</span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" data-pausar="carrossel-ofertas" aria-pressed="false" aria-label="Pausar o carrossel de ofertas" class="hidden w-11 h-11 rounded-full border border-slate-300 bg-white text-base font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer"><span aria-hidden="true">⏸</span></button>
+          <button type="button" data-pausar="carrossel-ofertas" aria-pressed="false" aria-label="Pausar o carrossel de ofertas" class="hidden w-11 h-11 rounded-full border border-slate-300 bg-white text-base font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer"><span aria-hidden="true">${K.icone("pausa")}</span></button>
           <button type="button" data-rolar="carrossel-ofertas" data-dir="-1" aria-label="Ofertas anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">‹</button>
           <button type="button" data-rolar="carrossel-ofertas" data-dir="1" aria-label="Mais ofertas" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">›</button>
         </div>
@@ -447,6 +447,7 @@
   let tempoBusca = null;
   function mostrarSugestoes() {
     const termo = inputBusca.value.trim();
+    if (!termo) { sugestoes.innerHTML = K.atalhosBuscaHTML(); sugestoes.classList.remove("hidden"); return; }
     if (termo.length < 2) { sugestoes.classList.add("hidden"); return; }
     const deps = C.DEPARTAMENTOS.filter(d => C.palavrasBusca(termo).every(w => C.bate(C.semAcento(d.nome + " " + d.busca), w)));
     const grupos = agrupar(buscar(produtos, termo).itens).sort((a, b) => a.esgotado - b.esgotado).slice(0, 6); // esgotados no fim (dono, 21/12/2026)
@@ -454,6 +455,7 @@
     sugestoes.innerHTML = K.sugestoesHTML(termo, deps, grupos);
     sugestoes.classList.remove("hidden");
   }
+  inputBusca.addEventListener("focus", mostrarSugestoes);
   inputBusca.addEventListener("input", () => { clearTimeout(tempoBusca); tempoBusca = setTimeout(mostrarSugestoes, 120); });
   inputBusca.addEventListener("keydown", e => { if (e.key === "Escape") sugestoes.classList.add("hidden"); });
   document.addEventListener("click", e => { if (!e.target.closest("#formBusca")) sugestoes.classList.add("hidden"); });
