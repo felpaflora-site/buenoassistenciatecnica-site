@@ -7,6 +7,10 @@
   function esc(v) {
     return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
+  // Um só desenho de ícone no site: traço arredondado (mesmo estilo nas páginas, rodapé e avisos)
+  const ICONES = {"pin":"<path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"></path><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"></circle>","calendario":"<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"3\"></rect><path d=\"M8 3v4M16 3v4M3.5 10h17\"></path>","cartao":"<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"3\"></rect><path d=\"M3 10h18M7 15h4\"></path>","entrega":"<path d=\"M3 6h11v10H3zM14 10h4l3 3v3h-7z\"></path><circle cx=\"7\" cy=\"18\" r=\"1.8\"></circle><circle cx=\"17\" cy=\"18\" r=\"1.8\"></circle>","cadeado":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"3\"></rect><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"></path>","estrela":"<path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.700 1-5.8-4.3-4.1 5.9-.9z\"></path>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"></path>","voltar":"<path d=\"M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10\"></path>","escudo":"<path d=\"M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z\"></path><path d=\"M9 12l2 2 4-4\"></path>","relogio":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 7.5V12l3 2\"></path>","email":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"></rect><path d=\"M4 7.5l8 5.5 8-5.5\"></path>","ferramenta":"<path d=\"M14.5 6a4.5 4.5 0 0 0 6 6L12 20.5a2.1 2.1 0 0 1-3-3l8.5-8.5\"></path><path d=\"M14.5 6L17 3.5M9 9L4 4\"></path>","busca":"<circle cx=\"11\" cy=\"11\" r=\"6.5\"></circle><path d=\"M16 16l4.5 4.5\"></path>","pausa":"<path d=\"M9 6v12M15 6v12\"></path>","tocar":"<path d=\"M8 5.5l10 6.5-10 6.5z\"></path>","fogo":"<path d=\"M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-2.5 1.5-4 2.5-5 .5 2 1.5 2.5 2 2.5C10 8 11 5 12 3z\"></path>","esquerda":"<path d=\"M19 12H5M11 6l-6 6 6 6\"></path>","direita":"<path d=\"M5 12h14M13 6l6 6-6 6\"></path>","fechar":"<path d=\"M6 6l12 12M18 6L6 18\"></path>","caixa":"<path d=\"M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8\"></path>"};
+  const icone = (nome, classe = "ic") => `<svg class="${classe}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[nome]}</svg>`;
+
   function formatarMoeda(valor) {
     return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   }
@@ -140,15 +144,15 @@
           ${segunda}
           ${g.esgotado ? `<span class="absolute top-0 right-0 bg-slate-700 text-white text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-bl-lg">Esgotado</span>`
             : promo ? `<span class="absolute bottom-0 left-0 bg-[#0055a5] text-white text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-tr-lg">Baixou de preço</span>` : ""}
-          ${g.maisVendido < 99 && !g.esgotado ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#003a73] text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-br-lg">🔥 Mais procurado</span>` : ""}
+          ${g.maisVendido < 99 && !g.esgotado ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#003a73] text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-br-lg">${icone("fogo")} Mais procurado</span>` : ""}
         </a>
         <div class="flex flex-col flex-grow p-3 gap-1.5">
           <span class="block h-4 text-[11px] font-semibold uppercase tracking-wide text-slate-600 truncate">${esc(C.nomeMarca(p.marca))}</span>
           <${nivel} class="h-11 text-sm font-semibold leading-[22px]"><a href="${esc(p.url)}" class="linha-2 h-11 hover:text-[#0055a5] hover:underline">${esc(g.modelo)}</a></${nivel}>
           ${meio}
           <div>${preco}</div>
-          <p class="h-4 text-[11px] font-semibold truncate ${g.esgotado ? "text-slate-600" : disponivel ? "text-[#007600]" : "text-[#9a4a00]"}">${g.esgotado ? "Sem estoque no momento" : disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
-          <p class="h-4 text-[11px] text-slate-600 truncate">${C.ehCPO(p) ? "Recondicionado (CPO)" : g.esgotado ? "" : "✔ Entrega grátis"}</p>
+          <p class="h-4 text-[11px] font-semibold truncate ${g.esgotado ? "text-slate-600" : disponivel ? "text-[#007600]" : "text-[#9a4a00]"}">${g.esgotado ? "Sem estoque no momento" : disponivel ? `${icone("check")} Disponível` : `${icone("relogio")} Estoque a confirmar`}</p>
+          <p class="h-4 text-[11px] text-slate-600 truncate">${C.ehCPO(p) ? "Recondicionado (CPO)" : g.esgotado ? "" : `${icone("check")} Entrega grátis`}</p>
           ${acao}
         </div>
       </article>`;
@@ -198,9 +202,9 @@
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <a href="${C.urlDepartamento(dep.id)}" data-rota class="hidden sm:inline-flex items-center min-h-[44px] px-3 text-sm font-bold underline">Ver todos</a>
-            <button type="button" data-pausar="${id}" aria-pressed="false" aria-label="Pausar o carrossel de ${esc(dep.nome)}" class="hidden ${seta}"><span aria-hidden="true">⏸</span></button>
-            <button type="button" data-rolar="${id}" data-dir="-1" aria-label="Ver ${esc(dep.nome)} anteriores" class="${seta}">‹</button>
-            <button type="button" data-rolar="${id}" data-dir="1" aria-label="Ver mais ${esc(dep.nome)}" class="${seta}">›</button>
+            <button type="button" data-pausar="${id}" aria-pressed="false" aria-label="Pausar o carrossel de ${esc(dep.nome)}" class="hidden ${seta}"><span aria-hidden="true">${icone("pausa")}</span></button>
+            <button type="button" data-rolar="${id}" data-dir="-1" aria-label="Ver ${esc(dep.nome)} anteriores" class="${seta}">${icone("esquerda")}</button>
+            <button type="button" data-rolar="${id}" data-dir="1" aria-label="Ver mais ${esc(dep.nome)}" class="${seta}">${icone("direita")}</button>
           </div>
         </div>
         <div id="${id}" data-auto class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar snap-x scroll-smooth py-1">
@@ -274,9 +278,9 @@
       <div class="palco-doca">
         <div>${lista.map(info).join("")}</div>
         <div class="palco-controles">
-          <button type="button" class="bt-redondo" data-palco="-1" aria-label="Aparelho anterior">←</button>
-          <button type="button" class="bt-redondo" data-palco="pausa" aria-label="Pausar o giro"><span aria-hidden="true">⏸</span></button>
-          <button type="button" class="bt-redondo" data-palco="1" aria-label="Próximo aparelho">→</button>
+          <button type="button" class="bt-redondo" data-palco="-1" aria-label="Aparelho anterior">${icone("esquerda")}</button>
+          <button type="button" class="bt-redondo" data-palco="pausa" aria-label="Pausar o giro"><span aria-hidden="true">${icone("pausa")}</span></button>
+          <button type="button" class="bt-redondo" data-palco="1" aria-label="Próximo aparelho">${icone("direita")}</button>
         </div>
       </div>
     </section>`;
@@ -324,7 +328,7 @@
     const marcar = v => {
       auto = v;
       botao.setAttribute("aria-label", v ? "Pausar o giro" : "Girar sozinho");
-      botao.firstElementChild.textContent = v ? "⏸" : "▶";
+      botao.firstElementChild.innerHTML = icone(v ? "pausa" : "tocar");
     };
     marcar(auto);
     sec.addEventListener("click", e => {
@@ -374,6 +378,12 @@
   // Botão "Voltar" do topo (volta à tela anterior do site; sem tela anterior, vai à página inicial) e "Fechar" da busca
   function iniciarVoltar() {
     if (typeof document === "undefined") return;
+    // Tecla "/" leva direto à busca
+    document.addEventListener("keydown", e => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName)) return;
+      const campo = document.getElementById("buscaProduto");
+      if (campo) { e.preventDefault(); campo.focus(); }
+    });
     document.addEventListener("click", e => {
       if (e.target.closest("[data-fechar-busca]")) {
         document.getElementById("sugestoesBusca").classList.add("hidden");
@@ -460,12 +470,22 @@
   // Lista de sugestões da busca do topo (departamentos + até 6 modelos com foto e preço)
   function sugestoesHTML(termo, deps, grupos) {
     return (
-      `<button type="button" data-fechar-busca class="w-full flex items-center gap-2 min-h-[48px] px-3 text-sm font-bold text-[#003a73] bg-slate-100 border-b border-slate-200 cursor-pointer">← Voltar (fechar a busca)</button>` +
+      `<button type="button" data-fechar-busca class="w-full flex items-center gap-2 min-h-[48px] px-3 text-sm font-bold text-[#003a73] bg-slate-100 border-b border-slate-200 cursor-pointer">${icone("esquerda")} Voltar (fechar a busca)</button>` +
       deps.map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="flex items-center min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 border-b border-slate-100">Ver ${esc(d.nome)}</a>`).join("") +
       grupos.map(g => `<a href="${esc(g.principal.url)}" class="flex items-center gap-3 min-h-[52px] px-3 py-1.5 text-sm hover:bg-slate-100 border-b border-slate-100">
         <img src="${esc(C.foto400(g.principal.foto))}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" class="w-10 h-10 object-contain shrink-0">
         <span class="min-w-0 flex-1"><span class="block truncate font-semibold">${esc(g.modelo)}</span><span class="block text-xs text-slate-500">${g.esgotado ? "Esgotado" : g.menorPreco !== null ? (g.variosPrecos ? "a partir de " : "") + formatarMoeda(g.menorPreco) : "Esgotado"}</span></span></a>`).join("") +
       `<button type="submit" class="w-full text-left min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 cursor-pointer">Ver todos os resultados para "${esc(termo)}"</button>`);
+  }
+
+  // Busca vazia: atalhos para quem ainda não sabe o que digitar
+  function atalhosBuscaHTML() {
+    const chip = (href, texto) => `<a href="${href}" data-rota class="inline-flex items-center min-h-[44px] px-4 rounded-full bg-[#e8f0fa] text-[#003a73] text-sm font-bold hover:bg-[#ffaa5a]">${texto}</a>`;
+    return `<button type="button" data-fechar-busca class="w-full flex items-center gap-2 min-h-[48px] px-4 text-sm font-bold text-[#003a73] bg-slate-100 border-b border-slate-200 cursor-pointer">${icone("esquerda")} Voltar (fechar a busca)</button>
+      <div class="p-4"><p class="text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-2">Marcas</p>
+      <div class="flex flex-wrap gap-2">${chip("/celulares/xiaomi", "Xiaomi")}${chip("/celulares/poco", "POCO")}${chip("/celulares/apple", "iPhone")}${chip("/celulares/realme", "Realme")}</div>
+      <p class="text-xs font-extrabold uppercase tracking-wide text-slate-600 mt-4 mb-2">Atalhos</p>
+      <div class="flex flex-wrap gap-2">${chip("/celulares?preco=0-1000&estoque=1", "Até R$ 1.000")}${chip("/celulares?preco=1000-2000&estoque=1", "R$ 1.000 a 2.000")}${chip("/tablets", "Tablets")}</div></div>`;
   }
 
   // Data de hoje em Goiânia (dd/mm), para "Preços de hoje"
@@ -527,17 +547,17 @@
     if (s.fechados) {
       const entrega = "Pedidos pagos com a loja fechada são entregues em até 1 dia útil depois da volta.";
       return s.aberta
-        ? `📅 <strong>Não atendemos em ${s.fechados}</strong> • voltamos ${s.volta}. ${entrega}`
-        : `🔒 <strong>Loja fechada em ${s.fechados}</strong> • voltamos ${s.volta}. Pode deixar sua mensagem no WhatsApp. ${entrega}`;
+        ? `${icone("calendario")} <strong>Não atendemos em ${s.fechados}</strong> • voltamos ${s.volta}. ${entrega}`
+        : `${icone("cadeado")} <strong>Loja fechada em ${s.fechados}</strong> • voltamos ${s.volta}. Pode deixar sua mensagem no WhatsApp. ${entrega}`;
     }
     if (s.aberta) return "";
-    return `🔒 <strong>Loja fechada agora</strong> • abrimos ${s.abre}. Pode deixar sua mensagem no WhatsApp.`;
+    return `${icone("cadeado")} <strong>Loja fechada agora</strong> • abrimos ${s.abre}. Pode deixar sua mensagem no WhatsApp.`;
   }
   // Aviso dos preços na faixa do topo e na página do produto
   function avisoPrecosHTML(s) {
     return s.semAtualizacao
-      ? `📅 <strong>Preços de ${s.diaPreco}, ${s.dataPreco}</strong> • vale para pedidos feitos até a atualização de ${s.diaAtualizacao}`
-      : `📅 <strong>Preços de hoje, ${s.hoje}</strong> • atendimento pelo WhatsApp`;
+      ? `${icone("calendario")} <strong>Preços de ${s.diaPreco}, ${s.dataPreco}</strong> • vale para pedidos feitos até a atualização de ${s.diaAtualizacao}`
+      : `${icone("calendario")} <strong>Preços de hoje, ${s.hoje}</strong> • atendimento pelo WhatsApp`;
   }
   function precoDoDiaTexto(s) {
     return s.semAtualizacao
@@ -585,7 +605,7 @@
         if (!botao) return;
         botao.setAttribute("aria-pressed", v ? "true" : "false");
         botao.setAttribute("aria-label", `${v ? "Continuar" : "Pausar"} o carrossel de ${nomeDep}`);
-        botao.firstElementChild.textContent = v ? "▶" : "⏸";
+        botao.firstElementChild.innerHTML = icone(v ? "tocar" : "pausa");
       };
       if (botao) { botao.classList.remove("hidden"); botao.addEventListener("click", () => marcar(!parado)); }
       ["pointerenter", "focusin", "wheel"].forEach(ev => faixa.addEventListener(ev, () => pausar(8000), { passive: true }));
@@ -632,7 +652,7 @@
         pausado = !pausado;
         botao.setAttribute("aria-pressed", String(pausado));
         botao.setAttribute("aria-label", pausado ? "Continuar os avisos" : "Pausar os avisos");
-        botao.firstElementChild.textContent = pausado ? "▶" : "⏸";
+        botao.firstElementChild.innerHTML = icone(pausado ? "tocar" : "pausa");
       });
     }
     setInterval(() => {
@@ -657,7 +677,7 @@
   }
 
   const api = {
-    esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_AVISE, temPreco, esgotado, estaDisponivel,
+    icone, atalhosBuscaHTML, esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_AVISE, temPreco, esgotado, estaDisponivel,
     preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secoesIniciais, secoesIniciaisHTML, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer,
     palcoHTML, iniciarPalco, mosaicoHTML, aparelhosDoPalco, iniciarVoltar, giroDe, aparelho3D, iniciarGiro, contagemTexto
   };
