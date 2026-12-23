@@ -66,14 +66,15 @@ async function produtosAtivos() {
   return dados;
 }
 
-// Faixa "Preços de hoje" (ou "de sábado", no fim de semana) e aviso de loja fechada, no fuso de Goiânia.
+// Faixa "Preços de hoje" (ou do último dia aberto, no fim de semana e em datas sem atendimento) e aviso de loja fechada, no fuso de Goiânia.
 // O navegador confere de novo ao abrir a página (ela pode ter vindo do CDN) e a cada minuto.
 function comDataDeHoje(html) {
   const K = require("../js/cartoes.js");
   const s = K.situacaoLoja();
   html = html.replace('<p data-aviso id="avisoPrecos">📅 <strong>Preços de hoje</strong> • atendimento pelo WhatsApp</p>',
     `<p data-aviso id="avisoPrecos">${K.avisoPrecosHTML(s)}</p>`);
-  if (!s.aberta) html = html.replace('<div id="avisoLoja" class="hidden ', `<div id="avisoLoja" class="`).replace('text-center px-3 py-2"></div>', `text-center px-3 py-2">${K.avisoLojaHTML(s)}</div>`);
+  const aviso = K.avisoLojaHTML(s);
+  if (aviso) html = html.replace('<div id="avisoLoja" class="hidden ', `<div id="avisoLoja" class="`).replace('text-center px-3 py-2"></div>', `text-center px-3 py-2">${aviso}</div>`);
   return html;
 }
 

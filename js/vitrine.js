@@ -422,7 +422,8 @@
     if (erro) { mostrar(/Muitos envios/.test(erro) ? "Você já enviou alguns pedidos agora. Aguarde um pouco ou chame no WhatsApp (62) 98470-2051." : "Não foi possível enviar agora. Seus dados continuam no formulário; tente de novo ou chame no WhatsApp (62) 98470-2051.", false); return; }
     e.target.reset();
     mostrarErroTelefone("");
-    mostrar("Recebemos seu pedido! Respondemos pelo WhatsApp no horário de atendimento: segunda a sexta, das 8h às 17h, e sábado, das 8h às 14h.", true);
+    const loja = K.situacaoLoja();
+    mostrar("Recebemos seu pedido! Respondemos pelo WhatsApp no horário de atendimento: segunda a sexta, das 8h às 17h, e sábado, das 8h às 14h." + (loja.fechados ? ` Não atendemos em ${loja.fechados}; voltamos ${loja.volta}.` : ""), true);
     if (window.fbq) fbq("track", "Lead");
   });
 

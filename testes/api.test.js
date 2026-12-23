@@ -107,10 +107,25 @@ function chamar(arquivo, query = {}) {
   assert.ok(!sab.aberta && sab.semAtualizacao && sab.abre === "segunda às 08h", "sábado 14h fecha até segunda");
   assert.ok(K.avisoPrecosHTML(sab).includes("Preços de sábado, 19/12"), "fim de semana mostra preços de sábado");
   const dom = loja("2026-12-20T15:00:00Z");
-  assert.ok(!dom.aberta && dom.semAtualizacao && dom.dataSabado === "19/12", "domingo fechado, preços de sábado");
+  assert.ok(!dom.aberta && dom.semAtualizacao && dom.dataPreco === "19/12", "domingo fechado, preços de sábado");
   assert.ok(loja("2026-12-21T10:30:00Z").semAtualizacao, "segunda antes das 08h ainda com preços de sábado");
   assert.ok(!loja("2026-12-21T11:00:00Z").semAtualizacao, "segunda 08h volta a 'Preços de hoje'");
   assert.strictEqual(K.avisoLojaHTML(loja("2026-12-21T11:00:00Z")), "", "aberta: sem aviso de fechada");
+
+  // Datas sem atendimento (dono, 23/12/2026): 24, 25 e 31/12 e 01/01
+  const vespera = loja("2026-12-23T15:00:00Z");
+  assert.ok(vespera.aberta && !vespera.semAtualizacao, "23/12 aberta com preços de hoje");
+  assert.ok(K.avisoLojaHTML(vespera).includes("Não atendemos em 24 e 25/12</strong> • voltamos sábado, 26/12, às 08h"), "véspera avisa");
+  assert.strictEqual(loja("2026-12-23T20:00:00Z").abre, "sábado, 26/12, às 08h", "23/12 17h: abre só no sábado");
+  for (const d of ["2026-12-24T13:00:00Z", "2026-12-25T13:00:00Z", "2026-12-26T10:59:00Z"]) {
+    const s = loja(d);
+    assert.ok(!s.aberta && K.avisoPrecosHTML(s).includes("Preços de quarta, 23/12</strong> • vale para pedidos feitos até a atualização de sábado"), "Natal: preços de quarta em " + d);
+  }
+  assert.ok(K.avisoLojaHTML(loja("2026-12-25T13:00:00Z")).includes("Loja fechada em 25/12"), "25/12 fechada");
+  const volta = loja("2026-12-26T11:00:00Z");
+  assert.ok(volta.aberta && !volta.semAtualizacao && K.avisoLojaHTML(volta) === "", "26/12 08h volta ao normal");
+  assert.ok(K.avisoLojaHTML(loja("2026-12-30T15:00:00Z")).includes("31/12 e 01/01</strong> • voltamos sábado, 02/01, às 08h"), "véspera do Ano-Novo avisa");
+  assert.ok(K.avisoPrecosHTML(loja("2027-01-01T13:00:00Z")).includes("Preços de quarta, 30/12"), "Ano-Novo: preços de quarta");
 
   console.log("api: todos os testes passaram");
 })().catch(e => { console.error(e); process.exit(1); });

@@ -16,6 +16,7 @@ Manter abaixo de 200 linhas. Regras técnicas e de preço ficam no `CLAUDE.md`; 
 - [project-sem-painel.md](project-sem-painel.md) — Painel admin removido; produtos e contatos geridos pelo Claude (15/12/2026)
 - [project-agentes.md](project-agentes.md) — Agentes do site e o Administrador: quem audita, quem aplica, horários (19/12/2026)
 - [project-frontend.md](project-frontend.md) — Decisões do Agente Frontend (18/12/2026): GTM após aceite, fotos 400/800, cache 1 ano
+- [project-feriados.md](project-feriados.md) — Datas sem atendimento e aviso de feriado (23/12/2026)
 
 ## Reference
 - [reference-servicos.md](reference-servicos.md) — Domínio, Vercel, Supabase, Google Ads
