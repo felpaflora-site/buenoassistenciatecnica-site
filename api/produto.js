@@ -77,8 +77,8 @@ ${topo}
 ${corpo}
   </main>
 ${rodape}
-  <script src="/js/min/catalogo.js?v=58142dd9"></script>
-  <script src="/js/min/cartoes.js?v=94993ff4"></script>
+  <script src="/js/min/catalogo.js?v=f0299ccf"></script>
+  <script src="/js/min/cartoes.js?v=a640c036"></script>
   <script src="/js/min/pagina-produto.js?v=3a984203"></script>
 </body>
 </html>`;
@@ -183,7 +183,7 @@ module.exports = async (req, res) => {
   };
 
   const wa = C.linkWhatsApp(p);
-  const g = K.giroDe(p.foto);
+  const g = K.giroDe(p);
   const corpo = `
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-6 space-y-6">
       <nav aria-label="Você está em" class="text-xs text-blue-100 flex flex-wrap items-center gap-x-1.5">
@@ -318,5 +318,5 @@ module.exports = async (req, res) => {
   res.statusCode = 200;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   cacheCurto(res);
-  res.end(pagina({ titulo, descricao, canonica: url, imagem: urlAbsoluta(p.foto), fotoLocal: g ? `/imagens/palco/${g[0]}-a.webp` : p.foto, ldJson: produtoLD.offers ? [produtoLD, trilhaLD] : [trilhaLD], corpo, dep: dep.id }));
+  res.end(pagina({ titulo, descricao, canonica: url, imagem: urlAbsoluta(p.foto), fotoLocal: g ? g[0] : p.foto, ldJson: produtoLD.offers ? [produtoLD, trilhaLD] : [trilhaLD], corpo, dep: dep.id }));
 };

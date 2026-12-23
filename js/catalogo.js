@@ -283,7 +283,7 @@
   }
 
   // Campos que a vitrine usa (a rota /api/produtos e o banco pedem só estes)
-  const CAMPOS_VITRINE = "id,categoria,tipo,departamento,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,fotos,ordem";
+  const CAMPOS_VITRINE = "id,categoria,tipo,departamento,nome,info,preco_venda,preco_anterior,promocao_ate,em_estoque,mais_vendido,foto,fotos,foto_frente,foto_verso,ordem";
 
   // fetch com tempo-limite: se o banco não responder em "ms", desiste (a página mostra aviso e WhatsApp)
   function buscarComLimite(url, opcoes = {}, ms = 8000) {
