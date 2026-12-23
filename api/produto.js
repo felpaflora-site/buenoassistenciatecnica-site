@@ -25,7 +25,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#ffaa5a">
+  <meta name="theme-color" content="#0055a5">
   <meta name="geo.region" content="BR-GO">
   <meta name="geo.placename" content="Goiânia">
   ${status === 404 ? '<meta name="robots" content="noindex">' : ""}
@@ -42,14 +42,15 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
-  <link rel="stylesheet" href="/css/estilos.css?v=0a43f641">
+  <link rel="stylesheet" href="/css/estilos.css?v=176ab085">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fontes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/min/rastreamento.js?v=aaed6571" defer></script>
   ${fotoLocal ? `<link rel="preload" as="image" href="${esc(fotoLocal)}"${srcsetPrincipal ? ` imagesrcset="${esc(srcsetPrincipal)}" imagesizes="${TAMANHOS_PRINCIPAL}"` : ""} fetchpriority="high" referrerpolicy="no-referrer">` : ""}
   ${(ldJson || []).map(o => `<script type="application/ld+json">${jsonSeguro(o)}</script>`).join("\n  ")}
   <style>
     html { -webkit-text-size-adjust: 100%; }
-    body { font-family: 'Inter', sans-serif; background-color: #eef1f5; }
+    body { font-family: 'Inter', sans-serif; background-color: #0055a5; }
     input, select, textarea { font-size: 16px; }
     .topo-seguro { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
     .flutuante-seguro { bottom: calc(1.25rem + env(safe-area-inset-bottom) + var(--aviso-altura, 0px)); right: calc(1.25rem + env(safe-area-inset-right)); }
@@ -77,8 +78,8 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/min/catalogo.js?v=58142dd9"></script>
-  <script src="/js/min/cartoes.js?v=3d984b1d"></script>
-  <script src="/js/min/pagina-produto.js?v=94c10483"></script>
+  <script src="/js/min/cartoes.js?v=db16000f"></script>
+  <script src="/js/min/pagina-produto.js?v=779a8fbb"></script>
 </body>
 </html>`;
 }
@@ -91,11 +92,11 @@ function naoEncontrado(res) {
     titulo: "Produto não encontrado | Bueno Assistência Técnica",
     descricao: "Este produto não está mais na vitrine.",
     status: 404,
-    corpo: `<div class="max-w-3xl mx-auto px-4 py-12 text-center">
+    corpo: `<div class="max-w-3xl mx-auto px-4 py-12 text-center text-white">
       <h1 class="text-2xl font-extrabold mb-2">Produto não encontrado</h1>
-      <p class="text-slate-600 mb-6">Ele pode ter saído da vitrine. Veja os departamentos ou chame no WhatsApp que a gente procura para você.</p>
+      <p class="text-blue-100 mb-6">Ele pode ter saído da vitrine. Veja os departamentos ou chame no WhatsApp que a gente procura para você.</p>
       <div class="flex flex-wrap justify-center gap-2">
-        ${C.DEPARTAMENTOS.map(d => `<a href="${C.urlDepartamento(d.id)}" class="inline-flex items-center min-h-[44px] px-4 rounded-full border border-slate-300 bg-white font-semibold hover:border-[#0055a5]">${esc(d.nome)}</a>`).join("")}
+        ${C.DEPARTAMENTOS.map(d => `<a href="${C.urlDepartamento(d.id)}" class="inline-flex items-center min-h-[44px] px-4 rounded-full border border-slate-300 bg-white text-[#003a73] font-semibold hover:border-[#0055a5]">${esc(d.nome)}</a>`).join("")}
       </div></div>`
   }));
 }
@@ -183,15 +184,15 @@ module.exports = async (req, res) => {
 
   const wa = C.linkWhatsApp(p);
   const corpo = `
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-4 space-y-4">
-      <nav aria-label="Você está em" class="text-xs text-slate-600 flex flex-wrap items-center gap-x-1.5">
-        ${trilha.map((t, i) => i < trilha.length - 1 ? `<a href="${esc(t.url.replace(C.SITE, ""))}" class="underline hover:text-[#0055a5] inline-flex items-center min-h-[44px]">${esc(t.nome)}</a><span aria-hidden="true">›</span>` : `<span aria-current="page" class="text-slate-700">${esc(t.nome)}</span>`).join("")}
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-6 space-y-6">
+      <nav aria-label="Você está em" class="text-xs text-blue-100 flex flex-wrap items-center gap-x-1.5">
+        ${trilha.map((t, i) => i < trilha.length - 1 ? `<a href="${esc(t.url.replace(C.SITE, ""))}" class="underline hover:text-white inline-flex items-center min-h-[44px]">${esc(t.nome)}</a><span aria-hidden="true">›</span>` : `<span aria-current="page" class="text-white">${esc(t.nome)}</span>`).join("")}
       </nav>
-      <a id="voltarResultados" href="${esc(C.urlDepartamento(dep.id))}" class="inline-flex items-center min-h-[44px] text-sm font-semibold text-[#0055a5] hover:underline">← Voltar aos resultados</a>
+      <a id="voltarResultados" href="${esc(C.urlDepartamento(dep.id))}" class="bt bt-contorno text-sm">← Voltar aos resultados</a>
 
-      <article class="bg-white rounded-lg shadow-sm p-4 sm:p-6 grid md:grid-cols-2 gap-6">
+      <article class="bg-white rounded-3xl shadow-sm p-4 sm:p-8 grid md:grid-cols-2 gap-6">
         <div>
-          <div class="relative bg-[#f7f8fa] rounded-lg aspect-square flex items-center justify-center isolate">
+          <div class="relative ${esgotado ? "bg-slate-200" : "bg-white"} rounded-2xl aspect-square flex items-center justify-center isolate">
             <img id="fotoPrincipal" src="${esc(p.foto || "")}"${srcsetAttr(p.foto, TAMANHOS_PRINCIPAL)} alt="${esc(p.nome)}" width="600" height="600" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"
               class="w-full h-full object-contain p-6 mix-blend-multiply ${esgotado ? "grayscale opacity-60" : ""}">
             ${esgotado ? `<span class="absolute top-3 left-3 bg-slate-700 text-white text-xs font-extrabold px-2 py-1 rounded">Esgotado</span>` : ""}
@@ -225,7 +226,7 @@ module.exports = async (req, res) => {
           </div>` : ""}
 
           <a id="botaoPedir" href="${esc(esgotado ? C.linkAviseMe(p) : wa)}" data-pid="${p.id}" data-nome="${esc(p.nome)}" target="_blank" rel="noopener noreferrer"
-            class="flex items-center justify-center gap-2 min-h-[52px] rounded-full ${esgotado ? "bg-white text-[#0055a5] border-2 border-[#0055a5]" : "bg-[#ffaa5a] hover:bg-[#ff9a3c] text-[#003a73] ring-1 ring-inset ring-[#e8893a]"} text-base font-extrabold shadow">${WA_SVG} ${esgotado ? "Avise-me quando chegar" : "Pedir no WhatsApp"}</a>
+            class="flex items-center justify-center gap-2 min-h-[56px] rounded-full ${esgotado ? "bg-white text-slate-700 border-2 border-slate-500" : "bg-[#ffaa5a] hover:bg-[#ffbd7d] text-[#003a73] shadow-lg hover:-translate-y-0.5 motion-reduce:transform-none transition"} text-base font-extrabold">${WA_SVG} ${esgotado ? "Avise-me quando chegar" : "Pedir no WhatsApp"}</a>
 
           <!-- Confiança logo abaixo do botão: entrega, arrependimento, garantia e avaliações -->
           <ul class="rounded-lg bg-[#f5f9fd] border border-[#d6e4f5] p-3 space-y-1.5 text-sm text-slate-700">
@@ -244,8 +245,8 @@ module.exports = async (req, res) => {
         </div>
       </article>
 
-      <div class="grid md:grid-cols-2 gap-4">
-        <section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <section class="bg-white rounded-3xl shadow-sm p-4 sm:p-8">
           <h2 class="text-lg font-extrabold mb-3">Características</h2>
           <dl class="divide-y divide-slate-100 text-sm">
             <div class="flex justify-between gap-4 py-2"><dt class="text-slate-500">Marca</dt><dd class="font-semibold text-right">${esc(nomeMarca)}</dd></div>
@@ -255,7 +256,7 @@ module.exports = async (req, res) => {
           </dl>
           ${caracteristicas.length ? `<ul class="mt-3 flex flex-wrap gap-2">${caracteristicas.map(c => `<li class="bg-slate-100 rounded-full px-3 py-1 text-xs font-semibold">${esc(c)}</li>`).join("")}</ul>` : ""}
         </section>
-        <section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
+        <section class="bg-white rounded-3xl shadow-sm p-4 sm:p-8">
           <h2 class="text-lg font-extrabold mb-3">Como comprar</h2>
           <ol class="space-y-2 text-sm list-decimal pl-5">
             ${esgotado ? `<li>Toque em <strong>Avise-me quando chegar</strong>: a mensagem já vai com o produto.</li>
@@ -268,7 +269,7 @@ module.exports = async (req, res) => {
         </section>
       </div>
 
-      <section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
+      <section class="bg-white rounded-3xl shadow-sm p-4 sm:p-8">
         <h2 class="text-lg font-extrabold mb-3">${esc(p.nome)} em Goiânia</h2>
         <p class="text-sm text-slate-700 leading-relaxed">${esgotado
           ? `O <strong>${esc(p.nome)}</strong> está esgotado no momento. Toque em Avise-me para saber quando chegar.`
@@ -285,7 +286,7 @@ module.exports = async (req, res) => {
         </dl>
       </section>
 
-      ${relacionados.length ? `<section class="bg-white rounded-lg shadow-sm p-4 sm:p-6">
+      ${relacionados.length ? `<section class="bg-white rounded-3xl shadow-sm p-4 sm:p-8">
         <h2 class="text-lg font-extrabold mb-3">Veja também</h2>
         <ul class="grid grid-cols-2 md:grid-cols-4 gap-3">${relacionados.map(r => `<li><a href="${esc(C.urlProduto(r))}" class="group flex flex-col gap-1.5">
           <span class="relative block aspect-square bg-white border border-slate-100 rounded-md isolate overflow-hidden"><img src="${esc(r.foto || "")}"${srcsetAttr(r.foto, "(min-width: 768px) 260px, 46vw")} alt="${esc(r.nome)}" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-contain p-3 mix-blend-multiply"></span>
