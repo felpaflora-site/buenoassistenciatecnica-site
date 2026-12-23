@@ -77,7 +77,7 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/min/catalogo.js?v=18ed749e"></script>
-  <script src="/js/min/cartoes.js?v=f14094f0"></script>
+  <script src="/js/min/cartoes.js?v=142b98ea"></script>
   <script src="/js/min/pagina-produto.js?v=94c10483"></script>
 </body>
 </html>`;
@@ -118,6 +118,7 @@ module.exports = async (req, res) => {
   }
   const p = todos.find(x => x.id === id);
   if (!p) return naoEncontrado(res);
+  const loja = K.situacaoLoja();
 
   // Endereço antigo ou com nome diferente: redireciona para o endereço certo (301)
   const certo = C.slugProduto(p);
@@ -209,7 +210,7 @@ module.exports = async (req, res) => {
               : p.preco ? `${precoGrande(p.preco)}<p class="text-sm text-slate-700 mt-1">${acessorio ? "Preço fixo." : parcelas
                   ? `ou <strong>${parcelas.n}x de ${esc(moeda(parcelas.parcela))}</strong> no cartão (total ${esc(moeda(parcelas.total))}, com acréscimo de ${String(parcelas.taxa).replace(".", ",")}% da maquininha no parcelamento).`
                   : `Pix ou cartão em até ${C.MAX_PARCELAS}x, com os juros da maquininha (valor da parcela e total informados antes de fechar).`}</p>
-                <p class="text-xs text-slate-600 mt-1" data-hoje>${esc(K.precoDoDiaTexto(K.situacaoLoja()))}</p>`
+                <p class="text-xs text-slate-600 mt-1" data-hoje>${esc(K.precoDoDiaTexto(loja))}</p>`
               : `<p class="text-2xl font-extrabold text-slate-700">Esgotado</p>`}
             <p class="mt-2 text-sm font-bold ${esgotado ? "text-slate-600" : disponivel ? "text-[#007600]" : "text-[#9a4a00]"}">${esgotado ? "Sem estoque no momento" : disponivel ? "✔ Disponível" : "⏳ Estoque a confirmar"}</p>
           </div>
@@ -271,7 +272,7 @@ module.exports = async (req, res) => {
         <h2 class="text-lg font-extrabold mb-3">${esc(p.nome)} em Goiânia</h2>
         <p class="text-sm text-slate-700 leading-relaxed">${esgotado
           ? `O <strong>${esc(p.nome)}</strong> está esgotado no momento. Toque em Avise-me para saber quando chegar.`
-          : `O <strong>${esc(p.nome)}</strong> custa <strong>${esc(precoTexto)}</strong> ${K.situacaoLoja().semAtualizacao ? "no preço de sábado" : "hoje"}${acessorio ? " (preço fixo)" : ""} no Pix. No cartão, em até ${C.MAX_PARCELAS}x, há o acréscimo da maquininha${parcelas ? ": a parcela e o total estão no topo desta página" : ""}. A Bueno entrega grátis em Goiânia e região em até 1 dia útil após o pagamento.`}${cpo ? " É um iPhone CPO, recondicionado certificado." : ""}</p>
+          : `O <strong>${esc(p.nome)}</strong> custa <strong>${esc(precoTexto)}</strong> ${loja.semAtualizacao ? `no preço de ${loja.diaPreco}` : "hoje"}${acessorio ? " (preço fixo)" : ""} no Pix. No cartão, em até ${C.MAX_PARCELAS}x, há o acréscimo da maquininha${parcelas ? ": a parcela e o total estão no topo desta página" : ""}. A Bueno entrega grátis em Goiânia e região em até 1 dia útil após o pagamento.`}${cpo ? " É um iPhone CPO, recondicionado certificado." : ""}</p>
         <h3 class="text-base font-extrabold mt-5 mb-2">Perguntas frequentes</h3>
         <dl class="space-y-3 text-sm">
           ${cpo ? `          <div><dt class="font-semibold">O ${esc(p.nome)} é novo?</dt><dd class="text-slate-600">Não. É um iPhone CPO, original Apple, recondicionado e certificado. A condição de cada aparelho é confirmada no WhatsApp antes do pagamento.</dd></div>` : ""}
