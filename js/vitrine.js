@@ -24,9 +24,19 @@
   // os mesmos (mesma "impressão digital"), o que está na tela fica como está: nada pisca nem pula.
   // O formulário fica recolhido; um link para ele (ou o endereço com #secaoContato) abre
   // Alerta de Natal e preços: aparece em cada visita, depois que a pessoa escolhe os cookies (dono, 23/12/2026)
-  const mostrarAlerta = () => { const f = document.getElementById("faixaAvisos"); if (f && K.alertaDoDia()) f.classList.remove("hidden"); };
+  // Depois de OK, não volta no mesmo dia (guarda a data do alerta no navegador)
+  const CHAVE_ALERTA = "bueno-alerta-ok";
+  const mostrarAlerta = () => {
+    const f = document.getElementById("faixaAvisos");
+    if (!f || !K.alertaDoDia()) return;
+    let dia = ""; try { dia = localStorage.getItem(CHAVE_ALERTA) || ""; } catch (e) {}
+    if (dia !== K.situacaoLoja().dia) f.classList.remove("hidden");
+  };
   const fechar = document.getElementById("alertaFechar");
-  if (fechar) fechar.addEventListener("click", () => document.getElementById("faixaAvisos").classList.add("hidden"));
+  if (fechar) fechar.addEventListener("click", () => {
+    try { localStorage.setItem(CHAVE_ALERTA, K.situacaoLoja().dia); } catch (e) {}
+    document.getElementById("faixaAvisos").classList.add("hidden");
+  });
   document.addEventListener("cookies-escolhidos", mostrarAlerta);
   try { if (localStorage.getItem("bueno-cookies-v1")) mostrarAlerta(); } catch (e) { mostrarAlerta(); }
   const abrirContato = () => { const d = document.getElementById("detalhesContato"); if (d) d.open = true; };

@@ -124,25 +124,25 @@ function chamar(arquivo, query = {}) {
   // Datas sem atendimento (dono, 23/12/2026): 24, 25 e 31/12 e 01/01
   const vespera = loja("2026-12-23T15:00:00Z");
   assert.ok(vespera.aberta && !vespera.semAtualizacao, "23/12 aberta com preços de hoje");
-  assert.ok(K.avisoLojaHTML(vespera).includes("Não atendemos em 24 e 25/12</strong> • voltamos sábado, 26/12, às 08h"), "véspera avisa");
+  assert.strictEqual(K.avisoLojaHTML(vespera), "", "véspera: a faixa escura não repete o alerta");
   assert.strictEqual(loja("2026-12-23T20:00:00Z").abre, "sábado, 26/12, às 08h", "23/12 17h: abre só no sábado");
   for (const d of ["2026-12-24T13:00:00Z", "2026-12-25T13:00:00Z", "2026-12-26T10:59:00Z"]) {
     const s = loja(d);
     assert.ok(!s.aberta && K.avisoPrecosHTML(s).includes("Preços de quarta, 23/12</strong> • vale para pedidos feitos até a atualização de sábado"), "Natal: preços de quarta em " + d);
   }
-  assert.ok(K.avisoLojaHTML(loja("2026-12-25T13:00:00Z")).includes("Loja fechada em 25/12"), "25/12 fechada");
+  assert.strictEqual(K.avisoLojaHTML(loja("2026-12-25T13:00:00Z")), "", "25/12: o alerta cobre o fechamento");
   // Alerta do topo só nos dias combinados (23, 24, 25, 30, 31/12 e 01/01), com a linha de Natal e os preços do dia
   assert.ok(K.alertaDoDia(new Date("2026-12-23T15:00:00Z")), "alerta em 23/12");
   assert.ok(K.alertaDoDia(new Date("2026-12-30T15:00:00Z")), "alerta em 30/12");
   assert.ok(K.alertaDoDia(new Date("2027-01-01T15:00:00Z")), "alerta em 01/01");
   assert.ok(!K.alertaDoDia(new Date("2026-12-22T15:00:00Z")), "sem alerta em 22/12");
   assert.ok(!K.alertaDoDia(new Date("2026-12-28T15:00:00Z")), "sem alerta em 28/12");
-  assert.ok(K.avisoNatalHTML(loja("2026-12-23T15:00:00Z")).includes("não atendemos em 24 e 25/12"), "alerta 23/12 traz o Natal");
-  assert.ok(K.avisoNatalHTML(loja("2026-12-30T15:00:00Z")).includes("não atendemos em 31/12 e 01/01"), "alerta 30/12 traz o Ano Novo");
+  assert.ok(K.avisoNatalHTML(loja("2026-12-23T15:00:00Z")).includes("fechado em 24 e 25/12"), "alerta 23/12 traz o Natal");
+  assert.ok(K.avisoNatalHTML(loja("2026-12-30T15:00:00Z")).includes("fechado em 31/12 e 01/01"), "alerta 30/12 traz o Ano Novo");
   assert.strictEqual(K.avisoNatalHTML(loja("2026-12-21T15:00:00Z")), "", "sem linha de Natal fora das datas");
   const volta = loja("2026-12-26T11:00:00Z");
   assert.ok(volta.aberta && !volta.semAtualizacao && K.avisoLojaHTML(volta) === "", "26/12 08h volta ao normal");
-  assert.ok(K.avisoLojaHTML(loja("2026-12-30T15:00:00Z")).includes("31/12 e 01/01</strong> • voltamos sábado, 02/01, às 08h"), "véspera do Ano-Novo avisa");
+  assert.strictEqual(K.avisoLojaHTML(loja("2026-12-30T15:00:00Z")), "", "véspera do Ano-Novo: o alerta cobre");
   assert.ok(K.avisoPrecosHTML(loja("2027-01-01T13:00:00Z")).includes("Preços de quarta, 30/12"), "Ano-Novo: preços de quarta");
 
   // Aberturas de Celulares e Tablets citam só as marcas à venda (dono, 23/12/2026)

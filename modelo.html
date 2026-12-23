@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
   
   <!-- Estilos compilados (Tailwind) — gerados por "npm run css"; o ?v= muda sozinho (npm run versao) -->
-  <link rel="stylesheet" href="/css/estilos.css?v=a1148fdb">
+  <link rel="stylesheet" href="/css/estilos.css?v=82aa3e6b">
   <!-- Fonte Inter no próprio site -->
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -218,12 +218,14 @@
   <!-- Aviso de loja fechada (horário de Goiânia; o servidor preenche e o navegador confere a cada minuto) -->
   <div id="avisoLoja" class="hidden bg-[#003a73] text-white text-xs sm:text-sm text-center px-3 py-2"></div>
 
-  <!-- Faixa de avisos (os avisos se revezam devagar; a data é a de hoje em Goiânia, ou a de sábado no fim de semana) -->
-  <div id="faixaAvisos" role="region" aria-label="Alerta da loja" class="hidden relative bg-[#fff4e8] text-[#003a73] text-xs text-center pl-3 pr-12 py-2 border-b border-[#ffd9b3]">
-    <p id="avisoNatal" class="hidden"></p>
-    <p data-aviso id="avisoPrecos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect><path d="M8 3v4M16 3v4M3.5 10h17"></path></svg> <strong>Preços de hoje</strong> • atendimento pelo WhatsApp</p>
-    <button type="button" id="alertaFechar" aria-label="Fechar alerta" class="absolute right-0 top-0 w-11 h-11 text-lg font-bold text-[#003a73] cursor-pointer">×</button>
+  <!-- Alerta de Natal e preços: aparece como aviso de cookies depois da escolha; some ao clicar em OK (só nos dias do alerta) -->
+  <section id="faixaAvisos" role="dialog" aria-label="Alerta da loja" class="hidden fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4 aviso-seguro">
+    <div class="max-w-md mx-auto bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 p-4 text-sm">
+      <p id="avisoNatal" class="hidden text-slate-800 leading-snug"></p>
+      <p data-aviso id="avisoPrecos" class="mt-2 text-slate-700 leading-snug"><strong>Preços de hoje</strong> • atendimento pelo WhatsApp</p>
+      <button type="button" id="alertaFechar" class="mt-3 w-full min-h-[44px] rounded-full bg-[#ffaa5a] text-[#003a73] font-bold cursor-pointer">OK</button>
     </div>
+  </section>
   <!--TOPO-FIM-->
 
   <!-- Conteúdo Principal: Vitrine -->
@@ -576,11 +578,11 @@
   <script src="/js/min/catalogo.js?v=f0299ccf"></script>
   <!-- Vitrine: busca, filtros, cartões, formulário de contato -->
 <<<<<<< HEAD
-  <script src="/js/min/cartoes.js?v=a839273e"></script>
-  <script src="/js/min/vitrine.js?v=d798fe8b"></script>
+  <script src="/js/min/cartoes.js?v=4015286c"></script>
+  <script src="/js/min/vitrine.js?v=31c267ad"></script>
 =======
-  <script src="/js/min/cartoes.js?v=a839273e"></script>
-  <script src="/js/min/vitrine.js?v=d798fe8b"></script>
+  <script src="/js/min/cartoes.js?v=4015286c"></script>
+  <script src="/js/min/vitrine.js?v=31c267ad"></script>
 >>>>>>> b52e1de (Botões Ver frente e Ver verso giram em tempo fixo; palco volta a mostrar vários aparelhos)
 
 </body>
