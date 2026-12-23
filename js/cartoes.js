@@ -246,7 +246,7 @@
     const alto = Math.round(304 * prop);
     // Tablet deitado: a largura manda; a altura acompanha e fica centralizada
     const deitado = prop < 1, a = Math.round(90 * prop);
-    return `<div class="palco-ap${classe || ""}${deitado ? " deitado" : ""}" data-gira style="--k:${cor};aspect-ratio:304/${alto}${deitado ? `;height:${a}%;top:${(100 - a) / 2}%` : ""}">${[-8, -4, 0, 4, 8].map(z => `<i style="transform:translateZ(${z}px)"></i>`).join("")}<img src="${esc(frente)}" alt="${esc(alt)}, frente" width="304" height="${alto}" ${carga} decoding="async" draggable="false" style="transform:translateZ(9px)"><img src="${esc(verso)}" alt="${esc(alt)}, verso" width="304" height="${alto}" loading="lazy" decoding="async" draggable="false" style="transform:rotateY(180deg) translateZ(9px)"></div>`;
+    return `<div class="palco-ap${classe || ""}${deitado ? " deitado" : ""}" data-gira style="--k:${cor};aspect-ratio:304/${alto}${deitado ? `;height:${a}%;top:${(100 - a) / 2}%` : ""}">${[-8, -4, 0, 4, 8].map(z => `<i style="transform:translateZ(${z}px)"></i>`).join("")}<img src="${esc(frente)}" alt="${esc(alt)}, frente" width="304" height="${alto}" ${carga} decoding="async" draggable="false" style="transform:translateZ(9px)"><img src="${esc(verso)}" alt="${esc(alt)}, verso" width="304" height="${alto}" loading="lazy" fetchpriority="low" decoding="async" draggable="false" style="transform:rotateY(180deg) translateZ(9px)"></div>`;
   }
 
   // Mostra só a face voltada para quem olha (não depende do backface-visibility, que falha em alguns celulares)
