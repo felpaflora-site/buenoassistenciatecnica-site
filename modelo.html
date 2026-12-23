@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
   
   <!-- Estilos compilados (Tailwind) — gerados por "npm run css"; o ?v= muda sozinho (npm run versao) -->
-  <link rel="stylesheet" href="/css/estilos.css?v=14b0abfa">
+  <link rel="stylesheet" href="/css/estilos.css?v=f2d6d4f8">
   <!-- Fonte Inter no próprio site -->
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -219,9 +219,10 @@
   <div id="avisoLoja" class="hidden bg-[#003a73] text-white text-xs sm:text-sm text-center px-3 py-2"></div>
 
   <!-- Faixa de avisos (os avisos se revezam devagar; a data é a de hoje em Goiânia, ou a de sábado no fim de semana) -->
-  <div id="faixaAvisos" role="region" aria-label="Avisos da loja" class="bg-[#fff4e8] text-[#003a73] text-xs text-center px-3 py-1.5 border-b border-[#ffd9b3]">
+  <div id="faixaAvisos" role="region" aria-label="Alerta da loja" class="relative bg-[#fff4e8] text-[#003a73] text-xs text-center pl-3 pr-12 py-2 border-b border-[#ffd9b3]">
     <p data-aviso id="avisoPrecos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect><path d="M8 3v4M16 3v4M3.5 10h17"></path></svg> <strong>Preços de hoje</strong> • atendimento pelo WhatsApp</p>
-  </div>
+    <button type="button" id="alertaFechar" aria-label="Fechar alerta" class="absolute right-0 top-0 w-11 h-11 text-lg font-bold text-[#003a73] cursor-pointer">×</button>
+    </div>
   <!--TOPO-FIM-->
 
   <!-- Conteúdo Principal: Vitrine -->
@@ -573,8 +574,8 @@
   <!-- Regras do catálogo (departamentos, marcas, variações, endereços) -->
   <script src="/js/min/catalogo.js?v=f0299ccf"></script>
   <!-- Vitrine: busca, filtros, cartões, formulário de contato -->
-  <script src="/js/min/cartoes.js?v=c263c892"></script>
-  <script src="/js/min/vitrine.js?v=903b041c"></script>
+  <script src="/js/min/cartoes.js?v=6e09a883"></script>
+  <script src="/js/min/vitrine.js?v=793a35e8"></script>
 
 </body>
 </html>

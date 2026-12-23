@@ -42,7 +42,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
-  <link rel="stylesheet" href="/css/estilos.css?v=14b0abfa">
+  <link rel="stylesheet" href="/css/estilos.css?v=f2d6d4f8">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/min/rastreamento.js?v=aaed6571" defer></script>
@@ -78,7 +78,7 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/min/catalogo.js?v=f0299ccf"></script>
-  <script src="/js/min/cartoes.js?v=c263c892"></script>
+  <script src="/js/min/cartoes.js?v=6e09a883"></script>
   <script src="/js/min/pagina-produto.js?v=3a984203"></script>
 </body>
 </html>`;
@@ -202,7 +202,7 @@ module.exports = async (req, res) => {
             ${K.ilustrativa(p) ? `<span class="absolute bottom-2 right-2 bg-white text-slate-700 text-[11px] font-semibold px-2 py-0.5 rounded">Imagem ilustrativa</span>` : ""}
             ${esgotado ? `<span class="absolute top-3 left-3 bg-slate-700 text-white text-xs font-extrabold px-2 py-1 rounded">Esgotado</span>` : ""}
           </div>
-          ${g ? `<p class="mt-3 flex justify-center"><button type="button" data-virar class="bt min-h-[44px] bg-[#003a73] text-white text-sm">${K.icone("girar")} Girar</button></p>` : ""}
+          ${g ? `<div class="mt-3 flex justify-center gap-2"><button type="button" data-frente class="bt min-h-[44px] bg-[#003a73] text-white text-sm">Ver frente</button><button type="button" data-verso class="bt min-h-[44px] bg-[#003a73] text-white text-sm">Ver verso</button></div>` : ""}
           ${fotos.length > 1 || g ? `<ul class="mt-3 flex gap-2 overflow-x-auto no-scrollbar" aria-label="Mais fotos">${g ? `<li class="shrink-0"><button type="button" data-360 aria-label="Girar em 360 graus" class="w-16 h-16 sm:w-20 sm:h-20 rounded-md border-2 border-[#0055a5] bg-white text-sm font-extrabold text-[#003a73] cursor-pointer">360°</button></li>` : ""}${fotos.map((u, i) => `<li class="shrink-0"><button type="button" data-foto="${esc(u)}" data-srcset="${esc(C.srcsetFoto(u))}" aria-label="Foto ${i + 1} de ${fotos.length}" ${i === 0 && !g ? 'aria-current="true"' : ""}
               class="w-16 h-16 sm:w-20 sm:h-20 rounded-md border-2 ${i === 0 && !g ? "border-[#0055a5]" : "border-slate-200"} bg-white p-1 cursor-pointer hover:border-[#0055a5]"><img src="${esc(C.foto400(u))}" alt="" width="80" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-full h-full object-contain"></button></li>`).join("")}</ul>` : ""}
         </div>
