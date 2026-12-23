@@ -18,5 +18,7 @@ Manter abaixo de 200 linhas. Regras técnicas e de preço ficam no `CLAUDE.md`; 
 - [project-frontend.md](project-frontend.md) — Decisões do Agente Frontend (18/12/2026): GTM após aceite, fotos 400/800, cache 1 ano
 - [project-feriados.md](project-feriados.md) — Datas sem atendimento e aviso de feriado (23/12/2026)
 
+- [project-menos-texto.md](project-menos-texto.md) — Mínimo de texto, ícones e uma face por foto (23/12/2026)
+
 ## Reference
 - [reference-servicos.md](reference-servicos.md) — Domínio, Vercel, Supabase, Google Ads

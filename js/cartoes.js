@@ -8,7 +8,7 @@
     return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
   // Um só desenho de ícone no site: traço arredondado (mesmo estilo nas páginas, rodapé e avisos)
-  const ICONES = {"pin":"<path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"></path><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"></circle>","calendario":"<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"3\"></rect><path d=\"M8 3v4M16 3v4M3.5 10h17\"></path>","cartao":"<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"3\"></rect><path d=\"M3 10h18M7 15h4\"></path>","entrega":"<path d=\"M3 6h11v10H3zM14 10h4l3 3v3h-7z\"></path><circle cx=\"7\" cy=\"18\" r=\"1.8\"></circle><circle cx=\"17\" cy=\"18\" r=\"1.8\"></circle>","cadeado":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"3\"></rect><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"></path>","estrela":"<path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.700 1-5.8-4.3-4.1 5.9-.9z\"></path>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"></path>","voltar":"<path d=\"M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10\"></path>","escudo":"<path d=\"M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z\"></path><path d=\"M9 12l2 2 4-4\"></path>","relogio":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 7.5V12l3 2\"></path>","email":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"></rect><path d=\"M4 7.5l8 5.5 8-5.5\"></path>","ferramenta":"<path d=\"M14.5 6a4.5 4.5 0 0 0 6 6L12 20.5a2.1 2.1 0 0 1-3-3l8.5-8.5\"></path><path d=\"M14.5 6L17 3.5M9 9L4 4\"></path>","busca":"<circle cx=\"11\" cy=\"11\" r=\"6.5\"></circle><path d=\"M16 16l4.5 4.5\"></path>","pausa":"<path d=\"M9 6v12M15 6v12\"></path>","tocar":"<path d=\"M8 5.5l10 6.5-10 6.5z\"></path>","fogo":"<path d=\"M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-2.5 1.5-4 2.5-5 .5 2 1.5 2.5 2 2.5C10 8 11 5 12 3z\"></path>","esquerda":"<path d=\"M19 12H5M11 6l-6 6 6 6\"></path>","direita":"<path d=\"M5 12h14M13 6l6 6-6 6\"></path>","fechar":"<path d=\"M6 6l12 12M18 6L6 18\"></path>","caixa":"<path d=\"M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8\"></path>"};
+  const ICONES = {"pin":"<path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"></path><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"></circle>","calendario":"<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"3\"></rect><path d=\"M8 3v4M16 3v4M3.5 10h17\"></path>","cartao":"<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"3\"></rect><path d=\"M3 10h18M7 15h4\"></path>","entrega":"<path d=\"M3 6h11v10H3zM14 10h4l3 3v3h-7z\"></path><circle cx=\"7\" cy=\"18\" r=\"1.8\"></circle><circle cx=\"17\" cy=\"18\" r=\"1.8\"></circle>","cadeado":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"3\"></rect><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"></path>","estrela":"<path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.700 1-5.8-4.3-4.1 5.9-.9z\"></path>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"></path>","voltar":"<path d=\"M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10\"></path>","escudo":"<path d=\"M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z\"></path><path d=\"M9 12l2 2 4-4\"></path>","relogio":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 7.5V12l3 2\"></path>","email":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"></rect><path d=\"M4 7.5l8 5.5 8-5.5\"></path>","ferramenta":"<path d=\"M14.5 6a4.5 4.5 0 0 0 6 6L12 20.5a2.1 2.1 0 0 1-3-3l8.5-8.5\"></path><path d=\"M14.5 6L17 3.5M9 9L4 4\"></path>","busca":"<circle cx=\"11\" cy=\"11\" r=\"6.5\"></circle><path d=\"M16 16l4.5 4.5\"></path>","pausa":"<path d=\"M9 6v12M15 6v12\"></path>","tocar":"<path d=\"M8 5.5l10 6.5-10 6.5z\"></path>","fogo":"<path d=\"M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-2.5 1.5-4 2.5-5 .5 2 1.5 2.5 2 2.5C10 8 11 5 12 3z\"></path>","esquerda":"<path d=\"M19 12H5M11 6l-6 6 6 6\"></path>","direita":"<path d=\"M5 12h14M13 6l6 6-6 6\"></path>","fechar":"<path d=\"M6 6l12 12M18 6L6 18\"></path>","caixa":"<path d=\"M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8\"></path>","celular":"<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"></rect><path d=\"M11 18.5h2\"></path>","tablet":"<rect x=\"4.5\" y=\"3\" width=\"15\" height=\"18\" rx=\"2.5\"></rect><path d=\"M11 18h2\"></path>","pulso":"<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"3.5\"></rect><path d=\"M9 6.5l.6-3.5h4.8l.6 3.5M9 17.5l.6 3.5h4.8l.6-3.5\"></path>","notebook":"<rect x=\"5\" y=\"5\" width=\"14\" height=\"10\" rx=\"1.5\"></rect><path d=\"M2.5 18.5h19\"></path>","som":"<rect x=\"5.5\" y=\"3\" width=\"13\" height=\"18\" rx=\"3\"></rect><circle cx=\"12\" cy=\"14\" r=\"3.5\"></circle><path d=\"M12 7.5h.01\"></path>","tela":"<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"></rect><path d=\"M13 3l-2 6 3 3-3 4\"></path>","bateria":"<rect x=\"3\" y=\"7\" width=\"16\" height=\"10\" rx=\"2.5\"></rect><path d=\"M21.5 10.5v3M11.5 9l-2 3h3l-2 3\"></path>","tomada":"<path d=\"M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21\"></path>","sino":"<path d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4\"></path>","girar":"<path d=\"M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4\"></path>","ficha":"<path d=\"M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7\"></path>"};
   const icone = (nome, classe = "ic") => `<svg class="${classe}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[nome]}</svg>`;
 
   function formatarMoeda(valor) {
@@ -16,7 +16,7 @@
   }
   function precoHTML(valor, tamanho = "text-2xl") {
     const [inteiro, centavos] = Number(valor).toFixed(2).split(".");
-    return `<span class="inline-flex items-start leading-none text-slate-900"><span class="text-xs font-semibold mt-1 mr-0.5">R$</span><span class="${tamanho} font-bold">${Number(inteiro).toLocaleString("pt-BR")}</span><span class="text-xs font-semibold mt-1">,${centavos}</span></span>`;
+    return `<span class="inline-flex items-start leading-none text-slate-900 whitespace-nowrap"><span class="text-xs font-semibold mt-1 mr-0.5">R$</span><span class="${tamanho} font-bold">${Number(inteiro).toLocaleString("pt-BR")}</span><span class="text-xs font-semibold mt-1">,${centavos}</span></span>`;
   }
   const WA_SVG = `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
 
@@ -36,6 +36,7 @@
       nome: p.nome, info: p.info || "", preco: preco === null || preco === undefined || preco <= 0 ? null : Number(preco),
       emEstoque: p.emEstoque ?? p.em_estoque ?? true, maisVendido: p.maisVendido ?? p.mais_vendido ?? null,
       foto: p.foto || C.imagemReserva(p.nome), fotos: Array.isArray(p.fotos) ? p.fotos.filter(Boolean) : [],
+      foto_frente: p.foto_frente || null, foto_verso: p.foto_verso || null,
       ordem: p.ordem ?? 0, preco_anterior: p.preco_anterior ?? null, promocao_ate: p.promocao_ate ?? null
     };
     if (item.emEstoque === false) item.preco = null; // esgotado: o preço antigo não vale mais
@@ -94,6 +95,26 @@
   }
 
   // srcset: o navegador escolhe entre 260, 400 e 800 px pelo tamanho da foto na tela e pela densidade
+  // Uma face por foto (dono, 23/12/2026): nunca frente e verso na mesma imagem.
+  // FACE = foto principal que junta vários aparelhos -> recorte de um só (imagens/produtos/um/).
+  const FACE = {"6483813ac1b1.webp":"/imagens/produtos/um/6483813ac1b1-a.webp","965677914623.webp":"/imagens/produtos/um/965677914623-a.webp","1363ff6ba0c8.webp":"/imagens/produtos/um/1363ff6ba0c8-a.webp","ec740cfab502.webp":"/imagens/produtos/um/ec740cfab502-a.webp","4016b37069a0.webp":"/imagens/produtos/um/4016b37069a0-a.webp","cd2293b5b4c3.webp":"/imagens/produtos/um/cd2293b5b4c3-a.webp","59543ef03a4c.webp":"/imagens/produtos/um/59543ef03a4c-a.webp","08f18299955f.webp":"/imagens/produtos/um/08f18299955f-a.webp","09cd5e604f96.webp":"/imagens/produtos/um/09cd5e604f96-a.webp","62efdf8c44d8.webp":"/imagens/produtos/um/62efdf8c44d8-a.webp","a7a7a3df4bc8.webp":"/imagens/produtos/um/a7a7a3df4bc8-a.webp","f04bcb2c4689.webp":"/imagens/produtos/um/f04bcb2c4689-a.webp","c28c42e273ba.webp":"/imagens/produtos/um/c28c42e273ba-a.webp","70dc69388c26.webp":"/imagens/produtos/um/70dc69388c26-a.webp","1d5683d3cbe8.webp":"/imagens/produtos/um/1d5683d3cbe8-a.webp","f3a95422425c.webp":"/imagens/produtos/um/f3a95422425c-a.webp","5c79040a078a.webp":"/imagens/produtos/um/5c79040a078a-a.webp","e06928584ad2.webp":"/imagens/produtos/um/e06928584ad2-a.webp","966239d461bc.webp":"/imagens/produtos/um/966239d461bc-a.webp"};
+  // Recortes de imagem ilustrativa do fabricante/fornecedor: o aviso vai na tela
+  const ILUSTRATIVAS = ["f3a95422425c.webp"];
+  const ilustrativa = p => !p.foto_frente && ILUSTRATIVAS.includes(arquivo(p.foto));
+  const DEPS_UMA_FACE = ["celulares", "tablets"];
+  const arquivo = u => String(u || "").split("?")[0].split("/").pop();
+  // [frente, verso]; o verso é null quando só há uma foto de um lado
+  function lados(p) {
+    if (p.foto_frente) return [p.foto_frente, p.foto_verso || null];
+    return [FACE[arquivo(p.foto)] || p.foto, null];
+  }
+  // Fotos da galeria: celular e tablet mostram só as faces separadas; o resto mantém a galeria
+  function fotosProduto(p) {
+    const l = lados(p);
+    const lista = DEPS_UMA_FACE.includes(p.dep) ? l : [l[0], ...(Array.isArray(p.fotos) ? p.fotos : [])];
+    return lista.filter((u, i, a) => u && a.indexOf(u) === i).slice(0, 6);
+  }
+
   const TAMANHOS_CARTAO = "(min-width: 1280px) 240px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw";
   // Carrosséis da inicial: cartão w-40 / sm:w-48 menos borda e p-4 da foto
   const TAMANHOS_CARROSSEL = "(min-width: 640px) 158px, 126px";
@@ -104,55 +125,49 @@
 
   function fotoHTML(item, classes, prioridade, carrossel) {
     const carga = prioridade === "alta" ? 'loading="eager" fetchpriority="high"' : prioridade === "normal" ? 'loading="eager"' : 'loading="lazy"';
-    return `<img src="${esc(item.foto)}"${tamanhos(item.foto, carrossel)} alt="${esc(item.nome)}" width="400" height="400" decoding="async" ${carga} referrerpolicy="no-referrer"
-      class="${classes} object-contain mix-blend-multiply transition duration-300">`;
+    const u = lados(item)[0];
+    return `<img src="${esc(u)}"${tamanhos(u, carrossel)} alt="${esc(item.nome)}" width="400" height="400" decoding="async" ${carga} referrerpolicy="no-referrer"
+      class="${classes} object-contain transition duration-300">`;
   }
 
-  // Cartão com tamanho padrão: cada parte tem altura fixa, então foto, nome, preço e botão
-  // ficam sempre na mesma posição, em qualquer cartão e em qualquer tela.
+  // Cartão enxuto (dono, 23/12/2026): foto de uma face, marca, nome, preço e botão. O resto fica na ficha do produto.
   function cardGrupo(g, indice, primeira, nivel = "h2", carrossel = false) {
     const p = g.principal;
-    const disponivel = g.variantes.some(estaDisponivel);
     const varias = g.variantes.length > 1;
     const memorias = [...new Set(g.variantes.map(v => v.memoria).filter(Boolean))].sort((x, y) => x - y).map(m => m >= 1024 ? m / 1024 + "TB" : m + "GB");
-    const meio = varias
-      ? `<p class="linha-2 h-11 text-[11px] leading-snug text-slate-600"><span class="font-bold text-[#0055a5]">${g.variantes.length} versões</span>${memorias.length ? " • " + esc(memorias.join(", ")) : ""}</p>`
-      : `<p class="linha-2 h-11 text-[11px] text-slate-600 leading-snug">${esc(p.info)}</p>`;
     const promo = g.variantes.find(v => v.promocao && v.preco === g.menorPreco);
-    const linhaAntes = promo
-      ? `<span class="block h-4 text-[11px] text-slate-600 truncate">${g.variosPrecos ? "a partir de " : ""}<s>${esc(formatarMoeda(Number(promo.preco_anterior)))}</s> <span class="sr-only">(preço anterior)</span></span>`
-      : `<span class="block h-4 text-[11px] text-slate-600 ${g.variosPrecos ? "" : "invisible"}">a partir de</span>`;
-    // Valor da parcela só na página do produto, onde aparece junto com o total e os juros (Decreto 5.903/2006)
-    const preco = g.esgotado
-      ? `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span><span class="block min-h-4 text-xs leading-tight text-slate-600">Avise-me quando chegar</span>`
-      : g.menorPreco !== null
-        ? `${linhaAntes}<span class="block h-7">${precoHTML(g.menorPreco)}</span><span class="block h-4 text-xs leading-4 text-slate-600 truncate">${p.dep === "acessorios" ? "Preço fixo" : "Pix ou cartão em até 12x"}</span>`
-        : `<span class="block h-4" aria-hidden="true"></span><span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span><span class="block min-h-4 text-xs leading-tight text-slate-600">Avise-me quando chegar</span>`;
+    const fora = g.esgotado || g.menorPreco === null;
+    const acimaDoPreco = fora ? "" : promo
+      ? `<s>${esc(formatarMoeda(Number(promo.preco_anterior)))}</s> <span class="sr-only">(preço anterior)</span>`
+      : g.variosPrecos ? "a partir de" : "";
+    const preco = fora
+      ? `<span class="block h-7 text-base font-extrabold text-slate-700 leading-7">Esgotado</span>`
+      : `<span class="flex flex-wrap items-end gap-x-1 min-h-7">${precoHTML(g.menorPreco, "text-lg min-[360px]:text-xl sm:text-2xl")}<span class="text-[11px] font-semibold text-slate-700 pb-1">${p.dep === "acessorios" ? "fixo" : "no Pix"}</span></span>`;
     const acao = g.esgotado
-      ? `<a href="${esc(C.linkAviseMe(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_AVISE}">Avise-me</span></a>`
+      ? `<a href="${esc(C.linkAviseMe(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_AVISE}">${icone("sino")} Avise-me</span></a>`
       : varias && p.id
-        ? `<a href="${esc(p.url)}" class="block mt-auto pt-2"><span class="${BOTAO_PEDIR}">Ver ${g.variantes.length} versões<span class="sr-only"> de ${esc(g.modelo)}</span></span></a>`
-        : `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_PEDIR}">${WA_SVG}<span class="sm:hidden">Pedir</span><span class="hidden sm:inline">Pedir no WhatsApp</span></span></a>`;
-    // Segunda foto aparece ao passar o mouse (computador), quando o produto tem galeria
-    const segunda = p.fotos && p.fotos[1] && !g.esgotado
-      ? `<img src="${esc(p.fotos[1])}"${tamanhos(p.fotos[1], carrossel)} alt="" width="400" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer" aria-hidden="true" class="hidden sm:block absolute inset-0 w-full h-full p-4 object-contain mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-300">`
+        ? `<a href="${esc(p.url)}" class="block mt-auto pt-2"><span class="${BOTAO_PEDIR}">${g.variantes.length} versões ${icone("direita")}<span class="sr-only"> de ${esc(g.modelo)}</span></span></a>`
+        : `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_PEDIR}">${WA_SVG} Pedir</span></a>`;
+    // O verso aparece ao passar o mouse (computador)
+    const verso = lados(p)[1];
+    const segunda = verso && !g.esgotado
+      ? `<img src="${esc(verso)}" alt="" width="304" height="664" loading="lazy" decoding="async" aria-hidden="true" class="vitrine-verso hidden sm:block absolute inset-0 w-full h-full p-3 object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300">`
       : "";
     return `
-      <article class="group relative w-full h-full flex flex-col ${g.esgotado ? "bg-slate-200 border-slate-300" : "bg-white border-slate-200"} border rounded-2xl overflow-hidden text-slate-900 hover:shadow-xl hover:-translate-y-1 motion-reduce:transform-none transition">
-        <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true" class="relative block w-full aspect-square shrink-0 ${g.esgotado ? "bg-slate-200 border-slate-300" : "bg-white border-slate-100"} border-b isolate overflow-hidden">
-          ${fotoHTML(p, `absolute inset-0 w-full h-full p-4 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : "group-hover:scale-105"}`, primeira ? "alta" : indice < 2 ? "normal" : "", carrossel)}
+      <article class="cartao group relative w-full h-full flex flex-col ${g.esgotado ? "bg-slate-200" : "bg-white"} rounded-3xl overflow-hidden text-slate-900 hover:-translate-y-1 motion-reduce:transform-none transition">
+        <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true" class="vitrine-foto relative block w-full aspect-square shrink-0 isolate overflow-hidden">
+          ${fotoHTML(p, `absolute inset-0 w-full h-full p-3 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : "group-hover:scale-105"}`, primeira ? "alta" : indice < 2 ? "normal" : "", carrossel)}
           ${segunda}
-          ${g.esgotado ? `<span class="absolute top-0 right-0 bg-slate-700 text-white text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-bl-lg">Esgotado</span>`
-            : promo ? `<span class="absolute bottom-0 left-0 bg-[#0055a5] text-white text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-tr-lg">Baixou de preço</span>` : ""}
-          ${g.maisVendido < 99 && !g.esgotado ? `<span class="absolute top-0 left-0 bg-[#ffaa5a] text-[#003a73] text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-br-lg">${icone("fogo")} Mais procurado</span>` : ""}
+          ${ilustrativa(p) ? `<span class="absolute bottom-1 right-1 bg-white text-slate-700 text-[10px] px-1.5 rounded">Imagem ilustrativa</span>` : ""}
+          ${promo && !g.esgotado ? `<span class="absolute bottom-0 left-0 bg-[#0055a5] text-white text-[11px] font-extrabold px-2 py-1 rounded-tr-lg">Baixou de preço</span>` : ""}
+          ${g.maisVendido < 99 && !g.esgotado ? `<span class="absolute top-2 left-2 bg-[#ffaa5a] text-[#003a73] text-sm leading-none rounded-full p-1.5" title="Mais procurado">${icone("fogo")}<span class="sr-only">Mais procurado</span></span>` : ""}
         </a>
-        <div class="flex flex-col flex-grow p-3 gap-1.5">
-          <span class="block h-4 text-[11px] font-semibold uppercase tracking-wide text-slate-600 truncate">${esc(C.nomeMarca(p.marca))}</span>
-          <${nivel} class="h-11 text-sm font-semibold leading-[22px]"><a href="${esc(p.url)}" class="linha-2 h-11 hover:text-[#0055a5] hover:underline">${esc(g.modelo)}</a></${nivel}>
-          ${meio}
+        <div class="flex flex-col flex-grow p-3 gap-1">
+          <span class="block h-4 text-[11px] font-bold uppercase tracking-wide text-[#0055a5] truncate">${esc(C.nomeMarca(p.marca))}${C.ehCPO(p) ? " · Recondicionado" : ""}</span>
+          <${nivel} class="h-11 text-sm font-bold leading-[22px]"><a href="${esc(p.url)}" class="linha-2 h-11 hover:text-[#0055a5] hover:underline">${esc(g.modelo)}</a></${nivel}>
+          <p class="h-4 text-[11px] font-semibold text-slate-700 truncate">${esc(memorias.join(" · "))}</p>
+          <p class="h-4 text-[11px] text-slate-700 truncate">${acimaDoPreco}</p>
           <div>${preco}</div>
-          <p class="h-4 text-[11px] font-semibold truncate ${g.esgotado ? "text-slate-600" : disponivel ? "text-[#007600]" : "text-[#9a4a00]"}">${g.esgotado ? "Sem estoque no momento" : disponivel ? `${icone("check")} Disponível` : `${icone("relogio")} Estoque a confirmar`}</p>
-          <p class="h-4 text-[11px] text-slate-600 truncate">${C.ehCPO(p) ? "Recondicionado (CPO)" : g.esgotado ? "" : `${icone("check")} Entrega grátis`}</p>
           ${acao}
         </div>
       </article>`;
@@ -181,7 +196,6 @@
     return secoes.filter(x => !x.vazio).map((x, i) => secaoDepartamento(x.d, x.grupos, i)).join("") + (vazios.length ? `
       <section aria-labelledby="tit-sem-estoque" class="rounded-3xl bg-slate-300 text-slate-700 p-4 sm:p-6">
         <h2 id="tit-sem-estoque" class="titulo text-lg sm:text-2xl font-extrabold">Sem estoque no momento</h2>
-        <p class="text-sm mt-2">Escolha o departamento e toque em Avise-me no modelo que você quer.</p>
         <ul class="mt-4 flex flex-wrap gap-2">${vazios.map(x => `<li><a href="${C.urlDepartamento(x.d.id)}" data-rota class="bt bg-white text-slate-700">${esc(x.d.nome)}</a></li>`).join("")}</ul>
       </section>` : "");
   }
@@ -198,10 +212,9 @@
         <div class="flex items-center justify-between gap-3 mb-4">
           <div class="min-w-0">
             <h2 id="tit-${dep.id}" class="titulo text-lg sm:text-3xl font-extrabold"><a href="${C.urlDepartamento(dep.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline">${esc(dep.nome)}</a></h2>
-            <span class="block text-sm ${vazio ? "font-semibold" : "text-blue-100"}">${aVenda} ${aVenda === 1 ? "modelo" : "modelos"} à venda</span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <a href="${C.urlDepartamento(dep.id)}" data-rota class="hidden sm:inline-flex items-center min-h-[44px] px-3 text-sm font-bold underline">Ver todos</a>
+            <a href="${C.urlDepartamento(dep.id)}" data-rota aria-label="Ver todos: ${esc(dep.nome)}" class="hidden sm:inline-flex items-center min-h-[44px] px-3 text-sm font-bold underline">Ver todos</a>
             <button type="button" data-pausar="${id}" aria-pressed="false" aria-label="Pausar o carrossel de ${esc(dep.nome)}" class="hidden ${seta}"><span aria-hidden="true">${icone("pausa")}</span></button>
             <button type="button" data-rolar="${id}" data-dir="-1" aria-label="Ver ${esc(dep.nome)} anteriores" class="${seta}">${icone("esquerda")}</button>
             <button type="button" data-rolar="${id}" data-dir="1" aria-label="Ver mais ${esc(dep.nome)}" class="${seta}">${icone("direita")}</button>
@@ -274,8 +287,8 @@
     const corpo = (p, i) => `<div class="palco-vaga" data-nome="${esc(p.modelo)}">${aparelho3D(giroDe(p), p.nome, i === 0 ? 'fetchpriority="high"' : 'loading="lazy"')}</div>`;
     const info = (p, i) => `<div data-info class="${i ? "hidden" : ""}">
           <p class="text-sm sm:text-base font-semibold">${esc(p.nome)}</p>
-          ${p.promocao ? `<p class="text-sm text-blue-100">Baixou de <s>${esc(formatarMoeda(Number(p.preco_anterior)))}</s></p>` : ""}
-          <p class="titulo text-2xl sm:text-4xl font-extrabold">${esc(formatarMoeda(p.preco))}</p>
+          ${p.promocao ? `<p class="text-sm text-blue-100">De <s>${esc(formatarMoeda(Number(p.preco_anterior)))}</s> por</p>` : ""}
+          <p class="titulo text-2xl sm:text-4xl font-extrabold">${esc(formatarMoeda(p.preco))} <span class="text-sm font-semibold">no Pix</span></p>
           <div class="palco-botoes"><a href="${esc(C.linkWhatsApp(p))}" data-pid="${p.id}" target="_blank" rel="noopener noreferrer" class="bt bt-laranja">${WA_SVG} Pedir no WhatsApp</a><a href="${esc(p.url)}" class="bt bt-contorno">Ver aparelho</a></div>
         </div>`;
     return `<section class="palco" aria-roledescription="carrossel" aria-label="Aparelhos em destaque">
@@ -368,17 +381,12 @@
     const deps = secoesIniciais(produtos).filter(x => !x.d.promocao);
     const vistos = new Set(deps.map(x => x.d.id));
     C.DEPARTAMENTOS.filter(d => !d.promocao && !vistos.has(d.id)).forEach(d => deps.push({ d, grupos: [], vazio: true }));
-    return `<nav aria-label="Ver por departamento"><h2 class="titulo text-lg sm:text-3xl font-extrabold text-white mb-4">Departamentos</h2>
-      <ul class="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4">${deps.map((x, i) => {
-        const g = x.grupos[0], disponiveis = x.grupos.filter(y => !y.esgotado).length;
-        return `<li class="${i === 0 ? "col-span-2 md:col-span-1" : ""}"><a href="${C.urlDepartamento(x.d.id)}" data-rota class="flex flex-col h-full rounded-2xl overflow-hidden ${x.vazio ? "bg-slate-300 text-slate-700" : "bg-white text-[#003a73]"} hover:shadow-xl hover:-translate-y-1 motion-reduce:transform-none transition">
-          <span class="relative block h-32 sm:h-40 isolate">${g ? `<img src="${esc(C.foto400(g.principal.foto))}" alt="" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-contain p-3 mix-blend-multiply ${x.vazio ? "grayscale opacity-60" : ""}">` : ""}</span>
-          <span class="block p-3 pt-1 leading-tight"><strong class="block text-sm sm:text-base">${esc(x.d.nome)}</strong><span class="text-xs sm:text-sm">${x.vazio ? "Esgotado • avise-me" : `${disponiveis} à venda`}</span></span></a></li>`;
-      }).join("")}</ul>
-      <h3 class="titulo text-base sm:text-xl font-extrabold text-white mt-8 mb-3">Celulares por preço</h3>
-      <ul class="flex flex-wrap gap-2">${[["0-1000", "Até R$ 1.000"], ["1000-2000", "R$ 1.000 a 2.000"], ["2000-3000", "R$ 2.000 a 3.000"], ["3000-", "Acima de R$ 3.000"]]
-        .filter(([id]) => { const [min, max] = id.split("-"); return produtos.some(p => p.dep === "celulares" && !esgotado(p) && temPreco(p) && p.preco >= Number(min) && p.preco < (Number(max) || Infinity)); })
-        .map(([id, nome]) => `<li><a href="/celulares?preco=${id}&estoque=1" data-rota class="bt bt-contorno">${nome}</a></li>`).join("")}</ul></nav>`;
+    const icones = { celulares: "celular", tablets: "tablet", smartwatches: "pulso", notebooks: "notebook", "caixas-de-som": "som" };
+    return `<nav aria-label="Ver por departamento"><ul class="grid grid-cols-5 gap-1.5 sm:gap-4">${deps.map(x => {
+      const fora = x.vazio || !x.grupos.some(y => !y.esgotado);
+      const curto = x.d.id === "caixas-de-som" ? "Som" : x.d.id === "smartwatches" ? "Relógios" : x.d.nome;
+      return `<li><a href="${C.urlDepartamento(x.d.id)}" data-rota aria-label="${esc(curto === "Relógios" ? "Relógios (smartwatches)" : x.d.nome)}${fora ? ", esgotado" : ""}" class="depto ${fora ? "depto-fora" : ""}"><span class="depto-icone">${icone(icones[x.d.id] || "caixa")}</span><span class="depto-nome">${esc(curto)}</span>${fora ? '<span class="depto-obs">esgotado</span>' : ""}</a></li>`;
+    }).join("")}</ul></nav>`;
   }
 
   // Botão "Voltar" do topo (volta à tela anterior do site; sem tela anterior, vai à página inicial) e "Fechar" da busca
@@ -479,7 +487,7 @@
       `<button type="button" data-fechar-busca class="w-full flex items-center gap-2 min-h-[48px] px-3 text-sm font-bold text-[#003a73] bg-slate-100 border-b border-slate-200 cursor-pointer">${icone("esquerda")} Voltar (fechar a busca)</button>` +
       deps.map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="flex items-center min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 border-b border-slate-100">Ver ${esc(d.nome)}</a>`).join("") +
       grupos.map(g => `<a href="${esc(g.principal.url)}" class="flex items-center gap-3 min-h-[52px] px-3 py-1.5 text-sm hover:bg-slate-100 border-b border-slate-100">
-        <img src="${esc(C.foto400(g.principal.foto))}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" class="w-10 h-10 object-contain shrink-0">
+        <img src="${esc(C.foto400(lados(g.principal)[0]))}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" class="w-10 h-10 object-contain shrink-0">
         <span class="min-w-0 flex-1"><span class="block truncate font-semibold">${esc(g.modelo)}</span><span class="block text-xs text-slate-500">${g.esgotado ? "Esgotado" : g.menorPreco !== null ? (g.variosPrecos ? "a partir de " : "") + formatarMoeda(g.menorPreco) : "Esgotado"}</span></span></a>`).join("") +
       `<button type="submit" class="w-full text-left min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 cursor-pointer">Ver todos os resultados para "${esc(termo)}"</button>`);
   }
@@ -551,10 +559,10 @@
   // Faixa "Loja fechada". Com a loja aberta, só aparece na véspera de data sem atendimento.
   function avisoLojaHTML(s) {
     if (s.fechados) {
-      const entrega = "Pedidos pagos com a loja fechada são entregues em até 1 dia útil depois da volta.";
+      const entrega = "Entrega em até 1 dia útil após a volta.";
       return s.aberta
         ? `${icone("calendario")} <strong>Não atendemos em ${s.fechados}</strong> • voltamos ${s.volta}. ${entrega}`
-        : `${icone("cadeado")} <strong>Loja fechada em ${s.fechados}</strong> • voltamos ${s.volta}. Pode deixar sua mensagem no WhatsApp. ${entrega}`;
+        : `${icone("cadeado")} <strong>Loja fechada em ${s.fechados}</strong> • voltamos ${s.volta}. ${entrega}`;
     }
     if (s.aberta) return "";
     return `${icone("cadeado")} <strong>Loja fechada agora</strong> • abrimos ${s.abre}. Pode deixar sua mensagem no WhatsApp.`;
@@ -685,7 +693,7 @@
   const api = {
     icone, atalhosBuscaHTML, esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_AVISE, temPreco, esgotado, estaDisponivel,
     preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secoesIniciais, secoesIniciaisHTML, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer,
-    palcoHTML, iniciarPalco, mosaicoHTML, aparelhosDoPalco, iniciarVoltar, giroDe, aparelho3D, iniciarGiro, contagemTexto
+    palcoHTML, iniciarPalco, ilustrativa, lados, fotosProduto, mosaicoHTML, aparelhosDoPalco, iniciarVoltar, giroDe, aparelho3D, iniciarGiro, contagemTexto
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Cartoes = api;

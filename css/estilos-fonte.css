@@ -116,9 +116,32 @@ body:has(#avisoCookies) #botaoFlutuante {
   @view-transition { navigation: auto; }
   .palco::before { animation: aurora 14s ease-in-out infinite alternate; }
   @keyframes aurora { to { transform: translate3d(8%, -5%, 0) rotate(8deg); } }
-  @supports (animation-timeline: view()) {
-    #mosaico li, #secoesInicio > section, #secaoServicos, #secaoContato { animation: surgir linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-    @keyframes surgir { from { opacity: .2; transform: translateY(28px); } }
-  }
 }
 .rodape-corpo p { color: #e5eefb; }
+
+/* ---------- Menos texto, mais contraste (23/12/2026) ---------- */
+body { background-image: linear-gradient(180deg, #0055a5 0, #004685 380px, #002a55 100%); background-attachment: fixed; }
+.cartao { box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 22px 34px -20px rgba(0, 8, 30, .85); }
+.cartao:hover { box-shadow: 0 30px 44px -20px rgba(0, 8, 30, .9); }
+.vitrine-foto { background: radial-gradient(75% 70% at 50% 38%, #fff 0%, #eef4fc 55%, #d3e1f5 100%); }
+.vitrine-foto img, .vitrine-foto .palco-ap { filter: drop-shadow(0 12px 12px rgba(0, 20, 55, .32)); }
+.vitrine-foto img.grayscale { filter: grayscale(1); }
+.selos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.25; color: #0f172a; }
+.selos li { display: flex; flex-direction: column; align-items: center; gap: .35rem; min-width: 0; overflow-wrap: anywhere; }
+.selos-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.selos-claro { color: #fff; max-width: 32rem; }
+.ico-linha { color: #0055a5; }
+@media (max-width: 479px) { .selos-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.depto-obs { font-size: 10px; font-weight: 600; margin-top: -.3rem; opacity: .85; }
+@media (max-width: 359px) { .depto-nome { font-size: 10px; } }
+.depto { display: flex; flex-direction: column; align-items: center; gap: .35rem; min-height: 44px; color: #fff; font-size: 11px; font-weight: 700; text-align: center; }
+.depto-icone { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 5rem; aspect-ratio: 1; border-radius: 1.25rem; background: #fff; color: #003a73; font-size: 1.75rem; box-shadow: 0 16px 24px -14px rgba(0, 8, 30, .85); transition: transform .15s, background-color .15s; }
+.depto:hover .depto-icone { background: #ffaa5a; transform: translateY(-3px); }
+.depto-fora .depto-icone { background: #cbd5e1; color: #475569; }
+.depto-nome { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 640px) { .depto, .selos { font-size: .875rem; } }
+.rodape-icone { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; }
+.rodape-icone .ico { width: 3rem; height: 3rem; border-radius: 999px; }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+details[open] > summary span[aria-hidden] { transform: rotate(45deg); }

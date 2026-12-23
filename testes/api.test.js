@@ -54,6 +54,15 @@ function chamar(arquivo, query = {}) {
   assert.strictEqual(r.status, 200);
   assert.ok(!r.corpo.includes("Redmi 15C"), "página de produto não indica produto esgotado (dono, 21/12/2026)");
 
+  // Endereço antigo redireciona (301) e a ficha técnica abre em página própria (23/12/2026)
+  r = await chamar("../api/produto.js", { slug: "nome-antigo-1" });
+  assert.strictEqual(r.status, 301, "endereço antigo redireciona");
+  const destino = r.cab.location.replace("/produto/", "");
+  r = await chamar("../api/produto.js", { slug: "nome-antigo-1", ficha: "1" });
+  assert.ok(r.cab.location.endsWith("/ficha"), "redireciona para a ficha certa");
+  r = await chamar("../api/produto.js", { slug: destino, ficha: "1" });
+  assert.ok(r.corpo.includes("Como comprar") && r.corpo.includes("Perguntas frequentes"), "ficha técnica");
+
   r = await chamar("../api/produtos.js");
   assert.strictEqual(r.status, 200);
   assert.strictEqual(JSON.parse(r.corpo).length, 3, "lista da vitrine sem o teclado");

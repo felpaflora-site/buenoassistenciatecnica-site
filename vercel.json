@@ -88,6 +88,10 @@
       "destination": "/api/pagina?d=:d"
     },
     {
+      "source": "/produto/:slug/ficha",
+      "destination": "/api/produto?slug=:slug&ficha=1"
+    },
+    {
       "source": "/produto/:slug",
       "destination": "/api/produto?slug=:slug"
     },
