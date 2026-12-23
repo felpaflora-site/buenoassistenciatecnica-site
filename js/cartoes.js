@@ -271,10 +271,23 @@
       ir(meta + (e.key === "ArrowLeft" ? -45 : 45));
     });
     // Botões "Ver frente" e "Ver verso" (dono, 23/12/2026): vão direto para cada lado
+    // Os botões vão até o lado certo em tempo fixo (0,7 s), mesmo em celular lento: a animação por quadro podia parar antes
     const lado = a => Math.round(meta / 360) * 360 + a;
+    const irEm = destino => {
+      const de = angulo, t0 = performance.now(), dur = reduzir() ? 1 : 700;
+      meta = destino;
+      const andar = t => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        angulo = de + (destino - de) * e;
+        alvo_css();
+        if (k < 1) requestAnimationFrame(andar); else { angulo = destino; alvo_css(); }
+      };
+      const alvo_css = () => { alvo.style.transform = `${base}rotateY(${angulo.toFixed(1)}deg)`; };
+      requestAnimationFrame(andar);
+    };
     const frente = document.querySelector("[data-frente]"), verso = document.querySelector("[data-verso]");
-    if (frente) frente.addEventListener("click", () => ir(lado(0)));
-    if (verso) verso.addEventListener("click", () => ir(lado(180)));
+    if (frente) frente.addEventListener("click", () => irEm(lado(0)));
+    if (verso) verso.addEventListener("click", () => irEm(lado(180)));
     // Uma volta ao abrir, para mostrar que o aparelho gira
     if (!reduzir()) setTimeout(() => { if (!pega && meta === 0) { if (completo) ir(360); else { ir(28); setTimeout(() => ir(0), 700); } } }, 500);
   }
