@@ -42,7 +42,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
-  <link rel="stylesheet" href="/css/estilos.css?v=a1148fdb">
+  <link rel="stylesheet" href="/css/estilos.css?v=82aa3e6b">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/min/rastreamento.js?v=a97e2fe5" defer></script>
