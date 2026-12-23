@@ -41,8 +41,7 @@ async function paginaInicial(res) {
   let ok = false;
   try {
     const todos = (await produtosAtivos()).map(K.preparar);
-    const secoes = C.DEPARTAMENTOS.map(d => ({ d, grupos: K.ordenar(K.agrupar(todos.filter(p => C.noDepartamento(p, d.id))), "destaques") }))
-      .filter(x => x.grupos.length).map((x, i) => K.secaoDepartamento(x.d, x.grupos, i)).join("");
+    const secoes = K.secoesIniciaisHTML(todos);
     if (secoes) html = html.replace('<div id="secoesInicio" class="space-y-5"></div>', `<div id="secoesInicio" data-ssr="1" class="space-y-5">${secoes}</div>`);
     html = await marcarAssinatura(html);
     ok = true;

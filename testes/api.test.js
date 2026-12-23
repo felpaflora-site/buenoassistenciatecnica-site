@@ -127,5 +127,13 @@ function chamar(arquivo, query = {}) {
   assert.ok(K.avisoLojaHTML(loja("2026-12-30T15:00:00Z")).includes("31/12 e 01/01</strong> • voltamos sábado, 02/01, às 08h"), "véspera do Ano-Novo avisa");
   assert.ok(K.avisoPrecosHTML(loja("2027-01-01T13:00:00Z")).includes("Preços de quarta, 30/12"), "Ano-Novo: preços de quarta");
 
+  // Ordem da página inicial (dono, 23/12/2026); departamento sem nada à venda vai para o fim
+  const item = (id, departamento, categoria, preco_venda) => K.preparar({ id, departamento, categoria, tipo: "celular", nome: `Modelo ${id}`, preco_venda, em_estoque: preco_venda !== null });
+  const vitrine = { celulares: "xiaomi", tablets: "tablets", notebooks: "notebooks", "caixas-de-som": "som", smartwatches: "relogios" };
+  const ordemInicial = aVenda => K.secoesIniciais(Object.keys(vitrine).map((d, i) => ({ ...item(i + 1, d, vitrine[d], aVenda.includes(d) ? 1000 : null), dep: d }))).map(x => x.d.id).join();
+  assert.strictEqual(ordemInicial(["celulares", "tablets"]), "celulares,tablets,smartwatches,notebooks,caixas-de-som", "sem estoque no fim, na ordem do dono");
+  assert.strictEqual(ordemInicial(Object.keys(vitrine)), "celulares,tablets,smartwatches,notebooks,caixas-de-som", "tudo à venda: ordem do dono");
+  assert.strictEqual(ordemInicial(["celulares", "notebooks"]), "celulares,notebooks,tablets,smartwatches,caixas-de-som", "com estoque vem antes");
+
   console.log("api: todos os testes passaram");
 })().catch(e => { console.error(e); process.exit(1); });
