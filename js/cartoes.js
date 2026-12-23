@@ -270,8 +270,11 @@
       e.preventDefault();
       ir(meta + (e.key === "ArrowLeft" ? -45 : 45));
     });
-    const botao = document.querySelector("[data-virar]");
-    if (botao) botao.addEventListener("click", () => ir(Math.round(meta / 180) * 180 + 180));
+    // Botões "Ver frente" e "Ver verso" (dono, 23/12/2026): vão direto para cada lado
+    const lado = a => Math.round(meta / 360) * 360 + a;
+    const frente = document.querySelector("[data-frente]"), verso = document.querySelector("[data-verso]");
+    if (frente) frente.addEventListener("click", () => ir(lado(0)));
+    if (verso) verso.addEventListener("click", () => ir(lado(180)));
     // Uma volta ao abrir, para mostrar que o aparelho gira
     if (!reduzir()) setTimeout(() => { if (!pega && meta === 0) { if (completo) ir(360); else { ir(28); setTimeout(() => ir(0), 700); } } }, 500);
   }
@@ -324,6 +327,9 @@
         v.style.transform = `translate3d(${(s * raio).toFixed(1)}px,0,${((c - 1) * fundo).toFixed(1)}px) rotateY(${(s * -30).toFixed(1)}deg)`;
         v.style.zIndex = Math.round(c * 100 + 100);
         v.firstElementChild.style.transform = `translateX(-50%) rotateY(${giro[i].toFixed(1)}deg)`;
+        // Só um aparelho aparece por vez (dono, 23/12/2026): os vizinhos ficam escondidos
+        const d = Math.abs((((i - pos) % n) + n + n / 2) % n - n / 2);
+        v.style.visibility = d < 0.5 ? "visible" : "hidden";
       });
     };
     const mostrar = k => {
