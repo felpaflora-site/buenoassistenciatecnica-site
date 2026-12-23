@@ -131,6 +131,9 @@ body { background-image: linear-gradient(180deg, #0055a5 0, #004685 380px, #002a
 .selos-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .selos-claro { color: #fff; max-width: 32rem; }
 .ico-linha { color: #0055a5; }
+@media (max-width: 479px) { .selos-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.depto-obs { font-size: 10px; font-weight: 600; margin-top: -.3rem; opacity: .85; }
+@media (max-width: 359px) { .depto-nome { font-size: 10px; } }
 .depto { display: flex; flex-direction: column; align-items: center; gap: .35rem; min-height: 44px; color: #fff; font-size: 11px; font-weight: 700; text-align: center; }
 .depto-icone { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 5rem; aspect-ratio: 1; border-radius: 1.25rem; background: #fff; color: #003a73; font-size: 1.75rem; box-shadow: 0 16px 24px -14px rgba(0, 8, 30, .85); transition: transform .15s, background-color .15s; }
 .depto:hover .depto-icone { background: #ffaa5a; transform: translateY(-3px); }

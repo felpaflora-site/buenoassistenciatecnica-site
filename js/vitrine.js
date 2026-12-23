@@ -26,6 +26,7 @@
   const abrirContato = () => { const d = document.getElementById("detalhesContato"); if (d) d.open = true; };
   document.addEventListener("click", e => { if (e.target.closest('a[href$="#secaoContato"]')) abrirContato(); });
   if (location.hash === "#secaoContato") abrirContato();
+  window.addEventListener("hashchange", () => { if (location.hash === "#secaoContato") abrirContato(); });
 
   const assinaturaServidor = document.body.dataset.assinatura || "";
   let dadosIguaisAoServidor = false;
