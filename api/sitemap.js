@@ -28,6 +28,7 @@ module.exports = async (req, res) => {
   [...new Set(produtos.filter(p => p.dep === "celulares").map(p => p.marca))].sort()
     .forEach(m => urls.push({ loc: C.urlDepartamento("celulares", m), prioridade: "0.7", lastmod: maisRecente(produtos.filter(p => p.dep === "celulares" && p.marca === m)) }));
   produtos.forEach(p => urls.push({ loc: C.urlProduto(p), prioridade: "0.6", lastmod: p.alterado_em || "" }));
+  urls.push({ loc: "/assistencia", prioridade: "0.6" });
   urls.push({ loc: "/privacidade", prioridade: "0.2" }, { loc: "/termos", prioridade: "0.2" });
 
   res.statusCode = 200;

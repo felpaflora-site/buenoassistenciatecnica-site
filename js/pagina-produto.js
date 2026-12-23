@@ -42,8 +42,22 @@
   // Galeria: tocar numa miniatura troca a foto grande
   var principal = document.getElementById("fotoPrincipal");
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-foto]");
+    var b = e.target.closest("[data-foto],[data-360]");
     if (!b || !principal) return;
+    // Miniatura "360°" volta ao aparelho que gira; as outras mostram a foto parada
+    var giro = document.querySelector('[data-giro="360"]'), virar = document.querySelector("[data-virar]");
+    if (giro) {
+      var em360 = b.hasAttribute("data-360");
+      giro.classList.toggle("hidden", !em360);
+      if (virar) virar.classList.toggle("hidden", !em360);
+      principal.classList.toggle("hidden", em360);
+      var b360 = document.querySelector("[data-360]");
+      b360.classList.toggle("border-[#0055a5]", em360); b360.classList.toggle("border-slate-200", !em360);
+      if (em360) {
+        document.querySelectorAll("[data-foto]").forEach(function (x) { x.classList.remove("border-[#0055a5]"); x.classList.add("border-slate-200"); x.removeAttribute("aria-current"); });
+        return;
+      }
+    }
     var nova = new URL(b.getAttribute("data-foto") || "", location.href);
     if (nova.protocol !== "https:" && nova.origin !== location.origin) return; // só fotos do site ou https
     var ss = b.getAttribute("data-srcset") || "";
@@ -61,6 +75,7 @@
   K.iniciarFaixaAvisos();
   K.iniciarEsmaecer();
   K.iniciarVoltar();
+  K.iniciarGiro(document.querySelector("[data-giro]"));
 
   // Busca do topo com sugestões (foto, nome e preço), igual à vitrine. Os produtos só são lidos quando a pessoa usa a busca.
   var input = document.getElementById("buscaProduto"), caixa = document.getElementById("sugestoesBusca");

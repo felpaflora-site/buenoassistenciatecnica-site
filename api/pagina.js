@@ -14,6 +14,7 @@ function trocar(html, regex, novo) {
 }
 
 const LEGAIS = {
+  assistencia: { view: "viewAssistencia", titulo: "Conserto de celular e notebook em Goiânia | Bueno", descricao: "Troca de tela, bateria, conector de carga, conserto de notebook e formatação em Goiânia. Mande o modelo e o problema pelo WhatsApp e peça o orçamento." },
   privacidade: { view: "viewPrivacidade", titulo: "Política de Privacidade | Bueno Assistência Técnica", descricao: "Como a Bueno Assistência Técnica usa e protege seus dados (LGPD): o que guardamos, por quanto tempo, quem recebe, cookies e como pedir seus direitos." },
   termos: { view: "viewTermos", titulo: "Termos de Uso | Bueno Assistência Técnica", descricao: "Compra pelo WhatsApp, Pix ou cartão em até 12x, entrega grátis em até 1 dia útil, 7 dias para desistir e garantia legal de 90 dias. Termos da Bueno." }
 };
@@ -60,7 +61,7 @@ function paginaLegal(res, id) {
   const L = LEGAIS[id];
   let html = metas(comDataDeHoje(lerModelo()), { titulo: L.titulo, descricao: L.descricao, url: C.SITE + "/" + id });
   html = html.replace('<main id="viewCatalogo" class="w-full flex-grow">', '<main id="viewCatalogo" class="hidden w-full flex-grow">');
-  html = trocar(html, /<div id="tituloInicio">\s*<h1([^>]*)>([\s\S]*?)<\/h1>/, '<div id="tituloInicio">\n        <p$1>$2</p>');
+  html = trocar(html, /<div id="tituloInicio"([^>]*)>\s*<h1([^>]*)>([\s\S]*?)<\/h1>/, '<div id="tituloInicio"$1>\n        <p$2>$3</p>');
   html = html.replace('class="hidden bt-redondo"', 'class="bt-redondo"');
   html = html.replace(`<section id="${L.view}" class="hidden `, `<section id="${L.view}" role="main" class="`);
   // Títulos das partes viram H2 (logo abaixo do H1)
@@ -127,7 +128,7 @@ module.exports = async (req, res) => {
 
   html = metas(html, { titulo, descricao, url });
   // Um só H1 por página: o do departamento (o título da página inicial vira texto comum e fica escondido)
-  html = trocar(html, /<div id="tituloInicio">\s*<h1([^>]*)>([\s\S]*?)<\/h1>/, '<div id="tituloInicio" class="hidden">\n        <p$1>$2</p>');
+  html = trocar(html, /<div id="tituloInicio" class="([^"]*)">\s*<h1([^>]*)>([\s\S]*?)<\/h1>/, '<div id="tituloInicio" class="hidden $1">\n        <p$2>$3</p>');
   html = trocar(html, /<h2 id="tituloResultados"([^>]*)>[\s\S]*?<\/h2>/, `<h1 id="tituloResultados"$1>${esc(h1)}</h1>`);
   html = html.replace('<div id="secoesInicio" class="space-y-10 sm:space-y-14">', '<div id="secoesInicio" class="hidden space-y-10 sm:space-y-14">');
   html = html.replace('class="hidden bt-redondo"', 'class="bt-redondo"');
@@ -135,8 +136,7 @@ module.exports = async (req, res) => {
   // Produtos já no HTML (o Google lê a lista sem precisar rodar o JavaScript)
   if (grupos && grupos.length) {
     html = html.replace(/<div id="vitrineGrid" class="([^"]*)"><\/div>/, (_, cls) => `<div id="vitrineGrid" data-ssr="1" class="${cls}">${grupos.map((g, i) => K.cardGrupo(g, i)).join("")}</div>`);
-    const nOpcoes = qtd;
-    html = html.replace('aria-live="polite"></span>', `aria-live="polite">${grupos.length} ${grupos.length === 1 ? "modelo" : "modelos"} • ${nOpcoes} ${nOpcoes === 1 ? "opção" : "opções"}</span>`);
+    html = html.replace('aria-live="polite"></span>', `aria-live="polite">${K.contagemTexto(grupos)}</span>`);
   }
   if (grupos) html = await marcarAssinatura(html);
   html = trocar(html, /<p id="introDepartamento" class="hidden ([^"]*)"><\/p>/, `<p id="introDepartamento" class="$1">${esc(intro)}</p>`);
