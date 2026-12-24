@@ -42,9 +42,9 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
-  <link rel="stylesheet" href="/css/estilos.css?v=5d00e915">
-  <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fontes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilos.css?v=78e6b66c">
+  <link rel="preload" href="/fontes/inter-pt.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fontes/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/min/rastreamento.js?v=7d5ed990" defer></script>
   ${fotoLocal ? `<link rel="preload" as="image" href="${esc(fotoLocal)}"${srcsetPrincipal ? ` imagesrcset="${esc(srcsetPrincipal)}" imagesizes="${TAMANHOS_PRINCIPAL}"` : ""} fetchpriority="high" referrerpolicy="no-referrer">` : ""}
   ${(ldJson || []).map(o => `<script type="application/ld+json">${jsonSeguro(o)}</script>`).join("\n  ")}
@@ -79,7 +79,7 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/min/catalogo.js?v=f0299ccf"></script>
-  <script src="/js/min/cartoes.js?v=fd15d996"></script>
+  <script src="/js/min/cartoes.js?v=166a14ca"></script>
   <script src="/js/min/pagina-produto.js?v=3a984203"></script>
 </body>
 </html>`;

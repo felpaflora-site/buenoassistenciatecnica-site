@@ -174,5 +174,15 @@ function chamar(arquivo, query = {}) {
   assert.ok(K.ilustrativa(foto("65mc-a", "65m-b")), "frente refeita: aviso também no cartão");
   assert.ok(!K.refeita(foto("32o-a", "32r-b")), "só recorte: sem aviso");
 
+  // Fontes citadas nas páginas e no CSS existem (24/12/2026)
+  const ler = f => require("fs").readFileSync(require("path").join(__dirname, "..", f), "utf8");
+  for (const f of ["modelo.html", "api/produto.js", "css/estilos.css"])
+    for (const m of ler(f).matchAll(/\/fontes\/([\w.-]+\.woff2)/g))
+      assert.ok(require("fs").existsSync(require("path").join(__dirname, "../fontes", m[1])), `fonte ${m[1]} não existe (${f})`);
+  // Palco: aparelho do fundo e verso esperam em data-src; as frentes visíveis baixam logo
+  const g3 = ["/f.webp", "/v.webp", "#000", 2];
+  assert.ok(/<img src="\/f\.webp"/.test(K.aparelho3D(g3, "x", "", "", [false, true])) && /data-src="\/v\.webp"/.test(K.aparelho3D(g3, "x", "", "", [false, true])));
+  assert.ok(!/data-src/.test(K.aparelho3D(g3, "x", "")), "página do produto: as duas fotos baixam direto");
+
   console.log("api: todos os testes passaram");
 })().catch(e => { console.error(e); process.exit(1); });
