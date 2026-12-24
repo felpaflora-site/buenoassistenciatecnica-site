@@ -7,6 +7,7 @@ type: project
 - Mínimo de informação em todas as páginas; o que for necessário vai para página própria (ex.: `/produto/<slug>/ficha`: características, como comprar, perguntas). Preço, parcela com total e juros, garantia e identificação continuam visíveis.
 - Ícones no lugar de palavras, sempre com rótulo acessível.
 - Nunca frente e verso na mesma foto (`foto_frente`/`foto_verso` ou recorte em `imagens/produtos/um/`, mapa `FACE` em `js/cartoes.js`).
+- 24/12/2026: fotos com erro (cerca de 50 modelos) refeitas no Canva a pedido do dono ("pode corrigir todas"); não diminuir as fotos; nome do arquivo com `c-` = parte completada digitalmente, com aviso "Imagem ilustrativa".
 
 **Why:** o dono disse que muito texto e pouco contraste fazem o visitante perder o interesse.
 **How to apply:** em qualquer texto, cartão ou foto nova.

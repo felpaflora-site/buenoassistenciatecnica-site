@@ -168,5 +168,11 @@ function chamar(arquivo, query = {}) {
   assert.strictEqual(new Set(scripts).size, scripts.length, "script repetido em modelo.html");
   assert.ok(!/^(<{7}|>{7}|={7}$)/m.test(modelo), "marca de conflito do git em modelo.html");
 
+  // Foto completada no Canva leva o aviso "Imagem ilustrativa" (24/12/2026)
+  const foto = (a, b) => ({ foto: "/x.webp", foto_frente: `/imagens/palco/${a}.webp`, foto_verso: `/imagens/palco/${b}.webp` });
+  assert.ok(K.refeita(foto("2o-a", "2oc-b")) && !K.ilustrativa(foto("2o-a", "2oc-b")), "verso refeito: aviso só no produto e na ficha");
+  assert.ok(K.ilustrativa(foto("65mc-a", "65m-b")), "frente refeita: aviso também no cartão");
+  assert.ok(!K.refeita(foto("32o-a", "32r-b")), "só recorte: sem aviso");
+
   console.log("api: todos os testes passaram");
 })().catch(e => { console.error(e); process.exit(1); });
