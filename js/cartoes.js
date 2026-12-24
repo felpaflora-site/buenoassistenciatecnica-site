@@ -245,12 +245,13 @@
     return g ? [`/imagens/palco/${g[0]}-a.webp`, `/imagens/palco/${g[0]}-b.webp`, g[1], g[2]] : null;
   };
   // Aparelho em 3D: frente, verso e camadas de lateral
-  function aparelho3D(g, alt, carga, classe) {
+  // "depois" (palco): [frente, verso] que só baixam depois que a página abre; o endereço espera em data-src
+  function aparelho3D(g, alt, carga, classe, depois = []) {
     const [frente, verso, cor, prop] = g;
     const alto = Math.round(304 * prop);
     // Tablet deitado: a largura manda; a altura acompanha e fica centralizada
     const deitado = prop < 1, a = Math.round(90 * prop);
-    return `<div class="palco-ap${classe || ""}${deitado ? " deitado" : ""}" data-gira style="--k:${cor};aspect-ratio:304/${alto}${deitado ? `;height:${a}%;top:${(100 - a) / 2}%` : ""}">${[-8, -4, 0, 4, 8].map(z => `<i style="transform:translateZ(${z}px)"></i>`).join("")}<img src="${esc(frente)}" alt="${esc(alt)}, frente" width="304" height="${alto}" ${carga} decoding="async" draggable="false" style="transform:translateZ(9px)"><img src="${esc(verso)}" alt="${esc(alt)}, verso" width="304" height="${alto}" loading="lazy" fetchpriority="low" decoding="async" draggable="false" style="transform:rotateY(180deg) translateZ(9px)"></div>`;
+    return `<div class="palco-ap${classe || ""}${deitado ? " deitado" : ""}" data-gira style="--k:${cor};aspect-ratio:304/${alto}${deitado ? `;height:${a}%;top:${(100 - a) / 2}%` : ""}">${[-8, -4, 0, 4, 8].map(z => `<i style="transform:translateZ(${z}px)"></i>`).join("")}<img ${depois[0] ? "data-src" : "src"}="${esc(frente)}" alt="${esc(alt)}, frente" width="304" height="${alto}" ${carga} decoding="async" draggable="false" style="transform:translateZ(9px)"><img ${depois[1] ? "data-src" : "src"}="${esc(verso)}" alt="${esc(alt)}, verso" width="304" height="${alto}" loading="lazy" fetchpriority="low" decoding="async" draggable="false" style="transform:rotateY(180deg) translateZ(9px)"></div>`;
   }
 
   // Mostra só a face voltada para quem olha (não depende do backface-visibility, que falha em alguns celulares)
@@ -316,7 +317,9 @@
   function palcoHTML(produtos) {
     const lista = aparelhosDoPalco(produtos);
     if (lista.length < 3) return "";
-    const corpo = (p, i) => `<div class="palco-vaga" data-nome="${esc(p.modelo)}">${aparelho3D(giroDe(p), p.nome, i === 0 ? 'fetchpriority="high"' : 'loading="lazy"')}</div>`;
+    // Velocidade (24/12/2026): primeiro só as frentes que aparecem (a do meio e as vizinhas); o resto vem depois do carregamento
+    const longe = i => Math.min(i, lista.length - i) > 2;
+    const corpo = (p, i) => `<div class="palco-vaga" data-nome="${esc(p.modelo)}">${aparelho3D(giroDe(p), p.nome, i === 0 ? 'fetchpriority="high"' : 'loading="lazy"', "", [longe(i), true])}</div>`;
     const info = (p, i) => `<div data-info class="${i ? "hidden" : ""}">
           <p class="text-sm sm:text-base font-semibold">${esc(p.nome)}</p>
           ${p.promocao ? `<p class="text-sm text-blue-100">De <s>${esc(formatarMoeda(Number(p.preco_anterior)))}</s> por</p>` : ""}
@@ -347,6 +350,11 @@
     const vagas = [...roda.children], infos = [...sec.querySelectorAll("[data-info]")], n = vagas.length;
     const botao = sec.querySelector('[data-palco="pausa"]'), calmo = reduzir();
     let pos = calmo ? 0 : -1, alvo = 0, atual = 0, auto = !calmo, mouseEmCima = false, prox = 0, pega = null, largura = roda.clientWidth, visivel = true, quadro = 0;
+    // Versos e aparelhos do fundo: baixam quando a página termina de abrir ou no primeiro toque (o primeiro giro é aos 5 s)
+    const baixarResto = () => sec.querySelectorAll("img[data-src]").forEach(f => { f.loading = "eager"; f.src = f.dataset.src; f.removeAttribute("data-src"); });
+    if (document.readyState === "complete") baixarResto(); else window.addEventListener("load", baixarResto, { once: true });
+    sec.addEventListener("pointerdown", baixarResto, { once: true });
+    sec.addEventListener("keydown", baixarResto, { once: true });
     const giro = vagas.map(() => 0), meta = vagas.map(() => 0);
     const mod = x => ((x % n) + n) % n;
     const desenhar = () => {
