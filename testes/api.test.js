@@ -139,6 +139,7 @@ function chamar(arquivo, query = {}) {
   assert.ok(!K.alertaDoDia(new Date("2026-12-28T15:00:00Z")), "sem alerta em 28/12");
   assert.ok(K.avisoNatalHTML(loja("2026-12-23T15:00:00Z")).includes("fechado em 24 e 25/12"), "alerta 23/12 traz o Natal");
   assert.ok(K.avisoNatalHTML(loja("2026-12-30T15:00:00Z")).includes("fechado em 31/12 e 01/01"), "alerta 30/12 traz o Ano Novo");
+  assert.ok(K.avisoNatalHTML(loja("2026-12-24T15:00:00Z")).endsWith("Voltamos sábado, 26/12, às 08h. Entrega em até 1 dia útil após a volta."), "alerta diz quando sai a entrega");
   assert.strictEqual(K.avisoNatalHTML(loja("2026-12-21T15:00:00Z")), "", "sem linha de Natal fora das datas");
   const volta = loja("2026-12-26T11:00:00Z");
   assert.ok(volta.aberta && !volta.semAtualizacao && K.avisoLojaHTML(volta) === "", "26/12 08h volta ao normal");

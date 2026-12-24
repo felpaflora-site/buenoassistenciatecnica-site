@@ -22,12 +22,12 @@
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
   
   <!-- Estilos compilados (Tailwind) — gerados por "npm run css"; o ?v= muda sozinho (npm run versao) -->
-  <link rel="stylesheet" href="/css/estilos.css?v=d2aa83f7">
+  <link rel="stylesheet" href="/css/estilos.css?v=5d00e915">
   <!-- Fonte Inter no próprio site -->
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Aviso de cookies + Google Tag Manager + Meta Pixel (só carregam depois do "Aceitar"); defer = não segura a página -->
-  <script src="/js/min/rastreamento.js?v=a97e2fe5" defer></script>
+  <script src="/js/min/rastreamento.js?v=7d5ed990" defer></script>
   
   <!-- Dados Estruturados (Schema.org) para SEO Local -->
   <script type="application/ld+json">
@@ -158,6 +158,8 @@
     /* Áreas seguras (entalhe da câmera e barra de gestos) */
     .topo-seguro { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
     .flutuante-seguro { bottom: calc(1.25rem + env(safe-area-inset-bottom) + var(--aviso-altura, 0px)); right: calc(1.25rem + env(safe-area-inset-right)); }
+    /* No celular o WhatsApp fica só no cabeçalho: o botão flutuante cobria outros botões (dono, 24/12/2026) */
+    @media (max-width: 639px) { .flutuante-seguro { display: none; } }
     .rodape-seguro { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
     @media (min-width: 640px) { .rodape-seguro { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); } }
     /* Menos movimento para quem pede isso no sistema */
@@ -168,7 +170,8 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .aviso-seguro { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
-    #velaCookies { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: rgba(15, 23, 42, .08); -webkit-backdrop-filter: blur(.5px); backdrop-filter: blur(.5px); }
+    /* Véu forte até a pessoa aceitar ou recusar os cookies (dono, 24/12/2026): cobre a página, segura o toque e a rolagem */
+    #velaCookies { position: fixed; inset: 0; z-index: 55; background: rgba(0, 42, 85, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
     .lendo-politica #velaCookies { display: none; }
     [data-esmaecer].tem-mais { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
     .linha-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -572,8 +575,8 @@
   <!-- Regras do catálogo (departamentos, marcas, variações, endereços) -->
   <script src="/js/min/catalogo.js?v=f0299ccf"></script>
   <!-- Vitrine: busca, filtros, cartões, formulário de contato -->
-  <script src="/js/min/cartoes.js?v=d15363ac"></script>
-  <script src="/js/min/vitrine.js?v=c52e4430"></script>
+  <script src="/js/min/cartoes.js?v=c68a08dc"></script>
+  <script src="/js/min/vitrine.js?v=e4b59441"></script>
 
 </body>
 </html>

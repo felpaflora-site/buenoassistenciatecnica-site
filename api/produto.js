@@ -42,10 +42,10 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/png" sizes="32x32" href="/imagens/marca/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png">
-  <link rel="stylesheet" href="/css/estilos.css?v=d2aa83f7">
+  <link rel="stylesheet" href="/css/estilos.css?v=5d00e915">
   <link rel="preload" href="/fontes/inter-latin-5.3.2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/js/min/rastreamento.js?v=a97e2fe5" defer></script>
+  <script src="/js/min/rastreamento.js?v=7d5ed990" defer></script>
   ${fotoLocal ? `<link rel="preload" as="image" href="${esc(fotoLocal)}"${srcsetPrincipal ? ` imagesrcset="${esc(srcsetPrincipal)}" imagesizes="${TAMANHOS_PRINCIPAL}"` : ""} fetchpriority="high" referrerpolicy="no-referrer">` : ""}
   ${(ldJson || []).map(o => `<script type="application/ld+json">${jsonSeguro(o)}</script>`).join("\n  ")}
   <style>
@@ -63,7 +63,8 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
     [data-esmaecer].tem-mais { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
     @media (min-width: 640px) { .rodape-seguro { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); } }
     .aviso-seguro { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
-    #velaCookies { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: rgba(15, 23, 42, .08); -webkit-backdrop-filter: blur(.5px); backdrop-filter: blur(.5px); }
+    /* Véu forte até a pessoa aceitar ou recusar os cookies (dono, 24/12/2026): cobre a página, segura o toque e a rolagem */
+    #velaCookies { position: fixed; inset: 0; z-index: 55; background: rgba(0, 42, 85, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
     :focus-visible { outline: 3px solid #003a73; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -78,7 +79,7 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/min/catalogo.js?v=f0299ccf"></script>
-  <script src="/js/min/cartoes.js?v=d15363ac"></script>
+  <script src="/js/min/cartoes.js?v=c68a08dc"></script>
   <script src="/js/min/pagina-produto.js?v=3a984203"></script>
 </body>
 </html>`;

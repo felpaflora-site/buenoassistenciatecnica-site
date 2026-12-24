@@ -342,7 +342,7 @@
     const roda = sec.querySelector("[data-roda]"), nome = sec.querySelector("[data-palco-nome]");
     const vagas = [...roda.children], infos = [...sec.querySelectorAll("[data-info]")], n = vagas.length;
     const botao = sec.querySelector('[data-palco="pausa"]'), calmo = reduzir();
-    let pos = calmo ? 0 : -1, alvo = 0, atual = 0, auto = !calmo, prox = 0, pega = null, largura = roda.clientWidth, visivel = true, quadro = 0;
+    let pos = calmo ? 0 : -1, alvo = 0, atual = 0, auto = !calmo, mouseEmCima = false, prox = 0, pega = null, largura = roda.clientWidth, visivel = true, quadro = 0;
     const giro = vagas.map(() => 0), meta = vagas.map(() => 0);
     const mod = x => ((x % n) + n) % n;
     const desenhar = () => {
@@ -364,14 +364,15 @@
     const passo = t => {
       quadro = 0;
       if (!document.body.contains(sec) || !visivel || document.hidden) return;
-      if (auto && !pega) { if (!prox) prox = t + 5000; if (t > prox) { alvo++; prox = t + 5000; } } else prox = 0;
+      const velado = document.getElementById("velaCookies"); // parado atrás do aviso de cookies
+      if (auto && !pega && !mouseEmCima && !velado) { if (!prox) prox = t + 5000; if (t > prox) { alvo++; prox = t + 5000; } } else prox = 0;
       pos += calmo ? alvo - pos : (alvo - pos) * .075;
       giro.forEach((g, i) => { giro[i] += (meta[i] - g) * .045; });
       const k = mod(Math.round(alvo));
       if (k !== atual) { atual = k; mostrar(k); }
       desenhar();
       const mexendo = Math.abs(alvo - pos) > .001 || giro.some((g, i) => Math.abs(meta[i] - g) > .2);
-      if (auto || mexendo || pega) quadro = requestAnimationFrame(passo);
+      if ((auto && !velado) || mexendo || pega) quadro = requestAnimationFrame(passo);
     };
     const acordar = () => { if (!quadro) quadro = requestAnimationFrame(passo); };
     const marcar = v => {
@@ -383,14 +384,17 @@
     sec.addEventListener("click", e => {
       const b = e.target.closest("[data-palco]");
       if (!b) return;
-      if (b.dataset.palco === "pausa") marcar(!auto);
+      if (b.dataset.palco === "pausa") { mouseEmCima = false; marcar(!auto); }
       else { marcar(false); alvo = Math.round(alvo) + Number(b.dataset.palco); }
       acordar();
     });
     const doca = sec.querySelector(".palco-doca");
     doca.addEventListener("focusin", e => { if (!e.target.closest("[data-palco]")) marcar(false); });
-    // O preço não pode trocar na hora do toque: mouse em cima ou dedo no preço e nos botões param o giro
-    ["pointerenter", "pointerdown"].forEach(ev => doca.addEventListener(ev, e => { if (!e.target.closest || !e.target.closest("[data-palco]")) marcar(false); }));
+    // O preço não pode trocar na hora do toque: dedo no preço ou no "Pedir" para o giro; com o mouse em cima, ele só espera.
+    // A espera do mouse fica à parte do botão Pausar, que antes era ligado e desligado no mesmo toque.
+    doca.addEventListener("pointerdown", e => { if (!e.target.closest("[data-palco]")) marcar(false); });
+    doca.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") mouseEmCima = true; });
+    doca.addEventListener("pointerleave", () => { mouseEmCima = false; });
     roda.addEventListener("pointerdown", e => { pega = { x: e.clientX, a: alvo }; });
     window.addEventListener("pointermove", e => {
       if (!pega || Math.abs(e.clientX - pega.x) < 8) return;
@@ -400,6 +404,7 @@
     window.addEventListener("pointerup", soltar);
     window.addEventListener("pointercancel", soltar);
     document.addEventListener("visibilitychange", acordar);
+    document.addEventListener("cookies-escolhidos", acordar);
     if ("ResizeObserver" in window) new ResizeObserver(es => { largura = es[0].contentRect.width; if (largura) { desenhar(); acordar(); } }).observe(roda);
     if ("IntersectionObserver" in window) new IntersectionObserver(es => { visivel = es[0].isIntersecting; if (visivel) acordar(); }).observe(sec);
     desenhar();
@@ -592,19 +597,19 @@
   // Alerta do topo: só aparece nestes dias (dono, 23/12/2026), depois da escolha dos cookies
   const ALERTA_DIAS = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-30", "2026-12-31", "2027-01-01"];
   function alertaDoDia(agora = new Date()) { return ALERTA_DIAS.includes(situacaoLoja(agora).dia); }
+  const ENTREGA_NA_VOLTA = "Entrega em até 1 dia útil após a volta.";
   // Linha de Natal e Ano Novo no alerta (vazia quando não há data sem atendimento perto)
   function avisoNatalHTML(s) {
-    return s.fechados ? `${icone("calendario")} <strong>Natal e Ano Novo:</strong> fechado em ${s.fechados}. Voltamos ${s.volta}.` : "";
+    return s.fechados ? `${icone("calendario")} <strong>Natal e Ano Novo:</strong> fechado em ${s.fechados}. Voltamos ${s.volta}. ${ENTREGA_NA_VOLTA}` : "";
   }
   // Faixa "Loja fechada". Com a loja aberta, só aparece na véspera de data sem atendimento.
   function avisoLojaHTML(s) {
     // Nos dias do alerta de Natal, a linha fica só no alerta do topo (sem repetir na faixa escura)
     if (s.fechados && ALERTA_DIAS.includes(s.dia)) return "";
     if (s.fechados) {
-      const entrega = "Entrega em até 1 dia útil após a volta.";
       return s.aberta
-        ? `${icone("calendario")} <strong>Não atendemos em ${s.fechados}</strong> • voltamos ${s.volta}. ${entrega}`
-        : `${icone("cadeado")} <strong>Loja fechada em ${s.fechados}</strong> • voltamos ${s.volta}. ${entrega}`;
+        ? `${icone("calendario")} <strong>Não atendemos em ${s.fechados}</strong> • voltamos ${s.volta}. ${ENTREGA_NA_VOLTA}`
+        : `${icone("cadeado")} <strong>Loja fechada em ${s.fechados}</strong> • voltamos ${s.volta}. ${ENTREGA_NA_VOLTA}`;
     }
     if (s.aberta) return "";
     return `${icone("cadeado")} <strong>Loja fechada agora</strong> • abrimos ${s.abre}. Pode deixar sua mensagem no WhatsApp.`;
@@ -642,6 +647,35 @@
   }
 
 
+  // Alerta de Natal e preços: aparece em todas as páginas, depois que a pessoa escolhe os cookies (dono, 23 e 24/12/2026).
+  // Depois de OK, não volta no mesmo dia (guarda a data do alerta no navegador).
+  const CHAVE_ALERTA = "bueno-alerta-ok";
+  function iniciarAlerta() {
+    const caixa = document.getElementById("faixaAvisos"), fechar = document.getElementById("alertaFechar");
+    if (!caixa || !fechar) return;
+    // A barra "Pedir" da página do produto sobe e fica acima do alerta
+    const medir = () => document.documentElement.style.setProperty("--aviso-altura", (caixa.classList.contains("hidden") ? 0 : caixa.offsetHeight) + "px");
+    const mostrar = () => {
+      if (!alertaDoDia()) return;
+      let dia = ""; try { dia = localStorage.getItem(CHAVE_ALERTA) || ""; } catch (e) {}
+      if (dia === situacaoLoja().dia) return;
+      caixa.classList.remove("hidden");
+      medir();
+      window.addEventListener("resize", medir);
+    };
+    fechar.addEventListener("click", () => {
+      try { localStorage.setItem(CHAVE_ALERTA, situacaoLoja().dia); } catch (e) {}
+      caixa.classList.add("hidden");
+      window.removeEventListener("resize", medir);
+      medir();
+    });
+    document.addEventListener("cookies-escolhidos", mostrar);
+    // Só espera a escolha se o aviso de cookies ainda vai aparecer
+    let escolheu = true; try { escolheu = !!localStorage.getItem("bueno-cookies-v1"); } catch (e) {}
+    if (escolheu) mostrar();
+  }
+
+
   // ---------- Só no navegador: movimento e acabamentos do topo ----------
   const reduzir = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -674,7 +708,7 @@
       if ("IntersectionObserver" in window) new IntersectionObserver(es => { visivel = es[0].isIntersecting; }, { threshold: 0.4 }).observe(faixa);
       const passo = () => {
         if (!document.body.contains(faixa)) { clearInterval(timer); return; }
-        if (parado || !visivel || document.hidden || Date.now() < pausadoAte) return;
+        if (parado || !visivel || document.hidden || Date.now() < pausadoAte || document.getElementById("velaCookies")) return;
         const cartao = faixa.firstElementChild;
         const largura = cartao ? cartao.getBoundingClientRect().width + 12 : faixa.clientWidth * 0.5;
         const fim = faixa.scrollLeft + faixa.clientWidth >= faixa.scrollWidth - 8;
@@ -688,6 +722,7 @@
   function iniciarFaixaAvisos() {
     if (typeof document === "undefined") return;
     iniciarHorarioLoja();
+    iniciarAlerta();
     const itens = [...document.querySelectorAll("#faixaAvisos [data-aviso]")];
     if (itens.length < 2 || reduzir()) return;
     // Para quando a pessoa passa o mouse, toca ou navega pelo teclado na faixa (WCAG 2.2.2)

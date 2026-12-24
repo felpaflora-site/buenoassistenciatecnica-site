@@ -27,6 +27,11 @@ body:has(#avisoCookies) #botaoFlutuante {
   display: none;
 }
 
+/* Com o véu dos cookies na tela, a página não rola nem se mexe atrás dele (nas políticas não há véu) */
+html:has(#velaCookies):not(:has(.lendo-politica)) { overflow: hidden; }
+#avisoCookies:focus { outline: none; box-shadow: none; }
+body:has(#velaCookies) .palco::before { animation-play-state: paused; }
+
 /* ---------- Visual "Palco 3D": 60% azul, 30% azul escuro, 10% laranja ---------- */
 .titulo { font-family: 'Unbounded', 'Inter', sans-serif; letter-spacing: -.03em; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
 
@@ -94,6 +99,7 @@ body:has(#avisoCookies) #botaoFlutuante {
 .busca:focus-within { border-color: #ffaa5a; box-shadow: 0 0 0 4px rgba(255, 170, 90, .35); }
 .busca-lupa { color: #0055a5; width: 1.25rem; height: 1.25rem; }
 .busca-campo { flex: 1; min-width: 0; min-height: 44px; padding: 0 .5rem; border: 0; background: transparent; color: #0f172a; font-size: 16px; }
+.busca-campo::placeholder { color: #64748b; opacity: 1; }
 .busca-campo:focus, .busca-campo:focus-visible { outline: none; box-shadow: none; }
 .busca-botao { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 48px; min-height: 44px; padding: 0 1.1rem; border-radius: .75rem; background: #003a73; color: #fff; font-weight: 800; cursor: pointer; }
 .busca-botao:hover { background: #ffaa5a; color: #003a73; }

@@ -7,6 +7,8 @@ type: project
 Dono aprovou os 13 itens da análise do Agente Frontend em 18/12/2026.
 
 - **GTM e Pixel só depois do aceite de cookies** ("deixe o mais seguro possível"). Nada do Google/Meta antes do aceite, nem Google Fonts.
+- **Véu dos cookies forte** (dono, 24/12/2026; substitui o véu leve de 22/12): até aceitar ou recusar, quase não se vê a página e nada atrás dele responde. Fora de /privacidade e /termos, que precisam ser lidas antes. "Rejeitar" e "Aceitar" seguem com o mesmo destaque.
+- No celular não há botão flutuante do WhatsApp: ele cobria outros botões (dono, 24/12/2026).
 - Foto principal com pelo menos 400 px; se a galeria tiver uma maior, usar a de frente. Cópias de 260 e 400 px em `imagens/produtos/260/` e `400/` (a de 260 é a dos carrosséis no celular).
 - Inicial, departamentos, /privacidade e /termos gerados no servidor a partir de `modelo.html`; a vitrine não redesenha se os produtos não mudaram.
 - CSS/JS/fontes com cache de 1 ano e `?v=` (rodar `npm run versao`).
