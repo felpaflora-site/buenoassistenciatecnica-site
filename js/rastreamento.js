@@ -102,7 +102,17 @@
 
   // ---------- Aviso na tela ----------
   var BTN = "min-h-[44px] px-4 rounded-full text-sm font-bold cursor-pointer";
-  // Véu leve sobre o site enquanto a pessoa não escolhe (não bloqueia: os cliques passam direto)
+  // Véu forte sobre o site até a pessoa aceitar ou recusar (dono, 24/12/2026). Em /privacidade e /termos ele fica
+  // escondido pelo CSS, para a política poder ser lida antes da escolha.
+  function veuAberto() {
+    var v = document.getElementById("velaCookies");
+    return !!v && getComputedStyle(v).display !== "none";
+  }
+  // Com o véu na tela, o teclado também fica no aviso (Tab não passa para os botões escondidos atrás)
+  document.addEventListener("focusin", function (e) {
+    var aviso = document.getElementById("avisoCookies");
+    if (aviso && veuAberto() && !aviso.contains(e.target)) aviso.focus();
+  });
   function velar(ligar) {
     var v = document.getElementById("velaCookies");
     if (ligar && !v) {
@@ -121,6 +131,7 @@
     el.id = "avisoCookies";
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-label", "Aviso de cookies");
+    el.setAttribute("tabindex", "-1");
     el.className = "fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4 aviso-seguro";
     el.innerHTML =
       '<div class="max-w-3xl mx-auto bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 p-3 sm:p-4 text-sm">' +
@@ -155,11 +166,12 @@
       aplicar(c);
       el.remove();
       velar(false);
+      document.documentElement.style.setProperty("--aviso-altura", "0px");
       // Depois da escolha, o alerta da loja (Natal e preços do dia) aparece na página
       document.dispatchEvent(new Event("cookies-escolhidos"));
-      document.documentElement.style.setProperty("--aviso-altura", "0px");
     });
     document.body.appendChild(el);
+    if (veuAberto()) { el.setAttribute("aria-modal", "true"); el.focus({ preventScroll: true }); }
     // O botão flutuante do WhatsApp sobe para ficar visível acima do aviso
     var medir = function () { if (document.body.contains(el)) document.documentElement.style.setProperty("--aviso-altura", el.offsetHeight + "px"); };
     medir();
@@ -168,7 +180,7 @@
 
   window.abrirPreferenciasCookies = function (e) { if (e) e.preventDefault(); montarAviso(true); };
   function iniciar() {
-    if (!lerEscolha()) { montarAviso(false); velar(true); }
+    if (!lerEscolha()) { velar(true); montarAviso(false); }
     document.addEventListener("click", function (e) {
       if (e.target.closest("[data-preferencias-cookies]")) window.abrirPreferenciasCookies(e);
     });

@@ -23,26 +23,15 @@
   // Vitrine que já veio pronta do servidor (página inicial e departamentos). Se os produtos baixados forem
   // os mesmos (mesma "impressão digital"), o que está na tela fica como está: nada pisca nem pula.
   // O formulário fica recolhido; um link para ele (ou o endereço com #secaoContato) abre
-  // Alerta de Natal e preços: aparece em cada visita, depois que a pessoa escolhe os cookies (dono, 23/12/2026)
-  // Depois de OK, não volta no mesmo dia (guarda a data do alerta no navegador)
-  const CHAVE_ALERTA = "bueno-alerta-ok";
-  const mostrarAlerta = () => {
-    const f = document.getElementById("faixaAvisos");
-    if (!f || !K.alertaDoDia()) return;
-    let dia = ""; try { dia = localStorage.getItem(CHAVE_ALERTA) || ""; } catch (e) {}
-    if (dia !== K.situacaoLoja().dia) f.classList.remove("hidden");
-  };
-  const fechar = document.getElementById("alertaFechar");
-  if (fechar) fechar.addEventListener("click", () => {
-    try { localStorage.setItem(CHAVE_ALERTA, K.situacaoLoja().dia); } catch (e) {}
-    document.getElementById("faixaAvisos").classList.add("hidden");
-  });
-  document.addEventListener("cookies-escolhidos", mostrarAlerta);
-  try { if (localStorage.getItem("bueno-cookies-v1")) mostrarAlerta(); } catch (e) { mostrarAlerta(); }
   const abrirContato = () => { const d = document.getElementById("detalhesContato"); if (d) d.open = true; };
   document.addEventListener("click", e => { if (e.target.closest('a[href$="#secaoContato"]')) abrirContato(); });
   if (location.hash === "#secaoContato") abrirContato();
   window.addEventListener("hashchange", () => { if (location.hash === "#secaoContato") abrirContato(); });
+  // Voltou dos Termos com o formulário preenchido pelo navegador: abre a caixa para a pessoa ver que nada se perdeu
+  window.addEventListener("pageshow", () => setTimeout(() => {
+    const campos = document.querySelectorAll("#formContato input, #formContato textarea");
+    if ([...campos].some(c => c.type === "checkbox" ? c.checked : c.value.trim())) abrirContato();
+  }, 0));
 
   const assinaturaServidor = document.body.dataset.assinatura || "";
   let dadosIguaisAoServidor = false;
