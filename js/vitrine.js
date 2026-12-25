@@ -90,14 +90,14 @@
   const filtrosAtivos = $("filtrosAtivos"), botaoFiltros = $("botaoFiltros"), qtdFiltros = $("qtdFiltros"), sugestoes = $("sugestoesBusca");
 
   const CHIP = "inline-flex items-center gap-1 min-h-[44px] px-3.5 rounded-full border text-sm font-medium whitespace-nowrap cursor-pointer transition";
-  const chipClasse = ativo => `${CHIP} ${ativo ? "bg-[#0055a5] border-[#0055a5] text-white" : "bg-white border-slate-300 text-slate-700 hover:border-[#0055a5]"}`;
+  const chipClasse = ativo => `${CHIP} ${ativo ? "bg-[#0052A5] border-[#0052A5] text-white" : "bg-white border-slate-300 text-slate-800 hover:border-[#0052A5]"}`;
 
   // ---------- Menu de departamentos ----------
   // "Baixou de preço" só aparece no menu quando há produto que baixou de preço
   const departamentosVisiveis = () => C.DEPARTAMENTOS.filter(d => !d.promocao || produtos.some(p => p.promocao));
   function renderizarMenu() {
     selectBuscaCategoria.innerHTML = `<option value="">Todas as categorias</option>` + departamentosVisiveis().map(d => `<option value="${d.id}" ${d.id === estado.dep ? "selected" : ""}>${esc(d.nome)}</option>`).join("");
-    $("rodapeDepartamentos").innerHTML = departamentosVisiveis().map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#ffaa5a]">${esc(d.nome)}</a></li>`).join("") + `<li><a href="/assistencia" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#ffaa5a]">Assistência técnica</a></li>`;
+    $("rodapeDepartamentos").innerHTML = departamentosVisiveis().map(d => `<li><a href="${C.urlDepartamento(d.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#F7943D]">${esc(d.nome)}</a></li>`).join("") + `<li><a href="/assistencia" class="inline-flex items-center min-h-[44px] hover:underline hover:text-[#F7943D]">Assistência técnica</a></li>`;
   }
 
   const buscar = K.buscar;
@@ -136,8 +136,8 @@
     if (estado.estoque) ativos.push({ t: "Só disponíveis", k: "estoque" });
     if (estado.q) ativos.push({ t: `Busca: "${estado.q}"`, k: "q" });
     filtrosAtivos.classList.toggle("hidden", !ativos.length);
-    filtrosAtivos.innerHTML = ativos.map(a => `<button type="button" data-tirar="${a.k}" class="${CHIP} bg-[#e8f0fa] border-[#bcd3ee] text-[#0055a5]">${esc(a.t)} <span aria-hidden="true" class="text-base leading-none">×</span><span class="sr-only">(remover)</span></button>`).join("") +
-      (ativos.length > 1 ? `<button type="button" data-tirar="tudo" class="min-h-[44px] px-2 text-sm font-semibold text-[#0055a5] underline cursor-pointer">Limpar filtros</button>` : "");
+    filtrosAtivos.innerHTML = ativos.map(a => `<button type="button" data-tirar="${a.k}" class="${CHIP} bg-[#e8f0fa] border-[#b8d0ea] text-[#0052A5]">${esc(a.t)} <span aria-hidden="true" class="text-base leading-none">×</span><span class="sr-only">(remover)</span></button>`).join("") +
+      (ativos.length > 1 ? `<button type="button" data-tirar="tudo" class="min-h-[44px] px-2 text-sm font-semibold text-[#0052A5] underline cursor-pointer">Limpar filtros</button>` : "");
     const n = ativos.filter(a => a.k !== "q").length;
     qtdFiltros.textContent = n; qtdFiltros.classList.toggle("hidden", !n);
   }
@@ -159,8 +159,8 @@
     } else introDepartamento.textContent = "";
     introDepartamento.classList.toggle("hidden", !(dep && !estado.q));
 
-    const passos = [`<a href="/" data-rota class="underline hover:text-[#0055a5] inline-flex items-center min-h-[44px]">Início</a>`];
-    if (dep) passos.push(marca ? `<a href="${C.urlDepartamento(dep.id)}" data-rota class="underline hover:text-[#0055a5] inline-flex items-center min-h-[44px]">${esc(dep.nome)}</a>` : `<span aria-current="page">${esc(dep.nome)}</span>`);
+    const passos = [`<a href="/" data-rota class="underline hover:text-[#0052A5] inline-flex items-center min-h-[44px]">Início</a>`];
+    if (dep) passos.push(marca ? `<a href="${C.urlDepartamento(dep.id)}" data-rota class="underline hover:text-[#0052A5] inline-flex items-center min-h-[44px]">${esc(dep.nome)}</a>` : `<span aria-current="page">${esc(dep.nome)}</span>`);
     if (dep && marca) passos.push(`<span aria-current="page">${esc(marca)}</span>`);
     trilha.innerHTML = passos.join(` <span aria-hidden="true">›</span> `);
     trilha.classList.toggle("hidden", !dep);
@@ -232,7 +232,7 @@
       vitrineGrid.innerHTML = `
         <div class="col-span-full text-center py-10 px-4">
           <p class="text-lg font-bold mb-1">Nenhum produto com esses filtros</p>
-          <p class="text-sm text-slate-600 mb-4">Tire algum filtro ou veja um destes departamentos. Se não achar, chame no WhatsApp que a gente procura para você.</p>
+          <p class="text-sm text-slate-500 mb-4">Tire algum filtro ou veja um destes departamentos. Se não achar, chame no WhatsApp que a gente procura para você.</p>
           <div class="flex flex-wrap justify-center gap-2">
             ${estado.memoria || estado.preco || estado.estoque || estado.marca ? `<button type="button" data-tirar="tudo" class="${chipClasse(true)}">Limpar filtros</button>` : ""}
             ${departamentosVisiveis().map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="${chipClasse(false)}">${esc(d.nome)}</a>`).join("")}
@@ -308,9 +308,9 @@
         </div>
         <div class="flex flex-col flex-grow p-3 gap-1.5">
           <h3 class="text-sm font-bold leading-snug">${esc(o.titulo)}</h3>
-          <p class="text-[11px] text-slate-600 leading-snug">${esc(item.info)}</p>
+          <p class="text-[11px] text-slate-500 leading-snug">${esc(item.info)}</p>
           <div class="mt-auto pt-1">
-            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span><span class="block text-xs text-slate-600">Pix ou cartão parcelado</span>` : `<span class="block text-base font-bold text-slate-600">Esgotado</span>`}
+            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span><span class="block text-xs text-slate-500">Pix ou cartão parcelado</span>` : `<span class="block text-base font-bold text-slate-500">Esgotado</span>`}
           </div>
           ${preco !== null
             ? `<a href="${esc(C.linkWhatsApp(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="block pt-1"><span class="${K.BOTAO_PEDIR}">${WA_SVG}<span>Pedir</span></span></a>`
@@ -330,9 +330,9 @@
           <span class="block text-xs text-slate-500">Só hoje, ${hoje} • ${ofertas.length} ${ofertas.length === 1 ? "oferta" : "ofertas"}</span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" data-pausar="carrossel-ofertas" aria-pressed="false" aria-label="Pausar o carrossel de ofertas" class="hidden w-11 h-11 rounded-full border border-slate-300 bg-white text-base font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer"><span aria-hidden="true">${K.icone("pausa")}</span></button>
-          <button type="button" data-rolar="carrossel-ofertas" data-dir="-1" aria-label="Ofertas anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">‹</button>
-          <button type="button" data-rolar="carrossel-ofertas" data-dir="1" aria-label="Mais ofertas" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0055a5] hover:bg-slate-100 cursor-pointer">›</button>
+          <button type="button" data-pausar="carrossel-ofertas" aria-pressed="false" aria-label="Pausar o carrossel de ofertas" class="hidden w-11 h-11 rounded-full border border-slate-300 bg-white text-base font-bold text-[#0052A5] hover:bg-slate-100 cursor-pointer"><span aria-hidden="true">${K.icone("pausa")}</span></button>
+          <button type="button" data-rolar="carrossel-ofertas" data-dir="-1" aria-label="Ofertas anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0052A5] hover:bg-slate-100 cursor-pointer">‹</button>
+          <button type="button" data-rolar="carrossel-ofertas" data-dir="1" aria-label="Mais ofertas" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0052A5] hover:bg-slate-100 cursor-pointer">›</button>
         </div>
       </div>
       <div id="carrossel-ofertas" data-auto class="flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-smooth pb-1">

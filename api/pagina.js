@@ -65,7 +65,7 @@ function paginaLegal(res, id) {
   html = html.replace('class="hidden bt-redondo"', 'class="bt-redondo"');
   html = html.replace(`<section id="${L.view}" class="hidden `, `<section id="${L.view}" role="main" class="`);
   // Títulos das partes viram H2 (logo abaixo do H1)
-  html = html.replace(new RegExp(`(<section id="${L.view}"[\\s\\S]*?</section>)`), parte => parte.replace(/<h3 class="text-lg font-bold text-\[#0055a5\]">([^<]*)<\/h3>/g, '<h2 class="text-lg font-bold text-[#0055a5]">$1</h2>'));
+  html = html.replace(new RegExp(`(<section id="${L.view}"[\\s\\S]*?</section>)`), parte => parte.replace(/<h3 class="text-lg font-bold text-\[#0052A5\]">([^<]*)<\/h3>/g, '<h2 class="text-lg font-bold text-[#0052A5]">$1</h2>'));
   // O título da seção vira o H1 desta página
   html = html.replace(new RegExp(`(<section id="${L.view}"[\\s\\S]*?)<h2 class="([^"]*)">([^<]*)</h2>`), "$1<h1 class=\"$2\">$3</h1>");
   html = html.replace("<body ", `<body data-pagina="${id}" `);

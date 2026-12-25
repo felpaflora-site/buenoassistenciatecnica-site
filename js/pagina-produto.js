@@ -52,9 +52,9 @@
       if (virar) virar.classList.toggle("hidden", !em360);
       principal.classList.toggle("hidden", em360);
       var b360 = document.querySelector("[data-360]");
-      b360.classList.toggle("border-[#0055a5]", em360); b360.classList.toggle("border-slate-200", !em360);
+      b360.classList.toggle("border-[#0052A5]", em360); b360.classList.toggle("border-slate-200", !em360);
       if (em360) {
-        document.querySelectorAll("[data-foto]").forEach(function (x) { x.classList.remove("border-[#0055a5]"); x.classList.add("border-slate-200"); x.removeAttribute("aria-current"); });
+        document.querySelectorAll("[data-foto]").forEach(function (x) { x.classList.remove("border-[#0052A5]"); x.classList.add("border-slate-200"); x.removeAttribute("aria-current"); });
         return;
       }
     }
@@ -65,7 +65,7 @@
     principal.src = nova.href;
     document.querySelectorAll("[data-foto]").forEach(function (x) {
       var atual = x === b;
-      x.classList.toggle("border-[#0055a5]", atual); x.classList.toggle("border-slate-200", !atual);
+      x.classList.toggle("border-[#0052A5]", atual); x.classList.toggle("border-slate-200", !atual);
       if (atual) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current");
     });
   });

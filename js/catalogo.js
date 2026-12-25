@@ -256,7 +256,7 @@
     });
     const texto = linhas.slice(0, 4).map((l, i) => `<tspan x="300" dy="${i ? 52 : 0}">${l.replace(/[&<>"]/g, "")}</tspan>`).join("");
     const y = 300 - (Math.min(linhas.length, 4) - 1) * 26;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><rect width="600" height="600" fill="#fff4e8"/><rect x="215" y="90" width="170" height="300" rx="26" fill="#ffaa5a" opacity=".35"/><text x="300" y="${y + 130}" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#0055a5" text-anchor="middle">${texto}</text><text x="300" y="560" font-family="Arial, sans-serif" font-size="22" fill="#003a73" text-anchor="middle">Foto ilustrativa • Bueno</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><rect width="600" height="600" fill="#F7F9FC"/><rect x="215" y="90" width="170" height="300" rx="26" fill="#0052A5" opacity=".15"/><text x="300" y="${y + 130}" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#0052A5" text-anchor="middle">${texto}</text><text x="300" y="560" font-family="Arial, sans-serif" font-size="22" fill="#0A2E5C" text-anchor="middle">Foto ilustrativa • Bueno</text></svg>`;
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 

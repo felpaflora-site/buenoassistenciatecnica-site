@@ -16,13 +16,13 @@
   }
   function precoHTML(valor, tamanho = "text-2xl") {
     const [inteiro, centavos] = Number(valor).toFixed(2).split(".");
-    return `<span class="inline-flex items-start leading-none text-slate-900 whitespace-nowrap"><span class="text-xs font-semibold mt-1 mr-0.5">R$</span><span class="${tamanho} font-bold">${Number(inteiro).toLocaleString("pt-BR")}</span><span class="text-xs font-semibold mt-1">,${centavos}</span></span>`;
+    return `<span class="inline-flex items-start leading-none text-slate-800 whitespace-nowrap"><span class="text-xs font-semibold mt-1 mr-0.5">R$</span><span class="${tamanho} font-bold">${Number(inteiro).toLocaleString("pt-BR")}</span><span class="text-xs font-semibold mt-1">,${centavos}</span></span>`;
   }
   const WA_SVG = `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
 
   // Botão de ação principal ("Pedir"): uma cor só em todo o site — laranja da marca com texto azul-escuro (contraste 6:1)
-  const BOTAO_PEDIR = "w-full h-12 flex items-center justify-center gap-1.5 rounded-full bg-[#ffaa5a] hover:bg-[#ffbd7d] text-[#003a73] text-sm font-extrabold shadow-md hover:shadow-lg hover:-translate-y-0.5 motion-reduce:transform-none transition";
-  const BOTAO_AVISE = "w-full h-12 flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 text-sm font-bold border-2 border-slate-500 transition";
+  const BOTAO_PEDIR = "w-full h-12 flex items-center justify-center gap-1.5 rounded-full bg-[#F7943D] hover:bg-[#E07B22] text-[#0A2E5C] text-sm font-extrabold shadow-md hover:shadow-lg hover:-translate-y-0.5 motion-reduce:transform-none transition";
+  const BOTAO_AVISE = "w-full h-12 flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-800 text-sm font-bold border-2 border-slate-500 transition";
 
   const temPreco = p => p.preco !== null && p.preco > 0;
   const esgotado = p => p.emEstoque === false;
@@ -145,8 +145,8 @@
       ? `<s>${esc(formatarMoeda(Number(promo.preco_anterior)))}</s> <span class="sr-only">(preço anterior)</span>`
       : g.variosPrecos ? "a partir de" : "";
     const preco = fora
-      ? `<span class="block h-7 text-base font-extrabold text-slate-700 leading-7">Esgotado</span>`
-      : `<span class="flex flex-wrap items-end gap-x-1 min-h-7">${precoHTML(g.menorPreco, "text-lg min-[360px]:text-xl sm:text-2xl")}<span class="text-[11px] font-semibold text-slate-700 pb-1">${p.dep === "acessorios" ? "fixo" : "no Pix"}</span></span>`;
+      ? `<span class="block h-7 text-base font-extrabold text-slate-800 leading-7">Esgotado</span>`
+      : `<span class="flex flex-wrap items-end gap-x-1 min-h-7">${precoHTML(g.menorPreco, "text-lg min-[360px]:text-xl sm:text-2xl")}<span class="text-[11px] font-semibold text-slate-800 pb-1">${p.dep === "acessorios" ? "fixo" : "no Pix"}</span></span>`;
     const acao = g.esgotado
       ? `<a href="${esc(C.linkAviseMe(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_AVISE}">${icone("sino")} Avise-me</span></a>`
       : varias && p.id
@@ -158,19 +158,19 @@
       ? `<img src="${esc(verso)}" alt="" width="304" height="664" loading="lazy" decoding="async" aria-hidden="true" class="vitrine-verso hidden sm:block absolute inset-0 w-full h-full p-3 object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300">`
       : "";
     return `
-      <article class="cartao group relative w-full h-full flex flex-col ${g.esgotado ? "bg-slate-200" : "bg-white"} rounded-3xl overflow-hidden text-slate-900 hover:-translate-y-1 motion-reduce:transform-none transition">
+      <article class="cartao group relative w-full h-full flex flex-col ${g.esgotado ? "bg-slate-200" : "bg-white"} rounded-3xl overflow-hidden text-slate-800 hover:-translate-y-1 motion-reduce:transform-none transition">
         <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true" class="vitrine-foto relative block w-full aspect-square shrink-0 isolate overflow-hidden">
           ${fotoHTML(p, `absolute inset-0 w-full h-full p-3 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : "group-hover:scale-105"}`, primeira ? "alta" : indice < 2 ? "normal" : "", carrossel)}
           ${segunda}
-          ${ilustrativa(p) ? `<span class="absolute bottom-1 right-1 bg-white text-slate-700 text-[10px] px-1.5 rounded">Imagem ilustrativa</span>` : ""}
-          ${promo && !g.esgotado ? `<span class="absolute bottom-0 left-0 bg-[#0055a5] text-white text-[11px] font-extrabold px-2 py-1 rounded-tr-lg">Baixou de preço</span>` : ""}
-          ${g.maisVendido < 99 && !g.esgotado ? `<span class="absolute top-2 left-2 bg-[#ffaa5a] text-[#003a73] text-sm leading-none rounded-full p-1.5" title="Mais procurado">${icone("fogo")}<span class="sr-only">Mais procurado</span></span>` : ""}
+          ${ilustrativa(p) ? `<span class="absolute bottom-1 right-1 bg-white text-slate-800 text-[10px] px-1.5 rounded">Imagem ilustrativa</span>` : ""}
+          ${promo && !g.esgotado ? `<span class="absolute bottom-0 left-0 bg-[#0052A5] text-white text-[11px] font-extrabold px-2 py-1 rounded-tr-lg">Baixou de preço</span>` : ""}
+          ${g.maisVendido < 99 && !g.esgotado ? `<span class="absolute top-2 left-2 bg-[#F7943D] text-[#0A2E5C] text-sm leading-none rounded-full p-1.5" title="Mais procurado">${icone("fogo")}<span class="sr-only">Mais procurado</span></span>` : ""}
         </a>
         <div class="flex flex-col flex-grow p-3 gap-1">
-          <span class="block h-4 text-[11px] font-bold uppercase tracking-wide text-[#0055a5] truncate">${esc(C.nomeMarca(p.marca))}${C.ehCPO(p) ? " · Recondicionado" : ""}</span>
-          <${nivel} class="h-11 text-sm font-bold leading-[22px]"><a href="${esc(p.url)}" class="linha-2 h-11 hover:text-[#0055a5] hover:underline">${esc(g.modelo)}</a></${nivel}>
-          <p class="h-4 text-[11px] font-semibold text-slate-700 truncate">${esc(memorias.join(" · "))}</p>
-          <p class="h-4 text-[11px] text-slate-700 truncate">${acimaDoPreco}</p>
+          <span class="block h-4 text-[11px] font-bold uppercase tracking-wide text-[#0052A5] truncate">${esc(C.nomeMarca(p.marca))}${C.ehCPO(p) ? " · Recondicionado" : ""}</span>
+          <${nivel} class="h-11 text-sm font-bold leading-[22px]"><a href="${esc(p.url)}" class="linha-2 h-11 hover:text-[#0052A5] hover:underline">${esc(g.modelo)}</a></${nivel}>
+          <p class="h-4 text-[11px] font-semibold text-slate-800 truncate">${esc(memorias.join(" · "))}</p>
+          <p class="h-4 text-[11px] text-slate-800 truncate">${acimaDoPreco}</p>
           <div>${preco}</div>
           ${acao}
         </div>
@@ -198,9 +198,9 @@
     const secoes = secoesIniciais(produtos);
     const vazios = secoes.filter(x => x.vazio);
     return secoes.filter(x => !x.vazio).map((x, i) => secaoDepartamento(x.d, x.grupos, i)).join("") + (vazios.length ? `
-      <section id="sem-estoque" aria-labelledby="tit-sem-estoque" class="scroll-mt-4 rounded-3xl bg-slate-300 text-slate-700 p-4 sm:p-6">
+      <section id="sem-estoque" aria-labelledby="tit-sem-estoque" class="scroll-mt-4 rounded-3xl bg-slate-300 text-slate-800 p-4 sm:p-6">
         <h2 id="tit-sem-estoque" class="titulo text-lg sm:text-2xl font-extrabold">Sem estoque no momento</h2>
-        <ul class="mt-4 flex flex-wrap gap-2">${vazios.map(x => `<li><a href="${C.urlDepartamento(x.d.id)}" data-rota class="bt bg-white text-slate-700">${esc(x.d.nome)}</a></li>`).join("")}</ul>
+        <ul class="mt-4 flex flex-wrap gap-2">${vazios.map(x => `<li><a href="${C.urlDepartamento(x.d.id)}" data-rota class="bt bg-white text-slate-800">${esc(x.d.nome)}</a></li>`).join("")}</ul>
       </section>` : "");
   }
 
@@ -210,9 +210,9 @@
     const LIMITE = 12;
     const mostrar = grupos.slice(0, LIMITE);
     const id = "carrossel-" + dep.id;
-    const seta = vazio ? "w-12 h-12 rounded-full bg-white text-slate-700 text-xl font-bold hover:bg-slate-100 cursor-pointer" : "bt-redondo";
+    const seta = vazio ? "w-12 h-12 rounded-full bg-white text-slate-800 text-xl font-bold hover:bg-slate-100 cursor-pointer" : "bt-redondo";
     return `
-      <section id="dep-${dep.id}" aria-labelledby="tit-${dep.id}" class="scroll-mt-4 ${vazio ? "rounded-3xl bg-slate-300 text-slate-700 p-3 sm:p-5" : "text-white"}">
+      <section id="dep-${dep.id}" aria-labelledby="tit-${dep.id}" class="scroll-mt-4 ${vazio ? "rounded-3xl bg-slate-300 text-slate-800 p-3 sm:p-5" : "text-[#0052A5]"}">
         <div class="flex items-center justify-between gap-3 mb-4">
           <div class="min-w-0">
             <h2 id="tit-${dep.id}" class="titulo text-lg sm:text-3xl font-extrabold"><a href="${C.urlDepartamento(dep.id)}" data-rota class="inline-flex items-center min-h-[44px] hover:underline">${esc(dep.nome)}</a></h2>
@@ -226,7 +226,7 @@
         </div>
         <div id="${id}" data-auto class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar snap-x scroll-smooth py-1">
           ${mostrar.map((g, i) => `<div class="snap-start shrink-0 w-44 sm:w-56 flex">${cardGrupo(g, posicao === 0 ? i : 99, false, "h3", true)}</div>`).join("")}
-          <a href="${C.urlDepartamento(dep.id)}" data-rota class="snap-start shrink-0 w-44 sm:w-56 min-h-[44px] flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-center font-bold ${vazio ? "border-slate-500 hover:bg-white" : "border-white/60 hover:bg-white/10"}">
+          <a href="${C.urlDepartamento(dep.id)}" data-rota class="snap-start shrink-0 w-44 sm:w-56 min-h-[44px] flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-center font-bold ${vazio ? "border-slate-500 hover:bg-white" : "border-[#0052A5]/40 hover:bg-white"}">
             <span class="text-3xl" aria-hidden="true">→</span><span>${grupos.length > 1 ? `Ver todos os ${grupos.length}<br>${esc(dep.promocao ? "que baixaram de preço" : dep.nome.toLowerCase())}` : "Ver página<br>completa"}</span>
           </a>
         </div>
@@ -322,8 +322,8 @@
     const corpo = (p, i) => `<div class="palco-vaga" data-nome="${esc(p.modelo)}">${aparelho3D(giroDe(p), p.nome, i === 0 ? 'fetchpriority="high"' : 'loading="lazy"', "", [longe(i), true])}</div>`;
     const info = (p, i) => `<div data-info class="${i ? "hidden" : ""}">
           <p class="text-sm sm:text-base font-semibold">${esc(p.nome)}</p>
-          ${p.promocao ? `<p class="text-sm text-blue-100">De <s>${esc(formatarMoeda(Number(p.preco_anterior)))}</s> por</p>` : ""}
-          <p class="titulo text-2xl sm:text-4xl font-extrabold">${esc(formatarMoeda(p.preco))} <span class="text-sm font-semibold">no Pix</span></p>
+          ${p.promocao ? `<p class="text-sm text-slate-500">De <s>${esc(formatarMoeda(Number(p.preco_anterior)))}</s> por</p>` : ""}
+          <p class="titulo text-2xl sm:text-4xl font-extrabold text-[#0A2E5C]">${esc(formatarMoeda(p.preco))} <span class="text-sm font-semibold">no Pix</span></p>
           <div class="palco-botoes"><a href="${esc(C.linkWhatsApp(p))}" data-pid="${p.id}" target="_blank" rel="noopener noreferrer" class="bt bt-laranja">${WA_SVG} Pedir no WhatsApp</a><a href="${esc(p.url)}" class="bt bt-contorno">Ver aparelho</a></div>
         </div>`;
     return `<section class="palco" aria-roledescription="carrossel" aria-label="Aparelhos em destaque">
@@ -480,7 +480,7 @@
   function avisoFalha() {
     return `<div class="col-span-full bg-white rounded-lg shadow-sm p-6 text-center">
       <p class="text-lg font-bold mb-1">Vitrine em atualização</p>
-      <p class="text-sm text-slate-600 mb-4">Estamos atualizando os produtos agora. Chame no WhatsApp que a gente te passa os modelos e valores de hoje.</p>
+      <p class="text-sm text-slate-500 mb-4">Estamos atualizando os produtos agora. Chame no WhatsApp que a gente te passa os modelos e valores de hoje.</p>
       <a href="https://wa.me/${C.WHATSAPP}" target="_blank" rel="noopener noreferrer" class="inline-flex"><span class="${BOTAO_PEDIR} px-6">${WA_SVG}<span>Chamar no WhatsApp</span></span></a>
     </div>`;
   }
@@ -534,21 +534,21 @@
   // Lista de sugestões da busca do topo (departamentos + até 6 modelos com foto e preço)
   function sugestoesHTML(termo, deps, grupos) {
     return (
-      `<button type="button" data-fechar-busca class="w-full flex items-center gap-2 min-h-[48px] px-3 text-sm font-bold text-[#003a73] bg-slate-100 border-b border-slate-200 cursor-pointer">${icone("esquerda")} Voltar (fechar a busca)</button>` +
-      deps.map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="flex items-center min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 border-b border-slate-100">Ver ${esc(d.nome)}</a>`).join("") +
+      `<button type="button" data-fechar-busca class="w-full flex items-center gap-2 min-h-[48px] px-3 text-sm font-bold text-[#0A2E5C] bg-slate-100 border-b border-slate-200 cursor-pointer">${icone("esquerda")} Voltar (fechar a busca)</button>` +
+      deps.map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="flex items-center min-h-[44px] px-3 text-sm font-semibold text-[#0052A5] hover:bg-slate-100 border-b border-slate-100">Ver ${esc(d.nome)}</a>`).join("") +
       grupos.map(g => `<a href="${esc(g.principal.url)}" class="flex items-center gap-3 min-h-[52px] px-3 py-1.5 text-sm hover:bg-slate-100 border-b border-slate-100">
         <img src="${esc(C.foto400(lados(g.principal)[0]))}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" class="w-10 h-10 object-contain shrink-0">
         <span class="min-w-0 flex-1"><span class="block truncate font-semibold">${esc(g.modelo)}</span><span class="block text-xs text-slate-500">${g.esgotado ? "Esgotado" : g.menorPreco !== null ? (g.variosPrecos ? "a partir de " : "") + formatarMoeda(g.menorPreco) : "Esgotado"}</span></span></a>`).join("") +
-      `<button type="submit" class="w-full text-left min-h-[44px] px-3 text-sm font-semibold text-[#0055a5] hover:bg-slate-100 cursor-pointer">Ver todos os resultados para "${esc(termo)}"</button>`);
+      `<button type="submit" class="w-full text-left min-h-[44px] px-3 text-sm font-semibold text-[#0052A5] hover:bg-slate-100 cursor-pointer">Ver todos os resultados para "${esc(termo)}"</button>`);
   }
 
   // Busca vazia: atalhos para quem ainda não sabe o que digitar
   function atalhosBuscaHTML() {
-    const chip = (href, texto) => `<a href="${href}" data-rota class="inline-flex items-center min-h-[44px] px-4 rounded-full bg-[#e8f0fa] text-[#003a73] text-sm font-bold hover:bg-[#ffaa5a]">${texto}</a>`;
-    return `<button type="button" data-fechar-busca class="w-full flex items-center gap-2 min-h-[48px] px-4 text-sm font-bold text-[#003a73] bg-slate-100 border-b border-slate-200 cursor-pointer">${icone("esquerda")} Voltar (fechar a busca)</button>
-      <div class="p-4"><p class="text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-2">Marcas</p>
+    const chip = (href, texto) => `<a href="${href}" data-rota class="inline-flex items-center min-h-[44px] px-4 rounded-full bg-[#e8f0fa] text-[#0A2E5C] text-sm font-bold hover:bg-[#0052A5] hover:text-white">${texto}</a>`;
+    return `<button type="button" data-fechar-busca class="w-full flex items-center gap-2 min-h-[48px] px-4 text-sm font-bold text-[#0A2E5C] bg-slate-100 border-b border-slate-200 cursor-pointer">${icone("esquerda")} Voltar (fechar a busca)</button>
+      <div class="p-4"><p class="text-xs font-extrabold uppercase tracking-wide text-slate-500 mb-2">Marcas</p>
       <div class="flex flex-wrap gap-2">${chip("/celulares/xiaomi", "Xiaomi")}${chip("/celulares/poco", "POCO")}${chip("/celulares/apple", "iPhone")}${chip("/celulares/realme", "Realme")}</div>
-      <p class="text-xs font-extrabold uppercase tracking-wide text-slate-600 mt-4 mb-2">Atalhos</p>
+      <p class="text-xs font-extrabold uppercase tracking-wide text-slate-500 mt-4 mb-2">Atalhos</p>
       <div class="flex flex-wrap gap-2">${chip("/celulares?preco=0-1000&estoque=1", "Até R$ 1.000")}${chip("/celulares?preco=1000-2000&estoque=1", "R$ 1.000 a 2.000")}${chip("/tablets", "Tablets")}</div></div>`;
   }
 
