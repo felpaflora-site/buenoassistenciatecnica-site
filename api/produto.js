@@ -42,7 +42,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/svg+xml" href="/imagens/marca/icone.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png?v=2">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png?v=2">
-  <link rel="stylesheet" href="/css/estilos.css?v=aed83d6e">
+  <link rel="stylesheet" href="/css/estilos.css?v=bfb9bdac">
   <link rel="preload" href="/fontes/inter-pt.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/min/rastreamento.js?v=c00bff60" defer></script>
@@ -79,7 +79,7 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/min/catalogo.js?v=c67f8453"></script>
-  <script src="/js/min/cartoes.js?v=9d5810a2"></script>
+  <script src="/js/min/cartoes.js?v=615c64ff"></script>
   <script src="/js/min/pagina-produto.js?v=b23e5db2"></script>
 </body>
 </html>`;
@@ -200,7 +200,7 @@ module.exports = async (req, res) => {
               class="hidden w-full h-full object-contain p-6 ${esgotado ? "grayscale opacity-60" : ""}">`
               : `<div data-giro="inclina" class="giro giro-foto"><img data-gira draggable="false" id="fotoPrincipal" src="${esc(principal || "")}"${srcsetAttr(principal, TAMANHOS_PRINCIPAL)} alt="${esc(p.nome)}" width="600" height="600" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"
               class="w-full h-full object-contain p-6 ${esgotado ? "grayscale opacity-60" : ""}"></div>`}
-            ${K.ilustrativa(p) || K.refeita(p) ? `<span class="absolute bottom-2 right-2 bg-white text-slate-800 text-[11px] font-semibold px-2 py-0.5 rounded">Imagem ilustrativa</span>` : ""}
+            ${K.ilustrativa(p) ? `<span class="absolute bottom-2 right-2 bg-white text-slate-800 text-[11px] font-semibold px-2 py-0.5 rounded">Imagem ilustrativa</span>` : ""}
             ${esgotado ? `<span class="absolute top-3 left-3 bg-slate-700 text-white text-xs font-extrabold px-2 py-1 rounded">Esgotado</span>` : ""}
           </div>
           ${g ? `<div class="mt-3 flex justify-center gap-2"><button type="button" data-frente class="bt bt-azul min-h-[44px] text-sm">Ver frente</button><button type="button" data-verso class="bt bt-azul min-h-[44px] text-sm">Ver verso</button></div>` : ""}
@@ -250,7 +250,7 @@ module.exports = async (req, res) => {
       ${relacionados.length ? `<section class="bg-white rounded-3xl shadow-sm p-4 sm:p-8">
         <h2 class="text-lg font-extrabold mb-3 text-[#0052A5]">Veja também</h2>
         <ul class="grid grid-cols-2 md:grid-cols-4 gap-3">${relacionados.map(r => `<li><a href="${esc(C.urlProduto(r))}" class="group flex flex-col gap-1.5">
-          <span class="vitrine-foto relative block aspect-square rounded-2xl isolate overflow-hidden"><img src="${esc(K.lados(r)[0] || "")}"${srcsetAttr(K.lados(r)[0], "(min-width: 768px) 260px, 46vw")} alt="${esc(r.nome)}" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-contain p-3"></span>
+          <span class="vitrine-foto relative block aspect-square rounded-2xl isolate overflow-hidden"><img src="${esc(K.lados(r)[0] || "")}"${srcsetAttr(K.lados(r)[0], "(min-width: 768px) 260px, 46vw")} alt="${esc(r.nome)}" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-contain p-3">${K.avisoIlustrativa(r)}</span>
           <span class="linha-2 h-10 text-sm font-semibold leading-5 group-hover:text-[#0052A5] group-hover:underline">${esc(r.nome)}</span>
           <span class="text-sm font-bold">${r.preco ? moeda(r.preco) : "Esgotado"}</span></a></li>`).join("")}</ul>
       </section>` : ""}

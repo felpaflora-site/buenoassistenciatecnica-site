@@ -168,11 +168,15 @@ function chamar(arquivo, query = {}) {
   assert.strictEqual(new Set(scripts).size, scripts.length, "script repetido em modelo.html");
   assert.ok(!/^(<{7}|>{7}|={7}$)/m.test(modelo), "marca de conflito do git em modelo.html");
 
-  // Foto completada no Canva leva o aviso "Imagem ilustrativa" (24/12/2026)
+  // Aviso "Imagem ilustrativa" e explicação da foto completada no Canva
   const foto = (a, b) => ({ foto: "/x.webp", foto_frente: `/imagens/palco/${a}.webp`, foto_verso: `/imagens/palco/${b}.webp` });
-  assert.ok(K.refeita(foto("2o-a", "2oc-b")) && !K.ilustrativa(foto("2o-a", "2oc-b")), "verso refeito: aviso só no produto e na ficha");
-  assert.ok(K.ilustrativa(foto("65mc-a", "65m-b")), "frente refeita: aviso também no cartão");
-  assert.ok(!K.refeita(foto("32o-a", "32r-b")), "só recorte: sem aviso");
+  assert.ok(K.refeita(foto("2o-a", "2oc-b")) && K.refeita(foto("65mc-a", "65m-b")), "parte refeita: explicação na ficha");
+  assert.ok(!K.refeita(foto("32o-a", "32r-b")), "só recorte: sem explicação na ficha");
+  // Todo aparelho leva o aviso, também esgotado (dono, 25/12/2026); acessório não
+  assert.ok(K.ilustrativa({ ...foto("32o-a", "32r-b"), dep: "celulares" }) && !K.ilustrativa({ foto: "/x.webp", dep: "acessorios" }), "aviso em todos os aparelhos");
+  const avisos = html => (html.match(/Imagem ilustrativa/g) || []).length;
+  for (const preco of [1000, null])
+    assert.strictEqual(avisos(K.cardGrupo(K.agrupar([item(900, "celulares", "xiaomi", preco)])[0], 0)), 1, "um aviso por cartão");
 
   // Fontes citadas nas páginas e no CSS existem (24/12/2026)
   const ler = f => require("fs").readFileSync(require("path").join(__dirname, "..", f), "utf8");
