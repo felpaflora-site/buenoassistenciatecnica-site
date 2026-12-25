@@ -135,17 +135,17 @@
     el.className = "fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4 aviso-seguro";
     el.innerHTML =
       '<div class="max-w-3xl mx-auto bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 p-3 sm:p-4 text-sm">' +
-        '<p class="text-slate-700 leading-snug">Com a sua permissão, usamos cookies para contar visitas e medir nossos anúncios. Veja a <a href="/privacidade" class="underline">Política de Privacidade</a>.</p>' +
+        '<p class="text-slate-800 leading-snug">Com a sua permissão, usamos cookies para contar visitas e medir nossos anúncios. Veja a <a href="/privacidade" class="underline">Política de Privacidade</a>.</p>' +
         '<div id="cookiesPreferencias" class="' + (abrirPreferencias ? "" : "hidden ") + 'mt-2 space-y-1 border-t border-slate-200 pt-2">' +
           '<label class="flex items-center gap-3 min-h-[44px]"><input type="checkbox" checked disabled class="w-5 h-5"><span><strong>Necessários</strong> — sempre ativos</span></label>' +
-          '<label class="flex items-center gap-3 min-h-[44px] cursor-pointer"><input id="ckEstatisticas" type="checkbox" class="w-5 h-5 accent-[#0055a5]"' + (atual.estatisticas ? " checked" : "") + '><span><strong>Estatísticas</strong> — quantas pessoas visitam e o que procuram</span></label>' +
-          '<label class="flex items-center gap-3 min-h-[44px] cursor-pointer"><input id="ckAnuncios" type="checkbox" class="w-5 h-5 accent-[#0055a5]"' + (atual.anuncios ? " checked" : "") + '><span><strong>Anúncios</strong> — medir e mostrar nossos anúncios no Facebook e Instagram</span></label>' +
+          '<label class="flex items-center gap-3 min-h-[44px] cursor-pointer"><input id="ckEstatisticas" type="checkbox" class="w-5 h-5 accent-[#0052A5]"' + (atual.estatisticas ? " checked" : "") + '><span><strong>Estatísticas</strong> — quantas pessoas visitam e o que procuram</span></label>' +
+          '<label class="flex items-center gap-3 min-h-[44px] cursor-pointer"><input id="ckAnuncios" type="checkbox" class="w-5 h-5 accent-[#0052A5]"' + (atual.anuncios ? " checked" : "") + '><span><strong>Anúncios</strong> — medir e mostrar nossos anúncios no Facebook e Instagram</span></label>' +
         '</div>' +
         '<div class="mt-2 grid grid-cols-3 gap-2">' +
-          '<button type="button" data-ck="' + (abrirPreferencias ? "salvar" : "personalizar") + '" class="min-h-[44px] px-1 text-sm font-semibold text-[#0055a5] underline cursor-pointer">' + (abrirPreferencias ? "Salvar" : "Personalizar") + '</button>' +
+          '<button type="button" data-ck="' + (abrirPreferencias ? "salvar" : "personalizar") + '" class="min-h-[44px] px-1 text-sm font-semibold text-[#0052A5] underline cursor-pointer">' + (abrirPreferencias ? "Salvar" : "Personalizar") + '</button>' +
           // Rejeitar e Aceitar com o mesmo destaque (mesma cor, tamanho e peso), como pede o guia de cookies da ANPD
-          '<button type="button" data-ck="rejeitar" class="' + BTN + ' bg-[#0055a5] text-white hover:bg-[#004284]">Rejeitar</button>' +
-          '<button type="button" data-ck="aceitar" class="' + BTN + ' bg-[#0055a5] text-white hover:bg-[#004284]">Aceitar</button>' +
+          '<button type="button" data-ck="rejeitar" class="' + BTN + ' bg-[#0052A5] text-white hover:bg-[#0A2E5C]">Rejeitar</button>' +
+          '<button type="button" data-ck="aceitar" class="' + BTN + ' bg-[#0052A5] text-white hover:bg-[#0A2E5C]">Aceitar</button>' +
         '</div>' +
       '</div>';
     el.addEventListener("click", function (e) {

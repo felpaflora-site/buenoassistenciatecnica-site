@@ -29,12 +29,12 @@
     },
     {
       "source": "/logo-cabecalho.png",
-      "destination": "/imagens/marca/logo-cabecalho.png",
+      "destination": "/imagens/marca/logo-bueno.svg",
       "permanent": true
     },
     {
       "source": "/logo-bueno-original.png",
-      "destination": "/imagens/marca/logo-bueno-original.png",
+      "destination": "/imagens/marca/logo.png",
       "permanent": true
     },
     {

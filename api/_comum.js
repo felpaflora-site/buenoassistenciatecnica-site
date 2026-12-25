@@ -23,7 +23,7 @@ function partesDoSite(depAtivo) {
   if (depAtivo) {
     // Destaca o departamento atual no menu
     topo = topo.replace(`<a href="/${depAtivo}" data-rota class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-medium border border-transparent rounded-sm transition hover:border-white/60">`,
-      `<a href="/${depAtivo}" data-rota aria-current="page" class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-bold border border-transparent rounded-sm transition text-white border-b-4 border-b-[#ffaa5a]">`);
+      `<a href="/${depAtivo}" data-rota aria-current="page" class="inline-flex items-center px-3 min-h-[44px] whitespace-nowrap font-bold border border-transparent rounded-sm transition text-white border-b-4 border-b-[#F7943D]">`);
   }
   return { topo, rodape };
 }
