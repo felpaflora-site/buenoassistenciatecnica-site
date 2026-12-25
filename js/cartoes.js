@@ -98,13 +98,13 @@
   // Uma face por foto (dono, 23/12/2026): nunca frente e verso na mesma imagem.
   // FACE = foto principal que junta vários aparelhos -> recorte de um só (imagens/produtos/um/).
   const FACE = {"6483813ac1b1.webp":"/imagens/produtos/um/6483813ac1b1-a.webp","965677914623.webp":"/imagens/produtos/um/965677914623-a.webp","1363ff6ba0c8.webp":"/imagens/produtos/um/1363ff6ba0c8-a.webp","ec740cfab502.webp":"/imagens/produtos/um/ec740cfab502-a.webp","4016b37069a0.webp":"/imagens/produtos/um/4016b37069a0-a.webp","cd2293b5b4c3.webp":"/imagens/produtos/um/cd2293b5b4c3-a.webp","59543ef03a4c.webp":"/imagens/produtos/um/59543ef03a4c-a.webp","08f18299955f.webp":"/imagens/produtos/um/08f18299955f-a.webp","09cd5e604f96.webp":"/imagens/produtos/um/09cd5e604f96-a.webp","62efdf8c44d8.webp":"/imagens/produtos/um/62efdf8c44d8-a.webp","a7a7a3df4bc8.webp":"/imagens/produtos/um/a7a7a3df4bc8-a.webp","f04bcb2c4689.webp":"/imagens/produtos/um/f04bcb2c4689-a.webp","c28c42e273ba.webp":"/imagens/produtos/um/c28c42e273ba-a.webp","70dc69388c26.webp":"/imagens/produtos/um/70dc69388c26-a.webp","1d5683d3cbe8.webp":"/imagens/produtos/um/1d5683d3cbe8-a.webp","f3a95422425c.webp":"/imagens/produtos/um/f3a95422425c-a.webp","5c79040a078a.webp":"/imagens/produtos/um/5c79040a078a-a.webp","e06928584ad2.webp":"/imagens/produtos/um/e06928584ad2-a.webp","966239d461bc.webp":"/imagens/produtos/um/966239d461bc-a.webp"};
-  // Recortes de imagem ilustrativa do fabricante/fornecedor: o aviso vai na tela
-  const ILUSTRATIVAS = ["f3a95422425c.webp"];
   // imagens/palco/<id>nc-*, mc-*, oc-*: parte que faltava na foto original foi refeita no Canva (24/12/2026).
-  // O cartão mostra a frente; a página do produto e a ficha mostram também o verso.
+  // A ficha explica que parte da foto foi completada.
   const REFEITA = /\/palco\/\d+[mno]c-[ab]\.webp/;
   const refeita = p => REFEITA.test(p.foto_frente || "") || REFEITA.test(p.foto_verso || "");
-  const ilustrativa = p => p.foto_frente ? REFEITA.test(p.foto_frente) : ILUSTRATIVAS.includes(arquivo(p.foto));
+  // Aviso "Imagem ilustrativa" em todos os aparelhos (dono, 25/12/2026); acessório usa foto real
+  const ilustrativa = p => p.dep !== "acessorios";
+  const avisoIlustrativa = p => ilustrativa(p) ? `<span class="absolute bottom-1 right-1 bg-white text-slate-800 text-[10px] px-1.5 rounded">Imagem ilustrativa</span>` : "";
   const DEPS_UMA_FACE = ["celulares", "tablets"];
   const arquivo = u => String(u || "").split("?")[0].split("/").pop();
   // [frente, verso]; o verso é null quando só há uma foto de um lado
@@ -162,8 +162,8 @@
         <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true" class="vitrine-foto relative block w-full aspect-square shrink-0 isolate overflow-hidden">
           ${fotoHTML(p, `absolute inset-0 w-full h-full p-3 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : "group-hover:scale-105"}`, primeira ? "alta" : indice < 2 ? "normal" : "", carrossel)}
           ${segunda}
-          ${ilustrativa(p) ? `<span class="absolute bottom-1 right-1 bg-white text-slate-800 text-[10px] px-1.5 rounded">Imagem ilustrativa</span>` : ""}
-          ${promo && !g.esgotado ? `<span class="absolute bottom-0 left-0 bg-[#0052A5] text-white text-[11px] font-extrabold px-2 py-1 rounded-tr-lg">Baixou de preço</span>` : ""}
+          ${avisoIlustrativa(p)}
+          ${promo && !g.esgotado ? `<span class="absolute top-0 right-0 bg-[#0052A5] text-white text-[10px] min-[360px]:text-[11px] font-extrabold px-1 min-[360px]:px-2 py-1 rounded-bl-lg">Baixou de preço</span>` : ""}
           ${g.maisVendido < 99 && !g.esgotado ? `<span class="absolute top-2 left-2 bg-[#F7943D] text-[#0A2E5C] text-sm leading-none rounded-full p-1.5" title="Mais procurado">${icone("fogo")}<span class="sr-only">Mais procurado</span></span>` : ""}
         </a>
         <div class="flex flex-col flex-grow p-3 gap-1">
@@ -330,6 +330,7 @@
       <p class="titulo palco-nome" data-palco-nome aria-hidden="true">${esc(lista[0].modelo)}</p>
       <div class="palco-roda" data-roda>${lista.map(corpo).join("")}</div>
       <div class="palco-doca">
+        <p class="palco-aviso">Imagem ilustrativa</p>
         <div>${lista.map(info).join("")}</div>
         <div class="palco-controles">
           <button type="button" class="bt-redondo" data-palco="-1" aria-label="Aparelho anterior">${icone("esquerda")}</button>
@@ -784,7 +785,7 @@
   const api = {
     icone, atalhosBuscaHTML, esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_AVISE, temPreco, esgotado, estaDisponivel,
     alertaDoDia, avisoNatalHTML, preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secoesIniciais, secoesIniciaisHTML, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer,
-    palcoHTML, iniciarPalco, ilustrativa, refeita, lados, fotosProduto, mosaicoHTML, aparelhosDoPalco, iniciarVoltar, giroDe, aparelho3D, iniciarGiro, contagemTexto
+    palcoHTML, iniciarPalco, ilustrativa, avisoIlustrativa, refeita, lados, fotosProduto, mosaicoHTML, aparelhosDoPalco, iniciarVoltar, giroDe, aparelho3D, iniciarGiro, contagemTexto
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Cartoes = api;
