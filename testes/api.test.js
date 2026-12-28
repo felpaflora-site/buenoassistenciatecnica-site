@@ -139,12 +139,37 @@ function chamar(arquivo, query = {}) {
   assert.ok(!K.alertaDoDia(new Date("2026-12-28T15:00:00Z")), "sem alerta em 28/12");
   assert.ok(K.avisoNatalHTML(loja("2026-12-23T15:00:00Z")).includes("fechado em 24 e 25/12"), "alerta 23/12 traz o Natal");
   assert.ok(K.avisoNatalHTML(loja("2026-12-30T15:00:00Z")).includes("fechado em 31/12 e 01/01"), "alerta 30/12 traz o Ano Novo");
+  assert.ok(!K.avisoNatalHTML(loja("2026-12-30T15:00:00Z")).includes("Natal"), "depois do Natal o alerta fala só de Ano Novo");
   assert.ok(K.avisoNatalHTML(loja("2026-12-24T15:00:00Z")).endsWith("Voltamos sábado, 26/12, às 08h. Entrega em até 1 dia útil após a volta."), "alerta diz quando sai a entrega");
   assert.strictEqual(K.avisoNatalHTML(loja("2026-12-21T15:00:00Z")), "", "sem linha de Natal fora das datas");
   const volta = loja("2026-12-26T11:00:00Z");
   assert.ok(volta.aberta && !volta.semAtualizacao && K.avisoLojaHTML(volta) === "", "26/12 08h volta ao normal");
   assert.strictEqual(K.avisoLojaHTML(loja("2026-12-30T15:00:00Z")), "", "véspera do Ano-Novo: o alerta cobre");
   assert.ok(K.avisoPrecosHTML(loja("2027-01-01T13:00:00Z")).includes("Preços de quarta, 30/12"), "Ano-Novo: preços de quarta");
+
+  // Fim de semana: a faixa "Loja fechada" diz de que dia são os preços; à noite, em dia de semana, não
+  assert.ok(K.avisoLojaHTML(loja("2027-01-02T18:00:00Z")).includes("abrimos segunda às 08h. <strong>Preços de sábado, 02/01:</strong> valem para pedidos feitos até a atualização de segunda."), "sábado à tarde: preços de sábado");
+  assert.ok(K.avisoLojaHTML(loja("2027-01-03T15:00:00Z")).includes("abrimos amanhã às 08h. <strong>Preços de sábado, 02/01:"), "domingo: preços de sábado");
+  assert.ok(!K.avisoLojaHTML(loja("2027-01-05T23:00:00Z")).includes("Preços de"), "terça à noite: sem preço de outro dia");
+
+  // O servidor já manda a frase do dia certo (antes a troca falhava calada)
+  const DataReal = Date;
+  global.Date = class extends DataReal { constructor(...a) { a.length ? super(...a) : super("2027-01-03T15:00:00Z"); } };
+  r = await chamar("../api/pagina.js", { d: "termos" });
+  global.Date = DataReal;
+  assert.match(r.corpo, /<p data-aviso id="avisoPrecos" class="[^"]+">.*Preços de sábado, 02\/01/, "servidor troca a frase dos preços e mantém o visual");
+
+  // Telefone colado da agenda
+  for (const v of ["+55 62 98470-2051", "062984702051", "62984702051", "0 15 62 98470-2051", "+55 (062) 98470-2051"]) assert.strictEqual(C.digitosTelefone(v), "62984702051", v);
+  assert.strictEqual(C.digitosTelefone("(55) 99999-1234"), "55999991234", "DDD 55 (RS) continua");
+  assert.ok(!C.erroTelefone("62984702051") && !C.erroTelefone("6232001234"), "celular e fixo aceitos");
+  assert.ok(C.erroTelefone("20984702051").includes("esse não existe"), "DDD inexistente");
+  assert.ok(C.erroTelefone("6298470") && C.erroTelefone("62384702051"), "número incompleto ou com dígito a mais");
+
+  // Produto que não existe: "Baixou de preço" só com promoção
+  bancoFora = false;
+  r = await chamar("../api/produto.js", { slug: "nada-999" });
+  assert.ok(r.status === 404 && !r.corpo.includes('href="/promocao-do-dia" class="inline-flex'), "404 sem Baixou de preço vazia");
 
   // Aberturas de Celulares e Tablets citam só as marcas à venda (dono, 23/12/2026)
   const abertura = (dep, produtos) => C.introDepartamento(C.DEPARTAMENTOS.find(d => d.id === dep), produtos.map(([nome, preco]) => ({ nome, departamento: dep, preco_venda: preco, em_estoque: preco !== null })));

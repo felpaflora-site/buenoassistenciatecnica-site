@@ -102,7 +102,9 @@ body:has(#velaCookies) .palco::before { animation-play-state: paused; }
 .busca:focus-within { border-color: #F7943D; box-shadow: 0 0 0 4px rgba(247, 148, 61, .35); }
 .busca-lupa { color: #0052A5; width: 1.25rem; height: 1.25rem; }
 .busca-campo { flex: 1; min-width: 0; min-height: 44px; padding: 0 .5rem; border: 0; background: transparent; color: #1E293B; font-size: 16px; }
-.busca-campo::placeholder { color: #64748b; opacity: 1; }
+.busca-campo::placeholder, input::placeholder, textarea::placeholder { color: #64748b; opacity: 1; }
+/* No computador o alerta da loja fica no centro: o WhatsApp flutuante não sobe (cobria a seta do palco) */
+html.alerta-aberto .flutuante-seguro { bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
 .busca-campo:focus, .busca-campo:focus-visible { outline: none; box-shadow: none; }
 .busca-botao { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 48px; min-height: 44px; padding: 0 1.1rem; border-radius: .75rem; background: #0A2E5C; color: #fff; font-weight: 800; cursor: pointer; }
 .busca-botao:hover { background: #0052A5; }
