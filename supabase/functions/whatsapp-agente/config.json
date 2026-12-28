@@ -1,0 +1,10 @@
+{
+  "claude": "claude-haiku-5-5",
+  "gemini": "gemini-3.1-flash-lite",
+  "graph": "v26.0",
+  "esperaMs": 4000,
+  "historico": 16,
+  "respostasPorContatoPorDia": 40,
+  "respostasPorMes": 950,
+  "pausaHoras": 12
+}
