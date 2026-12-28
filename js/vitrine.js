@@ -159,7 +159,7 @@
     } else introDepartamento.textContent = "";
     introDepartamento.classList.toggle("hidden", !(dep && !estado.q));
 
-    const passos = [`<a href="/" data-rota class="underline hover:text-[#0052A5] inline-flex items-center min-h-[44px]">Início</a>`];
+    const passos = [`<a href="/" data-rota class="underline hover:text-[#0052A5] inline-flex items-center min-h-[44px] min-w-[44px]">Início</a>`];
     if (dep) passos.push(marca ? `<a href="${C.urlDepartamento(dep.id)}" data-rota class="underline hover:text-[#0052A5] inline-flex items-center min-h-[44px]">${esc(dep.nome)}</a>` : `<span aria-current="page">${esc(dep.nome)}</span>`);
     if (dep && marca) passos.push(`<span aria-current="page">${esc(marca)}</span>`);
     trilha.innerHTML = passos.join(` <span aria-hidden="true">›</span> `);
@@ -229,10 +229,13 @@
     delete vitrineGrid.dataset.ssr;
 
     if (!grupos.length) {
+      // "Baixou de preço" sem promoção e sem filtro ligado: não há filtro para tirar
+      const semPromocao = estado.dep === "promocao-do-dia" && !(estado.q || estado.marca || estado.memoria || estado.preco || estado.estoque);
+      if (semPromocao) introDepartamento.classList.add("hidden");
       vitrineGrid.innerHTML = `
         <div class="col-span-full text-center py-10 px-4">
-          <p class="text-lg font-bold mb-1">Nenhum produto com esses filtros</p>
-          <p class="text-sm text-slate-500 mb-4">Tire algum filtro ou veja um destes departamentos. Se não achar, chame no WhatsApp que a gente procura para você.</p>
+          <p class="text-lg font-bold mb-1">${semPromocao ? "Nenhum produto baixou de preço agora" : "Nenhum produto com esses filtros"}</p>
+          <p class="text-sm text-slate-500 mb-4">${semPromocao ? "Veja os departamentos ou chame no WhatsApp que a gente procura para você." : "Tire algum filtro ou veja um destes departamentos. Se não achar, chame no WhatsApp que a gente procura para você."}</p>
           <div class="flex flex-wrap justify-center gap-2">
             ${estado.memoria || estado.preco || estado.estoque || estado.marca ? `<button type="button" data-tirar="tudo" class="${chipClasse(true)}">Limpar filtros</button>` : ""}
             ${departamentosVisiveis().map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="${chipClasse(false)}">${esc(d.nome)}</a>`).join("")}
@@ -380,14 +383,15 @@
   const VERSAO_CONSENTIMENTO = "contato-v3;termos-2026-12-19"; // v3 (22/12/2026): caixa separada de aceite dos Termos (versão de 19/12) e idade
   // WhatsApp: formata enquanto digita, aceita com ou sem traço e avisa perto do campo quando falta o DDD
   const campoTelefone = $("contatoTelefone"), erroTelefone = $("contatoTelefoneErro");
-  function soDigitos(v) { let d = String(v).replace(/\D/g, ""); if (d.startsWith("55") && d.length > 11) d = d.slice(2); return d.slice(0, 11); }
+  // Número colado da agenda: tira o +55, o zero da frente e o código da operadora (0 15 62...)
+  const soDigitos = C.digitosTelefone;
   function formatarTelefone(d) {
     if (d.length <= 2) return d ? `(${d}` : "";
     if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
     if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
     return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
   }
-  function telefoneValido(d) { return d.length === 10 || d.length === 11; }
+  const telefoneValido = d => !C.erroTelefone(d);
   function mostrarErroTelefone(msg) {
     erroTelefone.textContent = msg || "";
     erroTelefone.classList.toggle("hidden", !msg);
@@ -401,7 +405,7 @@
   });
   campoTelefone.addEventListener("blur", () => {
     const d = soDigitos(campoTelefone.value);
-    if (d && !telefoneValido(d)) mostrarErroTelefone(d.length < 10 ? "Confira o número: coloque o DDD e o número, ex.: (62) 98470-2051." : "Esse número tem dígitos a mais. Use o DDD e o número, ex.: (62) 98470-2051.");
+    if (d && !telefoneValido(d)) mostrarErroTelefone(C.erroTelefone(d));
   });
 
   $("contatoNome").addEventListener("input", e => { if (e.target.value.trim()) { $("contatoNomeErro").classList.add("hidden"); e.target.setAttribute("aria-invalid", "false"); e.target.classList.remove("border-red-600"); } });
@@ -423,7 +427,7 @@
     };
     avisar(campoNome, erroNome, nome ? "" : "Escreva seu nome.");
     if (!nome) campoNome.classList.add("border-red-600"); else campoNome.classList.remove("border-red-600");
-    if (!telefoneValido(digitos)) mostrarErroTelefone("Confira o número: coloque o DDD e o número, ex.: (62) 98470-2051.");
+    if (!telefoneValido(digitos)) mostrarErroTelefone(C.erroTelefone(digitos));
     avisar(caixa, erroCaixa, caixa.checked ? "" : "Marque a autorização para podermos te chamar.");
     const termos = $("contatoTermos");
     avisar(termos, $("contatoTermosErro"), termos.checked ? "" : "Marque que você aceita os Termos de Uso.");

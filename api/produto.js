@@ -42,7 +42,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/svg+xml" href="/imagens/marca/icone.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png?v=2">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png?v=2">
-  <link rel="stylesheet" href="/css/estilos.css?v=bfb9bdac">
+  <link rel="stylesheet" href="/css/estilos.css?v=bc67a463">
   <link rel="preload" href="/fontes/inter-pt.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/min/rastreamento.js?v=c00bff60" defer></script>
@@ -78,14 +78,16 @@ ${topo}
 ${corpo}
   </main>
 ${rodape}
-  <script src="/js/min/catalogo.js?v=c67f8453"></script>
-  <script src="/js/min/cartoes.js?v=615c64ff"></script>
+  <script src="/js/min/catalogo.js?v=5765ec88"></script>
+  <script src="/js/min/cartoes.js?v=a3afa2ce"></script>
   <script src="/js/min/pagina-produto.js?v=b23e5db2"></script>
 </body>
 </html>`;
 }
 
-function naoEncontrado(res) {
+// "Baixou de preço" só entra na lista quando há produto em promoção
+function naoEncontrado(res, todos = []) {
+  const deps = C.DEPARTAMENTOS.filter(d => !d.promocao || todos.some(p => C.emPromocao(p)));
   res.statusCode = 404;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=0, s-maxage=120");
@@ -97,7 +99,7 @@ function naoEncontrado(res) {
       <h1 class="text-2xl font-extrabold mb-2 text-[#0052A5]">Produto não encontrado</h1>
       <p class="text-slate-500 mb-6">Ele pode ter saído da vitrine. Veja os departamentos ou chame no WhatsApp que a gente procura para você.</p>
       <div class="flex flex-wrap justify-center gap-2">
-        ${C.DEPARTAMENTOS.map(d => `<a href="${C.urlDepartamento(d.id)}" class="inline-flex items-center min-h-[44px] px-4 rounded-full border border-slate-300 bg-white text-[#0A2E5C] font-semibold hover:border-[#0052A5]">${esc(d.nome)}</a>`).join("")}
+        ${deps.map(d => `<a href="${C.urlDepartamento(d.id)}" class="inline-flex items-center min-h-[44px] px-4 rounded-full border border-slate-300 bg-white text-[#0A2E5C] font-semibold hover:border-[#0052A5]">${esc(d.nome)}</a>`).join("")}
       </div></div>`
   }));
 }
@@ -120,7 +122,7 @@ module.exports = async (req, res) => {
     return res.end("Vitrine temporariamente indisponível. Tente de novo em instantes ou chame no WhatsApp (62) 98470-2051.");
   }
   const p = todos.find(x => x.id === id);
-  if (!p) return naoEncontrado(res);
+  if (!p) return naoEncontrado(res, todos);
   const loja = K.situacaoLoja();
 
   const ficha = req.query.ficha === "1";
@@ -208,7 +210,7 @@ module.exports = async (req, res) => {
               class="w-16 h-16 sm:w-20 sm:h-20 rounded-md border-2 ${i === 0 && !g ? "border-[#0052A5]" : "border-slate-200"} bg-white p-1 cursor-pointer hover:border-[#0052A5]"><img src="${esc(C.foto400(u))}" alt="" width="80" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-full h-full object-contain"></button></li>`).join("")}</ul>` : ""}
         </div>
         <div class="flex flex-col gap-3">
-          <a href="${esc(C.urlDepartamento(dep.id, dep.id === "celulares" ? p.marca : ""))}" class="inline-flex items-center min-h-[44px] text-xs font-bold uppercase tracking-wide text-[#0052A5] hover:underline w-fit">${esc(nomeMarca)}</a>
+          <a href="${esc(C.urlDepartamento(dep.id, dep.id === "celulares" ? p.marca : ""))}" class="inline-flex items-center min-h-[44px] min-w-[44px] text-xs font-bold uppercase tracking-wide text-[#0052A5] hover:underline w-fit">${esc(nomeMarca)}</a>
           <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight text-[#0052A5]">${esc(p.nome)}</h1>
           ${cpo ? `<span class="w-fit bg-[#0A2E5C] text-white text-xs font-extrabold px-2 py-1 rounded">Recondicionado certificado (CPO)</span>` : ""}
           ${p.mais_vendido && !esgotado ? `<span class="w-fit bg-[#F7943D] text-[#0A2E5C] text-xs font-extrabold px-2 py-1 rounded">${K.icone("fogo")} Mais procurado</span>` : ""}

@@ -341,6 +341,9 @@
     </section>`;
   }
 
+  // Aviso de cookies ou alerta da loja aberto: nada se mexe atrás dele
+  const atrasDeAviso = () => !!document.getElementById("velaCookies") || document.documentElement.classList.contains("alerta-aberto");
+
   // Movimento do palco: gira devagar, arrasta com o dedo, para com o botão e respeita "menos movimento"
   function iniciarPalco(raizEl) {
     if (typeof window === "undefined" || !raizEl) return;
@@ -377,7 +380,7 @@
     const passo = t => {
       quadro = 0;
       if (!document.body.contains(sec) || !visivel || document.hidden) return;
-      const velado = document.getElementById("velaCookies"); // parado atrás do aviso de cookies
+      const velado = atrasDeAviso(); // parado atrás do aviso de cookies e do alerta da loja
       if (auto && !pega && !mouseEmCima && !velado) { if (!prox) prox = t + 5000; if (t > prox) { alvo++; prox = t + 5000; } } else prox = 0;
       pos += calmo ? alvo - pos : (alvo - pos) * .075;
       giro.forEach((g, i) => { giro[i] += (meta[i] - g) * .045; });
@@ -418,6 +421,7 @@
     window.addEventListener("pointercancel", soltar);
     document.addEventListener("visibilitychange", acordar);
     document.addEventListener("cookies-escolhidos", acordar);
+    document.addEventListener("alerta-fechado", acordar);
     if ("ResizeObserver" in window) new ResizeObserver(es => { largura = es[0].contentRect.width; if (largura) { desenhar(); acordar(); } }).observe(roda);
     if ("IntersectionObserver" in window) new IntersectionObserver(es => { visivel = es[0].isIntersecting; if (visivel) acordar(); }).observe(sec);
     desenhar();
@@ -436,7 +440,7 @@
       // Na página inicial o ícone rola até a seção do departamento; sem seção (nada na lista), vai à página do departamento
       const destino = x.grupos.length ? (fora ? "#sem-estoque" : `#dep-${x.d.id}`) : C.urlDepartamento(x.d.id);
       const rota = x.grupos.length ? "" : " data-rota";
-      return `<li><a href="${destino}"${rota} aria-label="${esc(curto === "Relógios" ? "Relógios (smartwatches)" : x.d.nome)}${fora ? ", esgotado" : ""}" class="depto ${fora ? "depto-fora" : ""}"><span class="depto-icone">${icone(icones[x.d.id] || "caixa")}</span><span class="depto-nome">${esc(curto)}</span>${fora ? '<span class="depto-obs">esgotado</span>' : ""}</a></li>`;
+      return `<li><a href="${destino}"${rota} aria-label="${esc(curto + (fora ? " esgotado" : "") + (curto === x.d.nome ? "" : ` (${x.d.nome.toLowerCase()})`))}" class="depto ${fora ? "depto-fora" : ""}"><span class="depto-icone">${icone(icones[x.d.id] || "caixa")}</span><span class="depto-nome">${esc(curto)}</span>${fora ? '<span class="depto-obs">esgotado</span>' : ""}</a></li>`;
     }).join("")}</ul></nav>`;
   }
 
@@ -613,7 +617,7 @@
   const ENTREGA_NA_VOLTA = "Entrega em até 1 dia útil após a volta.";
   // Linha de Natal e Ano Novo no alerta (vazia quando não há data sem atendimento perto)
   function avisoNatalHTML(s) {
-    return s.fechados ? `${icone("calendario")} <strong>Natal e Ano Novo:</strong> fechado em ${s.fechados}. Voltamos ${s.volta}. ${ENTREGA_NA_VOLTA}` : "";
+    return s.fechados ? `${icone("calendario")} <strong>${/25\/12/.test(s.fechados) ? "Natal e Ano Novo" : "Ano Novo"}:</strong> fechado em ${s.fechados}. Voltamos ${s.volta}. ${ENTREGA_NA_VOLTA}` : "";
   }
   // Faixa "Loja fechada". Com a loja aberta, só aparece na véspera de data sem atendimento.
   function avisoLojaHTML(s) {
@@ -625,6 +629,8 @@
         : `${icone("cadeado")} <strong>Loja fechada em ${s.fechados}</strong> • voltamos ${s.volta}. ${ENTREGA_NA_VOLTA}`;
     }
     if (s.aberta) return "";
+    // Fim de semana (e manhã seguinte a dia fechado): a faixa diz de que dia são os preços
+    if (s.semAtualizacao) return `${icone("cadeado")} <strong>Loja fechada agora</strong> • abrimos ${s.abre}. <strong>Preços de ${s.diaPreco}, ${s.dataPreco}:</strong> valem para pedidos feitos até a atualização de ${s.diaAtualizacao}.`;
     return `${icone("cadeado")} <strong>Loja fechada agora</strong> • abrimos ${s.abre}. Pode deixar sua mensagem no WhatsApp.`;
   }
   // Aviso dos preços na faixa do topo e na página do produto
@@ -673,14 +679,17 @@
       let dia = ""; try { dia = localStorage.getItem(CHAVE_ALERTA) || ""; } catch (e) {}
       if (dia === situacaoLoja().dia) return;
       caixa.classList.remove("hidden");
+      document.documentElement.classList.add("alerta-aberto");
       medir();
       window.addEventListener("resize", medir);
     };
     fechar.addEventListener("click", () => {
       try { localStorage.setItem(CHAVE_ALERTA, situacaoLoja().dia); } catch (e) {}
       caixa.classList.add("hidden");
+      document.documentElement.classList.remove("alerta-aberto");
       window.removeEventListener("resize", medir);
       medir();
+      document.dispatchEvent(new Event("alerta-fechado"));
     });
     document.addEventListener("cookies-escolhidos", mostrar);
     // Só espera a escolha se o aviso de cookies ainda vai aparecer
@@ -721,7 +730,7 @@
       if ("IntersectionObserver" in window) new IntersectionObserver(es => { visivel = es[0].isIntersecting; }, { threshold: 0.4 }).observe(faixa);
       const passo = () => {
         if (!document.body.contains(faixa)) { clearInterval(timer); return; }
-        if (parado || !visivel || document.hidden || Date.now() < pausadoAte || document.getElementById("velaCookies")) return;
+        if (parado || !visivel || document.hidden || Date.now() < pausadoAte || atrasDeAviso()) return;
         const cartao = faixa.firstElementChild;
         const largura = cartao ? cartao.getBoundingClientRect().width + 12 : faixa.clientWidth * 0.5;
         const fim = faixa.scrollLeft + faixa.clientWidth >= faixa.scrollWidth - 8;
