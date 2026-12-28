@@ -213,5 +213,13 @@ function chamar(arquivo, query = {}) {
   assert.ok(/<img src="\/f\.webp"/.test(K.aparelho3D(g3, "x", "", "", [false, true])) && /data-src="\/v\.webp"/.test(K.aparelho3D(g3, "x", "", "", [false, true])));
   assert.ok(!/data-src/.test(K.aparelho3D(g3, "x", "")), "página do produto: as duas fotos baixam direto");
 
+  // Cor, GB ou RAM que a lista não informa: o site manda consultar no WhatsApp (dono, 28/12/2026)
+  const falta = (nome, info, departamento = "celulares") => Cat.faltaInformar({ nome, info, departamento });
+  assert.deepStrictEqual(falta("Motorola Moto G06 256GB", "256GB • 4G"), ["cor", "RAM"]);
+  assert.deepStrictEqual(falta("Realme C75x", "4G"), ["cor", "GB", "RAM"]);
+  assert.deepStrictEqual(falta("Redmi 15C (128/4)", "Preto"), []);
+  assert.deepStrictEqual(falta("Apple iPhone 16 256GB", "256GB • Preto"), []);
+  assert.deepStrictEqual(falta("ASUS Vivobook 15", "8GB RAM • SSD 512GB", "notebooks"), ["cor"]);
+
   console.log("api: todos os testes passaram");
 })().catch(e => { console.error(e); process.exit(1); });
