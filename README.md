@@ -32,6 +32,7 @@ smartwatches, com pedidos pelo WhatsApp.
 ├── testes/                 api.test.js — rotas do servidor com banco simulado (roda em todo PR)
 ├── scripts/                versao.mjs (?v= dos CSS/JS) e fotos-menores.mjs (cópias de 260 e 400 px), minificar.mjs (gera js/min/)
 ├── supabase/migrations/     histórico do banco (tabelas, permissões, gatilhos)
+├── supabase/functions/      atendente de WhatsApp com IA (desligado; liga em `wa_config.ligado`)
 ├── .github/                 Dependabot, CodeQL, verificações dos PRs, monitor de hora em hora e backup semanal do banco
 ├── .well-known/security.txt contato para relatos de segurança
 ├── vercel.json              rotas e cabeçalhos de segurança (CSP, HSTS…)
