@@ -78,7 +78,7 @@ ${topo}
 ${corpo}
   </main>
 ${rodape}
-  <script src="/js/min/catalogo.js?v=5765ec88"></script>
+  <script src="/js/min/catalogo.js?v=04988402"></script>
   <script src="/js/min/cartoes.js?v=f73b562e"></script>
   <script src="/js/min/pagina-produto.js?v=b23e5db2"></script>
 </body>
@@ -189,6 +189,7 @@ module.exports = async (req, res) => {
   };
 
   const wa = C.linkWhatsApp(p);
+  const falta = C.juntarE(C.faltaInformar(p));
   const g = K.giroDe(p);
   const corpo = `
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-6 space-y-6">
@@ -224,6 +225,7 @@ module.exports = async (req, res) => {
                 <p class="text-xs text-slate-500 mt-1" data-hoje>${esc(K.precoDoDiaTexto(loja))}</p>`
               : `<p class="text-2xl font-extrabold text-slate-800">Esgotado</p>`}
             <p class="mt-2 text-sm font-bold ${esgotado ? "text-slate-500" : disponivel ? "text-[#007600]" : "text-[#9a4a00]"}">${esgotado ? "Sem estoque" : disponivel ? `${K.icone("check")} Disponível` : `${K.icone("relogio")} Estoque a confirmar`}</p>
+            ${disponivel && falta ? `<p class="text-sm text-slate-800 mt-1">${esc(falta.charAt(0).toUpperCase() + falta.slice(1))}: consulte no WhatsApp</p>` : ""}
           </div>
 
           ${variantes.length > 1 ? `<div>

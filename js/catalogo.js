@@ -196,11 +196,29 @@
     return /\bCPO\b/i.test(`${p.nome} ${p.info || ""}`);
   }
 
+  // Regra do dono (28/12/2026): cor, GB ou RAM que a lista do fornecedor não informa ficam de fora do nome e da ficha,
+  // e o site manda consultar no WhatsApp. Devolve o que falta, ex.: ["cor", "RAM"].
+  const CORES = /\b(pret[oa]|branc[oa]|azul|verde|violeta|lilas|roxo|rosa|vermelh[oa]|amarel[oa]|laranja|cinza|grafite|prata|pratead[oa]|dourad[oa]|ouro|bronze|bordo|glacial|ultramarino|estelar|meia-noite|ceu noturno|jetblack|black|titanio preto)\b/;
+  function faltaInformar(p) {
+    const dep = departamentoDe(p);
+    if (!dep) return [];
+    const texto = `${p.nome} ${p.info || ""}`;
+    const falta = [];
+    if (!CORES.test(semAcento(texto))) falta.push("cor");
+    if (dep === "celulares" || dep === "tablets") {
+      if (armazenamentoDe(p) === null) falta.push("GB");
+      // A Apple não divulga a RAM do iPhone: não é informação que falta
+      if (marcaDe(p) !== "apple" && !/\d\s?GB\s+RAM\b|\b\d{2,4}\s?\/\s?\d+\b/i.test(texto)) falta.push("RAM");
+    }
+    return falta;
+  }
+
   function linkWhatsApp(p) {
     const preco = precoVenda(p);
     const valor = preco ? preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : null;
+    const confirmar = juntarE(["a disponibilidade", ...faltaInformar(p).map(f => f === "GB" ? "os GB" : `a ${f}`)]);
     const msg = valor
-      ? `Olá, Bueno Assistência Técnica! Tenho interesse neste produto da vitrine:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}\n💰 *Valor no site:* ${valor}\n\nPoderia confirmar a disponibilidade?`
+      ? `Olá, Bueno Assistência Técnica! Tenho interesse neste produto da vitrine:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}\n💰 *Valor no site:* ${valor}\n\nPoderia confirmar ${confirmar}?`
       : `Olá, Bueno Assistência Técnica! Gostaria de consultar disponibilidade e valor do:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}`;
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   }
@@ -310,7 +328,7 @@
     digitosTelefone, erroTelefone, srcsetFoto, foto400, assinaturaProdutos, CAMPOS_VITRINE, buscarComLimite,
     SITE, WHATSAPP, BAIRROS, BENEFICIO, DEPARTAMENTOS, introDepartamento, marcasAVenda, juntarE, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
-    precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, linkWhatsApp, linkAviseMe, MAX_PARCELAS, parcelamento, textoBusca, palavrasBusca, bate, imagemReserva
+    precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, faltaInformar, linkWhatsApp, linkAviseMe, MAX_PARCELAS, parcelamento, textoBusca, palavrasBusca, bate, imagemReserva
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Catalogo = api;

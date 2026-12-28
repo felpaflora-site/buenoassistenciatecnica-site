@@ -9,6 +9,7 @@ type: feedback
 - Reforço do dono em 23/12/2026: em lista nova, produto sem preço ou **não escrito na lista** fica Esgotado, de qualquer marca.
 - Esgotados ficam sempre **no fim** de todas as páginas e **não são indicados** na página de produto ("Veja também", botões de versão). Decisão do dono em 21/12/2026.
 - Realme C75x fica sem memória no nome até o fornecedor informar (dono, 21/12/2026).
+- **Cor, GB ou RAM que a lista não informa: não perguntar ao dono nem supor.** Deixar fora do nome e da ficha; a página do produto mostra "Cor e RAM: consulte no WhatsApp" sozinha (`faltaInformar` em `js/catalogo.js`). Decisão do dono em 28/12/2026.
 - **Não** colocar no site celulares de teclado "1ª linha" (não originais), como Samsung E1272 e Nokia NK110.
 - Fotos de produtos novos o dono envia depois; até lá, usar a imagem ilustrativa. Nos acessórios ele quer fotos reais.
 - Não é preciso pedir a regra de preço a cada lista: ela está no `CLAUDE.md`.
