@@ -38,6 +38,7 @@ function chamar(arquivo, query = {}) {
 
   // Acabamento de 29/12/2026: informação geral numa barra só, preço padronizado, chave e categorias
   assert.strictEqual(r.corpo.split("Pix ou cartão parcelado").length, 2, "forma de pagamento aparece uma vez, na barra de confiança");
+  assert.ok(/data-cat data-dep="tablets"/.test(r.corpo) && r.corpo.includes('<div id="focoInicio" class="hidden">'), "barra de categorias da inicial filtra na própria página");
   assert.ok(r.corpo.includes("acompanha a cotação do dólar"), "aviso do dólar na página inicial");
   assert.ok(/R\$<\/span>&nbsp;<span[^>]*>1\.500</.test(r.corpo), "preço com espaço fixo depois do R$");
 

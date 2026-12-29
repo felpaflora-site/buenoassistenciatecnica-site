@@ -527,29 +527,17 @@
     acordar();
   }
 
-  // Quadro de departamentos da página inicial: foto de um produto; sem estoque fica cinza
-  function mosaicoHTML(produtos) {
-    const deps = secoesIniciais(produtos).filter(x => !x.d.promocao);
-    const vistos = new Set(deps.map(x => x.d.id));
-    C.DEPARTAMENTOS.filter(d => !d.promocao && !vistos.has(d.id)).forEach(d => deps.push({ d, grupos: [], vazio: true }));
-    return `<nav aria-label="Ver por departamento"><ul class="grid grid-cols-5 gap-1.5 sm:gap-4">${deps.map(x => {
-      const fora = x.vazio || !x.grupos.some(y => !y.esgotado);
-      const curto = NOME_CURTO[x.d.id] || x.d.nome;
-      // Na página inicial o ícone rola até a seção do departamento; sem seção (nada na lista), vai à página do departamento
-      const destino = x.grupos.length ? (fora ? "#sem-estoque" : `#dep-${x.d.id}`) : C.urlDepartamento(x.d.id);
-      const rota = x.grupos.length ? "" : " data-rota";
-      return `<li><a href="${destino}"${rota} aria-label="${esc(curto + (fora ? " esgotado" : "") + (curto === x.d.nome ? "" : ` (${x.d.nome.toLowerCase()})`))}" class="depto ${fora ? "depto-fora" : ""}"><span class="depto-icone">${icone(ICONE_DEP[x.d.id] || "caixa")}</span><span class="depto-nome">${esc(curto)}</span>${fora ? '<span class="depto-obs">esgotado</span>' : ""}</a></li>`;
-    }).join("")}</ul></nav>`;
-  }
-
   // Barra de categorias das páginas de departamento e da busca: o indicador desliza até a categoria aberta
   const NOME_CURTO = { "caixas-de-som": "Som", smartwatches: "Relógios" };
   const ICONE_DEP = { celulares: "celular", tablets: "tablet", smartwatches: "pulso", notebooks: "notebook", "caixas-de-som": "som" };
   const depsBarra = () => C.DEPARTAMENTOS.filter(d => !d.promocao);
-  function categoriasHTML(atual) {
-    return `<ul class="categorias" style="--i:${Math.max(0, depsBarra().findIndex(d => d.id === atual))}" ${depsBarra().some(d => d.id === atual) ? "data-ativa" : ""}>${depsBarra().map(d =>
-      `<li><a href="${C.urlDepartamento(d.id)}" data-rota data-dep="${d.id}"${d.id === atual ? ' aria-current="page"' : ""} aria-label="${esc(d.nome)}">${icone(ICONE_DEP[d.id] || "caixa")}<span>${esc(NOME_CURTO[d.id] || d.nome)}</span></a></li>`).join("")}</ul>`;
+  // naInicial: o toque mostra só aquela categoria na própria página inicial (data-cat); o link continua valendo sem JavaScript
+  function categoriasHTML(atual, naInicial = false) {
+    const i = depsBarra().findIndex(d => d.id === atual);
+    return `<ul class="categorias" style="--i:${Math.max(0, i)}" ${i >= 0 ? "data-ativa" : ""}>${depsBarra().map(d =>
+      `<li><a href="${C.urlDepartamento(d.id)}" ${naInicial ? "data-cat" : "data-rota"} data-dep="${d.id}"${d.id === atual ? ' aria-current="page"' : ""} aria-label="${esc(d.nome)}">${icone(ICONE_DEP[d.id] || "caixa")}<span>${esc(NOME_CURTO[d.id] || d.nome)}</span></a></li>`).join("")}</ul>`;
   }
+  const mosaicoHTML = () => `<nav aria-label="Categorias">${categoriasHTML("", true)}</nav>`;
   // No navegador: muda só o que mudou, para o indicador deslizar em vez de piscar
   function marcarCategoria(nav, atual) {
     const lista = nav && nav.querySelector(".categorias");
@@ -557,7 +545,23 @@
     const i = depsBarra().findIndex(d => d.id === atual);
     lista.toggleAttribute("data-ativa", i >= 0);
     if (i >= 0) lista.style.setProperty("--i", i);
-    lista.querySelectorAll("a").forEach(a => a.dataset.dep === atual ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    lista.querySelectorAll("a").forEach(a => {
+      if (a.dataset.dep === atual) a.setAttribute("aria-current", a.dataset.cat === undefined ? "page" : "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  // Página inicial com uma categoria escolhida: até 12 modelos em grade e o caminho para a página completa, com filtros
+  function focoHTML(produtos, id) {
+    const dep = C.DEPARTAMENTOS.find(d => d.id === id), LIMITE = 12;
+    const grupos = ordenar(agrupar(produtos.filter(p => C.noDepartamento(p, id))), "destaques");
+    return `<section aria-labelledby="tit-foco" class="text-[#0052A5]">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="min-w-0"><h2 id="tit-foco" class="titulo text-lg sm:text-3xl font-extrabold">${esc(dep.nome)}</h2>
+          <p class="text-xs text-slate-500" role="status">${contagemTexto(grupos)}</p></div>
+          <button type="button" data-ver-todas class="inline-flex items-center gap-2 shrink-0 min-h-[44px] px-4 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-800 hover:border-[#0052A5] transition cursor-pointer">${icone("fechar")} Ver todas</button>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">${grupos.slice(0, LIMITE).map(g => cardGrupo(g, 99, false, "h3")).join("")}</div>
+        ${grupos.length ? `<a href="${C.urlDepartamento(id)}" data-rota class="bt bt-azul mt-5 w-full sm:w-auto">${grupos.length > LIMITE ? `Ver ${id === "caixas-de-som" ? "todas as" : "todos os"} ${grupos.length} modelos` : "Abrir com filtros"} ${icone("direita")}</a>` : `<p class="text-sm text-slate-600">Nenhum modelo nesta categoria agora.</p>`}
+      </section>`;
   }
 
   // Botão "Voltar" do topo (volta à tela anterior do site; sem tela anterior, vai à página inicial) e "Fechar" da busca
@@ -908,7 +912,7 @@
   }
 
   const api = {
-    icone, atalhosBuscaHTML, esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_CARTAO, BOTAO_AVISE, categoriasHTML, marcarCategoria, etiquetas, maisProcurados, iniciarLuzDosCartoes, temPreco, esgotado, estaDisponivel,
+    icone, atalhosBuscaHTML, esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_CARTAO, BOTAO_AVISE, categoriasHTML, marcarCategoria, focoHTML, etiquetas, maisProcurados, iniciarLuzDosCartoes, temPreco, esgotado, estaDisponivel,
     alertaDoDia, avisoNatalHTML, preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secoesIniciais, secoesIniciaisHTML, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer,
     palcoHTML, iniciarPalco, ilustrativa, avisoIlustrativa, refeita, lados, fotosProduto, mosaicoHTML, aparelhosDoPalco, iniciarVoltar, giroDe, aparelho3D, iniciarGiro, contagemTexto
   };

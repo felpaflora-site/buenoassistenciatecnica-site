@@ -15,3 +15,5 @@ O dono pediu estética de "showroom tech / loja oficial": limpa, precisa e confi
 
 **Why:** informação repetida poluía a vitrine.
 **How to apply:** detalhes técnicos no `CLAUDE.md`, item "Acabamento da vitrine".
+
+29/12/2026, segundo pedido: na página inicial a barra de categorias funciona como nas páginas de categoria (não some; tocar num símbolo mostra só aquela categoria). O topo no celular não pode quebrar em duas linhas: conferir em 360 px, com e sem o botão "Voltar".

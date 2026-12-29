@@ -165,14 +165,7 @@ html.alerta-aberto .flutuante-seguro { bottom: calc(1.25rem + env(safe-area-inse
 .selos-claro .ico { background: #0A2E5C; }
 .ico-linha { color: #0052A5; }
 @media (max-width: 479px) { .selos-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.depto-obs { font-size: 10px; font-weight: 600; margin-top: -.3rem; opacity: .85; }
-@media (max-width: 359px) { .depto-nome { font-size: 10px; } }
-.depto { display: flex; flex-direction: column; align-items: center; gap: .35rem; min-height: 44px; color: #0A2E5C; font-size: 11px; font-weight: 700; text-align: center; }
-.depto-icone { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 5rem; aspect-ratio: 1; border-radius: 1.25rem; background: #fff; color: #0052A5; font-size: 1.75rem; box-shadow: inset 0 0 0 1px rgba(10, 46, 92, .12); transition: background-color .18s var(--curva), color .18s var(--curva); }
-.depto:hover .depto-icone { background: #0052A5; color: #fff; }
-.depto-fora .depto-icone { background: #cbd5e1; color: #475569; }
-.depto-nome { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (min-width: 640px) { .depto, .selos { font-size: .875rem; } }
+@media (min-width: 640px) { .selos { font-size: .875rem; } }
 .rodape-icone { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; }
 .rodape-icone .ico { width: 3rem; height: 3rem; border-radius: 999px; background: #fff; color: #0052A5; }
 .rodape-icone:hover .ico { background: #F7943D; color: #0A2E5C; }
@@ -234,6 +227,14 @@ details[open] > summary span[aria-hidden] { transform: rotate(45deg); }
   .barra-controles { flex: none; }
   .barra-controles select { flex: none; width: 11rem; }
 }
+/* Página inicial: a barra de categorias também fica presa, sempre à mão para trocar */
+#mosaico { position: sticky; top: calc(var(--altura-topo, 128px) - 8px); z-index: 30; margin-left: -.75rem; margin-right: -.75rem; padding: .5rem .75rem; background: rgba(247, 249, 252, .86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(10, 46, 92, .10); }
+html:has(#mosaico:not(.hidden)) { scroll-padding-top: calc(var(--altura-topo, 120px) + 76px); }
+@media (min-width: 1024px) { #mosaico nav { max-width: 48rem; } }
+
+/* Topo no celular: com o botão "Voltar", o WhatsApp vira só o ícone para caber na mesma linha */
+@media (max-width: 399px) { #botaoVoltar:not(.hidden) ~ a .topo-whats { display: none; } }
+
 /* Item focado pelo teclado não fica escondido atrás da barra presa */
 html:has(#secaoResultados:not(.hidden)) { scroll-padding-top: calc(var(--altura-topo, 120px) + 64px); }
 

@@ -45,7 +45,7 @@ async function paginaInicial(res) {
     const secoes = K.secoesIniciaisHTML(todos);
     if (secoes) html = html.replace('<div id="secoesInicio" class="space-y-10 sm:space-y-14"></div>', () => `<div id="secoesInicio" data-ssr="1" class="space-y-10 sm:space-y-14">${secoes}</div>`)
       .replace('<div id="palco"></div>', () => `<div id="palco" data-ssr="1">${K.palcoHTML(todos)}</div>`)
-      .replace('<div id="mosaico"></div>', () => `<div id="mosaico">${K.mosaicoHTML(todos)}</div>`);
+      .replace('<div id="mosaico"></div>', () => `<div id="mosaico">${K.mosaicoHTML()}</div>`);
     html = await marcarAssinatura(html);
     ok = true;
   } catch (e) {
