@@ -53,13 +53,33 @@ function chamar(arquivo, query = {}) {
   r = await chamar("../api/pagina.js", { d: "nao-existe" });
   assert.strictEqual(r.status, 404);
 
-  r = await chamar("../api/pagina.js", { d: "privacidade" });
-  assert.strictEqual(r.status, 200);
+  assert.ok(r.corpo.includes('content="noindex"') && !r.corpo.includes('rel="canonical"'), "404 não aponta para a inicial");
+
+  // SEO (29/12/2026): cada página leva só o próprio texto, um H1 e dados estruturados válidos
+  const texto = { assistencia: "Como peço um orçamento?", duvidas: "Posso retirar o aparelho comprado na loja?", privacidade: "Quem cuida dos seus dados", termos: "Direito de arrependimento (7 dias)" };
+  for (const d of ["", "tablets", ...Object.keys(texto)]) {
+    r = await chamar("../api/pagina.js", d ? { d } : {});
+    assert.strictEqual(r.status, 200);
+    for (const [id, t] of Object.entries(texto)) assert.strictEqual(r.corpo.includes(t), id === d, `texto de ${id} em /${d}`);
+    for (const v of ["viewAssistencia", "viewDuvidas", "viewPrivacidade", "viewTermos"]) assert.ok(r.corpo.includes(`<section id="${v}"`), `caixa ${v} continua em /${d}`);
+    assert.strictEqual((r.corpo.match(/<h1[ >]/g) || []).length, 1, `um H1 em /${d}`);
+    const dados = [...r.corpo.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])["@type"]);
+    assert.ok(dados.includes("MobilePhoneStore") && (!d || dados.includes("BreadcrumbList")) && dados.includes("Service") === (d === "assistencia"), `dados estruturados em /${d}: ${dados}`);
+    assert.ok(r.corpo.includes(`<link rel="canonical" href="https://buenoassistenciatecnica.com.br/${d}">`), `endereço canônico em /${d}`);
+  }
+  // O Google precisa baixar CSS, JS e fotos (?v=); só busca e filtros ficam de fora
+  const regras = require("fs").readFileSync("robots.txt", "utf8").split("\n").map(l => /^(Allow|Disallow): (.+)$/.exec(l)).filter(Boolean)
+    .map(([, tipo, c]) => ({ tipo, n: c.length, re: new RegExp("^" + c.split("*").map(x => x.replace(/[.?+()[\]{}|\\^$]/g, "\\$&")).join(".*")) }));
+  const liberado = u => regras.filter(x => x.re.test(u)).sort((a, b) => b.n - a.n || (a.tipo === "Allow" ? -1 : 1))[0].tipo === "Allow";
+  for (const u of ["/", "/css/estilos.css?v=1", "/js/min/vitrine.js?v=1", "/imagens/marca/logo.png?v=2", "/celulares?utm_source=instagram", "/api/produtos"]) assert.ok(liberado(u), "liberado: " + u);
+  for (const u of ["/?q=redmi", "/celulares?preco=0-1000&estoque=1", "/celulares?utm_source=x&ordem=menor", "/api/pagina"]) assert.ok(!liberado(u), "bloqueado: " + u);
 
   r = await chamar("../api/produto.js", { slug: "redmi-note-17-256-8-1" });
   assert.ok([200, 301].includes(r.status), "página de produto responde");
   r = await chamar("../api/produto.js", { slug: r.cab.location ? r.cab.location.replace("/produto/", "") : "redmi-note-17-256-8-1" });
   assert.strictEqual(r.status, 200);
+  const desc = /<meta name="description" content="([^"]*)"/.exec(r.corpo)[1];
+  assert.ok(desc.includes("no Pix: tela 6,7&quot;. Entrega grátis"), "descrição do Google com a característica do modelo: " + desc);
   assert.ok(!r.corpo.includes("Redmi 15C"), "página de produto não indica produto esgotado (dono, 21/12/2026)");
 
   // Endereço antigo redireciona (301) e a ficha técnica abre em página própria (23/12/2026)
@@ -80,7 +100,7 @@ function chamar(arquivo, query = {}) {
 
   r = await chamar("../api/sitemap.js");
   assert.strictEqual(r.status, 200);
-  assert.ok(r.corpo.includes("/produto/"), "sitemap com produtos");
+  assert.ok(r.corpo.includes("/produto/") && r.corpo.includes("/duvidas<"), "sitemap com produtos e dúvidas");
 
   // Banco fora do ar: nada de página vazia guardada no cache, sitemap 503
   bancoFora = true;

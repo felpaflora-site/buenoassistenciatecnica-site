@@ -56,6 +56,10 @@
       .sort((a, b) => ((ordem.indexOf(a) + 1) || 99) - ((ordem.indexOf(b) + 1) || 99) || a.localeCompare(b))
       .map(m => m === "apple" && relogios ? "Apple Watch" : m === "apple" && lista.some(p => departamentoDe(p) === "celulares") ? "iPhone" : nomeMarca(m));
   }
+  // Título visível (H1) da página do departamento, igual no servidor e no navegador: "Celulares Xiaomi em Goiânia"
+  function tituloDepartamento(dep, nomeM) {
+    return `${dep.nome}${nomeM ? " " + nomeM : ""} em Goiânia`;
+  }
   function introDepartamento(dep, itens, marca) {
     if (!dep) return "";
     const lista = Array.isArray(itens) ? itens : null;
@@ -326,7 +330,7 @@
 
   const api = {
     digitosTelefone, erroTelefone, srcsetFoto, foto400, assinaturaProdutos, CAMPOS_VITRINE, buscarComLimite,
-    SITE, WHATSAPP, BAIRROS, BENEFICIO, DEPARTAMENTOS, introDepartamento, marcasAVenda, juntarE, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
+    SITE, WHATSAPP, BAIRROS, BENEFICIO, DEPARTAMENTOS, tituloDepartamento, introDepartamento, marcasAVenda, juntarE, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
     precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, faltaInformar, linkWhatsApp, linkAviseMe, MAX_PARCELAS, parcelamento, textoBusca, palavrasBusca, bate, imagemReserva
   };

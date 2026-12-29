@@ -1,7 +1,24 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-# Filtros, ordenação e busca (?memoria=, ?preco=, ?ordem=, ?q=) não precisam ser rastreados
-Disallow: /*?
+# O navegador do Google busca os produtos por aqui ao montar a página
+Allow: /api/produtos
+Allow: /api/ofertas
+# Busca, filtros e ordenação não precisam ser rastreados. Bloqueie só estes nomes: um "Disallow: /*?" também
+# bloqueia /css/...?v= e /js/...?v=, e o Google deixa de enxergar o visual do site (corrigido em 29/12/2026)
+Disallow: /*?q=
+Disallow: /*&q=
+Disallow: /*?marca=
+Disallow: /*&marca=
+Disallow: /*?memoria=
+Disallow: /*&memoria=
+Disallow: /*?preco=
+Disallow: /*&preco=
+Disallow: /*?estoque=
+Disallow: /*&estoque=
+Disallow: /*?ordem=
+Disallow: /*&ordem=
+Disallow: /*?categoria=
+Disallow: /*&categoria=
 
 Sitemap: https://buenoassistenciatecnica.com.br/sitemap.xml

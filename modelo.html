@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0052A5">
-  <meta name="description" content="Celulares, tablets, notebooks e smartwatches em Goiânia. Entrega grátis em até 1 dia útil após o pagamento. Pix ou cartão em até 12x.">
+  <meta name="description" content="Venda e conserto de celulares e notebooks em Goiânia. Entrega grátis em até 1 dia útil após o pagamento, Pix ou cartão em até 12x. Peça pelo WhatsApp.">
+  <meta name="robots" content="max-image-preview:large">
   <meta name="google-site-verification" content="fNAVzwwEb54KgLtXEGjyAe1NsbSb7ryt3ZjdYsg45u8" />
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Bueno Assistência Técnica | Celulares e eletrônicos em Goiânia">
-  <meta property="og:description" content="Celulares, tablets, notebooks e smartwatches em Goiânia. Entrega grátis em até 1 dia útil após o pagamento. Pix ou cartão em até 12x.">
+  <meta property="og:description" content="Venda e conserto de celulares e notebooks em Goiânia. Entrega grátis em até 1 dia útil após o pagamento, Pix ou cartão em até 12x. Peça pelo WhatsApp.">
   <meta property="og:url" content="https://buenoassistenciatecnica.com.br/">
   <meta property="og:image" content="https://buenoassistenciatecnica.com.br/imagens/marca/logo.png?v=2">
   <link rel="canonical" href="https://buenoassistenciatecnica.com.br/">
@@ -22,7 +23,7 @@
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png?v=2">
   
   <!-- Estilos compilados (Tailwind) — gerados por "npm run css"; o ?v= muda sozinho (npm run versao) -->
-  <link rel="stylesheet" href="/css/estilos.css?v=068d4209">
+  <link rel="stylesheet" href="/css/estilos.css?v=85ab784d">
   <!-- Fonte Inter no próprio site -->
   <link rel="preload" href="/fontes/inter-pt.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,9 +48,10 @@
   "paymentAccepted": "Pix, Cartão de crédito",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Rua FN21, Quadra 15, Lote 26",
+    "streetAddress": "Rua FN21, Quadra 15, Lote 26, Jardim Fonte Nova",
     "addressLocality": "Goiânia",
     "addressRegion": "GO",
+    "postalCode": "74594-027",
     "addressCountry": "BR"
   },
   "areaServed": [
@@ -130,6 +132,16 @@
     { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-24", "validThrough": "2026-12-25", "opens": "00:00", "closes": "00:00" },
     { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-31", "validThrough": "2027-01-01", "opens": "00:00", "closes": "00:00" }
   ],
+  "geo": { "@type": "GeoCoordinates", "latitude": -16.6196809, "longitude": -49.3102258 },
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "BR",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 7,
+    "returnFees": "https://schema.org/FreeReturn",
+    "refundType": "https://schema.org/FullRefund",
+    "merchantReturnLink": "https://buenoassistenciatecnica.com.br/termos"
+  },
   "hasMap": "https://maps.app.goo.gl/jAVfUB8HrH359zQ89",
   "sameAs": [
     "https://www.instagram.com/bueno.assistenciatecnica"
@@ -141,12 +153,10 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Bueno Assistência Técnica",
+  "alternateName": "Bueno",
+  "inLanguage": "pt-BR",
   "url": "https://buenoassistenciatecnica.com.br/",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://buenoassistenciatecnica.com.br/?q={busca}",
-    "query-input": "required name=busca"
-  }
+  "publisher": { "@id": "https://buenoassistenciatecnica.com.br/#loja" }
 }
   </script>
 
@@ -303,7 +313,7 @@
 
       <!-- Assistência técnica (só na página inicial): serviços informados pelo dono em 19/12/2026; sem prazo, preço ou garantia de conserto -->
       <section id="secaoServicos" aria-labelledby="tituloServicos" class="rounded-3xl bg-[#F7943D] text-[#0A2E5C] p-5 sm:p-8">
-        <h2 id="tituloServicos" class="titulo text-lg sm:text-3xl font-extrabold">Também consertamos</h2>
+        <h2 id="tituloServicos" class="titulo text-lg sm:text-3xl font-extrabold"><a href="/assistencia" class="inline-flex items-center min-h-[44px] hover:underline">Também consertamos</a></h2>
         <ul class="selos selos-5 selos-claro mt-4">
           <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M13 3l-2 6 3 3-3 4"></path></svg></span>Tela</li>
           <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2.5"></rect><path d="M21.5 10.5v3M11.5 9l-2 3h3l-2 3"></path></svg></span>Bateria</li>
@@ -355,10 +365,11 @@
     </div>
   </main>
 
-  <!-- Página: Política de Privacidade -->
+  <!-- Página: Assistência técnica -->
   <section id="viewAssistencia" class="hidden w-full flex-grow px-3 sm:px-4 py-8">
     <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-sm p-5 sm:p-8 space-y-6">
       <h2 class="titulo text-xl sm:text-3xl font-extrabold text-[#0052A5]">Conserto de celular e notebook em Goiânia</h2>
+      <p class="text-sm text-slate-800 leading-relaxed">A Bueno conserta celulares, notebooks e computadores em Goiânia. O orçamento é pedido pelo WhatsApp.</p>
       <ul class="selos selos-5">
         <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M13 3l-2 6 3 3-3 4"></path></svg></span>Tela</li>
         <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2.5"></rect><path d="M21.5 10.5v3M11.5 9l-2 3h3l-2 3"></path></svg></span>Bateria</li>
@@ -367,7 +378,80 @@
         <li><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6a4.5 4.5 0 0 0 6 6L12 20.5a2.1 2.1 0 0 1-3-3l8.5-8.5"></path><path d="M14.5 6L17 3.5M9 9L4 4"></path></svg></span>Formatação</li>
       </ul>
       <a href="https://wa.me/5562984702051?text=Ol%C3%A1%2C%20Bueno%20Assist%C3%AAncia%20T%C3%A9cnica!%20Quero%20um%20or%C3%A7amento%20de%20conserto.%0A%0AAparelho%3A%20%0AProblema%3A%20" target="_blank" rel="noopener noreferrer" class="bt bt-laranja w-full sm:w-auto">Orçamento no WhatsApp</a>
+      <div class="divide-y divide-slate-200 border-y border-slate-200">
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">O que a Bueno conserta?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Celulares: troca de tela, troca de bateria e conector de carga. Notebooks: conserto. Computadores: formatação.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">Como peço um orçamento?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Mande pelo <a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" class="underline">WhatsApp (62) 98470-2051</a> o modelo do aparelho e o que está acontecendo. Uma foto ou um vídeo do defeito ajuda.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">Quanto custa o conserto?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Depende do modelo e do defeito. O valor é informado no orçamento, antes do conserto.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">Onde fica e qual é o horário?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Rua FN21, Quadra 15, Lote 26, Jardim Fonte Nova, Goiânia - GO (<a href="https://maps.app.goo.gl/jAVfUB8HrH359zQ89" target="_blank" rel="noopener noreferrer" class="underline">ver no Google Maps</a>). De segunda a sexta, das 08h às 17h, e aos sábados, das 08h às 14h. O atendimento começa pelo WhatsApp.</p>
+        </details>
+      </div>
       <p class="text-sm text-slate-800"><strong>Evite golpes:</strong> os nossos canais são o WhatsApp (62) 98470-2051 e o Instagram @bueno.assistenciatecnica.</p>
+      <a href="/" class="bt bt-azul"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg> Vitrine</a>
+    </div>
+  </section>
+
+  <!-- Página: Dúvidas (respostas curtas; mudou uma regra da loja? Mude aqui, nos Termos e na ficha do produto) -->
+  <section id="viewDuvidas" class="hidden w-full flex-grow px-3 sm:px-4 py-8">
+    <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-sm p-5 sm:p-8 space-y-6">
+      <h2 class="titulo text-xl sm:text-3xl font-extrabold text-[#0052A5]">Dúvidas frequentes</h2>
+      <div class="divide-y divide-slate-200 border-y border-slate-200">
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">O que é a Bueno Assistência Técnica?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">É uma loja e assistência técnica em Goiânia. Vende celulares, tablets, notebooks, caixas de som e smartwatches, e faz <a href="/assistencia" class="underline">conserto de celulares, notebooks e computadores</a>.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">Como compro um aparelho?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Escolha o produto no site e toque em Pedir no WhatsApp. A gente confirma a disponibilidade, manda o resumo do pedido por escrito e combina a entrega. A compra é fechada na conversa.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">Quais são as formas de pagamento?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Pix ou cartão de crédito em até 12x, com os juros da maquininha. O valor de cada parcela e o total são informados antes de fechar.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">A entrega é grátis? Em quanto tempo chega?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Sim, a entrega é grátis em Goiânia e região, em até 1 dia útil depois da confirmação do pagamento.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">Posso retirar o aparelho comprado na loja?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Não. Os aparelhos vendidos no site são só para entrega.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">Os aparelhos têm garantia?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Sim. Todo aparelho vendido tem a garantia legal de 90 dias contra defeitos, contada do dia em que você recebe. A garantia é dada pela Bueno, não pelo fabricante. Veja <a href="/termos" class="underline">o que ela cobre</a>.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">Posso desistir da compra?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Sim, em até 7 dias corridos depois de receber o produto, sem precisar explicar o motivo. A Bueno busca o aparelho sem custo e devolve todo o valor pago.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">Por que o preço muda de um dia para o outro?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Porque os aparelhos acompanham a cotação do dólar. Vale o preço que estava no site quando você fez o pedido.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">O produto está esgotado. E agora?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Toque em Avise-me no produto. A gente chama você no WhatsApp quando chegar.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">O que é um iPhone CPO?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">É um iPhone recondicionado certificado. No site, ele aparece com CPO no nome.</p>
+        </details>
+        <details class="py-1">
+          <summary class="flex items-center gap-3 min-h-[48px] cursor-pointer"><h3 class="flex-1 text-base font-bold text-[#0052A5]">Qual é o endereço e o horário?</h3><span class="text-2xl font-bold text-[#0052A5]" aria-hidden="true">+</span></summary>
+          <p class="pb-3 text-sm text-slate-800 leading-relaxed">Rua FN21, Quadra 15, Lote 26, Jardim Fonte Nova, Goiânia - GO (<a href="https://maps.app.goo.gl/jAVfUB8HrH359zQ89" target="_blank" rel="noopener noreferrer" class="underline">ver no Google Maps</a>). De segunda a sexta, das 08h às 17h, e aos sábados, das 08h às 14h.</p>
+        </details>
+      </div>
+      <a href="https://wa.me/5562984702051" target="_blank" rel="noopener noreferrer" class="bt bt-laranja w-full sm:w-auto">Perguntar no WhatsApp</a>
       <a href="/" class="bt bt-azul"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg> Vitrine</a>
     </div>
   </section>
@@ -549,6 +633,7 @@
           <p>Jardim Fonte Nova, Setor Bueno, Setor Marista, Setor Oeste, Setor Sul, Jardim Goiás, Jardim América, Nova Suíça, Setor Pedro Ludovico, Parque Amazônia, Alphaville Flamboyant, Park Lozandes e demais bairros de Goiânia e região.</p>
         </details>
         <ul class="flex flex-wrap justify-center gap-x-4">
+          <li><a href="/duvidas" class="inline-flex items-center min-h-[44px] underline">Dúvidas</a></li>
           <li><a href="/privacidade" class="inline-flex items-center min-h-[44px] underline">Privacidade</a></li>
           <li><a href="/termos" class="inline-flex items-center min-h-[44px] underline">Termos</a></li>
           <li><a href="#" data-preferencias-cookies class="inline-flex items-center min-h-[44px] underline">Cookies</a></li>
@@ -578,10 +663,10 @@
   <!--RODAPE-FIM-->
 
   <!-- Regras do catálogo (departamentos, marcas, variações, endereços) -->
-  <script src="/js/min/catalogo.js?v=04988402"></script>
+  <script src="/js/min/catalogo.js?v=a520a60c"></script>
   <!-- Vitrine: busca, filtros, cartões, formulário de contato -->
   <script src="/js/min/cartoes.js?v=bb3de344"></script>
-  <script src="/js/min/vitrine.js?v=3954737b"></script>
+  <script src="/js/min/vitrine.js?v=e07872e5"></script>
 
 </body>
 </html>

@@ -8,10 +8,10 @@ smartwatches, com pedidos pelo WhatsApp.
 ## Estrutura
 
 ```
-├── modelo.html              Modelo da vitrine (o servidor gera a inicial, departamentos, privacidade e termos)
+├── modelo.html              Modelo da vitrine (o servidor gera a inicial, departamentos, assistência, dúvidas, privacidade e termos)
 ├── api/                     Vercel Functions (páginas geradas no servidor)
 │   ├── produto.js           /produto/<nome>-<id>  — página de cada produto
-│   ├── pagina.js            /, /celulares, /celulares/xiaomi, /notebooks…, /privacidade, /termos
+│   ├── pagina.js            /, /celulares, /celulares/xiaomi, /notebooks…, /assistencia, /duvidas, /privacidade, /termos
 │   ├── produtos.js          /api/produtos — lista da vitrine com cache (2 min)
 │   ├── ofertas.js           /api/ofertas — ofertas do dia com cache (2 min)
 │   ├── sitemap.js           /sitemap.xml sempre atualizado

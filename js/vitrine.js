@@ -150,7 +150,7 @@
     const marca = estado.marca ? C.nomeMarca(estado.marca) : "";
     let titulo = "Celulares, notebooks e eletrônicos em Goiânia";
     if (estado.q) titulo = correcao ? `Mostrando resultados para "${correcao}"` : parecidos ? `Nada exato para "${estado.q}" — veja parecidos` : `Resultados para "${estado.q}"`;
-    else if (dep) titulo = marca ? `${dep.nome} ${marca}` : dep.nome;
+    else if (dep) titulo = C.tituloDepartamento(dep, marca);
     else if (marca) titulo = `Produtos ${marca}`;
     tituloResultados.textContent = titulo;
     // Abertura conforme os produtos de agora (departamento todo esgotado, marcas com preço); enquanto carrega, vale a do servidor
@@ -569,12 +569,13 @@
   // Aqui só se mostra a parte certa quando a pessoa volta ou avança no histórico sem recarregar.
   function paginaLegalDoEndereco() {
     const caminho = location.pathname.replace(/\/+$/, "");
-    return ["/privacidade", "/termos", "/assistencia"].includes(caminho) ? caminho.slice(1) : "";
+    return ["/privacidade", "/termos", "/assistencia", "/duvidas"].includes(caminho) ? caminho.slice(1) : "";
   }
   function navegarPara(pagina, e, rolar = true) {
     if (e) e.preventDefault();
     $("viewCatalogo").classList.toggle("hidden", pagina !== "catalogo");
     $("viewAssistencia").classList.toggle("hidden", pagina !== "assistencia");
+    $("viewDuvidas").classList.toggle("hidden", pagina !== "duvidas");
     $("viewPrivacidade").classList.toggle("hidden", pagina !== "privacidade");
     $("viewTermos").classList.toggle("hidden", pagina !== "termos");
     if (pagina !== "catalogo") $("botaoVoltar").classList.remove("hidden");
