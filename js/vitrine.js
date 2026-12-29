@@ -44,7 +44,7 @@
     { id: "2000-3000", nome: "R$ 2.000 a 3.000", min: 2000, max: 3000 },
     { id: "3000-", nome: "Acima de R$ 3.000", min: 3000, max: Infinity }
   ];
-  const estado = { dep: "", marca: "", q: "", memoria: "", preco: "", estoque: false, ordem: "destaques" };
+  const estado = { dep: "", marca: "", q: "", memoria: "", preco: "", estoque: false, ordem: "destaques", cat: "" }; // cat: categoria escolhida na barra da página inicial
 
   function lerEndereco() {
     const partes = location.pathname.split("/").filter(Boolean);
@@ -57,6 +57,7 @@
     estado.preco = q.get("preco") || "";
     estado.estoque = q.get("estoque") === "1";
     estado.ordem = ["menor", "maior", "novidades"].includes(q.get("ordem")) ? q.get("ordem") : "destaques";
+    estado.cat = C.DEPARTAMENTOS.some(d => d.id === q.get("categoria") && !d.promocao) ? q.get("categoria") : "";
     if (!estado.marca && q.get("marca")) estado.marca = q.get("marca");
   }
 
@@ -69,6 +70,7 @@
     if (estado.preco) q.set("preco", estado.preco);
     if (estado.estoque) q.set("estoque", "1");
     if (estado.ordem !== "destaques") q.set("ordem", estado.ordem);
+    if (estado.cat && !estado.dep && !q.toString()) q.set("categoria", estado.cat);
     const busca = q.toString();
     return caminho + (busca ? "?" + busca : "");
   }
@@ -83,7 +85,7 @@
   const $ = id => document.getElementById(id);
   const vitrineGrid = $("vitrineGrid");
   const palco = $("palco"), mosaico = $("mosaico");
-  const secoesInicio = $("secoesInicio"), secaoResultados = $("secaoResultados"), tituloInicio = $("tituloInicio"), tituloResultados = $("tituloResultados"), contadorProdutos = $("contadorProdutos");
+  const secoesInicio = $("secoesInicio"), focoInicio = $("focoInicio"), secaoResultados = $("secaoResultados"), tituloInicio = $("tituloInicio"), tituloResultados = $("tituloResultados"), contadorProdutos = $("contadorProdutos");
   const inputBusca = $("buscaProduto"), selectBuscaCategoria = $("buscaCategoria"), checkEstoque = $("apenasEstoque");
   const selectOrdenacao = $("ordenacao"), trilha = $("trilha"), filtroMarcas = $("filtroMarcas"), painelFiltros = $("painelFiltros");
   const filtroMemoria = $("filtroMemoria"), grupoMemoria = $("grupoMemoria"), filtroPreco = $("filtroPreco");
@@ -179,7 +181,9 @@
     renderizarMenu();
     if ($("viewCatalogo").classList.contains("hidden")) return; // em /privacidade e /termos a vitrine fica escondida
     const naInicial = !estado.dep && !estado.marca && !estado.q && !estado.memoria && !estado.preco && !estado.estoque;
-    secoesInicio.classList.toggle("hidden", !naInicial);
+    const cat = naInicial ? estado.cat : "";
+    secoesInicio.classList.toggle("hidden", !naInicial || !!cat);
+    focoInicio.classList.toggle("hidden", !cat);
     if ($("secaoServicos")) $("secaoServicos").classList.toggle("hidden", !naInicial);
     secaoResultados.classList.toggle("hidden", naInicial);
     tituloInicio.classList.toggle("hidden", !naInicial);
@@ -187,7 +191,8 @@
     mosaico.classList.toggle("hidden", !naInicial);
     $("botaoVoltar").classList.toggle("hidden", naInicial);
     if (!naInicial) K.marcarCategoria($("barraCategorias"), estado.dep);
-    if (naInicial) desenharPalco();
+    if (naInicial) { desenharPalco(); K.marcarCategoria(mosaico, cat); }
+    if (cat) focoInicio.innerHTML = situacao === "pronto" ? K.focoHTML(produtos, cat) : situacao === "falhou" ? K.avisoFalha() : `<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">${K.gradeEsqueleto()}</div>`;
     renderizarOfertas(naInicial);
     const gradeDoServidorValida = !!vitrineGrid.dataset.ssr && montarEndereco() === enderecoGradeServidor;
     if (situacao !== "pronto") {
@@ -251,18 +256,21 @@
 
   // Filtrou, ordenou ou trocou de categoria: a grade nova entra em 200 ms (nada na primeira abertura nem com "menos movimento")
   let gradeJaMudou = false;
+  function suavizar(el) {
+    if (el.animate && !reduzirMovimento.matches)
+      el.animate([{ opacity: .3, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  }
   function suavizarGrade() {
-    if (gradeJaMudou && vitrineGrid.animate && !reduzirMovimento.matches)
-      vitrineGrid.animate([{ opacity: .3, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    if (gradeJaMudou) suavizar(vitrineGrid);
     gradeJaMudou = true;
   }
 
   // Palco e departamentos: vêm prontos do servidor; só redesenha se os produtos mudaram
   function desenharPalco() {
+    if (!mosaico.firstElementChild) mosaico.innerHTML = K.mosaicoHTML();
     if (situacao === "pronto" && !(palco.dataset.ssr && dadosIguaisAoServidor)) {
       delete palco.dataset.ssr;
       palco.innerHTML = K.palcoHTML(produtos);
-      mosaico.innerHTML = K.mosaicoHTML(produtos);
     }
     K.iniciarPalco(palco);
   }
@@ -488,6 +496,18 @@
   document.addEventListener("click", e => {
     const wa = e.target.closest("a[data-pid]");
     if (wa) registrarClique(wa.dataset.pid);
+    // Barra da página inicial: mostra só a categoria tocada; tocar nela de novo (ou em "Ver todas") traz as outras de volta
+    const tocada = e.target.closest("a[data-cat],[data-ver-todas]");
+    if (tocada && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+      e.preventDefault();
+      const escolhida = tocada.dataset.dep || "";
+      mudar({ cat: escolhida === estado.cat ? "" : escolhida }, { novo: true });
+      const painel = estado.cat ? focoInicio : secoesInicio;
+      suavizar(painel);
+      if (!tocada.isConnected) mosaico.querySelector("a").focus({ preventScroll: true }); // o "Ver todas" saiu da tela
+      painel.scrollIntoView({ block: "start", behavior: reduzirMovimento.matches ? "auto" : "smooth" });
+      return;
+    }
     const rota = e.target.closest("a[data-rota]");
     if (rota && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
       e.preventDefault();
@@ -497,7 +517,7 @@
       inputBusca.value = estado.q;
       navegarPara("catalogo", null, false);
       renderizarProdutos();
-      if (rota.closest("#trilha, #vitrineGrid, #sugestoesBusca, #secoesInicio, footer") && !secaoResultados.classList.contains("hidden")) tituloResultados.scrollIntoView({ block: "start" });
+      if (rota.closest("#trilha, #vitrineGrid, #sugestoesBusca, #secoesInicio, #focoInicio, footer") && !secaoResultados.classList.contains("hidden")) tituloResultados.scrollIntoView({ block: "start" });
       else rolarParaTopo();
       return;
     }
