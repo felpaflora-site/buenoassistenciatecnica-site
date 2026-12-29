@@ -23,8 +23,6 @@
 
   // Botão de ação principal ("Pedir"): uma cor só em todo o site — laranja da marca com texto azul-escuro (contraste 6:1)
   const BOTAO_PEDIR = "w-full h-12 flex items-center justify-center gap-1.5 rounded-full bg-[#F7943D] hover:bg-[#E07B22] text-[#0A2E5C] text-sm font-extrabold transition";
-  // Nos cartões o botão é discreto (contorno) e só ganha a cor laranja no mouse, no toque ou no teclado:
-  // o laranja cheio fica para o WhatsApp do topo e do palco (dono, 29/12/2026)
   const BOTAO_CARTAO = "botao-cartao";
   const BOTAO_AVISE = "botao-cartao botao-avise";
 
@@ -463,7 +461,7 @@
     const giro = vagas.map(() => 0), meta = vagas.map(() => 0);
     const mod = x => ((x % n) + n) % n;
     const desenhar = () => {
-      const estreito = largura < 640, raio = estreito ? largura * .6 : Math.min(largura * .42, 620), fundo = estreito ? 420 : 700;
+      const estreito = largura < 640, raio = estreito ? largura * .5 : Math.min(largura * .42, 620), fundo = estreito ? 560 : 700;
       vagas.forEach((v, i) => {
         const a = (i - pos) / n * 2 * Math.PI, s = Math.sin(a), c = Math.cos(a);
         v.style.transform = `translate3d(${(s * raio).toFixed(1)}px,0,${((c - 1) * fundo).toFixed(1)}px) rotateY(${(s * -30).toFixed(1)}deg)`;

@@ -72,6 +72,12 @@ html:has(#velaCookies):not(:has(.lendo-politica)) { overflow: hidden; }
 /* "hidden" continua escondendo os botões redondos e de ação (ex.: "Voltar" na página inicial) */
 .bt.hidden, .bt-redondo.hidden { display: none; }
 
+/* No celular a roda aparece inteira, com a mesma composição do computador (dono, 29/12/2026) */
+@media (max-width: 639px) {
+  .palco-roda { height: 284px; height: clamp(210px, calc(100svh - 560px), 300px); }
+  .palco-vaga { height: 84%; bottom: 7%; }
+}
+
 /* Página do produto: aparelho que gira (arrastar) */
 .giro { position: absolute; inset: 0; perspective: 1400px; touch-action: pan-y; cursor: grab; user-select: none; }
 .giro:active { cursor: grabbing; }
@@ -186,14 +192,11 @@ details[open] > summary span[aria-hidden] { transform: rotate(45deg); }
   .confianca li { flex-direction: row; justify-content: center; gap: .75rem; text-align: left; }
 }
 
-/* Botão dos cartões: contorno; ganha a cor no mouse, no toque e no teclado */
-.botao-cartao { display: flex; align-items: center; justify-content: center; gap: .4rem; width: 100%; min-height: 44px; border-radius: 999px; background: #fff; color: #0A2E5C; font-size: .875rem; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(10, 46, 92, .45); transition: background-color .18s var(--curva), box-shadow .18s var(--curva), transform .18s var(--curva); }
-.botao-cartao:active, .botao-cartao:focus-visible { background: #F7943D; box-shadow: inset 0 0 0 1px #F7943D; }
-.botao-avise, .botao-avise:active, .botao-avise:focus-visible { background: transparent; color: #334155; box-shadow: inset 0 0 0 1px #64748B; }
-@media (hover: hover) {
-  .botao-cartao:hover { background: #F7943D; box-shadow: inset 0 0 0 1px #F7943D; }
-  .botao-avise:hover { background: #fff; box-shadow: inset 0 0 0 1px #334155; }
-}
+/* Botão dos cartões: laranja da marca (dono, 29/12/2026: as cores dos botões continuam as mesmas) */
+.botao-cartao { display: flex; align-items: center; justify-content: center; gap: .4rem; width: 100%; min-height: 48px; border-radius: 999px; background: #F7943D; color: #0A2E5C; font-size: .875rem; font-weight: 800; transition: background-color .18s var(--curva), transform .18s var(--curva); }
+.botao-cartao:hover { background: #E07B22; }
+.botao-avise { background: #fff; color: #1E293B; font-weight: 700; box-shadow: inset 0 0 0 2px #64748B; }
+.botao-avise:hover { background: #f1f5f9; }
 
 /* Etiquetas da ficha e situação */
 .etiquetas { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; }

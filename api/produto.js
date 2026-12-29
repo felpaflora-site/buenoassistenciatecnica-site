@@ -42,7 +42,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/svg+xml" href="/imagens/marca/icone.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png?v=2">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png?v=2">
-  <link rel="stylesheet" href="/css/estilos.css?v=da44e355">
+  <link rel="stylesheet" href="/css/estilos.css?v=4847d843">
   <link rel="preload" href="/fontes/inter-pt.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/min/rastreamento.js?v=c00bff60" defer></script>
@@ -79,7 +79,7 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/min/catalogo.js?v=04988402"></script>
-  <script src="/js/min/cartoes.js?v=d4e8207d"></script>
+  <script src="/js/min/cartoes.js?v=7700d760"></script>
   <script src="/js/min/pagina-produto.js?v=b23e5db2"></script>
 </body>
 </html>`;
