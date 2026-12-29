@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule: { interval: "weekly" }
     open-pull-requests-limit: 3
+    # Tailwind 4 muda o jeito de compilar o CSS (não roda com "npm run css"): só atualizações da versão 3
+    ignore:
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule: { interval: "monthly" }

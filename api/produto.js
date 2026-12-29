@@ -79,7 +79,7 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/min/catalogo.js?v=04988402"></script>
-  <script src="/js/min/cartoes.js?v=3744e35c"></script>
+  <script src="/js/min/cartoes.js?v=5b15d513"></script>
   <script src="/js/min/pagina-produto.js?v=b23e5db2"></script>
 </body>
 </html>`;
@@ -278,8 +278,8 @@ module.exports = async (req, res) => {
   const versoOficial = /\/palco\/(\d+)oc?-b\.webp/.exec(p.foto_verso || "");
   const oficial = frenteOficial || versoOficial;
   const CREDITOS = {
-    Xiaomi: [1, 2, 6, 8, 12, 13, 14, 16, 17, 18, 20, 21, 25, 29, 30, 32, 33, 35, 38, 39, 40, 43, 45, 47, 96, 190, 194, 195],
-    realme: [55, 59, 61, 62, 63, 65, 66, 69, 70, 79, 81], Samsung: [90, 93, 94, 160, 162, 167, 299, 300],
+    Xiaomi: [1, 2, 3, 4, 6, 8, 12, 13, 14, 16, 17, 18, 20, 21, 25, 29, 30, 32, 33, 35, 38, 39, 40, 43, 45, 47, 96, 190, 194, 195],
+    realme: [55, 59, 61, 62, 63, 64, 65, 66, 69, 70, 76, 79, 80, 81], Samsung: [90, 93, 94, 160, 162, 167, 299, 300],
     Honor: [97, 98], Motorola: [92, 172], Apple: [270, 271, 291], "Infinix (via GSMArena e Notebookcheck)": [100, 101, 103, 104],
     "Oukitel (via GSMArena)": [199], "Tecno (via GSMArena)": [206]
   };
@@ -287,7 +287,7 @@ module.exports = async (req, res) => {
   const ladoCreditado = !frenteOficial ? "Foto do verso" : /\/palco\/\d+[mn]c?-b\.webp/.test(p.foto_verso || "") ? "Foto da frente" : "Imagens do aparelho";
   // Fotos refeitas a partir de imagem com a marca do GSMArena: a origem continua citada
   const refeitaDe = /\/palco\/(\d+)[mno]c-b\.webp/.exec(p.foto_verso || "");
-  const viaGsmarena = refeitaDe && [58, 64, 87, 161, 176, 222].includes(Number(refeitaDe[1]));
+  const viaGsmarena = refeitaDe && [58, 87, 161, 176, 222].includes(Number(refeitaDe[1]));
   const corpoFicha = `
     <div class="max-w-3xl mx-auto px-3 sm:px-4 py-6 space-y-5">
       <h1 class="titulo text-xl sm:text-3xl font-extrabold text-[#0052A5]">${esc(p.nome)}: ficha técnica e garantia</h1>
