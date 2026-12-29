@@ -44,6 +44,7 @@ function chamar(arquivo, query = {}) {
 
   r = await chamar("../api/pagina.js", { d: "tablets" });
   assert.ok(/data-dep="tablets" aria-current="page"/.test(r.corpo), "barra de categorias marca a página aberta");
+  assert.ok(r.corpo.includes('aria-label="Relógios (smartwatches)"') && r.corpo.includes('aria-label="Caixas de som"'), "nome falado contém o escrito");
   assert.ok(r.corpo.includes('role="switch" id="apenasEstoque"'), "chave Só disponíveis");
   assert.strictEqual(r.status, 200);
   assert.ok(r.corpo.includes("Xiaomi Pad 2"), "departamento vem da coluna do banco");
@@ -88,6 +89,11 @@ function chamar(arquivo, query = {}) {
   const desc = /<meta name="description" content="([^"]*)"/.exec(r.corpo)[1];
   assert.ok(desc.includes("no Pix: tela 6,7&quot;. Entrega grátis"), "descrição do Google com a característica do modelo: " + desc);
   assert.ok(!r.corpo.includes("Redmi 15C"), "página de produto não indica produto esgotado (dono, 21/12/2026)");
+
+  assert.ok(r.corpo.match(/<title>Redmi Note 17 \(256\/8\) por R\$\s1\.500 em Goiânia \| Bueno<\/title>/), "título do Google: preço sem centavos antes da cidade");
+  r = await chamar("../api/produto.js", { slug: "redmi-15c-128gb-4gb-ram-4" });
+  const descFora = /<meta name="description" content="([^"]*)"/.exec(r.corpo)[1];
+  assert.ok(descFora.endsWith("esgotado no momento. Toque em Avise-me e a gente te chama no WhatsApp quando chegar."), "esgotado não promete entrega no Google: " + descFora);
 
   // Endereço antigo redireciona (301) e a ficha técnica abre em página própria (23/12/2026)
   r = await chamar("../api/produto.js", { slug: "nome-antigo-1" });
@@ -163,7 +169,7 @@ function chamar(arquivo, query = {}) {
   // "Mais procurados" precisa de pelo menos dois modelos à venda e não repete no carrossel do departamento
   const tres = [1, 2, null].map((mv, i) => K.preparar({ id: 950 + i, tipo: "celular", categoria: "xiaomi", nome: `Redmi Y${i} 128GB`, info: "128GB", preco: 1000, mais_vendido: mv }));
   const inicial = K.secoesIniciaisHTML(tres);
-  assert.ok(inicial.indexOf('id="mais-procurados"') < inicial.indexOf('id="dep-celulares"') && inicial.split(">Redmi Y0 128GB</a>").length === 2, "mais procurado aparece uma vez");
+  assert.ok(inicial.indexOf('id="mais-procurados"') < inicial.indexOf('id="dep-celulares"') && inicial.split(">Redmi Y0 128GB</span></a>").length === 2, "mais procurado aparece uma vez");
   assert.ok(!K.secoesIniciaisHTML(tres.slice(1)).includes("mais-procurados"), "um só não vira carrossel");
 
   // Datas sem atendimento (dono, 23/12/2026): 24, 25 e 31/12 e 01/01

@@ -97,6 +97,8 @@ export function juntarFalas(falas: Fala[]): Fala[] {
 }
 
 export async function atender(e: Evento, p: Portas, l: Limites): Promise<string> {
+  // Desligado não guarda nada: nem a mensagem do cliente, nem a pausa (LGPD, dono, 29/12/2026).
+  if (!(await p.informacoes()).ligado) return 'desligado';
   const nova = await p.registrar(e.id, e.contato, e.autor, e.texto ?? '[mídia]');
   if (!nova) return 'repetida';
   if (e.autor === 'loja') { await p.pausar(e.contato, l.pausaHoras, 'a loja respondeu pelo aplicativo'); return 'loja'; }

@@ -17,6 +17,12 @@ function precoGrande(v) {
   return `<span class="tabular-nums leading-none whitespace-nowrap"><span class="text-sm font-semibold">R$</span>&nbsp;<span class="text-4xl font-extrabold leading-none">${Number(inteiro).toLocaleString("pt-BR")}</span><span class="text-sm font-semibold">,${centavos}</span></span>`;
 }
 
+// Nome curto só no título do Google: o nome completo destes notebooks passa de 60 letras (na página não muda).
+// Trocou o produto do id? Tire ou refaça a linha.
+const TITULO_CURTO = {
+  148: "ASUS Vivobook Go 15 N100 4GB", 149: "ASUS Vivobook Go 15 Celeron 8GB", 150: "ASUS Vivobook 15 8GB Linux",
+  298: "ASUS Vivobook 15 8GB Windows", 152: "ASUS Vivobook 15 16GB Windows", 153: "ASUS Vivobook S14 Ultra 7 16GB"
+};
 function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo, status, dep }) {
   const srcsetPrincipal = C.srcsetFoto(fotoLocal);
   const { topo, rodape } = partesDoSite(dep);
@@ -42,7 +48,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/svg+xml" href="/imagens/marca/icone.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png?v=2">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png?v=2">
-  <link rel="stylesheet" href="/css/estilos.css?v=85ab784d">
+  <link rel="stylesheet" href="/css/estilos.css?v=07cae07b">
   <link rel="preload" href="/fontes/inter-pt.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/min/rastreamento.js?v=c00bff60" defer></script>
@@ -79,7 +85,7 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/min/catalogo.js?v=a520a60c"></script>
-  <script src="/js/min/cartoes.js?v=bb3de344"></script>
+  <script src="/js/min/cartoes.js?v=d2b7ae55"></script>
   <script src="/js/min/pagina-produto.js?v=b23e5db2"></script>
 </body>
 </html>`;
@@ -161,13 +167,20 @@ module.exports = async (req, res) => {
   const cpo = C.ehCPO(p);
   const promocao = C.emPromocao(p);
   const precoAntes = promocao ? moeda(p.preco_anterior) : "";
-  const titulo = `${p.nome} em Goiânia${p.preco ? " por " + precoTexto : ""} | Bueno`;
+  // Preço antes da cidade e sem ",00": o Google corta perto de 60 letras
+  const titulo = `${p.preco ? `${TITULO_CURTO[p.id] || p.nome} por ${precoTexto.replace(/,00$/, "")}` : p.nome} em Goiânia | Bueno`;
   // Curta (o Google corta perto de 160 caracteres) e sem dar a entender que o cartão custa o mesmo que o Pix
   // Com preço e sem promoção: tela, bateria e câmera (o que diferencia um modelo do outro), só o que couber
   const destaques = caracteristicas.filter(t => /^(Tela|Bateria|Câmera) /.test(t)).map(t => t.charAt(0).toLowerCase() + t.slice(1));
   const comDestaques = n => `${p.nome} em Goiânia por ${precoTexto} no Pix: ${C.juntarE(destaques.slice(0, n))}. Entrega grátis em até 1 dia útil após o pagamento.`;
   const quantos = p.preco && !promocao && !cpo ? [3, 2, 1].find(n => destaques.length >= n && comDestaques(n).length <= 160) : 0;
-  const descricao = quantos ? comDestaques(quantos) : `${p.nome}${cpo ? " (CPO, recondicionado certificado)" : ""} em Goiânia${p.preco ? (promocao ? `: baixou de ${precoAntes} para ${precoTexto}` : ` por ${precoTexto}`) : esgotado ? " (esgotado no momento)" : ", consulte o valor"}. Entrega grátis em até 1 dia útil após o pagamento. Pix ou cartão em até ${C.MAX_PARCELAS}x${p.preco ? " com acréscimo" : ""}.`;
+  const nomeDesc = p.nome + (cpo ? " (recondicionado certificado)" : "");
+  const comPreco = `${nomeDesc} em Goiânia${promocao ? `: baixou de ${precoAntes} para ${precoTexto}` : ` por ${precoTexto}`} no Pix. Entrega grátis em até 1 dia útil após o pagamento.`;
+  const comCartao = `${comPreco} Cartão em até ${C.MAX_PARCELAS}x com acréscimo.`;
+  // Esgotado não promete entrega: convida para o Avise-me, como nos departamentos esgotados
+  const descricao = quantos ? comDestaques(quantos)
+    : p.preco ? (comCartao.length <= 160 ? comCartao : comPreco)
+    : `${nomeDesc} em Goiânia: ${esgotado ? "esgotado no momento. Toque em Avise-me e a gente te chama no WhatsApp quando chegar." : `consulte o valor. Entrega grátis em até 1 dia útil após o pagamento. Pix ou cartão em até ${C.MAX_PARCELAS}x.`}`;
 
   const trilha = [{ nome: "Início", url: C.SITE + "/" }, { nome: dep.nome, url: C.SITE + C.urlDepartamento(dep.id) }];
   if (dep.id === "celulares") trilha.push({ nome: nomeMarca, url: C.SITE + C.urlDepartamento(dep.id, p.marca) });

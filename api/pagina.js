@@ -14,7 +14,7 @@ function trocar(html, regex, novo) {
 }
 
 const LEGAIS = {
-  duvidas: { view: "viewDuvidas", nome: "Dúvidas frequentes", titulo: "Entrega, pagamento e garantia: dúvidas | Bueno Goiânia", descricao: "Como comprar na Bueno, em Goiânia: Pix ou cartão em até 12x, entrega grátis em até 1 dia útil após o pagamento, garantia legal de 90 dias e 7 dias para desistir." },
+  duvidas: { view: "viewDuvidas", nome: "Dúvidas frequentes", titulo: "Entrega, pagamento e garantia: dúvidas | Bueno Goiânia", descricao: "Compre na Bueno, em Goiânia: Pix ou cartão em até 12x, entrega grátis em até 1 dia útil após o pagamento, garantia legal de 90 dias e 7 dias para desistir." },
   assistencia: { view: "viewAssistencia", nome: "Assistência técnica", titulo: "Conserto de celular e notebook em Goiânia | Bueno", descricao: "Troca de tela, bateria, conector de carga, conserto de notebook e formatação em Goiânia. Mande o modelo e o problema pelo WhatsApp e peça o orçamento." },
   privacidade: { view: "viewPrivacidade", nome: "Política de Privacidade", titulo: "Política de Privacidade | Bueno Assistência Técnica", descricao: "Como a Bueno Assistência Técnica usa e protege seus dados (LGPD): o que guardamos, por quanto tempo, quem recebe, cookies e como pedir seus direitos." },
   termos: { view: "viewTermos", nome: "Termos de Uso", titulo: "Termos de Uso | Bueno Assistência Técnica", descricao: "Compra pelo WhatsApp, Pix ou cartão em até 12x, entrega grátis em até 1 dia útil, 7 dias para desistir e garantia legal de 90 dias. Termos da Bueno." }
