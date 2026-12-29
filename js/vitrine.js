@@ -133,10 +133,9 @@
     const ativos = [];
     if (estado.memoria) ativos.push({ t: (Number(estado.memoria) >= 1024 ? Number(estado.memoria) / 1024 + "TB" : estado.memoria + "GB"), k: "memoria" });
     if (estado.preco) { const f = FAIXAS.find(x => x.id === estado.preco); if (f) ativos.push({ t: f.nome, k: "preco" }); }
-    if (estado.estoque) ativos.push({ t: "Só disponíveis", k: "estoque" });
     if (estado.q) ativos.push({ t: `Busca: "${estado.q}"`, k: "q" });
     filtrosAtivos.classList.toggle("hidden", !ativos.length);
-    filtrosAtivos.innerHTML = ativos.map(a => `<button type="button" data-tirar="${a.k}" class="${CHIP} bg-[#e8f0fa] border-[#b8d0ea] text-[#0052A5]">${esc(a.t)} <span aria-hidden="true" class="text-base leading-none">×</span><span class="sr-only">(remover)</span></button>`).join("") +
+    filtrosAtivos.innerHTML = ativos.map(a => `<button type="button" data-tirar="${a.k}" class="${CHIP} bg-[#e8f0fa] border-[#b8d0ea] text-[#0052A5]">${esc(a.t)} ${K.icone("fechar")}<span class="sr-only">(remover)</span></button>`).join("") +
       (ativos.length > 1 ? `<button type="button" data-tirar="tudo" class="min-h-[44px] px-2 text-sm font-semibold text-[#0052A5] underline cursor-pointer">Limpar filtros</button>` : "");
     const n = ativos.filter(a => a.k !== "q").length;
     qtdFiltros.textContent = n; qtdFiltros.classList.toggle("hidden", !n);
@@ -187,6 +186,7 @@
     palco.classList.toggle("hidden", !naInicial);
     mosaico.classList.toggle("hidden", !naInicial);
     $("botaoVoltar").classList.toggle("hidden", naInicial);
+    if (!naInicial) K.marcarCategoria($("barraCategorias"), estado.dep);
     if (naInicial) desenharPalco();
     renderizarOfertas(naInicial);
     const gradeDoServidorValida = !!vitrineGrid.dataset.ssr && montarEndereco() === enderecoGradeServidor;
@@ -245,8 +245,17 @@
       return;
     }
     vitrineGrid.innerHTML = grupos.map((g, i) => K.cardGrupo(g, i)).join("");
+    suavizarGrade();
   }
 
+
+  // Filtrou, ordenou ou trocou de categoria: a grade nova entra em 200 ms (nada na primeira abertura nem com "menos movimento")
+  let gradeJaMudou = false;
+  function suavizarGrade() {
+    if (gradeJaMudou && vitrineGrid.animate && !reduzirMovimento.matches)
+      vitrineGrid.animate([{ opacity: .3, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    gradeJaMudou = true;
+  }
 
   // Palco e departamentos: vêm prontos do servidor; só redesenha se os produtos mudaram
   function desenharPalco() {
@@ -304,7 +313,7 @@
     const preco = o.preco ? Number(o.preco) : null;
     const item = { nome: o.titulo, info: (o.detalhes || []).join(" • "), preco };
     return `
-      <article class="snap-start shrink-0 w-44 sm:w-56 flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+      <article class="snap-start shrink-0 w-44 sm:w-56 flex flex-col cartao">
         <div class="relative w-full aspect-[4/5] bg-slate-100 overflow-hidden">
           <img src="${esc(o.foto_url)}" alt="${esc(o.titulo)}" width="400" height="500" decoding="async" ${i < 2 ? 'loading="eager"' : 'loading="lazy"'} class="absolute inset-0 w-full h-full object-cover">
           ${o.selo ? `<span class="absolute top-2 left-2 bg-red-600 text-white text-[11px] font-extrabold px-2 py-1 rounded-full shadow">${esc(o.selo)}</span>` : ""}
@@ -313,11 +322,11 @@
           <h3 class="text-sm font-bold leading-snug">${esc(o.titulo)}</h3>
           <p class="text-[11px] text-slate-500 leading-snug">${esc(item.info)}</p>
           <div class="mt-auto pt-1">
-            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span><span class="block text-xs text-slate-500">Pix ou cartão parcelado</span>` : `<span class="block text-base font-bold text-slate-500">Esgotado</span>`}
+            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span>` : `<span class="block text-base font-bold text-slate-600">Esgotado</span>`}
           </div>
           ${preco !== null
-            ? `<a href="${esc(C.linkWhatsApp(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="block pt-1"><span class="${K.BOTAO_PEDIR}">${WA_SVG}<span>Pedir</span></span></a>`
-            : `<a href="${esc(C.linkAviseMe(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="block pt-1"><span class="${K.BOTAO_AVISE}">Avise-me</span></a>`}
+            ? `<a href="${esc(C.linkWhatsApp(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="${K.BOTAO_CARTAO}">${WA_SVG} Pedir<span class="sr-only"> ${esc(o.titulo)} no WhatsApp</span></a>`
+            : `<a href="${esc(C.linkAviseMe(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="${K.BOTAO_AVISE}">${K.icone("sino")} Avise-me</a>`}
         </div>
       </article>`;
   }
@@ -334,8 +343,8 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" data-pausar="carrossel-ofertas" aria-pressed="false" aria-label="Pausar o carrossel de ofertas" class="hidden w-11 h-11 rounded-full border border-slate-300 bg-white text-base font-bold text-[#0052A5] hover:bg-slate-100 cursor-pointer"><span aria-hidden="true">${K.icone("pausa")}</span></button>
-          <button type="button" data-rolar="carrossel-ofertas" data-dir="-1" aria-label="Ofertas anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0052A5] hover:bg-slate-100 cursor-pointer">‹</button>
-          <button type="button" data-rolar="carrossel-ofertas" data-dir="1" aria-label="Mais ofertas" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0052A5] hover:bg-slate-100 cursor-pointer">›</button>
+          <button type="button" data-rolar="carrossel-ofertas" data-dir="-1" aria-label="Ofertas anteriores" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0052A5] hover:bg-slate-100 cursor-pointer">${K.icone("esquerda")}</button>
+          <button type="button" data-rolar="carrossel-ofertas" data-dir="1" aria-label="Mais ofertas" class="w-11 h-11 rounded-full border border-slate-300 bg-white text-xl font-bold text-[#0052A5] hover:bg-slate-100 cursor-pointer">${K.icone("direita")}</button>
         </div>
       </div>
       <div id="carrossel-ofertas" data-auto class="flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-smooth pb-1">
@@ -587,6 +596,7 @@
   K.iniciarFaixaAvisos();
   K.iniciarEsmaecer();
   K.iniciarVoltar();
+  K.iniciarLuzDosCartoes();
   if (paginaLegalDoEndereco()) navegarPara(paginaLegalDoEndereco(), null, false);
   else renderizarProdutos();
   iniciarBotaoFlutuante();

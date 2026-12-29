@@ -133,6 +133,7 @@ module.exports = async (req, res) => {
   html = html.replace('<div id="secoesInicio" class="space-y-10 sm:space-y-14">', '<div id="secoesInicio" class="hidden space-y-10 sm:space-y-14">');
   html = html.replace('class="hidden bt-redondo"', 'class="bt-redondo"');
   html = html.replace('<section id="secaoServicos" aria-labelledby="tituloServicos" class="', '<section id="secaoServicos" aria-labelledby="tituloServicos" class="hidden '); // serviços só na inicial
+  html = html.replace(/(<nav id="barraCategorias"[^>]*>)<\/nav>/, (_, abre) => `${abre}${K.categoriasHTML(dep.id)}</nav>`);
   // Produtos já no HTML (o Google lê a lista sem precisar rodar o JavaScript)
   if (grupos && grupos.length) {
     html = html.replace(/<div id="vitrineGrid" class="([^"]*)"><\/div>/, (_, cls) => `<div id="vitrineGrid" data-ssr="1" class="${cls}">${grupos.map((g, i) => K.cardGrupo(g, i)).join("")}</div>`);

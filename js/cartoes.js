@@ -8,21 +8,25 @@
     return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
   // Um só desenho de ícone no site: traço arredondado (mesmo estilo nas páginas, rodapé e avisos)
-  const ICONES = {"pin":"<path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"></path><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"></circle>","calendario":"<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"3\"></rect><path d=\"M8 3v4M16 3v4M3.5 10h17\"></path>","cartao":"<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"3\"></rect><path d=\"M3 10h18M7 15h4\"></path>","entrega":"<path d=\"M3 6h11v10H3zM14 10h4l3 3v3h-7z\"></path><circle cx=\"7\" cy=\"18\" r=\"1.8\"></circle><circle cx=\"17\" cy=\"18\" r=\"1.8\"></circle>","cadeado":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"3\"></rect><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"></path>","estrela":"<path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.700 1-5.8-4.3-4.1 5.9-.9z\"></path>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"></path>","voltar":"<path d=\"M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10\"></path>","escudo":"<path d=\"M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z\"></path><path d=\"M9 12l2 2 4-4\"></path>","relogio":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 7.5V12l3 2\"></path>","email":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"></rect><path d=\"M4 7.5l8 5.5 8-5.5\"></path>","ferramenta":"<path d=\"M14.5 6a4.5 4.5 0 0 0 6 6L12 20.5a2.1 2.1 0 0 1-3-3l8.5-8.5\"></path><path d=\"M14.5 6L17 3.5M9 9L4 4\"></path>","busca":"<circle cx=\"11\" cy=\"11\" r=\"6.5\"></circle><path d=\"M16 16l4.5 4.5\"></path>","pausa":"<path d=\"M9 6v12M15 6v12\"></path>","tocar":"<path d=\"M8 5.5l10 6.5-10 6.5z\"></path>","fogo":"<path d=\"M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-2.5 1.5-4 2.5-5 .5 2 1.5 2.5 2 2.5C10 8 11 5 12 3z\"></path>","esquerda":"<path d=\"M19 12H5M11 6l-6 6 6 6\"></path>","direita":"<path d=\"M5 12h14M13 6l6 6-6 6\"></path>","fechar":"<path d=\"M6 6l12 12M18 6L6 18\"></path>","caixa":"<path d=\"M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8\"></path>","celular":"<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"></rect><path d=\"M11 18.5h2\"></path>","tablet":"<rect x=\"4.5\" y=\"3\" width=\"15\" height=\"18\" rx=\"2.5\"></rect><path d=\"M11 18h2\"></path>","pulso":"<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"3.5\"></rect><path d=\"M9 6.5l.6-3.5h4.8l.6 3.5M9 17.5l.6 3.5h4.8l.6-3.5\"></path>","notebook":"<rect x=\"5\" y=\"5\" width=\"14\" height=\"10\" rx=\"1.5\"></rect><path d=\"M2.5 18.5h19\"></path>","som":"<rect x=\"5.5\" y=\"3\" width=\"13\" height=\"18\" rx=\"3\"></rect><circle cx=\"12\" cy=\"14\" r=\"3.5\"></circle><path d=\"M12 7.5h.01\"></path>","tela":"<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"></rect><path d=\"M13 3l-2 6 3 3-3 4\"></path>","bateria":"<rect x=\"3\" y=\"7\" width=\"16\" height=\"10\" rx=\"2.5\"></rect><path d=\"M21.5 10.5v3M11.5 9l-2 3h3l-2 3\"></path>","tomada":"<path d=\"M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21\"></path>","sino":"<path d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4\"></path>","girar":"<path d=\"M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4\"></path>","ficha":"<path d=\"M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7\"></path>"};
+  const ICONES = {"dolar":"<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M15 9.2c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2.1 0 3 6 1.5 6 4.4 0 1.3-1.3 2.1-3 2.1-1.5 0-2.6-.6-3.1-1.6M12 6v12\"></path>","pin":"<path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"></path><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"></circle>","calendario":"<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"3\"></rect><path d=\"M8 3v4M16 3v4M3.5 10h17\"></path>","cartao":"<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"3\"></rect><path d=\"M3 10h18M7 15h4\"></path>","entrega":"<path d=\"M3 6h11v10H3zM14 10h4l3 3v3h-7z\"></path><circle cx=\"7\" cy=\"18\" r=\"1.8\"></circle><circle cx=\"17\" cy=\"18\" r=\"1.8\"></circle>","cadeado":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"3\"></rect><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"></path>","estrela":"<path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.700 1-5.8-4.3-4.1 5.9-.9z\"></path>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"></path>","voltar":"<path d=\"M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10\"></path>","escudo":"<path d=\"M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z\"></path><path d=\"M9 12l2 2 4-4\"></path>","relogio":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 7.5V12l3 2\"></path>","email":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"></rect><path d=\"M4 7.5l8 5.5 8-5.5\"></path>","ferramenta":"<path d=\"M14.5 6a4.5 4.5 0 0 0 6 6L12 20.5a2.1 2.1 0 0 1-3-3l8.5-8.5\"></path><path d=\"M14.5 6L17 3.5M9 9L4 4\"></path>","busca":"<circle cx=\"11\" cy=\"11\" r=\"6.5\"></circle><path d=\"M16 16l4.5 4.5\"></path>","pausa":"<path d=\"M9 6v12M15 6v12\"></path>","tocar":"<path d=\"M8 5.5l10 6.5-10 6.5z\"></path>","fogo":"<path d=\"M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-2.5 1.5-4 2.5-5 .5 2 1.5 2.5 2 2.5C10 8 11 5 12 3z\"></path>","esquerda":"<path d=\"M19 12H5M11 6l-6 6 6 6\"></path>","direita":"<path d=\"M5 12h14M13 6l6 6-6 6\"></path>","fechar":"<path d=\"M6 6l12 12M18 6L6 18\"></path>","caixa":"<path d=\"M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8\"></path>","celular":"<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"></rect><path d=\"M11 18.5h2\"></path>","tablet":"<rect x=\"4.5\" y=\"3\" width=\"15\" height=\"18\" rx=\"2.5\"></rect><path d=\"M11 18h2\"></path>","pulso":"<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"3.5\"></rect><path d=\"M9 6.5l.6-3.5h4.8l.6 3.5M9 17.5l.6 3.5h4.8l.6-3.5\"></path>","notebook":"<rect x=\"5\" y=\"5\" width=\"14\" height=\"10\" rx=\"1.5\"></rect><path d=\"M2.5 18.5h19\"></path>","som":"<rect x=\"5.5\" y=\"3\" width=\"13\" height=\"18\" rx=\"3\"></rect><circle cx=\"12\" cy=\"14\" r=\"3.5\"></circle><path d=\"M12 7.5h.01\"></path>","tela":"<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"></rect><path d=\"M13 3l-2 6 3 3-3 4\"></path>","bateria":"<rect x=\"3\" y=\"7\" width=\"16\" height=\"10\" rx=\"2.5\"></rect><path d=\"M21.5 10.5v3M11.5 9l-2 3h3l-2 3\"></path>","tomada":"<path d=\"M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21\"></path>","sino":"<path d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4\"></path>","girar":"<path d=\"M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4\"></path>","ficha":"<path d=\"M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7\"></path>"};
   const icone = (nome, classe = "ic") => `<svg class="${classe}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[nome]}</svg>`;
 
   function formatarMoeda(valor) {
     return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   }
+  // Sempre "R$ 1.680,00": espaço fixo depois do R$ e algarismos da mesma largura
   function precoHTML(valor, tamanho = "text-2xl") {
     const [inteiro, centavos] = Number(valor).toFixed(2).split(".");
-    return `<span class="inline-flex items-start leading-none text-slate-800 whitespace-nowrap"><span class="text-xs font-semibold mt-1 mr-0.5">R$</span><span class="${tamanho} font-bold">${Number(inteiro).toLocaleString("pt-BR")}</span><span class="text-xs font-semibold mt-1">,${centavos}</span></span>`;
+    return `<span class="tabular-nums leading-none text-slate-800 whitespace-nowrap font-bold"><span class="text-xs font-semibold">R$</span>&nbsp;<span class="${tamanho} leading-none tracking-tight">${Number(inteiro).toLocaleString("pt-BR")}</span><span class="text-xs font-semibold">,${centavos}</span></span>`;
   }
   const WA_SVG = `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
 
   // Botão de ação principal ("Pedir"): uma cor só em todo o site — laranja da marca com texto azul-escuro (contraste 6:1)
-  const BOTAO_PEDIR = "w-full h-12 flex items-center justify-center gap-1.5 rounded-full bg-[#F7943D] hover:bg-[#E07B22] text-[#0A2E5C] text-sm font-extrabold shadow-md hover:shadow-lg hover:-translate-y-0.5 motion-reduce:transform-none transition";
-  const BOTAO_AVISE = "w-full h-12 flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-800 text-sm font-bold border-2 border-slate-500 transition";
+  const BOTAO_PEDIR = "w-full h-12 flex items-center justify-center gap-1.5 rounded-full bg-[#F7943D] hover:bg-[#E07B22] text-[#0A2E5C] text-sm font-extrabold transition";
+  // Nos cartões o botão é discreto (contorno) e só ganha a cor laranja no mouse, no toque ou no teclado:
+  // o laranja cheio fica para o WhatsApp do topo e do palco (dono, 29/12/2026)
+  const BOTAO_CARTAO = "botao-cartao";
+  const BOTAO_AVISE = "botao-cartao botao-avise";
 
   const temPreco = p => p.preco !== null && p.preco > 0;
   const esgotado = p => p.emEstoque === false;
@@ -131,50 +135,129 @@
     const carga = prioridade === "alta" ? 'loading="eager" fetchpriority="high"' : prioridade === "normal" ? 'loading="eager"' : 'loading="lazy"';
     const u = lados(item)[0];
     return `<img src="${esc(u)}"${tamanhos(u, carrossel)} alt="${esc(item.nome)}" width="400" height="400" decoding="async" ${carga} referrerpolicy="no-referrer"
-      class="${classes} object-contain transition duration-300">`;
+      class="${classes} object-contain transition">`;
   }
 
-  // Cartão enxuto (dono, 23/12/2026): foto de uma face, marca, nome, preço e botão. O resto fica na ficha do produto.
-  function cardGrupo(g, indice, primeira, nivel = "h2", carrossel = false) {
-    const p = g.principal;
-    const varias = g.variantes.length > 1;
-    const memorias = [...new Set(g.variantes.map(v => v.memoria).filter(Boolean))].sort((x, y) => x - y).map(m => m >= 1024 ? m / 1024 + "TB" : m + "GB");
-    const promo = g.variantes.find(v => v.promocao && v.preco === g.menorPreco);
+  // Ficha em etiquetas curtas (256GB, 8GB RAM, 5G, NFC): só o que está escrito na lista e vale para todas as versões do cartão
+  const gb = m => m >= 1024 ? m / 1024 + "TB" : m + "GB";
+  function faixaDe(nums, texto) {
+    if (nums.length < 2) return nums.map(texto).join("");
+    return `${texto(nums[0])} ${nums.length === 2 ? "ou" : "a"} ${texto(nums[nums.length - 1])}`;
+  }
+  function etiquetas(g) {
+    const vs = g.esgotado ? g.variantes : g.variantes.filter(estaDisponivel);
+    const fichas = vs.map(v => v.info.split("•").map(x => x.trim()).filter(Boolean));
+    const unicos = lista => [...new Set(lista)].sort((a, b) => a - b);
+    const emTodas = (teste, texto = x => x) => {
+      const achados = fichas.map(f => f.find(x => teste.test(x)));
+      return achados.every(x => x && x === achados[0]) ? texto(achados[0]) : "";
+    };
+    const rams = vs.map(v => Number((/(\d+)\s?GB(?: de)? RAM/i.exec(v.nome + " • " + v.info) || [])[1]) || 0);
+    return [
+      faixaDe(unicos(vs.map(v => v.memoria).filter(Boolean)), gb).replace(/GB (ou|a) (\d+GB)$/, " $1 $2"),
+      rams.every(Boolean) ? faixaDe(unicos(rams), n => n + "GB").replace(/GB (ou|a) (\d+GB)$/, " $1 $2") + " RAM" : "",
+      emTodas(/^[45]G$/), emTodas(/^NFC$/i), emTodas(/^\d+ ?mm$/), emTodas(/^GPS\b/, x => x.length > 14 ? "GPS" : x),
+      ["celulares", "tablets"].includes(g.dep) ? "" : emTodas(/^IP\d\d/),
+      g.dep === "notebooks" ? emTodas(/^Tela \d/, x => /^Tela [\d,]+"/.exec(x) ? /[\d,]+"/.exec(x)[0] : "") : ""
+    ].filter(Boolean).slice(0, 4);
+  }
+  const etiquetasHTML = g => {
+    const lista = etiquetas(g);
+    return lista.length ? `<ul class="etiquetas" aria-label="Ficha resumida">${lista.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  };
+  // Aviso compacto: disponível hoje e preço que acompanha o dólar (a explicação fica na barra de confiança)
+  const situacaoHTML = g => g.esgotado || g.menorPreco === null
+    ? "" // o lugar do preço já diz "Esgotado"
+    : `<p class="situacao">Disponível<span class="situacao-dolar" title="O preço acompanha o dólar">${icone("dolar")}<span class="sr-only sm:not-sr-only">Preço do dia</span></span></p>`;
+
+  function acaoHTML(g) {
+    const p = g.principal, pid = esc(p.id ?? p.nome);
+    if (g.esgotado) return `<a href="${esc(C.linkAviseMe(p))}" data-pid="${pid}" target="_blank" rel="noopener noreferrer" class="${BOTAO_AVISE}">${icone("sino")} Avise-me<span class="sr-only"> quando chegar: ${esc(g.modelo)}</span></a>`;
+    if (g.variantes.length > 1 && p.id) return `<a href="${esc(p.url)}" class="${BOTAO_CARTAO}">${g.variantes.length} versões ${icone("direita")}<span class="sr-only"> de ${esc(g.modelo)}</span></a>`;
+    return `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${pid}" target="_blank" rel="noopener noreferrer" class="${BOTAO_CARTAO}">${WA_SVG} Pedir<span class="sr-only"> ${esc(g.modelo)} no WhatsApp</span></a>`;
+  }
+  function precoGrupoHTML(g, tamanho) {
     const fora = g.esgotado || g.menorPreco === null;
-    const acimaDoPreco = fora ? "" : promo
+    const promo = g.variantes.find(v => v.promocao && v.preco === g.menorPreco);
+    const acima = fora ? "" : promo
       ? `<s>${esc(formatarMoeda(Number(promo.preco_anterior)))}</s> <span class="sr-only">(preço anterior)</span>`
       : g.variosPrecos ? "a partir de" : "";
-    const preco = fora
-      ? `<span class="block h-7 text-base font-extrabold text-slate-800 leading-7">Esgotado</span>`
-      : `<span class="flex flex-wrap items-end gap-x-1 min-h-7">${precoHTML(g.menorPreco, "text-lg min-[360px]:text-xl sm:text-2xl")}<span class="text-[11px] font-semibold text-slate-800 pb-1">${p.dep === "acessorios" ? "fixo" : "no Pix"}</span></span>`;
-    const acao = g.esgotado
-      ? `<a href="${esc(C.linkAviseMe(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_AVISE}">${icone("sino")} Avise-me</span></a>`
-      : varias && p.id
-        ? `<a href="${esc(p.url)}" class="block mt-auto pt-2"><span class="${BOTAO_PEDIR}">${g.variantes.length} versões ${icone("direita")}<span class="sr-only"> de ${esc(g.modelo)}</span></span></a>`
-        : `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${esc(p.id ?? p.nome)}" target="_blank" rel="noopener noreferrer" class="block mt-auto pt-2"><span class="${BOTAO_PEDIR}">${WA_SVG} Pedir</span></a>`;
+    return `<div><p class="h-4 text-[11px] text-slate-600 truncate tabular-nums">${acima}</p>${fora
+      ? '<span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span>'
+      : `<span class="flex flex-wrap items-baseline gap-x-1 min-h-7">${precoHTML(g.menorPreco, tamanho)}<span class="text-[11px] font-semibold text-slate-600">${g.dep === "acessorios" ? "fixo" : "no Pix"}</span></span>`}</div>`;
+  }
+  const marcaHTML = p => `<span class="block h-4 text-[11px] font-bold uppercase tracking-wide text-[#0052A5] truncate">${esc(C.nomeMarca(p.marca))}${C.ehCPO(p) ? " · Recondicionado" : ""}</span>`;
+
+  // Cartão enxuto (dono, 23 e 29/12/2026): foto de uma face, marca, nome, etiquetas, preço, situação e botão.
+  function cardGrupo(g, indice, primeira, nivel = "h2", carrossel = false) {
+    const p = g.principal;
+    const promo = g.variantes.find(v => v.promocao && v.preco === g.menorPreco);
     // O verso aparece ao passar o mouse (computador)
     const verso = lados(p)[1];
     const segunda = verso && !g.esgotado
-      ? `<img src="${esc(verso)}" alt="" width="304" height="664" loading="lazy" decoding="async" aria-hidden="true" class="vitrine-verso hidden sm:block absolute inset-0 w-full h-full p-3 object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300">`
+      ? `<img src="${esc(verso)}" alt="" width="304" height="664" loading="lazy" decoding="async" aria-hidden="true" class="vitrine-verso hidden sm:block absolute inset-0 w-full h-full p-3 object-contain opacity-0 group-hover:opacity-100 transition-opacity">`
       : "";
     return `
-      <article class="cartao group relative w-full h-full flex flex-col ${g.esgotado ? "bg-slate-200" : "bg-white"} rounded-3xl overflow-hidden text-slate-800 hover:-translate-y-1 motion-reduce:transform-none transition">
+      <article class="cartao ${g.esgotado ? "cartao-fora" : ""} group relative w-full h-full flex flex-col text-slate-800">
         <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true" class="vitrine-foto relative block w-full aspect-square shrink-0 isolate overflow-hidden">
-          ${fotoHTML(p, `absolute inset-0 w-full h-full p-3 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : "group-hover:scale-105"}`, primeira ? "alta" : indice < 2 ? "normal" : "", carrossel)}
+          ${fotoHTML(p, `absolute inset-0 w-full h-full p-3 ${g.esgotado ? "grayscale opacity-60" : segunda ? "sm:group-hover:opacity-0" : ""}`, primeira ? "alta" : indice < 2 ? "normal" : "", carrossel)}
           ${segunda}
           ${avisoIlustrativa(p)}
           ${promo && !g.esgotado ? `<span class="absolute top-0 right-0 bg-[#0052A5] text-white text-[10px] min-[360px]:text-[11px] font-extrabold px-1 min-[360px]:px-2 py-1 rounded-bl-lg">Baixou de preço</span>` : ""}
           ${g.maisVendido < 99 && !g.esgotado ? `<span class="absolute top-2 left-2 bg-[#F7943D] text-[#0A2E5C] text-sm leading-none rounded-full p-1.5" title="Mais procurado">${icone("fogo")}<span class="sr-only">Mais procurado</span></span>` : ""}
         </a>
         <div class="flex flex-col flex-grow p-3 gap-1">
-          <span class="block h-4 text-[11px] font-bold uppercase tracking-wide text-[#0052A5] truncate">${esc(C.nomeMarca(p.marca))}${C.ehCPO(p) ? " · Recondicionado" : ""}</span>
-          <${nivel} class="h-11 text-sm font-bold leading-[22px]"><a href="${esc(p.url)}" class="linha-2 h-11 hover:text-[#0052A5] hover:underline">${esc(g.modelo)}</a></${nivel}>
-          <p class="h-4 text-[11px] font-semibold text-slate-800 truncate">${esc(memorias.join(" · "))}</p>
-          <p class="h-4 text-[11px] text-slate-800 truncate">${acimaDoPreco}</p>
-          <div>${preco}</div>
-          ${acao}
+          ${marcaHTML(p)}
+          <${nivel} class="text-sm font-bold leading-[22px]"><a href="${esc(p.url)}" class="linha-2 hover:text-[#0052A5] hover:underline">${esc(g.modelo)}</a></${nivel}>
+          ${etiquetasHTML(g)}
+          <div class="mt-auto pt-1 space-y-1">
+            ${precoGrupoHTML(g, "text-lg min-[360px]:text-xl sm:text-2xl")}
+            ${situacaoHTML(g)}
+            <div class="pt-1.5">${acaoHTML(g)}</div>
+          </div>
         </div>
       </article>`;
+  }
+
+  // "Mais procurados" (página inicial): cartões deitados num carrossel que a pessoa rola; quem aparece aqui
+  // não se repete no carrossel do departamento. A ordem vem dos cliques reais de 30 dias (produtos.mais_vendido).
+  function cardDestaque(g) {
+    const p = g.principal;
+    return `
+      <article class="cartao cartao-destaque group relative w-full h-full flex text-slate-800">
+        <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true" class="vitrine-foto relative block w-[42%] shrink-0 isolate overflow-hidden">
+          ${fotoHTML(p, "absolute inset-0 w-full h-full p-3", "", true)}
+          ${avisoIlustrativa(p)}
+        </a>
+        <div class="flex flex-col flex-1 min-w-0 p-3 sm:p-4 gap-1">
+          ${marcaHTML(p)}
+          <h3 class="text-base font-bold leading-[22px]"><a href="${esc(p.url)}" class="linha-2 hover:text-[#0052A5] hover:underline">${esc(g.modelo)}</a></h3>
+          ${etiquetasHTML(g)}
+          <div class="mt-auto pt-1 space-y-1">
+            ${precoGrupoHTML(g, "text-xl sm:text-2xl")}
+            ${situacaoHTML(g)}
+            <div class="pt-1.5">${acaoHTML(g)}</div>
+          </div>
+        </div>
+      </article>`;
+  }
+  function maisProcurados(produtos) {
+    const lista = ordenar(agrupar(produtos), "destaques").filter(g => g.maisVendido < 99 && !g.esgotado).sort((a, b) => a.maisVendido - b.maisVendido).slice(0, 8);
+    return lista.length > 1 ? lista : [];
+  }
+  function maisProcuradosHTML(lista) {
+    if (!lista.length) return "";
+    const seta = (dir, nome) => `<button type="button" data-rolar="carrossel-procurados" data-dir="${dir}" aria-label="${nome}" class="bt-redondo">${icone(dir < 0 ? "esquerda" : "direita")}</button>`;
+    return `
+      <section id="mais-procurados" aria-labelledby="tit-procurados" class="scroll-mt-4 text-[#0052A5]">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <h2 id="tit-procurados" class="titulo text-lg sm:text-3xl font-extrabold">Mais procurados</h2>
+          <div class="flex items-center gap-2 shrink-0 ${lista.length <= 3 ? "lg:hidden" : ""}">${seta(-1, "Ver mais procurados anteriores")}${seta(1, "Ver outros mais procurados")}</div>
+        </div>
+        <ul id="carrossel-procurados" class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory py-1">
+          ${lista.map(g => `<li class="snap-start shrink-0 w-[88%] sm:w-[22rem] lg:w-[calc((100%-2rem)/3)] flex">${cardDestaque(g)}</li>`).join("")}
+        </ul>
+      </section>`;
   }
 
   // Contagem igual em todo o site: modelos à venda (e, à parte, os esgotados)
@@ -197,7 +280,8 @@
   function secoesIniciaisHTML(produtos) {
     const secoes = secoesIniciais(produtos);
     const vazios = secoes.filter(x => x.vazio);
-    return secoes.filter(x => !x.vazio).map((x, i) => secaoDepartamento(x.d, x.grupos, i)).join("") + (vazios.length ? `
+    const procurados = maisProcurados(produtos), jaMostrado = new Set(procurados.map(g => g.principal));
+    return maisProcuradosHTML(procurados) + secoes.filter(x => !x.vazio).map((x, i) => secaoDepartamento(x.d, x.grupos, i, jaMostrado)).join("") + (vazios.length ? `
       <section id="sem-estoque" aria-labelledby="tit-sem-estoque" class="scroll-mt-4 rounded-3xl bg-slate-300 text-slate-800 p-4 sm:p-6">
         <h2 id="tit-sem-estoque" class="titulo text-lg sm:text-2xl font-extrabold">Sem estoque no momento</h2>
         <ul class="mt-4 flex flex-wrap gap-2">${vazios.map(x => `<li><a href="${C.urlDepartamento(x.d.id)}" data-rota class="bt bg-white text-slate-800">${esc(x.d.nome)}</a></li>`).join("")}</ul>
@@ -205,10 +289,11 @@
   }
 
   // Vitrine de um departamento na página inicial (carrossel que anda sozinho devagar).
-  function secaoDepartamento(dep, grupos, posicao) {
+  function secaoDepartamento(dep, grupos, posicao, jaMostrado = new Set()) {
     const vazio = false, aVenda = grupos.filter(g => !g.esgotado).length;
     const LIMITE = 12;
-    const mostrar = grupos.slice(0, LIMITE);
+    const outros = grupos.filter(g => !jaMostrado.has(g.principal)); // os "Mais procurados" já estão logo acima
+    const mostrar = (outros.length ? outros : grupos).slice(0, LIMITE);
     const id = "carrossel-" + dep.id;
     const seta = vazio ? "w-12 h-12 rounded-full bg-white text-slate-800 text-xl font-bold hover:bg-slate-100 cursor-pointer" : "bt-redondo";
     return `
@@ -226,8 +311,8 @@
         </div>
         <div id="${id}" data-auto class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar snap-x scroll-smooth py-1">
           ${mostrar.map((g, i) => `<div class="snap-start shrink-0 w-44 sm:w-56 flex">${cardGrupo(g, posicao === 0 ? i : 99, false, "h3", true)}</div>`).join("")}
-          <a href="${C.urlDepartamento(dep.id)}" data-rota class="snap-start shrink-0 w-44 sm:w-56 min-h-[44px] flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-center font-bold ${vazio ? "border-slate-500 hover:bg-white" : "border-[#0052A5]/40 hover:bg-white"}">
-            <span class="text-3xl" aria-hidden="true">→</span><span>${grupos.length > 1 ? `Ver todos os ${grupos.length}<br>${esc(dep.promocao ? "que baixaram de preço" : dep.nome.toLowerCase())}` : "Ver página<br>completa"}</span>
+          <a href="${C.urlDepartamento(dep.id)}" data-rota class="snap-start shrink-0 w-44 sm:w-56 min-h-[44px] flex flex-col items-center justify-center gap-2 rounded-2xl border border-[#0052A5]/25 hover:border-[#0052A5]/60 hover:bg-white transition text-center font-bold">
+            <span class="text-2xl">${icone("direita")}</span><span>${grupos.length > 1 ? `Ver todos os ${grupos.length}<br>${esc(dep.promocao ? "que baixaram de preço" : dep.nome.toLowerCase())}` : "Ver página<br>completa"}</span>
           </a>
         </div>
       </section>`;
@@ -323,7 +408,7 @@
     const info = (p, i) => `<div data-info class="${i ? "hidden" : ""}">
           <p class="text-sm sm:text-base font-semibold">${esc(p.nome)}</p>
           ${p.promocao ? `<p class="text-sm text-slate-500">De <s>${esc(formatarMoeda(Number(p.preco_anterior)))}</s> por</p>` : ""}
-          <p class="titulo text-2xl sm:text-4xl font-extrabold text-[#0A2E5C]">${esc(formatarMoeda(p.preco))} <span class="text-sm font-semibold">no Pix</span></p>
+          <p class="titulo text-2xl sm:text-4xl font-extrabold tabular-nums text-[#0A2E5C]">${esc(formatarMoeda(p.preco))} <span class="text-sm font-semibold">no Pix</span></p>
           <div class="palco-botoes"><a href="${esc(C.linkWhatsApp(p))}" data-pid="${p.id}" target="_blank" rel="noopener noreferrer" class="bt bt-laranja">${WA_SVG} Pedir no WhatsApp</a><a href="${esc(p.url)}" class="bt bt-contorno">Ver aparelho</a></div>
         </div>`;
     return `<section class="palco" aria-roledescription="carrossel" aria-label="Aparelhos em destaque">
@@ -339,6 +424,22 @@
         </div>
       </div>
     </section>`;
+  }
+
+  // Contorno que acende perto do mouse nos cartões (só com mouse; um único ouvinte para a página toda)
+  function iniciarLuzDosCartoes() {
+    if (typeof window === "undefined" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let quadro = 0;
+    document.addEventListener("pointermove", e => {
+      const c = e.target.closest && e.target.closest(".cartao");
+      if (!c || quadro) return;
+      quadro = requestAnimationFrame(() => {
+        quadro = 0;
+        const r = c.getBoundingClientRect();
+        c.style.setProperty("--mx", Math.round(e.clientX - r.left) + "px");
+        c.style.setProperty("--my", Math.round(e.clientY - r.top) + "px");
+      });
+    }, { passive: true });
   }
 
   // Aviso de cookies ou alerta da loja aberto: nada se mexe atrás dele
@@ -433,15 +534,32 @@
     const deps = secoesIniciais(produtos).filter(x => !x.d.promocao);
     const vistos = new Set(deps.map(x => x.d.id));
     C.DEPARTAMENTOS.filter(d => !d.promocao && !vistos.has(d.id)).forEach(d => deps.push({ d, grupos: [], vazio: true }));
-    const icones = { celulares: "celular", tablets: "tablet", smartwatches: "pulso", notebooks: "notebook", "caixas-de-som": "som" };
     return `<nav aria-label="Ver por departamento"><ul class="grid grid-cols-5 gap-1.5 sm:gap-4">${deps.map(x => {
       const fora = x.vazio || !x.grupos.some(y => !y.esgotado);
-      const curto = x.d.id === "caixas-de-som" ? "Som" : x.d.id === "smartwatches" ? "Relógios" : x.d.nome;
+      const curto = NOME_CURTO[x.d.id] || x.d.nome;
       // Na página inicial o ícone rola até a seção do departamento; sem seção (nada na lista), vai à página do departamento
       const destino = x.grupos.length ? (fora ? "#sem-estoque" : `#dep-${x.d.id}`) : C.urlDepartamento(x.d.id);
       const rota = x.grupos.length ? "" : " data-rota";
-      return `<li><a href="${destino}"${rota} aria-label="${esc(curto + (fora ? " esgotado" : "") + (curto === x.d.nome ? "" : ` (${x.d.nome.toLowerCase()})`))}" class="depto ${fora ? "depto-fora" : ""}"><span class="depto-icone">${icone(icones[x.d.id] || "caixa")}</span><span class="depto-nome">${esc(curto)}</span>${fora ? '<span class="depto-obs">esgotado</span>' : ""}</a></li>`;
+      return `<li><a href="${destino}"${rota} aria-label="${esc(curto + (fora ? " esgotado" : "") + (curto === x.d.nome ? "" : ` (${x.d.nome.toLowerCase()})`))}" class="depto ${fora ? "depto-fora" : ""}"><span class="depto-icone">${icone(ICONE_DEP[x.d.id] || "caixa")}</span><span class="depto-nome">${esc(curto)}</span>${fora ? '<span class="depto-obs">esgotado</span>' : ""}</a></li>`;
     }).join("")}</ul></nav>`;
+  }
+
+  // Barra de categorias das páginas de departamento e da busca: o indicador desliza até a categoria aberta
+  const NOME_CURTO = { "caixas-de-som": "Som", smartwatches: "Relógios" };
+  const ICONE_DEP = { celulares: "celular", tablets: "tablet", smartwatches: "pulso", notebooks: "notebook", "caixas-de-som": "som" };
+  const depsBarra = () => C.DEPARTAMENTOS.filter(d => !d.promocao);
+  function categoriasHTML(atual) {
+    return `<ul class="categorias" style="--i:${Math.max(0, depsBarra().findIndex(d => d.id === atual))}" ${depsBarra().some(d => d.id === atual) ? "data-ativa" : ""}>${depsBarra().map(d =>
+      `<li><a href="${C.urlDepartamento(d.id)}" data-rota data-dep="${d.id}"${d.id === atual ? ' aria-current="page"' : ""} aria-label="${esc(d.nome)}">${icone(ICONE_DEP[d.id] || "caixa")}<span>${esc(NOME_CURTO[d.id] || d.nome)}</span></a></li>`).join("")}</ul>`;
+  }
+  // No navegador: muda só o que mudou, para o indicador deslizar em vez de piscar
+  function marcarCategoria(nav, atual) {
+    const lista = nav && nav.querySelector(".categorias");
+    if (!lista) { if (nav) nav.innerHTML = categoriasHTML(atual); return; }
+    const i = depsBarra().findIndex(d => d.id === atual);
+    lista.toggleAttribute("data-ativa", i >= 0);
+    if (i >= 0) lista.style.setProperty("--i", i);
+    lista.querySelectorAll("a").forEach(a => a.dataset.dep === atual ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   }
 
   // Botão "Voltar" do topo (volta à tela anterior do site; sem tela anterior, vai à página inicial) e "Fechar" da busca
@@ -467,19 +585,19 @@
 
   // Cartões cinza enquanto o banco responde (em vez de tela branca ou de produtos antigos)
   function cartaoEsqueleto() {
-    return `<div aria-hidden="true" class="w-full flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden animate-pulse">
-      <div class="w-full aspect-square bg-slate-200"></div>
-      <div class="p-3 space-y-2"><div class="h-3 w-1/3 bg-slate-200 rounded"></div><div class="h-4 w-5/6 bg-slate-200 rounded"></div>
-      <div class="h-3 w-2/3 bg-slate-200 rounded"></div><div class="h-6 w-1/2 bg-slate-200 rounded"></div><div class="h-11 w-full bg-slate-200 rounded-full"></div></div>
+    const linha = classes => `<div class="esq ${classes}"></div>`;
+    return `<div aria-hidden="true" class="cartao w-full flex flex-col">
+      <div class="esq w-full aspect-square"></div>
+      <div class="p-3 space-y-2">${linha("h-3 w-1/3 rounded")}${linha("h-4 w-5/6 rounded")}${linha("h-5 w-2/3 rounded")}${linha("h-6 w-1/2 rounded")}${linha("h-11 w-full rounded-full")}</div>
     </div>`;
   }
   function gradeEsqueleto(n = 10) {
     return Array.from({ length: n }, cartaoEsqueleto).join("");
   }
   function secoesEsqueleto() {
-    return [0, 1].map(() => `<section aria-hidden="true" class="bg-white rounded-lg shadow-sm p-4">
-      <div class="h-6 w-40 bg-slate-200 rounded mb-4 animate-pulse"></div>
-      <div class="flex gap-3 overflow-hidden">${Array.from({ length: 6 }, () => `<div class="shrink-0 w-40 sm:w-48 flex">${cartaoEsqueleto()}</div>`).join("")}</div>
+    return [0, 1].map(() => `<section aria-hidden="true">
+      <div class="esq h-7 w-40 rounded mb-4"></div>
+      <div class="flex gap-3 sm:gap-4 overflow-hidden">${Array.from({ length: 6 }, () => `<div class="shrink-0 w-44 sm:w-56 flex">${cartaoEsqueleto()}</div>`).join("")}</div>
     </section>`).join("");
   }
   function avisoFalha() {
@@ -792,7 +910,7 @@
   }
 
   const api = {
-    icone, atalhosBuscaHTML, esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_AVISE, temPreco, esgotado, estaDisponivel,
+    icone, atalhosBuscaHTML, esc, formatarMoeda, precoHTML, WA_SVG, BOTAO_PEDIR, BOTAO_CARTAO, BOTAO_AVISE, categoriasHTML, marcarCategoria, etiquetas, maisProcurados, iniciarLuzDosCartoes, temPreco, esgotado, estaDisponivel,
     alertaDoDia, avisoNatalHTML, preparar, agrupar, ordenar, buscar, sugestoesHTML, cardGrupo, secoesIniciais, secoesIniciaisHTML, gradeEsqueleto, secoesEsqueleto, avisoFalha, hojeCurto, situacaoLoja, avisoLojaHTML, avisoPrecosHTML, precoDoDiaTexto, iniciarCarrosseis, iniciarFaixaAvisos, iniciarEsmaecer,
     palcoHTML, iniciarPalco, ilustrativa, avisoIlustrativa, refeita, lados, fotosProduto, mosaicoHTML, aparelhosDoPalco, iniciarVoltar, giroDe, aparelho3D, iniciarGiro, contagemTexto
   };
