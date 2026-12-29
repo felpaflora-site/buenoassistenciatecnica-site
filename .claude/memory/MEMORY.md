@@ -21,6 +21,7 @@ Manter abaixo de 200 linhas. Regras técnicas e de preço ficam no `CLAUDE.md`; 
 - [project-cores-logo.md](project-cores-logo.md) — Logo nova, favicon e paleta 60-30-10 clara (25/12/2026)
 - [project-acabamento.md](project-acabamento.md) — Acabamento "showroom" em 10 itens (29/12/2026)
 - [project-menos-texto.md](project-menos-texto.md) — Mínimo de texto, ícones e uma face por foto (23/12/2026)
+- [project-seo.md](project-seo.md) — SEO e IAs: robots.txt, texto só da página aberta, /duvidas e dados estruturados (29/12/2026)
 
 ## Reference
 - [reference-servicos.md](reference-servicos.md) — Domínio, Vercel, Supabase, Google Ads

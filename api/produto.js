@@ -28,7 +28,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <meta name="theme-color" content="#0052A5">
   <meta name="geo.region" content="BR-GO">
   <meta name="geo.placename" content="Goiânia">
-  ${status === 404 ? '<meta name="robots" content="noindex">' : ""}
+  <meta name="robots" content="${status === 404 ? "noindex" : "max-image-preview:large"}">
   <title>${esc(titulo)}</title>
   <meta name="description" content="${esc(descricao)}">
   ${canonica ? `<link rel="canonical" href="${esc(canonica)}">` : ""}
@@ -42,7 +42,7 @@ function pagina({ titulo, descricao, canonica, imagem, fotoLocal, ldJson, corpo,
   <link rel="icon" type="image/svg+xml" href="/imagens/marca/icone.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="/imagens/marca/icone-192.png?v=2">
   <link rel="apple-touch-icon" href="/imagens/marca/icone-180.png?v=2">
-  <link rel="stylesheet" href="/css/estilos.css?v=068d4209">
+  <link rel="stylesheet" href="/css/estilos.css?v=85ab784d">
   <link rel="preload" href="/fontes/inter-pt.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/min/rastreamento.js?v=c00bff60" defer></script>
@@ -78,7 +78,7 @@ ${topo}
 ${corpo}
   </main>
 ${rodape}
-  <script src="/js/min/catalogo.js?v=04988402"></script>
+  <script src="/js/min/catalogo.js?v=a520a60c"></script>
   <script src="/js/min/cartoes.js?v=bb3de344"></script>
   <script src="/js/min/pagina-produto.js?v=b23e5db2"></script>
 </body>
@@ -163,7 +163,11 @@ module.exports = async (req, res) => {
   const precoAntes = promocao ? moeda(p.preco_anterior) : "";
   const titulo = `${p.nome} em Goiânia${p.preco ? " por " + precoTexto : ""} | Bueno`;
   // Curta (o Google corta perto de 160 caracteres) e sem dar a entender que o cartão custa o mesmo que o Pix
-  const descricao = `${p.nome}${cpo ? " (CPO, recondicionado certificado)" : ""} em Goiânia${p.preco ? (promocao ? `: baixou de ${precoAntes} para ${precoTexto}` : ` por ${precoTexto}`) : esgotado ? " (esgotado no momento)" : ", consulte o valor"}. Entrega grátis em até 1 dia útil após o pagamento. Pix ou cartão em até ${C.MAX_PARCELAS}x${p.preco ? " com acréscimo" : ""}.`;
+  // Com preço e sem promoção: tela, bateria e câmera (o que diferencia um modelo do outro), só o que couber
+  const destaques = caracteristicas.filter(t => /^(Tela|Bateria|Câmera) /.test(t)).map(t => t.charAt(0).toLowerCase() + t.slice(1));
+  const comDestaques = n => `${p.nome} em Goiânia por ${precoTexto} no Pix: ${C.juntarE(destaques.slice(0, n))}. Entrega grátis em até 1 dia útil após o pagamento.`;
+  const quantos = p.preco && !promocao && !cpo ? [3, 2, 1].find(n => destaques.length >= n && comDestaques(n).length <= 160) : 0;
+  const descricao = quantos ? comDestaques(quantos) : `${p.nome}${cpo ? " (CPO, recondicionado certificado)" : ""} em Goiânia${p.preco ? (promocao ? `: baixou de ${precoAntes} para ${precoTexto}` : ` por ${precoTexto}`) : esgotado ? " (esgotado no momento)" : ", consulte o valor"}. Entrega grátis em até 1 dia útil após o pagamento. Pix ou cartão em até ${C.MAX_PARCELAS}x${p.preco ? " com acréscimo" : ""}.`;
 
   const trilha = [{ nome: "Início", url: C.SITE + "/" }, { nome: dep.nome, url: C.SITE + C.urlDepartamento(dep.id) }];
   if (dep.id === "celulares") trilha.push({ nome: nomeMarca, url: C.SITE + C.urlDepartamento(dep.id, p.marca) });
@@ -338,10 +342,11 @@ module.exports = async (req, res) => {
       </section>
     </div>`;
   if (ficha) {
+    const fichaLD = { ...trilhaLD, itemListElement: [...trilhaLD.itemListElement, { "@type": "ListItem", position: trilha.length + 1, name: "Ficha técnica", item: url + "/ficha" }] };
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     cacheCurto(res);
-    return res.end(pagina({ titulo: `Ficha técnica: ${p.nome} | Bueno`, descricao: `Características, pagamento, entrega e garantia do ${p.nome} na Bueno Assistência Técnica, em Goiânia.`, canonica: url + "/ficha", imagem: urlAbsoluta(p.foto), ldJson: [trilhaLD], corpo: corpoFicha, dep: dep.id }));
+    return res.end(pagina({ titulo: `Ficha técnica: ${p.nome} | Bueno`, descricao: `Características, pagamento, entrega e garantia do ${p.nome} na Bueno Assistência Técnica, em Goiânia.`, canonica: url + "/ficha", imagem: urlAbsoluta(p.foto), ldJson: [fichaLD], corpo: corpoFicha, dep: dep.id }));
   }
 
   res.statusCode = 200;
