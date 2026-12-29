@@ -130,6 +130,15 @@ module.exports = async (req, res) => {
     }
   }
 
+  // "Baixou de preço" sem nenhum produto agora: leva para Celulares. É temporário (302), porque a página volta quando um preço cair.
+  // Antes dava 404 e aparecia como erro no Search Console (29/12/2026).
+  if (dep && dep.promocao && !existe) {
+    res.statusCode = 302;
+    res.setHeader("Location", "/celulares");
+    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300");
+    return res.end();
+  }
+
   if (!existe) {
     res.statusCode = 404;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
