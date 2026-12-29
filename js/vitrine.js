@@ -489,7 +489,9 @@
     e.preventDefault();
     sugestoes.classList.add("hidden");
     inputBusca.blur();
-    mudar({ q: inputBusca.value.trim(), dep: selectBuscaCategoria.value || (inputBusca.value.trim() ? "" : estado.dep), marca: "", memoria: "", preco: "" }, { novo: true, rolar: true });
+    // A busca do topo procura no site todo, também dentro de um departamento (dono, 29/12/2026)
+    const q = inputBusca.value.trim();
+    mudar({ q, dep: q ? "" : estado.dep, marca: "", memoria: "", preco: "" }, { novo: true, rolar: true });
   });
 
   // ---------- Cliques: links internos sem recarregar, filtros, WhatsApp ----------
