@@ -36,7 +36,14 @@ function chamar(arquivo, query = {}) {
   assert.ok(!r.corpo.includes("LG B220"), "celular de teclado fica fora");
   assert.match(r.cab["cache-control"], /s-maxage=300/);
 
+  // Acabamento de 29/12/2026: informação geral numa barra só, preço padronizado, chave e categorias
+  assert.strictEqual(r.corpo.split("Pix ou cartão parcelado").length, 2, "forma de pagamento aparece uma vez, na barra de confiança");
+  assert.ok(r.corpo.includes("acompanha a cotação do dólar"), "aviso do dólar na página inicial");
+  assert.ok(/R\$<\/span>&nbsp;<span[^>]*>1\.500</.test(r.corpo), "preço com espaço fixo depois do R$");
+
   r = await chamar("../api/pagina.js", { d: "tablets" });
+  assert.ok(/data-dep="tablets" aria-current="page"/.test(r.corpo), "barra de categorias marca a página aberta");
+  assert.ok(r.corpo.includes('role="switch" id="apenasEstoque"'), "chave Só disponíveis");
   assert.strictEqual(r.status, 200);
   assert.ok(r.corpo.includes("Xiaomi Pad 2"), "departamento vem da coluna do banco");
   assert.ok(r.corpo.includes("No momento os tablets estão esgotados"), "departamento todo esgotado avisa na abertura");
@@ -120,6 +127,16 @@ function chamar(arquivo, query = {}) {
   assert.ok(loja("2026-12-21T10:30:00Z").semAtualizacao, "segunda antes das 08h ainda com preços de sábado");
   assert.ok(!loja("2026-12-21T11:00:00Z").semAtualizacao, "segunda 08h volta a 'Preços de hoje'");
   assert.strictEqual(K.avisoLojaHTML(loja("2026-12-21T11:00:00Z")), "", "aberta: sem aviso de fechada");
+
+  // Etiquetas do cartão: só o que vale para todas as versões; versão esgotada não conta
+  const grupo = lista => K.agrupar(lista.map((x, i) => K.preparar({ id: 900 + i, tipo: "celular", categoria: "xiaomi", preco: 1000 + i, ...x })))[0];
+  assert.deepStrictEqual(K.etiquetas(grupo([{ nome: "Redmi X 128GB + 6GB RAM", info: "128GB • 6GB RAM • NFC • 5G" }, { nome: "Redmi X 256GB + 8GB RAM", info: "256GB • 8GB RAM • 5G" }])), ["128 ou 256GB", "6 ou 8GB RAM", "5G"]);
+  assert.deepStrictEqual(K.etiquetas(grupo([{ nome: "Redmi X 256GB", info: "256GB • 5G" }, { nome: "Redmi X 1TB", info: "1TB • 5G" }, { nome: "Redmi X 64GB", info: "64GB • 5G", preco: null }])), ["256GB ou 1TB", "5G"]);
+  // "Mais procurados" precisa de pelo menos dois modelos à venda e não repete no carrossel do departamento
+  const tres = [1, 2, null].map((mv, i) => K.preparar({ id: 950 + i, tipo: "celular", categoria: "xiaomi", nome: `Redmi Y${i} 128GB`, info: "128GB", preco: 1000, mais_vendido: mv }));
+  const inicial = K.secoesIniciaisHTML(tres);
+  assert.ok(inicial.indexOf('id="mais-procurados"') < inicial.indexOf('id="dep-celulares"') && inicial.split(">Redmi Y0 128GB</a>").length === 2, "mais procurado aparece uma vez");
+  assert.ok(!K.secoesIniciaisHTML(tres.slice(1)).includes("mais-procurados"), "um só não vira carrossel");
 
   // Datas sem atendimento (dono, 23/12/2026): 24, 25 e 31/12 e 01/01
   const vespera = loja("2026-12-23T15:00:00Z");
