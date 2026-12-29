@@ -55,6 +55,13 @@ function chamar(arquivo, query = {}) {
 
   assert.ok(r.corpo.includes('content="noindex"') && !r.corpo.includes('rel="canonical"'), "404 não aponta para a inicial");
 
+  r = await chamar("../api/pagina.js", { d: "promocao-do-dia" });
+  assert.ok(r.status === 302 && r.cab.location === "/celulares", "sem promoção, Baixou de preço leva para Celulares");
+  PRODUTOS[0].preco_anterior = 1700; PRODUTOS[0].promocao_ate = new Date(Date.now() + 864e5).toISOString();
+  r = await chamar("../api/pagina.js", { d: "promocao-do-dia" });
+  assert.ok(r.status === 200 && r.corpo.includes("Redmi Note 17"), "com promoção, a página abre");
+  PRODUTOS[0].preco_anterior = null; PRODUTOS[0].promocao_ate = null;
+
   // SEO (29/12/2026): cada página leva só o próprio texto, um H1 e dados estruturados válidos
   const texto = { assistencia: "Como peço um orçamento?", duvidas: "Posso retirar o aparelho comprado na loja?", privacidade: "Quem cuida dos seus dados", termos: "Direito de arrependimento (7 dias)" };
   for (const d of ["", "tablets", ...Object.keys(texto)]) {
