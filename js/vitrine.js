@@ -57,7 +57,7 @@
     estado.preco = q.get("preco") || "";
     estado.estoque = q.get("estoque") === "1";
     estado.ordem = ["menor", "maior", "novidades"].includes(q.get("ordem")) ? q.get("ordem") : "destaques";
-    estado.cat = C.DEPARTAMENTOS.some(d => d.id === q.get("categoria") && !d.promocao) ? q.get("categoria") : "";
+    estado.cat = (C.DEPARTAMENTOS.find(d => d.id === q.get("categoria") && !d.promocao) || { id: "" }).id; // usa o id da lista, nunca o texto do endereço
     if (!estado.marca && q.get("marca")) estado.marca = q.get("marca");
   }
 
