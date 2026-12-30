@@ -85,7 +85,7 @@ ${corpo}
   </main>
 ${rodape}
   <script src="/js/min/catalogo.js?v=a520a60c"></script>
-  <script src="/js/min/cartoes.js?v=d2b7ae55"></script>
+  <script src="/js/min/cartoes.js?v=2f3a7311"></script>
   <script src="/js/min/pagina-produto.js?v=b23e5db2"></script>
 </body>
 </html>`;
@@ -297,7 +297,7 @@ module.exports = async (req, res) => {
   const CREDITOS = {
     Xiaomi: [1, 2, 3, 4, 6, 8, 12, 13, 14, 16, 17, 18, 20, 21, 25, 29, 30, 32, 33, 35, 38, 39, 40, 43, 45, 47, 96, 190, 194, 195],
     realme: [55, 59, 61, 62, 63, 64, 65, 66, 69, 70, 76, 79, 80, 81], Samsung: [90, 93, 94, 160, 162, 167, 299, 300],
-    Honor: [97, 98], Motorola: [92, 172], Apple: [270, 271, 291], "Infinix (via GSMArena e Notebookcheck)": [100, 101, 103, 104],
+    Honor: [97, 98], Motorola: [92, 172], Apple: [270, 271, 291, 302], "Infinix (via GSMArena e Notebookcheck)": [100, 101, 103, 104],
     "Oukitel (via GSMArena)": [199], "Tecno (via GSMArena)": [206]
   };
   const creditoFoto = oficial ? Object.keys(CREDITOS).find(m => CREDITOS[m].includes(Number(oficial[1]))) || "" : "";
