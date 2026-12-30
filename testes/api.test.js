@@ -48,7 +48,7 @@ function chamar(arquivo, query = {}) {
   assert.ok(r.corpo.includes('role="switch" id="apenasEstoque"'), "chave Só disponíveis");
   assert.strictEqual(r.status, 200);
   assert.ok(r.corpo.includes("Xiaomi Pad 2"), "departamento vem da coluna do banco");
-  assert.ok(r.corpo.includes("No momento os tablets estão esgotados"), "departamento todo esgotado avisa na abertura");
+  assert.ok(r.corpo.includes("Tablets: consulte a disponibilidade no WhatsApp") && !/esgotad|avise-me/i.test(r.corpo), "departamento sem valor manda consultar");
   assert.ok(!/lacrad/i.test(r.corpo), "nenhuma página promete produto lacrado");
 
   r = await chamar("../api/pagina.js", { d: "nao-existe" });
@@ -93,7 +93,7 @@ function chamar(arquivo, query = {}) {
   assert.ok(r.corpo.match(/<title>Redmi Note 17 \(256\/8\) por R\$\s1\.500 em Goiânia \| Bueno<\/title>/), "título do Google: preço sem centavos antes da cidade");
   r = await chamar("../api/produto.js", { slug: "redmi-15c-128gb-4gb-ram-4" });
   const descFora = /<meta name="description" content="([^"]*)"/.exec(r.corpo)[1];
-  assert.ok(descFora.endsWith("esgotado no momento. Toque em Avise-me e a gente te chama no WhatsApp quando chegar."), "esgotado não promete entrega no Google: " + descFora);
+  assert.ok(/esgotad|avise-me|entrega/i.test(descFora) === false && descFora.endsWith("consulte a disponibilidade e o valor do dia no WhatsApp da Bueno.") && r.corpo.includes("Consultar disponibilidade no WhatsApp"), "sem valor não promete entrega no Google: " + descFora);
 
   // Endereço antigo redireciona (301) e a ficha técnica abre em página própria (23/12/2026)
   r = await chamar("../api/produto.js", { slug: "nome-antigo-1" });
@@ -165,7 +165,7 @@ function chamar(arquivo, query = {}) {
   // Etiquetas do cartão: só o que vale para todas as versões; versão esgotada não conta
   const grupo = lista => K.agrupar(lista.map((x, i) => K.preparar({ id: 900 + i, tipo: "celular", categoria: "xiaomi", preco: 1000 + i, ...x })))[0];
   assert.deepStrictEqual(K.etiquetas(grupo([{ nome: "Redmi X 128GB + 6GB RAM", info: "128GB • 6GB RAM • NFC • 5G" }, { nome: "Redmi X 256GB + 8GB RAM", info: "256GB • 8GB RAM • 5G" }])), ["128 ou 256GB", "6 ou 8GB RAM", "5G"]);
-  assert.deepStrictEqual(K.etiquetas(grupo([{ nome: "Redmi X 256GB", info: "256GB • 5G" }, { nome: "Redmi X 1TB", info: "1TB • 5G" }, { nome: "Redmi X 64GB", info: "64GB • 5G", preco: null }])), ["256GB ou 1TB", "5G"]);
+  assert.deepStrictEqual(K.etiquetas(grupo([{ nome: "Redmi X 256GB", info: "256GB • 5G" }, { nome: "Redmi X 1TB", info: "1TB • 5G" }, { nome: "Redmi X 64GB", info: "64GB • 5G", preco: null }])), ["256GB ou 1TB", "RAM: consultar", "5G"]);
   // "Mais procurados" precisa de pelo menos dois modelos à venda e não repete no carrossel do departamento
   const tres = [1, 2, null].map((mv, i) => K.preparar({ id: 950 + i, tipo: "celular", categoria: "xiaomi", nome: `Redmi Y${i} 128GB`, info: "128GB", preco: 1000, mais_vendido: mv }));
   const inicial = K.secoesIniciaisHTML(tres);
@@ -264,13 +264,13 @@ function chamar(arquivo, query = {}) {
   assert.ok(/<img src="\/f\.webp"/.test(K.aparelho3D(g3, "x", "", "", [false, true])) && /data-src="\/v\.webp"/.test(K.aparelho3D(g3, "x", "", "", [false, true])));
   assert.ok(!/data-src/.test(K.aparelho3D(g3, "x", "")), "página do produto: as duas fotos baixam direto");
 
-  // Cor, GB ou RAM que a lista não informa: o site manda consultar no WhatsApp (dono, 28/12/2026)
+  // Armazenamento ou RAM que a lista não informa: "consultar" (dono, 30/12/2026)
   const falta = (nome, info, departamento = "celulares") => Cat.faltaInformar({ nome, info, departamento });
-  assert.deepStrictEqual(falta("Motorola Moto G06 256GB", "256GB • 4G"), ["cor", "RAM"]);
-  assert.deepStrictEqual(falta("Realme C75x", "4G"), ["cor", "GB", "RAM"]);
+  assert.deepStrictEqual(falta("Motorola Moto G06 256GB", "256GB • 4G"), ["RAM"]);
+  assert.deepStrictEqual(falta("Realme C75x", "4G"), ["armazenamento", "RAM"]);
   assert.deepStrictEqual(falta("Redmi 15C (128/4)", "Preto"), []);
   assert.deepStrictEqual(falta("Apple iPhone 16 256GB", "256GB • Preto"), []);
-  assert.deepStrictEqual(falta("ASUS Vivobook 15", "8GB RAM • SSD 512GB", "notebooks"), ["cor"]);
+  assert.deepStrictEqual(falta("ASUS Vivobook 15", "8GB RAM • SSD 512GB", "notebooks"), []);
 
   console.log("api: todos os testes passaram");
 })().catch(e => { console.error(e); process.exit(1); });

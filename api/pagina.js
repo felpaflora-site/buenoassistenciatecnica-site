@@ -160,14 +160,13 @@ module.exports = async (req, res) => {
   // Smartwatches (dono, 22/12/2026): sem "barato"; o texto cita só as marcas que têm produto com preço
   const marcasVenda = dep.marcasComPreco && !marca && grupos ? C.marcasAVenda(lista.map(K.preparar)) : [];
   const assunto = marcasVenda.length ? C.juntarE(marcasVenda) : termo && !marca ? termo : nomeCurto;
-  const esgotadoTexto = /^as /.test(dep.esgotados || "") ? "esgotadas" : "esgotados";
   const descricao = dep.promocao
     ? `Baixou de preço na Bueno: ${qtd === 1 ? "1 produto que baixou" : qtd ? `${qtd} produtos que baixaram` : "produtos que baixaram"} de preço, com o valor antigo riscado. Pix ou cartão em até 12x e entrega grátis em Goiânia e região.`
     : !disponiveis && qtd
-      // Tudo esgotado: não promete preço nem valores (Google corta perto de 160 caracteres)
-      ? `${h1}: no momento estão ${esgotadoTexto}. Toque em Avise-me e a gente te chama no WhatsApp quando chegar.`
+      // Tudo sem valor: não promete preço nem valores (Google corta perto de 160 caracteres)
+      ? `${h1}: consulte a disponibilidade e o valor do dia no WhatsApp da Bueno. Atendimento em Goiânia e região.`
       : `${assunto} em Goiânia${disponiveis ? `: ${disponiveis} ${disponiveis === 1 ? "opção" : "opções"} com fotos e preço` : ""}. Entrega grátis em até 1 dia útil após o pagamento e Pix ou cartão em até 12x.`;
-  // Abertura conforme os produtos de agora: departamento todo esgotado ou, nos smartwatches, só as marcas com preço
+  // Abertura conforme os produtos de agora: departamento todo sem valor ou, nos smartwatches, só as marcas com preço
   const intro = C.introDepartamento(dep, lista ? lista.map(K.preparar) : null, marca);
   const url = C.SITE + C.urlDepartamento(dep.id, marca);
 

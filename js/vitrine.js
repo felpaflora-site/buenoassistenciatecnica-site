@@ -153,7 +153,7 @@
     else if (dep) titulo = C.tituloDepartamento(dep, marca);
     else if (marca) titulo = `Produtos ${marca}`;
     tituloResultados.textContent = titulo;
-    // Abertura conforme os produtos de agora (departamento todo esgotado, marcas com preço); enquanto carrega, vale a do servidor
+    // Abertura conforme os produtos de agora (departamento todo sem valor, marcas com preço); enquanto carrega, vale a do servidor
     if (dep && !estado.q) {
       if (situacao === "pronto") introDepartamento.textContent = C.introDepartamento(dep, produtos.filter(p => C.noDepartamento(p, dep.id) && (!estado.marca || p.marca === estado.marca)), estado.marca);
       else if (!introDepartamento.textContent) introDepartamento.textContent = C.introDepartamento(dep, null, estado.marca);
@@ -330,11 +330,11 @@
           <h3 class="text-sm font-bold leading-snug">${esc(o.titulo)}</h3>
           <p class="text-[11px] text-slate-500 leading-snug">${esc(item.info)}</p>
           <div class="mt-auto pt-1">
-            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span>` : `<span class="block text-base font-bold text-slate-600">Esgotado</span>`}
+            ${preco !== null ? `<span class="block h-7">${precoHTML(preco)}</span>` : `<span class="block text-base font-bold text-slate-600">Consultar disponibilidade</span>`}
           </div>
           ${preco !== null
             ? `<a href="${esc(C.linkWhatsApp(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="${K.BOTAO_CARTAO}">${WA_SVG} Pedir<span class="sr-only"> ${esc(o.titulo)} no WhatsApp</span></a>`
-            : `<a href="${esc(C.linkAviseMe(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="${K.BOTAO_AVISE}">${K.icone("sino")} Avise-me</a>`}
+            : `<a href="${esc(C.linkWhatsApp(item))}" data-oferta="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="${K.BOTAO_AVISE}">${WA_SVG} Consultar</a>`}
         </div>
       </article>`;
   }

@@ -42,7 +42,7 @@
       ordem: p.ordem ?? 0, preco_anterior: p.preco_anterior ?? null, promocao_ate: p.promocao_ate ?? null
     };
     if (item.emEstoque === false) item.preco = null; // esgotado: o preço antigo não vale mais
-    if (item.preco === null) item.emEstoque = false; // sem preço = "Esgotado" até chegar a lista nova (dono, 19/12/2026)
+    if (item.preco === null) item.emEstoque = false; // sem preço = "Consultar disponibilidade" (dono, 30/12/2026)
     item.dep = C.departamentoDe(item);
     item.marca = C.marcaDe(item);
     item.modelo = C.modeloBase(item.nome);
@@ -151,9 +151,10 @@
       return achados.every(x => x && x === achados[0]) ? texto(achados[0]) : "";
     };
     const rams = vs.map(v => Number((/(\d+)\s?GB(?: de)? RAM/i.exec(v.nome + " • " + v.info) || [])[1]) || 0);
+    const falta = x => vs.some(v => C.faltaInformar(v).includes(x));
     return [
-      faixaDe(unicos(vs.map(v => v.memoria).filter(Boolean)), gb).replace(/GB (ou|a) (\d+GB)$/, " $1 $2"),
-      rams.every(Boolean) ? faixaDe(unicos(rams), n => n + "GB").replace(/GB (ou|a) (\d+GB)$/, " $1 $2") + " RAM" : "",
+      falta("armazenamento") ? "GB: consultar" : faixaDe(unicos(vs.map(v => v.memoria).filter(Boolean)), gb).replace(/GB (ou|a) (\d+GB)$/, " $1 $2"),
+      rams.every(Boolean) ? faixaDe(unicos(rams), n => n + "GB").replace(/GB (ou|a) (\d+GB)$/, " $1 $2") + " RAM" : falta("RAM") ? "RAM: consultar" : "",
       emTodas(/^[45]G$/), emTodas(/^NFC$/i), emTodas(/^\d+ ?mm$/), emTodas(/^GPS\b/, x => x.length > 14 ? "GPS" : x),
       ["celulares", "tablets"].includes(g.dep) ? "" : emTodas(/^IP\d\d/),
       g.dep === "notebooks" ? emTodas(/^Tela \d/, x => /^Tela [\d,]+"/.exec(x) ? /[\d,]+"/.exec(x)[0] : "") : ""
@@ -165,12 +166,12 @@
   };
   // Aviso compacto: disponível hoje e preço que acompanha o dólar (a explicação fica na barra de confiança)
   const situacaoHTML = g => g.esgotado || g.menorPreco === null
-    ? "" // o lugar do preço já diz "Esgotado"
+    ? "" // o lugar do preço já diz "Consultar disponibilidade"
     : `<p class="situacao">Disponível<span class="situacao-dolar" title="O preço acompanha o dólar">${icone("dolar")}<span class="sr-only sm:not-sr-only">Preço do dia</span></span></p>`;
 
   function acaoHTML(g) {
     const p = g.principal, pid = esc(p.id ?? p.nome);
-    if (g.esgotado) return `<a href="${esc(C.linkAviseMe(p))}" data-pid="${pid}" target="_blank" rel="noopener noreferrer" class="${BOTAO_AVISE}">${icone("sino")} Avise-me<span class="sr-only"> quando chegar: ${esc(g.modelo)}</span></a>`;
+    if (g.esgotado) return `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${pid}" target="_blank" rel="noopener noreferrer" class="${BOTAO_AVISE}">${WA_SVG} Consultar<span class="sr-only"> no WhatsApp a disponibilidade: ${esc(g.modelo)}</span></a>`;
     if (g.variantes.length > 1 && p.id) return `<a href="${esc(p.url)}" class="${BOTAO_CARTAO}">${g.variantes.length} versões ${icone("direita")}<span class="sr-only"> de ${esc(g.modelo)}</span></a>`;
     return `<a href="${esc(C.linkWhatsApp(p))}" data-pid="${pid}" target="_blank" rel="noopener noreferrer" class="${BOTAO_CARTAO}">${WA_SVG} Pedir<span class="sr-only"> ${esc(g.modelo)} no WhatsApp</span></a>`;
   }
@@ -181,7 +182,7 @@
       ? `<s>${esc(formatarMoeda(Number(promo.preco_anterior)))}</s> <span class="sr-only">(preço anterior)</span>`
       : g.variosPrecos ? "a partir de" : "";
     return `<div><p class="h-4 text-[11px] text-slate-600 truncate tabular-nums">${acima}</p>${fora
-      ? '<span class="block h-7 text-base font-bold text-slate-600 leading-7">Esgotado</span>'
+      ? '<span class="flex items-center h-7 text-xs font-bold text-slate-600 leading-[14px]">Consultar disponibilidade</span>'
       : `<span class="flex flex-wrap items-baseline gap-x-1 min-h-7">${precoHTML(g.menorPreco, tamanho)}<span class="text-[11px] font-semibold text-slate-600">${g.dep === "acessorios" ? "fixo" : "no Pix"}</span></span>`}</div>`;
   }
   const marcaHTML = p => `<span class="block h-4 text-[11px] font-bold uppercase tracking-wide text-[#0052A5] truncate">${esc(C.nomeMarca(p.marca))}${C.ehCPO(p) ? " · Recondicionado" : ""}</span>`;
@@ -258,10 +259,10 @@
       </section>`;
   }
 
-  // Contagem igual em todo o site: modelos à venda (e, à parte, os esgotados)
+  // Contagem igual em todo o site: modelos à venda (e, à parte, os que estão sem valor)
   function contagemTexto(grupos) {
     const v = grupos.filter(g => !g.esgotado).length, e = grupos.length - v;
-    return [v ? `${v} ${v === 1 ? "modelo" : "modelos"} à venda` : "", e ? `${e} ${e === 1 ? "esgotado" : "esgotados"}` : ""].filter(Boolean).join(" • ");
+    return [v ? `${v} ${v === 1 ? "modelo" : "modelos"} à venda` : "", e ? `${e} a consultar` : ""].filter(Boolean).join(" • ");
   }
 
   // Vitrines da página inicial na ordem do dono (23/12/2026); departamento sem nada à venda vai para o fim.
@@ -281,7 +282,7 @@
     const procurados = maisProcurados(produtos), jaMostrado = new Set(procurados.map(g => g.principal));
     return maisProcuradosHTML(procurados) + secoes.filter(x => !x.vazio).map((x, i) => secaoDepartamento(x.d, x.grupos, i, jaMostrado)).join("") + (vazios.length ? `
       <section id="sem-estoque" aria-labelledby="tit-sem-estoque" class="scroll-mt-4 rounded-3xl bg-slate-300 text-slate-800 p-4 sm:p-6">
-        <h2 id="tit-sem-estoque" class="titulo text-lg sm:text-2xl font-extrabold">Sem estoque no momento</h2>
+        <h2 id="tit-sem-estoque" class="titulo text-lg sm:text-2xl font-extrabold">Consulte a disponibilidade no WhatsApp</h2>
         <ul class="mt-4 flex flex-wrap gap-2">${vazios.map(x => `<li><a href="${C.urlDepartamento(x.d.id)}" data-rota class="bt bg-white text-slate-800">${esc(x.d.nome)}</a></li>`).join("")}</ul>
       </section>` : "");
   }
@@ -665,7 +666,7 @@
       deps.map(d => `<a href="${C.urlDepartamento(d.id)}" data-rota class="flex items-center min-h-[44px] px-3 text-sm font-semibold text-[#0052A5] hover:bg-slate-100 border-b border-slate-100">Ver ${esc(d.nome)}</a>`).join("") +
       grupos.map(g => `<a href="${esc(g.principal.url)}" class="flex items-center gap-3 min-h-[52px] px-3 py-1.5 text-sm hover:bg-slate-100 border-b border-slate-100">
         <img src="${esc(C.foto400(lados(g.principal)[0]))}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" class="w-10 h-10 object-contain shrink-0">
-        <span class="min-w-0 flex-1"><span class="block truncate font-semibold">${esc(g.modelo)}</span><span class="block text-xs text-slate-500">${g.esgotado ? "Esgotado" : g.menorPreco !== null ? (g.variosPrecos ? "a partir de " : "") + formatarMoeda(g.menorPreco) : "Esgotado"}</span></span></a>`).join("") +
+        <span class="min-w-0 flex-1"><span class="block truncate font-semibold">${esc(g.modelo)}</span><span class="block text-xs text-slate-500">${g.esgotado ? "Consultar disponibilidade" : g.menorPreco !== null ? (g.variosPrecos ? "a partir de " : "") + formatarMoeda(g.menorPreco) : "Consultar disponibilidade"}</span></span></a>`).join("") +
       `<button type="submit" class="w-full text-left min-h-[44px] px-3 text-sm font-semibold text-[#0052A5] hover:bg-slate-100 cursor-pointer">Ver todos os resultados para "${esc(termo)}"</button>`);
   }
 

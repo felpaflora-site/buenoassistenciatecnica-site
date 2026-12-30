@@ -12,7 +12,6 @@
   // "Baixou de preço" é um departamento especial: mostra os produtos cujo preço baixou na última lista (preco_anterior).
   // O endereço continua /promocao-do-dia (links antigos e Google).
   // termo = como as pessoas procuram esse tipo de produto pensando em preço (usado em textos de SEO, sem exagero)
-  // esgotados = abertura quando o departamento inteiro está esgotado
   // Regra do dono (19/12/2026): nenhum texto promete produto "novo" ou "lacrado"; a condição é confirmada no WhatsApp.
   const BENEFICIO = "Pix ou cartão em até 12x e entrega grátis em Goiânia e região em até 1 dia útil após o pagamento";
   const DEPARTAMENTOS = [
@@ -21,26 +20,26 @@
       termo: "produto que baixou de preço",
       intro: `Produtos que baixaram de preço na última atualização da nossa tabela. O valor antigo aparece riscado ao lado do novo. ${BENEFICIO}.` },
     { id: "celulares", nome: "Celulares", titulo: "Celular bom e barato em Goiânia", busca: "celular celulares smartphone telefone barato custo beneficio preco",
-      termo: "celular bom e barato", esgotados: "os celulares estão esgotados",
+      termo: "celular bom e barato",
       introMarcas: marcas => `Celular bom e barato, com custo-benefício de verdade: ${marcas}. ${BENEFICIO}.`,
       intro: `Celular bom e barato, com custo-benefício de verdade. ${BENEFICIO}.` },
     { id: "tablets", nome: "Tablets", titulo: "Tablet bom e barato em Goiânia", busca: "tablet tablets pad barato custo beneficio preco",
-      termo: "tablet bom e barato", esgotados: "os tablets estão esgotados",
+      termo: "tablet bom e barato",
       introMarcas: marcas => `Tablets ${marcas} com bom custo-benefício para estudo, trabalho e lazer. ${BENEFICIO}.`,
       intro: `Tablets com bom custo-benefício para estudo, trabalho e lazer. ${BENEFICIO}.` },
     { id: "notebooks", nome: "Notebooks", titulo: "Notebook ASUS em Goiânia", busca: "notebook notebooks laptop computador pc barato custo beneficio preco",
-      termo: "notebook com bom custo-benefício", esgotados: "os notebooks estão esgotados",
+      termo: "notebook com bom custo-benefício",
       intro: `Notebooks ASUS com bom custo-benefício para estudo, trabalho e jogos, com atendimento de quem faz assistência técnica. ${BENEFICIO}.` },
     { id: "caixas-de-som", nome: "Caixas de som", titulo: "Caixa de som JBL em Goiânia", busca: "caixa caixas som boombox bombox partybox jbl audio barata preco",
-      termo: "caixa de som JBL com bom preço", esgotados: "as caixas de som estão esgotadas",
+      termo: "caixa de som JBL com bom preço",
       intro: `Caixas de som JBL Boombox e PartyBox com bom preço. ${BENEFICIO}.` },
     { id: "smartwatches", nome: "Smartwatches", titulo: "Apple Watch e smartwatches em Goiânia", busca: "smartwatch smartwatches relogio relogios watch pulseira band barato preco",
-      termo: "smartwatch", esgotados: "os smartwatches estão esgotados", marcasComPreco: true,
+      termo: "smartwatch", marcasComPreco: true,
       intro: `Apple Watch, Amazfit, Garmin, Huawei e Xiaomi, com ${BENEFICIO}.` }
   ];
 
   // Abertura do departamento conforme os produtos de agora (itens = produtos do departamento, já filtrados pela marca):
-  // - tudo esgotado: diz isso e sugere o Avise-me;
+  // - tudo sem valor: manda consultar a disponibilidade no WhatsApp (dono, 30/12/2026);
   // - celulares, tablets (dono, 23/12/2026) e smartwatches: cita só as marcas que têm produto com preço.
   function semPrecoOuEsgotado(p) {
     return p.emEstoque === false || p.em_estoque === false || precoVenda(p) === null;
@@ -64,9 +63,8 @@
     if (!dep) return "";
     const lista = Array.isArray(itens) ? itens : null;
     const nomeM = marca ? nomeMarca(marca) : "";
-    if (lista && lista.length && dep.esgotados && lista.every(semPrecoOuEsgotado)) {
-      const quem = marca ? dep.esgotados.replace(/^(os|as) (\S+(?: de som)?)/, `$1 $2 ${nomeM}`) : dep.esgotados;
-      return `No momento ${quem}. Toque em Avise-me no modelo que você quer e a gente te chama quando chegar.`;
+    if (lista && lista.length && lista.every(semPrecoOuEsgotado)) {
+      return `${dep.nome}${nomeM ? " " + nomeM : ""}: consulte a disponibilidade no WhatsApp. Toque em Consultar no modelo que você quer.`;
     }
     if (marca) return `${dep.nome} ${nomeM} com ${BENEFICIO}.`;
     if ((dep.marcasComPreco || dep.introMarcas) && lista) {
@@ -200,17 +198,15 @@
     return /\bCPO\b/i.test(`${p.nome} ${p.info || ""}`);
   }
 
-  // Regra do dono (28/12/2026): cor, GB ou RAM que a lista do fornecedor não informa ficam de fora do nome e da ficha,
-  // e o site manda consultar no WhatsApp. Devolve o que falta, ex.: ["cor", "RAM"].
-  const CORES = /\b(pret[oa]|branc[oa]|azul|verde|violeta|lilas|roxo|rosa|vermelh[oa]|amarel[oa]|laranja|cinza|grafite|prata|pratead[oa]|dourad[oa]|ouro|bronze|bordo|glacial|ultramarino|estelar|meia-noite|ceu noturno|jetblack|black|titanio preto)\b/;
+  // Regra do dono (30/12/2026): armazenamento ou RAM que a lista do fornecedor não informa aparece como "consultar".
+  // A cor nunca aparece no site. Devolve o que falta, ex.: ["RAM"].
   function faltaInformar(p) {
     const dep = departamentoDe(p);
     if (!dep) return [];
     const texto = `${p.nome} ${p.info || ""}`;
     const falta = [];
-    if (!CORES.test(semAcento(texto))) falta.push("cor");
     if (dep === "celulares" || dep === "tablets") {
-      if (armazenamentoDe(p) === null) falta.push("GB");
+      if (armazenamentoDe(p) === null) falta.push("armazenamento");
       // A Apple não divulga a RAM do iPhone: não é informação que falta
       if (marcaDe(p) !== "apple" && !/\d\s?GB\s+RAM\b|\b\d{2,4}\s?\/\s?\d+\b/i.test(texto)) falta.push("RAM");
     }
@@ -218,18 +214,12 @@
   }
 
   function linkWhatsApp(p) {
-    const preco = precoVenda(p);
+    const preco = semPrecoOuEsgotado(p) ? null : precoVenda(p);
     const valor = preco ? preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : null;
-    const confirmar = juntarE(["a disponibilidade", ...faltaInformar(p).map(f => f === "GB" ? "os GB" : `a ${f}`)]);
+    const confirmar = juntarE(["a disponibilidade", "a cor", ...faltaInformar(p).map(f => f === "RAM" ? "a RAM" : `o ${f}`)]);
     const msg = valor
       ? `Olá, Bueno Assistência Técnica! Tenho interesse neste produto da vitrine:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}\n💰 *Valor no site:* ${valor}\n\nPoderia confirmar ${confirmar}?`
       : `Olá, Bueno Assistência Técnica! Gostaria de consultar disponibilidade e valor do:\n\n📱 *Produto:* ${p.nome}\n📋 *Detalhes:* ${p.info || ""}`;
-    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-  }
-
-  // Produto esgotado: pede para ser avisado quando chegar
-  function linkAviseMe(p) {
-    const msg = `Olá, Bueno Assistência Técnica! O *${p.nome}* está esgotado no site. Pode me avisar quando chegar?`;
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   }
 
@@ -332,7 +322,7 @@
     digitosTelefone, erroTelefone, srcsetFoto, foto400, assinaturaProdutos, CAMPOS_VITRINE, buscarComLimite,
     SITE, WHATSAPP, BAIRROS, BENEFICIO, DEPARTAMENTOS, tituloDepartamento, introDepartamento, marcasAVenda, juntarE, MARCAS_MENU, semAcento, slugTexto, departamentoDe, marcaDe, nomeMarca,
     modeloBase, rotuloVariacao, armazenamentoDe, slugProduto, idDoSlug, urlProduto, urlDepartamento,
-    precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, faltaInformar, linkWhatsApp, linkAviseMe, MAX_PARCELAS, parcelamento, textoBusca, palavrasBusca, bate, imagemReserva
+    precoVenda, temFoto, emPromocao, noDepartamento, ehCPO, faltaInformar, linkWhatsApp, MAX_PARCELAS, parcelamento, textoBusca, palavrasBusca, bate, imagemReserva
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.Catalogo = api;
