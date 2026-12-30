@@ -51,7 +51,7 @@ async function produtosAtivos() {
   const brutos = await produtosBrutos();
   if (cache.dados && cache.brutos === brutos) return cache.dados;
   const dados = brutos.map(p => {
-    // Produto sem preço aparece como "Esgotado" até a lista nova trazer o valor (decisão do dono em 19/12/2026)
+    // Produto sem preço aparece como "Consultar disponibilidade" até a lista nova trazer o valor (dono, 30/12/2026)
     const preco = p.em_estoque === false ? null : C.precoVenda(p);
     const temValor = preco !== null && preco !== undefined && preco > 0;
     return {
